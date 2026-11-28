@@ -16,7 +16,6 @@ concurrency:
 
 permissions:
   contents: read
-  id-token: write
 
 env:
   REGIAO: southamerica-east1
@@ -24,18 +23,55 @@ env:
   REPOSITORIO: ratione
 
 jobs:
-  publicar:
-    name: Imagem e Cloud Run
-    # Só com CI verde, e só depois de configurado o projeto no Google (variável GCP_PROJECT_ID)
+  validar_origem:
+    name: Validar revisão da main
+    # Antes de liberar OIDC, aceita apenas a main deste repositório e resolve seu SHA pela API.
     if: >-
       vars.GCP_PROJECT_ID != '' &&
-      (github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success')
+      (
+        (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
+        (
+          github.event_name == 'workflow_run' &&
+          github.event.workflow_run.conclusion == 'success' &&
+          github.event.workflow_run.event == 'push' &&
+          github.event.workflow_run.head_repository.full_name == github.repository &&
+          github.event.workflow_run.head_branch == 'main'
+        )
+      )
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      sha: ${{ steps.origem.outputs.sha }}
+    steps:
+      - name: Resolver revisão confiável
+        id: origem
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REVISAO_CI: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          REVISAO_MAIN="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')"
+          if ! [[ "$REVISAO_MAIN" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::Não foi possível resolver o SHA da main"
+            exit 1
+          fi
+          if [ "$GITHUB_EVENT_NAME" = "workflow_run" ] && [ "$REVISAO_CI" != "$REVISAO_MAIN" ]; then
+            echo "::error::A revisão aprovada pelo CI não é a revisão atual da main"
+            exit 1
+          fi
+          echo "sha=$REVISAO_MAIN" >> "$GITHUB_OUTPUT"
+
+  publicar:
+    name: Imagem e Cloud Run
+    needs: validar_origem
+    permissions:
+      contents: read
+      id-token: write
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          ref: ${{ needs.validar_origem.outputs.sha }}
 
       - uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3
         with:
@@ -47,7 +83,7 @@ jobs:
       - name: Imagem
         id: imagem
         run: |
-          IMAGEM="$REGIAO-docker.pkg.dev/${{ vars.GCP_PROJECT_ID }}/$REPOSITORIO/web:${{ github.event.workflow_run.head_sha || github.sha }}"
+          IMAGEM="$REGIAO-docker.pkg.dev/${{ vars.GCP_PROJECT_ID }}/$REPOSITORIO/web:${{ needs.validar_origem.outputs.sha }}"
           gcloud auth configure-docker "$REGIAO-docker.pkg.dev" --quiet
           docker build -t "$IMAGEM" \
             --build-arg NEXT_PUBLIC_SUPABASE_URL="${{ vars.NEXT_PUBLIC_SUPABASE_URL }}" \
