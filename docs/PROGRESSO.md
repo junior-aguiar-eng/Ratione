@@ -14,6 +14,8 @@ Padrão claude-config aplicado ao repositório (status: concluída, aguardando P
 - Criado `.claude/settings.json` com os comandos reais, plugins do projeto e o marketplace oficial.
 - Copiadas as skills `etapa`, `passagem`, `revisar` e `atualizar-projeto` e os agentes `revisor` e `depurador`.
 - `.gitignore` passa a cobrir `.env.*` (mantendo `.env.example`) e `.claude/settings.local.json`.
+- Planos paralelos de `docs/superpowers/` arquivados em `docs/arquivo/superpowers/` (não são seguidos).
+- `fetch_oficial.py` versionado em `scripts/` (com `scripts/requirements.txt`); PLANO, VERIFICACAO_FONTES e AGENTS apontam para ele.
 
 ## Decisões
 - CI existente mantida: já roda typecheck, testes, gabarito, higiene de diff e build em todo PR.
@@ -21,8 +23,7 @@ Padrão claude-config aplicado ao repositório (status: concluída, aguardando P
 
 ## Pendências
 - Configurar o ambiente da nuvem conforme `docs/AMBIENTE.md`.
-- Decidir o destino de `docs/superpowers/` (planos paralelos ao PLANO).
-- `fetch_oficial.py` não existe na nuvem (fica em `~/.claude/scripts`); avaliar versioná-lo no repositório.
+- A cópia em `scripts/fetch_oficial.py` e a de `~/.claude/scripts` (via claude-config) podem divergir; ao corrigir uma, atualizar a outra.
 
 ## Próximo passo
 Fazer o merge do PR `chore/iniciar-projeto` e abrir uma sessão na nuvem para rodar `/etapa --teste`.

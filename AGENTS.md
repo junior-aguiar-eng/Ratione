@@ -35,6 +35,7 @@ Não há linter configurado (ESLint/Biome); a CI roda typecheck, testes, gabarit
 - Um item por branch `feat/<id>-resumo` (esta convenção substitui a `etapa/NN-slug` da skill `/etapa`; a "etapa" é o item do §10).
 - Estados no PLANO: **feito**, **em curso**, **parcial**, **não iniciado**; o PLANO é atualizado no mesmo commit que muda o estado.
 - Dado jurídico só entra com fonte (ato, URL, data de leitura) registrada em `docs/produto/VERIFICACAO_FONTES.md`; só vale a versão compilada da lei.
+- Sites `.gov.br` e `.jus.br`: use `python scripts/fetch_oficial.py URL` (dependências: `pip install -r scripts/requirements.txt`), não o WebFetch. O script envia User-Agent de navegador, repete a tentativa e decodifica o Planalto (windows-1252); trecho entre `~~` é texto tachado e nunca é fonte.
 - Mudou regra ou calendário: rode a suíte inteira.
 - Repositório **público**: nada de dados pessoais, segredos ou material de terceiros sem licença.
 

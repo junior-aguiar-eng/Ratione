@@ -19,8 +19,9 @@ npm install -g pnpm@11.19.0
 pnpm install --frozen-lockfile
 # Tipos de rota do Next, exigidos pelo typecheck
 pnpm --filter web exec next typegen
-# O oráculo do PrazoZero usa só a biblioteca padrão do Python 3
-python3 --version
+# O oráculo do PrazoZero usa só a biblioteca padrão do Python 3;
+# o fetch_oficial.py (verificação de fontes) precisa destas dependências
+python3 -m pip install --quiet -r scripts/requirements.txt
 ```
 
 ## 2. Variáveis de ambiente de teste
@@ -41,8 +42,8 @@ Não cadastre `RESEND_API_KEY`, `LEMBRETES_SEGREDO`, `DOCUMENTOS_LIMPEZA_SEGREDO
 
 ## 3. Acesso à rede
 Nível recomendado: **restrito (padrão)**, com os registros de pacotes:
-- `registry.npmjs.org` (pnpm e dependências), `nodejs.org` e `raw.githubusercontent.com` (só se o setup precisar instalar o Node 26).
-- Os testes não chamam APIs externas. Para coletas (`pnpm coletar`, `coletar:stj`, `importar:stf`) seriam necessários `www.planalto.gov.br`, `legis.senado.leg.br`, `*.stj.jus.br` e `portal.stf.jus.br`; libere só numa sessão que for coletar.
+- `registry.npmjs.org` (pnpm e dependências), `pypi.org` e `files.pythonhosted.org` (dependências do `fetch_oficial.py`), `nodejs.org` e `raw.githubusercontent.com` (só se o setup precisar instalar o Node 26).
+- Os testes não chamam APIs externas. Para coletas (`pnpm coletar`, `coletar:stj`, `importar:stf`) e para verificar fontes com `scripts/fetch_oficial.py`, seriam necessários `www.planalto.gov.br`, `legis.senado.leg.br`, `*.stj.jus.br` e `portal.stf.jus.br`; libere só numa sessão que for coletar.
 
 ## 4. Checklist de verificação
 - [ ] Abrir uma sessão na nuvem neste repositório, no ambiente configurado.
