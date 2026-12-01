@@ -1,0 +1,6 @@
+{
+  "origem": "claude-config",
+  "commit": "4ef4776",
+  "aplicadoEm": "2026-11-28",
+  "itens": ["skills/etapa", "skills/passagem", "skills/revisar", "skills/atualizar-projeto", "agents/revisor.md", "agents/depurador.md"]
+}

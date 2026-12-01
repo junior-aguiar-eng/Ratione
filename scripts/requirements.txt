@@ -1,0 +1,5 @@
+# Dependências de scripts/fetch_oficial.py (leitura de sites .gov.br e .jus.br)
+requests>=2.32
+beautifulsoup4>=4.12
+lxml>=5.0
+markdownify>=0.13

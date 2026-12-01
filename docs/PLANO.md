@@ -160,7 +160,7 @@ Detalhe e testes de bancada em [`produto/FONTES_E_PIPELINES.md`](produto/FONTES_
 
 **Direito autoral:** leis, decretos e decisões são de livre uso (Lei 9.610/1998, art. 8º, IV). Doutrina, anotações e resumos de terceiros **não** podem ser ingeridos sem licença.
 
-**Acesso a sites oficiais:** `.gov.br` e `.jus.br` derrubam clientes sem User-Agent de navegador. Usar o script `~/.claude/scripts/fetch_oficial.py` (fora do repositório), que também decodifica corretamente o Planalto.
+**Acesso a sites oficiais:** `.gov.br` e `.jus.br` derrubam clientes sem User-Agent de navegador. Usar o script versionado `scripts/fetch_oficial.py` (dependências em `scripts/requirements.txt`), que também decodifica corretamente o Planalto.
 
 ---
 

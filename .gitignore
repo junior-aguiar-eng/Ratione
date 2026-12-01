@@ -61,3 +61,13 @@ packages/argumenta/corpus/folhas/
 # Git worktrees locais e scratch do superpowers SDD
 .worktrees/
 .superpowers/
+
+# Variáveis de ambiente (padrão claude-config): qualquer .env.*, menos o exemplo
+.env.*
+!.env.example
+
+# Claude Code: configuração local, worktrees e caches de Python
+.claude/settings.local.json
+.claude/worktrees/
+__pycache__/
+.pytest_cache/
