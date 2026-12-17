@@ -120,3 +120,31 @@ O veredito sobre cada citação vem da base, nunca do modelo.
 ## 9. Ligar e desligar
 
 Os módulos de IA ficam desligados até o responsável: (1) aplicar as migrações `20261022000001_explicacao_ia.sql` e `20261022000002_ia_tarefas.sql`; (2) guardar a chave da Anthropic no Secret Manager (`anthropic-api-key`) com acesso da conta de serviço do Cloud Run; (3) ligar apenas os módulos desejados nas variáveis de repositório (`IA_EXPLICACAO`, `IA_ARGUMENTA`, `IA_RELACAO`, `IA_INTIMACAO`, `IA_PRECEDENTE`, cada uma com `sim`) e fazer o deploy. O workflow anexa `ANTHROPIC_API_KEY` ao Cloud Run sempre que qualquer módulo estiver com `sim`; cada módulo liga e desliga de forma independente no servidor e no navegador (quando `IA_ARGUMENTA` não é definida ou fica vazia, o Argumenta herda `IA_EXPLICACAO` por compatibilidade). Desligar: ajustar a variável do módulo para `nao` e refazer o deploy, ou atualizar direto no Cloud Run com `gcloud run services update <serviço> --update-env-vars IA_EXPLICACAO_LIGADA=nao,...`.
+
+## 10. Leitura simulada do Autos (F9-04)
+
+### Escopo do ensaio
+
+A demonstração local recebe os arquivos fictícios de `apps/web/scripts/documentos/simulacao/`. A leitura de decisão passa pelo executor de `argumenta-estrutura`, `argumenta-questoes` e `argumenta-fundamentos`. A reserva, o usuário e as respostas são simulados em memória. Não há cliente de provedor, banco, cache compartilhado, navegação externa ou cobrança. A rota de IA e a tela de Autos continuam sem acesso a esse fluxo.
+
+Uma manifestação contém autoria, pedidos, alegações e provas indicadas pela parte. Os contratos de decisão não separam esses quatro campos. Por isso, `ESQUEMAS_SIMULADOS['autos-manifestacao']` no catálogo só admite essas referências. A chave não faz parte de `CATALOGO`, e `tarefaDoCatalogo` não a resolve como tarefa da API. Uma prova indicada continua sujeita a conferência.
+
+### De onde vem cada comando
+
+1. A entrada de `lerPecas` usa o resultado da extração de F9-03 e recortes previamente conferidos. Cada peça começa na página indicada e termina antes da próxima. O responsável pelo recorte informa o tipo, o autor, o feito, as datas, a ordem dos pedidos cadastrados e, nas decisões, o intervalo de parágrafos do dispositivo. A simulação não escolhe esses limites. Não há suporte a duas peças começando na mesma página.
+2. A segmentação preserva a página original. No PDF nativo, uma distância vertical de pelo menos 24 pontos entre fragmentos consecutivos que já estão em linhas distintas pode indicar uma quebra de bloco. A heurística só se aplica quando os fragmentos reproduzem o texto completo da página. Cada peça tem numeração de parágrafos e pseudonimização próprias. Só o tipo e os parágrafos pseudonimizados passam ao simulador. A tabela de substituição fica com o adaptador local.
+3. O ensaio exige trechos literais em um parágrafo por referência. A questão, o comando e seus fundamentos precisam corresponder ao texto da página. Um dispositivo transcrito de outro julgamento não pode substituir o intervalo conferido. A verificação de sentido cobre apenas as fórmulas simples de deferimento e indeferimento da massa fictícia. Outros comandos, paráfrases e respostas que perderiam itens durante a validação são recusados. Não há avaliação jurídica da correção do resultado.
+4. O pacote `@ratione/autos` recebe peças normalizadas, com origem `sugerido_ia`. A consolidação conserva as versões anteriores e ordena os eventos vigentes por data civil. A assinatura, o julgamento e a publicação são eventos independentes. O caso guarda as fontes. Alegações e comandos propostos permanecem separados dos fatos e pronunciamentos confirmados.
+5. O reenvio de uma peça conhecida não repete tarefas. Uma nova versão pode reaproveitar a leitura de um intervalo com texto e metadados idênticos. O pedido afetado ganha nova conclusão, com referências às versões atuais. A anterior sai de `vigentes` e fica em `historico` com as ressalvas. Resultados diferentes para o mesmo pedido geram um alerta. Só `revisarAlcance` registra a apreciação humana. O alerta não determina prevalência.
+
+### Reprodução local
+
+Com o workspace instalado, rode os dois testes na raiz. Para o terceiro comando, use o [ambiente isolado de F9-03](ARGUMENTA.md#12-extração-local-compartilhada-com-autos-f9-03-17122026).
+
+~~~powershell
+pnpm --filter @ratione/autos exec tsx --test src/consolidar.test.ts
+pnpm --filter web exec tsx --test src/lib/autos/pecas.test.ts
+& ./scratch/f903/venv/Scripts/python.exe apps/web/scripts/documentos/simulacao/ensaio.py
+~~~
+
+O último comando gera dois PDFs temporários a partir de `volume.txt` e `recurso.txt`, confere os marcadores e usa a extração nativa. O cenário inclui uma manifestação, dois acórdãos e cinco eventos. Há quatro respostas simuladas no primeiro volume, zero na repetição e três no recurso. O dispositivo do primeiro acórdão está na página 3 e o do segundo na página 1 do outro PDF. As respostas divergem sobre o mesmo pedido. A ressalva anterior permanece no histórico e o novo alcance aguarda revisão. Os arquivos temporários são descartados ao fim do ensaio.

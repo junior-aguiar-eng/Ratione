@@ -1,4 +1,5 @@
 import type { QualquerTarefa } from './contrato';
+import { z } from 'zod';
 import { explicarDispositivo } from './tarefas/explicarDispositivo';
 import { argumentaEstrutura, argumentaFundamentos, argumentaQuestoes } from './tarefas/argumenta';
 import { relacionarComOCaso } from './tarefas/relacionarComOCaso';
@@ -21,6 +22,17 @@ export const CATALOGO = {
 } as const satisfies Record<string, QualquerTarefa>;
 
 export type IdTarefa = keyof typeof CATALOGO;
+
+// F9-04. Contrato local de demonstração, sem registro de tarefa executável em /api/ia.
+const referencia = z.strictObject({ paragrafo: z.int().positive(), trecho: z.string().trim().min(1) });
+export const ESQUEMAS_SIMULADOS = {
+  'autos-manifestacao': z.strictObject({
+    autoria: referencia,
+    pedidos: z.array(referencia),
+    alegacoes: z.array(referencia),
+    provasIndicadas: z.array(referencia)
+  })
+} as const;
 
 export function tarefaDoCatalogo(id: unknown): QualquerTarefa | null {
   return typeof id === 'string' && Object.hasOwn(CATALOGO, id) ? CATALOGO[id as IdTarefa] : null;

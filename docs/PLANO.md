@@ -563,11 +563,13 @@ SIM-01  Ação principal
 
 **Verificação de F9-03.** O [ensaio local](produto/ARGUMENTA.md#12-extração-local-compartilhada-com-autos-f9-03-17122026) cobre PDF, DOCX e TXT, incluindo cancelamento e retomada do PDF no leitor real. As páginas físicas são exclusivas de PDF. Cada sessão compartilha o resultado por conteúdo e versão. O Autos recebe o texto completo das páginas e o Argumenta prepara somente o intervalo de decisão selecionado. Os testes passaram com dados fictícios. Nenhuma mudança na interface ou ativação para arquivos reais.
 
-**F9-04 · Leitura assistida e consolidação · não iniciado · depende de F9-01/03.**
+**F9-04 · Leitura assistida e consolidação · feito em 17/12/2026 · simulação local sobre F9-01/03.**
 
-- [ ] Criar adaptador `apps/web/src/lib/autos/pecas.ts` e testes. Segmentar por peça, mapear o parágrafo pseudonimizado à página e conservar a tabela de substituição no cliente. Para decisões, usar as três tarefas registradas no Argumenta. Para manifestações, definir esquema próprio de autoria, pedidos e provas no catálogo existente apenas quando os contratos atuais não cobrirem a peça.
-- [ ] Em `packages/autos/src/consolidar.ts`, receber resultados normalizados, nunca dados crus de provedor. Ordenar eventos por datas civis, preservar datas de assinatura, julgamento e publicação. Sinalizar incompatibilidade entre comandos e deixar o revisor ditar o alcance. Não substituir ressalvas humanas pela reexecução.
-- [ ] **Pronto quando** testes com respostas simuladas recusarem trecho incompatível, dispositivo transcrito de outro julgamento e alegação promovida a fato. Um lote incremental deve recalcular só as peças novas e os vínculos afetados, invalidar conclusões dependentes e manter o histórico anterior. Sem consumo real antes de aprovação de custo e tratamento.
+- [x] Criar adaptador `apps/web/src/lib/autos/pecas.ts` e testes. Segmentar por peça, mapear o parágrafo pseudonimizado à página e conservar a tabela de substituição no cliente. Para decisões, usar as três tarefas registradas no Argumenta. Para manifestações, definir esquema próprio de autoria, pedidos e provas no catálogo existente apenas quando os contratos atuais não cobrirem a peça.
+- [x] Em `packages/autos/src/consolidar.ts`, receber resultados normalizados, nunca dados crus de provedor. Ordenar eventos por datas civis, preservar datas de assinatura, julgamento e publicação. Sinalizar incompatibilidade entre comandos e deixar o revisor ditar o alcance. Não substituir ressalvas humanas pela reexecução.
+- [x] **Pronto quando** testes com respostas simuladas recusarem trecho incompatível, dispositivo transcrito de outro julgamento e alegação promovida a fato. Um lote incremental deve recalcular só as peças novas e os vínculos afetados, invalidar conclusões dependentes e manter o histórico anterior. Sem consumo real antes de aprovação de custo e tratamento.
+
+**Verificação de F9-04.** O [ensaio reproduzível](produto/IA_TAREFAS.md#10-leitura-simulada-do-autos-f9-04) passou com dois PDFs fictícios, três peças, cinco eventos e sete respostas simuladas. A leitura depende de recortes e vínculos previamente conferidos. Só foram exercitados comandos simples e referências literais. A divergência entre os dispositivos gera um alerta e exige nova revisão do alcance. Versões, conclusões anteriores e ressalvas ficam em memória. A simulação não altera a interface, não habilita tarefa na API e não avalia desempenho de um modelo real.
 
 **F9-05 · Teses e autoridades · não iniciado · demonstração depende de F9-02, uso atual depende de F3-09, F4-07, F5-04 e F9-04.**
 
@@ -589,7 +591,7 @@ SIM-01  Ação principal
 
 #### Como executar e revisar a retomada
 
-1. Atualizar `origin/main`, conferir `git status --short --branch` e `git worktree list`. Usar a base que contenha este plano, uma frente por ID, com o contrato do módulo já aprovado. A primeira tarefa de manutenção é F4-07. A próxima etapa do Autos é F9-04, com respostas simuladas.
+1. Atualizar `origin/main`, conferir `git status --short --branch` e `git worktree list`. Usar a base que contenha este plano, uma frente por ID, com o contrato do módulo já aprovado. A primeira tarefa de manutenção é F4-07. A próxima etapa do Autos é a demonstração de F9-05. A apresentação de autoridades atuais depende também de F3-09, F4-07 e F5-04.
 2. Primeiro escrever o teste que demonstra a falha ou o comportamento ausente, depois a menor alteração que o satisfaz. Usar `pnpm --filter @ratione/tesemap test` ou o pacote da etapa, depois a sequência comum abaixo. Para o contrato de Autos, usar `pnpm --filter @ratione/autos test` no novo pacote.
 3. Confirmar a revisão e o escopo de cada diff. Atualizar o estado do item aqui e reescrever `docs/PROGRESSO.md` na mesma entrega. Fazer um commit convencional por unidade revisável. Conferir checks do HEAD antes de propor integração.
 4. Em caso de regressão, desabilitar a rota e o processamento do Autos, preservar o acesso às quatro ferramentas e confirmar leitura do estado anterior. Uma falha de fonte mantém o último conjunto íntegro com data e aviso, sem substituição automática. Não apagar dados ou reverter esquema destrutivamente.

@@ -3,30 +3,31 @@
 _Atualizado em 2026-12-17._
 
 ## Etapa atual
-F9-03 — Entrada e extração únicas (status: concluída localmente com arquivos sintéticos). F5-02 parcial.
+F9-04 — Leitura assistida e consolidação (status: concluída em simulação local).
 
 ## Branch
-`feat/f9-03-extracao-compartilhada`, sobre `a1e9332` (F9-02). A referência remota conferida foi `727eec9`. F9-00 a F9-03 continuam locais.
+`feat/f9-04-leitura-assistida`, sobre `2c0ceb8` (F9-03). Última referência remota conferida em `727eec9`. F9-00 a F9-04 continuam locais.
 
 ## O que foi feito
-- Implementada a extração de PDF, DOCX e TXT por conteúdo e versão, compartilhada em memória. O Autos recebe a versão documental e o Argumenta prepara o intervalo de decisão com âncoras de parágrafo.
-- No PDF sintético de 120 páginas, a leitura nativa e o parser do Docling recuperaram as 117 páginas textuais. O OCR local acrescentou as duas imagens. A página em branco conservou o número. O ensaio de cancelamento preservou três páginas e retomou as outras 117.
-- Conferidas as duas divisões lógicas de DOCX e TXT, a recusa de PDF truncado e a ausência de nova extração no segundo consumo. Métodos, tempos, memória e reprodução em [ARGUMENTA §12](produto/ARGUMENTA.md#12-extração-local-compartilhada-com-autos-f9-03-17122026).
-- Geração dos tipos de rota, typecheck, suíte geral (1.523 testes) e build passaram. Após o teste adicional contra deslocamento de página, passaram novamente o typecheck, os 615 testes da web (13 de extração), o ensaio completo e o build.
+- Adicionados o adaptador de peças, o esquema local de manifestações e a consolidação por pedido e versão. As três tarefas do Argumenta usam o executor com respostas simuladas.
+- O [ensaio reproduzível](produto/IA_TAREFAS.md#10-leitura-simulada-do-autos-f9-04) leu uma manifestação e dois acórdãos em dois PDFs sintéticos. Conferiu cinco eventos, sete respostas, os dispositivos nas páginas 3 e 1 dos respectivos arquivos e a revisão anterior preservada após o conflito.
+- O reenvio não repetiu tarefas. O teste de nova versão confirmou que só a decisão alterada exigiu nova leitura. Trechos incompatíveis, comandos transcritos de outro julgamento e alegações apresentadas como fatos foram recusados.
+- Geração dos tipos de rota, typecheck, 1.540 testes (16 novos, nenhuma falha ou salto), ensaio em PDF e build aprovados.
 
 ## Decisões
-- O processo Python dura uma leitura. O padrão local é nativo, com OCR opcional. Sem marcadores, a divisão em peças requer conferência. A seleção do intervalo não classifica o tipo da peça.
-- Manter o piloto da interface desligado por padrão e sem envio. Não houve processamento de autos reais, chamada paga, migração, push, PR ou deploy.
+- Os recortes, tipos, autores, datas e vínculos de pedido vêm de metadados locais conferidos. A tabela de substituições fica no adaptador. A sugestão não substitui os registros já confirmados do caso.
+- O modelo não determina prevalência. Cada mudança de vínculo retira a conclusão anterior de vigência e mantém a ressalva no histórico. A nova conclusão aguarda revisão de alcance.
+- A tela do Autos e a lista de tarefas executáveis pela API não mudaram. Sem provedor, dados reais, gravação remota, push, PR, migração ou deploy.
 
 ## Pendências
-- A medição de OCR cobriu rótulos sintéticos curtos com modelo inglês. O pipeline completo do Docling e o OCR jurídico em português não foram avaliados. Arquivos reais continuam sujeitos ao RIPD §7.1 e à F9-06.
-- F4-07, F3-09 e calendários de F2 continuam em frentes próprias.
+- O ensaio exige trechos literais e comandos simples de deferimento e indeferimento. A segmentação por página não cobre duas peças iniciadas na mesma página. Ainda faltam validação jurídica, documentos reais autorizados e avaliação de modelos.
+- Uso de autoridades atuais depende de F3-09, F4-07 e F5-04. Uso de dados reais continua sujeito ao RIPD §7.1 e à F9-06.
 
 ## Próximo passo
-Em F9-04, começar com testes de consolidação usando respostas simuladas e as âncoras da F9-03. Recusar trecho incompatível, dispositivo de outra decisão e alegação promovida a fato.
+Na demonstração de F9-05, começar pelos testes de confronto com teses e provas fictícias. Separar origem, correspondência literal, pertinência e aplicabilidade temporal.
 
 ## Arquivos-chave
-- `docs/PLANO.md` — §10, F9-03 e F9-04.
-- `apps/web/src/lib/documentos/extrair.ts` e `extrair.test.ts` — contrato, sessão e testes.
-- `apps/web/src/lib/autos/documento.ts` e `apps/web/src/lib/argumenta/extracao.ts` — consumidores.
-- `apps/web/scripts/documentos/` — leitor local, dependências e ensaio reproduzível.
+- `docs/PLANO.md` — §10, F9-04 e F9-05.
+- `apps/web/src/lib/autos/pecas.ts` e `apps/web/src/lib/ia/simularPeca.ts` — leitura local e respostas simuladas.
+- `packages/autos/src/consolidar.ts` — cronologia, vínculos, histórico e revisão.
+- `apps/web/scripts/documentos/simulacao/` — fontes sintéticas e ensaio.
