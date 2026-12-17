@@ -3,30 +3,29 @@
 _Atualizado em 2026-12-17._
 
 ## Etapa atual
-F9-01 — Contrato do caso e exemplo sintético (status: concluída localmente).
+F9-02 — Leitura do caso em Meu espaço (status: concluída localmente, desligada por padrão).
 
 ## Branch
-`feat/f9-01-contrato-autos`, sobre `4fa14e8` (F9-00). A `main` local foi atualizada por fast-forward para `727eec9`, igual à `origin/main` conferida nesta sessão. O PR #260 já estava integrado. O PR #264 segue separado.
+`feat/f9-02-leitura-autos`, sobre `f1e8d4c` (F9-01) e `4fa14e8` (F9-00). Última base remota conferida em `727eec9`.
 
 ## O que foi feito
-- Criado `@ratione/autos` com contrato versionado, validação de filiação e fontes, importação incremental e caso fictício de oito volumes. Os critérios de quantidade estão no [PLANO §10, F9](PLANO.md#f9--conciliação-do-autos-com-o-ratione).
-- Instalação congelada, tipos do Next, typecheck, suíte geral (1.503 testes, zero falhas e zero saltos) e build passaram. Após explicitar as exportações, passaram novamente o typecheck geral e os 20 testes e build do Autos.
-- Ensaio avulso com 10 mil feitos encadeados e 5 mil páginas curtas simuladas. Varredura dos dados, código, arquivos gerados e impressão técnica em memória sem ocorrências dos padrões pesquisados. Não houve ensaio de extração de PDFs nem de impressão da interface.
+- Leitor de demonstração em `/meu-espaco/autos`, com fontes, comparação, cronologia, busca, registros temporários e impressão integral. A página inicial mantém as quatro ferramentas.
+- Instalação congelada, geração de tipos, typecheck, build e suíte geral aprovados (1.511 testes, incluindo oito de apresentação e acesso). Os 602 testes da web passaram novamente após os ajustes de acesso e navegação.
+- Chromium isolado com conta simulada em 360, 768 e 1366 px. Conferidos teclado, retorno de foco, fontes, busca, notas, salvos, pedidos e PDF A4 paisagem com todos os 45 marcos e 104 excertos mesmo sob filtro.
 
 ## Decisões
-- O responsável priorizou F9-01. A manutenção do STJ continua em F4-07.
-- O caso fica em memória. Novas juntadas da mesma versão preservam todas as origens. Uma correção referencia a afirmação original. A importação recusa conteúdo conflitante sob a mesma chave.
+- Acesso autorizado apenas com `AUTOS_LIGADO=sim` no servidor, usuário validado e `conta_tem_acesso()` positiva. Sem ativação, o componente da página retorna 404 e a biblioteca omite o atalho.
+- Só o caso fictício da F9-01 é apresentado. As anotações vivem em memória e entram na impressão. Sem upload, IA, escrita remota ou consulta judicial.
 
 ## Pendências
-- Confirmar a entrada protegida em “Meu espaço” para F9-02 e a manutenção das quatro ferramentas na página inicial. Sem interface do Autos, upload, IA, persistência ou alteração de produção nesta entrega.
-- F4-07, F3-09 e calendários de F2 seguem em frentes próprias. A suíte local usa o corpus versionado. A falha de leitura do STJ registrada em F9-00 permanece aberta.
-- F9-00 e F9-01 estão locais. Não houve push, PR novo, merge ou deploy.
+- Não houve login real no Supabase, homologação em dispositivo físico, publicação, migração ou deploy. F9-00 a F9-02 continuam locais.
+- A manutenção do STJ (F4-07), a triagem de F3-09 e os calendários de F2 continuam em frentes próprias.
 
 ## Próximo passo
-Após confirmar a entrada de F9-02, partir da base que contém F9-01 e escrever os testes de leitura dos dois recursos em `apps/web/src/lib/autos/apresentacao.test.ts` usando `exemploConsorcio()`.
+Para F9-03, conferir o desenho de F5-01/02 e preparar o ensaio de extração com documentos sintéticos locais. A ativação do leitor e o uso de arquivos reais dependem de decisões separadas.
 
 ## Arquivos-chave
-- `docs/PLANO.md` — §10, F9, aceites e ordem das frentes.
-- `packages/autos/src/caso.ts` e `caso.test.ts` — contrato e importação.
-- `packages/autos/src/exemplos/consorcio.ts` e `consorcio.test.ts` — exemplo e conferência.
-- `apps/web/src/app/meu-espaco/page.tsx` e `apps/web/src/proxy.ts` — entrada e proteção a verificar em F9-02.
+- `docs/PLANO.md` — §10, F9, dependências e critérios de aceite.
+- `apps/web/src/app/meu-espaco/autos/` — rota, leitor, comparação e impressão.
+- `apps/web/src/lib/autos/` — acesso, apresentação e testes.
+- `packages/autos/src/exemplos/consorcio.ts` — caso sintético.

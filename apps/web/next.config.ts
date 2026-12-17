@@ -18,6 +18,7 @@ const nextConfig: NextConfig = {
     '@ratione/core',
     '@ratione/prazozero',
     '@ratione/argumenta',
+    '@ratione/autos',
     '@ratione/normaviva',
     '@ratione/tesemap'
   ]

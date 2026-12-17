@@ -16,6 +16,7 @@ export default function Navbar() {
   const pathname = usePathname();
   const [aberto, setAberto] = useState(false);
   const meuEspacoAtivo = pathname.startsWith('/meu-espaco');
+  const lendoAutos = pathname === '/meu-espaco/autos';
   const { usuario, carregando, contaDisponivel } = useSessao();
   const nome = useNomeDoUsuario(usuario);
   const contaAtiva = pathname.startsWith('/conta') || pathname.startsWith('/entrar');
@@ -27,7 +28,7 @@ export default function Navbar() {
           <Logo grande />
         </Link>
 
-        <nav className="hidden md:flex items-center gap-4 lg:gap-6 xl:gap-9 mx-3" aria-label="Ferramentas">
+        <nav className={`hidden ${lendoAutos ? 'lg:flex' : 'md:flex'} items-center gap-4 lg:gap-6 xl:gap-9 mx-3`} aria-label="Ferramentas">
           {MODULOS.map(item => {
             const ativo = pathname.startsWith(item.href);
             return (
@@ -85,7 +86,7 @@ export default function Navbar() {
             ))}
           <button
             type="button"
-            className="md:hidden p-2 text-ink"
+            className={`${lendoAutos ? 'lg:hidden' : 'md:hidden'} p-2 text-ink`}
             aria-label={aberto ? 'Fechar menu' : 'Abrir menu'}
             aria-expanded={aberto}
             onClick={() => setAberto(v => !v)}
@@ -96,7 +97,7 @@ export default function Navbar() {
       </div>
 
       {aberto && (
-        <nav className="md:hidden border-t border-line bg-canvas px-5 py-2" aria-label="Menu">
+        <nav className={`${lendoAutos ? 'lg:hidden' : 'md:hidden'} border-t border-line bg-canvas px-5 py-2`} aria-label="Menu">
           {usuario && nome && <p className="pt-3 pb-1 text-sm text-ink-mute">Conectado como <span className="font-medium text-ink">{nome}</span></p>}
           {[
             ...MODULOS.map(m => ({ href: m.href, nome: m.nome })),

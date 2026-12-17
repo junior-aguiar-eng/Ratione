@@ -446,9 +446,9 @@ Validação local: navegação em Chromium com sessão e respostas fictícias, r
 
 **Corte de 17/12/2026 · F9-00 · auditoria e plano de implementação.** Base examinada [main em 727eec9](https://github.com/junior-aguiar-eng/Ratione/commit/727eec9f64bea5e9c4db7d277bed8599cdf54df0). A auditoria cobre o repositório, os registros do GitHub e uma reprodução local. Não inclui inspeção do banco de produção, configuração de provedores, aceite jurídico nem navegação autenticada no ambiente publicado.
 
-**Recomendação.** Manter um único produto e um único acesso. O Autos organiza a história de vários feitos. O Argumenta continua responsável pela leitura de uma peça. Na primeira entrega, abrir o Autos dentro de “Meu espaço”, em rota própria e protegida, com um caso inteiramente sintético. Adiar a decisão de incluir uma quinta ferramenta na página inicial até validar o uso. Nada aqui autoriza alteração do produto, cobrança, tratamento de autos reais ou publicação.
+**Decisão de produto de 17/12/2026.** Manter um único produto e um único acesso. O Autos organiza a história de vários feitos. O Argumenta continua responsável pela leitura de uma peça. O piloto fica dentro de “Meu espaço”, em rota própria e protegida, com um caso inteiramente sintético. A página inicial mantém as quatro ferramentas. Cobrança, tratamento de autos reais e publicação ficam fora do piloto.
 
-**Ordem de retomada.** Na manutenção, começar por F4-07, pois há uma falha reproduzível na verificação de precedentes. Em frentes distintas, triar F3-09 e a virada do calendário de F2. O responsável priorizou F9-01 em 17/12. F9-02 pode avançar com dados simulados sem esperar a atualização das fontes. O uso de fundamentos atuais, arquivos reais e IA paga depende de verificações próprias, descritas abaixo.
+**Ordem de retomada.** Na manutenção, começar por F4-07, pois há uma falha reproduzível na verificação de precedentes. Em frentes distintas, triar F3-09 e a virada do calendário de F2. F9-01 e F9-02 usam dados simulados. O uso de fundamentos atuais, arquivos reais e IA paga depende de verificações próprias, descritas abaixo.
 
 #### Situação do repositório e do GitHub Actions
 
@@ -535,7 +535,7 @@ SIM-01  Ação principal
 
 #### Execução por entregas
 
-**F9-00 · Auditoria e conciliação documental · feito nesta frente.** Critério de aceite documental cumprido com a identificação da base, dos testes, dos bloqueios, dos responsáveis funcionais e da primeira entrega. Antes da interface de F9-02, confirmar a opção de rota protegida em “Meu espaço” e a permanência das quatro ferramentas atuais na entrada. Uma mudança de arquitetura ou de custo exige decisão própria.
+**F9-00 · Auditoria e conciliação documental · feito nesta frente.** Critério de aceite documental cumprido com a identificação da base, dos testes, dos bloqueios, dos responsáveis funcionais e da primeira entrega. Uma mudança de arquitetura ou de custo exige decisão própria.
 
 **F9-01 · Contrato do caso e exemplo sintético · feito em 17/12/2026 · base F9-00.**
 
@@ -546,12 +546,14 @@ SIM-01  Ação principal
 
 **Verificação local de F9-01.** O pacote `@ratione/autos` exporta `CasoAutosV1Schema`, os tipos, as duas operações e `exemploConsorcio()`. A importação usa o ID de cada registro e, nos documentos, também a versão. A mesma versão com texto idêntico pode receber novas origens. Conflitos são recusados e as correções humanas ficam separadas do original. Os 20 testes do pacote cobrem o contrato e o exemplo. A varredura incluiu fontes, saída do compilador, dados serializados e impressão técnica em memória. A impressão da interface pertence a F9-02.
 
-**F9-02 · Leitura do caso · não iniciado · depende de F9-01.**
+**F9-02 · Leitura do caso · feito em 17/12/2026 · base F9-01.**
 
-- [ ] Criar `apps/web/src/app/meu-espaco/autos/page.tsx` e componentes locais. Integrar o acesso em `apps/web/src/app/meu-espaco/page.tsx`, inicialmente desligado no servidor. Conferir o matcher existente em `apps/web/src/proxy.ts`. Testar visitante, usuário ativo, conta suspensa e acesso por URL direta. Desativar deve retirar o atalho e a rota.
-- [ ] Manter a identidade do Autos, com cabeçalho, ilustração e fontes em painel lateral. Ligar panorama breve e detalhado, mapa, participantes, pedidos e decisões, cronologia filtrável, teses e provas. Mostrar a comparação de pronunciamentos, a evolução do conflito e o quadro patrimonial. O estado é por feito e por data. O arquivamento de um incidente não encerra os demais.
-- [ ] Em `apps/web/src/lib/autos/apresentacao.test.ts`, provar que autorização de levantamento não significa saque, ciência não se confunde com expedição e voto citado não muda o resultado do acórdão em análise. Comparar soma e rubricas em centavos. Diferença sem memória de cálculo permanece explicada como lacuna.
-- [ ] **Pronto quando** a pessoa localizar a decisão e sua fonte, comparar dois recursos e voltar sem perder o ponto em 360, 768 e 1366 px e por teclado. Busca, salvos, notas e pedidos permanecem em sessão com aviso de descarte. Imprimir todas as seções em A4 paisagem mesmo com filtros ativos. Sem upload ficticiamente entregue, IA, escrita remota ou consulta de tribunal.
+- [x] Criar `apps/web/src/app/meu-espaco/autos/page.tsx` e componentes locais. Integrar o acesso em `apps/web/src/app/meu-espaco/page.tsx`, inicialmente desligado no servidor. Conferir o matcher existente em `apps/web/src/proxy.ts`. Testar visitante, usuário ativo, conta suspensa e acesso por URL direta. Desativar deve retirar o atalho e a rota.
+- [x] Manter a identidade do Autos, com cabeçalho, ilustração e fontes em painel lateral. Ligar panorama breve e detalhado, mapa, participantes, pedidos e decisões, cronologia filtrável, teses e provas. Mostrar a comparação de pronunciamentos, a evolução do conflito e o quadro patrimonial. O estado é por feito e por data. O arquivamento de um incidente não encerra os demais.
+- [x] Em `apps/web/src/lib/autos/apresentacao.test.ts`, provar que autorização de levantamento não significa saque, ciência não se confunde com expedição e voto citado não muda o resultado do acórdão em análise. Comparar soma e rubricas em centavos. Diferença sem memória de cálculo permanece explicada como lacuna.
+- [x] **Pronto quando** a pessoa localizar a decisão e sua fonte, comparar dois recursos e voltar sem perder o ponto em 360, 768 e 1366 px e por teclado. Busca, salvos, notas e pedidos permanecem em sessão com aviso de descarte. Imprimir todas as seções em A4 paisagem mesmo com filtros ativos. Sem upload ficticiamente entregue, IA, escrita remota ou consulta de tribunal.
+
+**Verificação local de F9-02.** A rota `/meu-espaco/autos` e o atalho exigem `AUTOS_LIGADO=sim` no servidor, sessão validada e resposta positiva de `conta_tem_acesso()`. Sem a opção, o atalho fica oculto e a página retorna `notFound()`. O proxy já cobre `/meu-espaco/:path*`. O leitor usa apenas `exemploConsorcio()`. Os IDs editoriais da demonstração não generalizam a análise para casos reais. A impressão inclui notas e rascunhos da sessão. Acesso testado com respostas simuladas e interface verificada em Chromium isolado nas três larguras. Ainda não houve homologação com usuários reais ou em produção.
 
 **F9-03 · Entrada e extração únicas · não iniciado · depende de F9-01 e do desenho F5-01/02.**
 
@@ -585,7 +587,7 @@ SIM-01  Ação principal
 
 #### Como executar e revisar a retomada
 
-1. Atualizar `origin/main`, conferir `git status --short --branch` e `git worktree list`. Usar a base que contenha este plano, uma frente por ID, com o contrato do módulo já aprovado. A primeira tarefa de manutenção é F4-07. A próxima etapa de produto após o contrato é F9-02.
+1. Atualizar `origin/main`, conferir `git status --short --branch` e `git worktree list`. Usar a base que contenha este plano, uma frente por ID, com o contrato do módulo já aprovado. A primeira tarefa de manutenção é F4-07. Para F9-03, conferir primeiro o desenho de F5-01/02.
 2. Primeiro escrever o teste que demonstra a falha ou o comportamento ausente, depois a menor alteração que o satisfaz. Usar `pnpm --filter @ratione/tesemap test` ou o pacote da etapa, depois a sequência comum abaixo. Para o contrato de Autos, usar `pnpm --filter @ratione/autos test` no novo pacote.
 3. Confirmar a revisão e o escopo de cada diff. Atualizar o estado do item aqui e reescrever `docs/PROGRESSO.md` na mesma entrega. Fazer um commit convencional por unidade revisável. Conferir checks do HEAD antes de propor integração.
 4. Em caso de regressão, desabilitar a rota e o processamento do Autos, preservar o acesso às quatro ferramentas e confirmar leitura do estado anterior. Uma falha de fonte mantém o último conjunto íntegro com data e aviso, sem substituição automática. Não apagar dados ou reverter esquema destrutivamente.

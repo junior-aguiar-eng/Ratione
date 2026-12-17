@@ -16,6 +16,9 @@ importers:
       '@ratione/argumenta':
         specifier: workspace:*
         version: link:../../packages/argumenta
+      '@ratione/autos':
+        specifier: workspace:*
+        version: link:../../packages/autos
       '@ratione/core':
         specifier: workspace:*
         version: link:../../packages/core
