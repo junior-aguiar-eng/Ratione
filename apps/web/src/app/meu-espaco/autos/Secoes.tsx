@@ -81,7 +81,7 @@ export function Secoes({ secao, c, l, acoes, comparar, detalhado = true, volume 
         <p className="mt-2 text-sm text-ink-soft">{[
           ...c.pedidos.filter(x => x.autorId === p.id).map(x => x.id.toUpperCase()),
           ...l.decisoes.filter(x => x.autorId === p.id).map(x => 'Decisão de ' + dataCurta(x.data)),
-          ...c.fatos.filter(x => x.autorId === p.id).map(x => x.texto)
+          ...c.fatos.filter(x => x.autorId === p.id).map(x => l.registro(x.id).texto)
         ].join(' · ')}</p>
         {acoes(p.id)}
       </article>)}</div>;
@@ -90,7 +90,7 @@ export function Secoes({ secao, c, l, acoes, comparar, detalhado = true, volume 
         const decisoes = l.decisoes.filter(d => d.pedidos.some(v => v.pedidoId === p.id));
         return <article key={p.id} className="py-5">
           <p className="text-sm text-brand-text">{p.id.toUpperCase()} · {l.autor(p.autorId)} · {dataCurta(p.data)}</p>
-          <h3 className="mt-1 font-semibold">{p.texto}</h3>
+          <h3 className="mt-1 font-semibold">{l.registro(p.id).texto}</h3>
           {acoes(p.id)}
           {decisoes.length === 0 && <p className="mt-2 text-sm text-ink-soft">Sem pronunciamento vinculado.</p>}
           {decisoes.map(d => <div key={d.id} className="mt-3 border-l-2 pl-4 text-sm">

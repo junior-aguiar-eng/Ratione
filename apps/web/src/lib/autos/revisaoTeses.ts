@@ -15,7 +15,7 @@ export function novoRascunho(): Rascunho {
 
 // Só em memória. Uma edição, troca de versão ou nova data exige outra confirmação.
 function chave(t: TeseLida, data: string, r: Rascunho) {
-  return JSON.stringify([t.id, t.tese, t.autoridade, t.consulta, data, r.pertinencia, r.temporal]);
+  return JSON.stringify([t, data, r.pertinencia, r.temporal]);
 }
 
 export function podeRegistrar(t: TeseLida, r: Rascunho) {

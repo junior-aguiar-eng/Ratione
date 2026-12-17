@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { permiteAutos } from './acesso';
+import { identidadeDoPiloto, permiteAutos } from './acesso';
 import { config } from '../../proxy';
 import { unstable_doesMiddlewareMatch } from 'next/experimental/testing/server';
 
@@ -38,6 +38,9 @@ test('somente conta autenticada e ativa recebe acesso, mesmo se houver sessão l
   assert.deepEqual(consultas, ['conta_tem_acesso']);
   assert.equal(await permiteAutos('sim', sessao(true, false)), false);
   assert.equal(await permiteAutos('sim', sessao(true, true, 'falha')), false);
+  assert.equal(await identidadeDoPiloto('sim', sessao(true, true)), 'teste');
+  assert.equal(await identidadeDoPiloto('sim', sessao(true, false)), null);
+  assert.equal(await identidadeDoPiloto(undefined, sessao(true, true)), null);
   assert.equal(await permiteAutos('sim', async () => null), false);
   assert.equal(await permiteAutos('sim', async () => { throw new Error('indisponível'); }), false);
 });

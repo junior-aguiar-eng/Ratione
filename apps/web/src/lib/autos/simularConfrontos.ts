@@ -31,8 +31,8 @@ export function respostaSimulada() {
         {
           id: 'escolha-b', parteId: 're',
           tese: 'Faltou comunicar à administradora uma escolha definitiva antes de vencer a oferta.',
-          argumentoContrario: 'A consorciada apresentou uma proposta com o modelo e a cor do veículo.',
-          distincao: 'A ausência de aceite formal não exclui uma indicação anterior por outro meio.',
+          argumentoContrario: 'A consorciada apresentou uma proposta com o tipo e a cor do veículo.',
+          distincao: 'O orçamento menciona um utilitário azul. O modelo e o aceite ainda precisam de confirmação.',
           provas: provas(
             ['e2-2', 'A cláusula menciona o fornecedor, sem registrar como comunicar a escolha.'],
             ['e3-2', 'A contestação não contém o histórico dos contatos.'],

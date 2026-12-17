@@ -101,3 +101,15 @@ test('a busca distingue ausência, formato desconhecido, ambiguidade e resultado
   acervo.banco.nosPorId = async () => [primeira, primeira].map(f => ({ id: f.id, rotulo: 'Ambígua' }));
   assert.equal((await consultar()).get(primeira.citacao)?.fonte, undefined);
 });
+
+test('mudar o lado ou a prova exige reexaminar a pertinência da autoridade', async () => {
+  const [par] = await demonstrarConfrontos(exemploConsorcio());
+  const t = par.teses[0];
+  const sim = { decisao: 'sim' as const, fundamento: 'Fundamento de teste.' };
+  const r = registrarApreciacao(t, '2024-04-17', { pertinencia: sim, temporal: sim });
+  for (const alteracao of [{ parteId: 're' }, { provas: par.teses[1].provas }, { distincao: 'Novo limite' }]) {
+    const v = avaliarTese({ ...t, ...alteracao }, '2024-04-17', r);
+    assert.equal(v.registrada, false);
+    assert.equal(v.suporteSimulado, false);
+  }
+});

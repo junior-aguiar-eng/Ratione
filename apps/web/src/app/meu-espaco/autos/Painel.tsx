@@ -36,12 +36,18 @@ export function Fonte({ leitura: l, item, fechar }: { leitura: Leitura; item: Re
     <Painel titulo={'excertos' in apoio ? 'Fontes do registro' : 'Lacuna documental'} fechar={fechar}>
       <p className="eyebrow">{item.categoria} {item.feitoId && ' · ' + l.feito(item.feitoId).externo}</p>
       <h3 className="mt-2 font-serif text-xl font-semibold">{item.texto}</h3>
+      {item.anterior && item.revisao && <details className="mt-3 text-sm text-ink-soft">
+        <summary className="cursor-pointer">Revisado em {dataCurta(item.revisao.em)} · Ver original</summary>
+        <p className="my-2">{item.anterior.texto}</p>
+        {'excertos' in item.anterior.apoio ? item.anterior.apoio.excertos.map(id =>
+          <p key={id}>{id} · {l.excerto(id).trecho}</p>) : l.lacuna(item.anterior.apoio.lacunaId).falta}
+      </details>}
       {'excertos' in apoio ? apoio.excertos.map(id => {
         const e = l.excerto(id);
         return <div key={id} className="mt-6 border-t pt-5">
           <p className="text-sm font-medium">{l.marcos.find(m =>
             'excertos' in m.apoio && m.apoio.excertos.includes(id))?.texto}</p>
-          <p className="mt-1 text-xs text-ink-mute">{e.documentoId} · versão {e.versao} · página {e.pagina}</p>
+          <p className="mt-1 text-xs text-ink-mute">{l.origens(id).join(' e ')} · {e.documentoId} · versão {e.versao} · página {e.pagina}</p>
           <blockquote className="mt-3 border-l-2 border-brand pl-4 font-serif text-lg leading-relaxed">{e.trecho}</blockquote>
         </div>;
       }) : <div className="mt-5">

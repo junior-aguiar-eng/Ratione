@@ -32,9 +32,14 @@ export async function usuarioDosAutos(obterSessao: () => Promise<Sessao | null>)
   }
 }
 
-/** O mesmo critério rege o atalho e a entrada direta, inclusive sem Supabase configurado. */
-export async function permiteAutos(
+/** O atalho e a entrada direta pertencem à mesma identidade validada no servidor. */
+export async function identidadeDoPiloto(
   flag: string | undefined, obterSessao: () => Promise<Sessao | null> = criarSessao
-): Promise<boolean> {
-  return flag === 'sim' && (await usuarioDosAutos(obterSessao)) !== null;
+) {
+  if (flag !== 'sim') return null;
+  return (await usuarioDosAutos(obterSessao))?.id ?? null;
+}
+
+export async function permiteAutos(flag: string | undefined, obterSessao = criarSessao) {
+  return (await identidadeDoPiloto(flag, obterSessao)) !== null;
 }

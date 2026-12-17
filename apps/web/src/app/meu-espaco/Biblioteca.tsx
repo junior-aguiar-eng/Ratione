@@ -36,7 +36,7 @@ const FILTROS: { id: 'todos' | TipoHistorico; rotulo: string }[] = [
 /** Quanto tempo o "Desfazer" fica à mão antes de a remoção valer de fato. */
 const MS_PARA_DESFAZER = 7000;
 
-export default function Biblioteca({ autosDisponivel }: { autosDisponivel: boolean }) {
+export default function Biblioteca({ titularAutos }: { titularAutos: string | null }) {
   const [registros, setRegistros] = useState<RegistroHistorico[]>([]);
   // Removidos que ainda dá para desfazer: somem da lista na hora, mas só são apagados de verdade depois do prazo.
   const [removidos, setRemovidos] = useState<RegistroHistorico[]>([]);
@@ -174,7 +174,7 @@ export default function Biblioteca({ autosDisponivel }: { autosDisponivel: boole
         actions={
           usuario ? (
             <div className="flex flex-wrap gap-2">
-            {autosDisponivel && (
+            {titularAutos === usuario.id && (
               <Link href="/meu-espaco/autos" prefetch={false} className={buttonVariants()}>
                 <Files size={17} aria-hidden /> Autos
               </Link>

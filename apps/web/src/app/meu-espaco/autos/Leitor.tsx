@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import type { CasoAutosV1 } from '@ratione/autos';
 import { apresentar, buscar, type Registro } from '@/lib/autos/apresentacao';
+import { useSessao } from '@/lib/useSessao';
 import type { ConfrontoLido } from '@/lib/autos/autoridades';
 import type { Rascunhos } from '@/lib/autos/revisaoTeses';
 import { Confrontos } from './Confrontos';
@@ -32,7 +33,19 @@ function alternar(ids: string[], id: string) {
   return ids.includes(id) ? ids.filter(i => i !== id) : [...ids, id];
 }
 
-export default function Leitor({ caso: c, confrontos }: { caso: CasoAutosV1; confrontos: ConfrontoLido[] }) {
+interface DadosDoLeitor { caso: CasoAutosV1; confrontos: ConfrontoLido[] }
+
+export default function Leitor({ usuarioId, ...dados }: DadosDoLeitor & { usuarioId: string }) {
+  const { usuario, carregando } = useSessao();
+  if (carregando) return <p role="status">Verificando sessão…</p>;
+  if (!usuario || usuario.is_anonymous || usuario.id !== usuarioId) {
+    return <Link href="/meu-espaco" className="text-brand-text underline">Sessão alterada. Voltar a Meu espaço</Link>;
+  }
+  // A troca de titular desmonta todo o estado local, inclusive diálogos, rascunhos e impressão.
+  return <LeituraDaSessao key={usuarioId} {...dados}/>;
+}
+
+function LeituraDaSessao({ caso: c, confrontos }: DadosDoLeitor) {
   const l = useMemo(() => apresentar(c), [c]);
   const [aba, mudar] = useState<Aba>('Panorama');
   const [detalhado, detalhar] = useState(false);

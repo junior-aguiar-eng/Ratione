@@ -50,3 +50,22 @@ test('busca inclui conteúdo das fontes e identifica o volume, sem depender de a
   assert.ok(buscar(registros, 'utilitario azul').some(r => r.id === 'm13'));
   assert.deepEqual(buscar(registros, 'inexistenteXYZ'), []);
 });
+
+test('a última correção humana prevalece na busca e no confronto sem mudar a fonte original', () => {
+  const c = exemploConsorcio();
+  const original = c.pronunciamentos.find(p => p.id === 'dec31')!;
+  const correcao = { id: 'rev-1', alvoId: 'dec31', texto: 'Saldo condicionado à conferência',
+    apoio: { excertos: ['e31-3'] }, validacao: { por: 'revisor', em: '2025-01-02' } };
+  c.correcoes.push(correcao, { ...correcao, id: 'rev-0', texto: 'Anterior', validacao: { por: 'revisor', em: '2025-01-01' } });
+  const l = apresentar(c);
+  assert.equal(l.recursos[1].texto, correcao.texto);
+  assert.deepEqual(l.registro('dec31').apoio, correcao.apoio);
+  assert.deepEqual(buscar(l.registros, 'saldo condicionado').map(r => r.id), ['dec31']);
+  assert.notEqual(original.texto, correcao.texto);
+});
+
+test('cada excerto do orçamento leva aos dois volumes em que foi juntado', () => {
+  const l = apresentar(exemploConsorcio());
+  assert.deepEqual(l.origens('e13-1'), ['SIM-02', 'SIM-03']);
+  assert.ok(buscar(l.registros, 'SIM-03').some(r => r.id === 'm13'));
+});

@@ -79,7 +79,7 @@ function Provas({ t, l }: { t: TeseLida; l: Leitura }) {
       const e = l.excerto(p.excertoId);
       const marco = l.marcos.find(m => 'excertos' in m.apoio && m.apoio.excertos.includes(e.id));
       return <li key={e.id} className="py-4">
-        <p className="text-sm font-semibold text-brand-text">{marco && l.feito(marco.feitoId).externo} · {marco?.texto}</p>
+        <p className="text-sm font-semibold text-brand-text">{l.origens(e.id).join(' e ')} · {marco?.texto}</p>
         <p className="mt-1 text-xs text-ink-mute">{e.id} · {e.documentoId} · versão {e.versao} · página {e.pagina}</p>
         <blockquote className="my-2 font-serif text-lg">{e.trecho}</blockquote>
         <p className="text-sm text-ink-soft"><strong>Fragilidade</strong> · {p.fragilidade}</p>

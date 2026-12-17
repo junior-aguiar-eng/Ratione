@@ -27,7 +27,7 @@ export default memo(function Impressao({ c, l, notas, pedido, revistos, salvos, 
     <section className="autos-fontes">
       <h2>Fontes do caso simulado</h2>
       {c.excertos.map(e => <article key={e.id}>
-        <strong>{e.id} · {e.documentoId} · versão {e.versao} · página {e.pagina}</strong>
+        <strong>{e.id} · {e.documentoId} · versão {e.versao} · página {e.pagina} · {l.origens(e.id).join(' e ')}</strong>
         <p>{e.trecho}</p>
       </article>)}
     </section>
