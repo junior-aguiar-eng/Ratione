@@ -6,6 +6,9 @@ import { revisarAlcance, type Consolidacao } from '@ratione/autos';
 import { arquivo, iniciar, recurso, respostas, volume } from '../../../scripts/documentos/simulacao/cenario';
 import { simularLeitura } from '../ia/simularPeca';
 import { lerPecas } from './pecas';
+import { FilaAutos } from './operacao';
+import { avaliarCaso } from './aceite';
+import { loteDeAceite, responderLote } from '../../../scripts/documentos/simulacao/lote';
 import { apagarDocumento, dependenciasPadrao, type DependenciasDeDocumentos, type RegistroDeDocumento } from '../documentos/servico';
 import { avisoAutos, avisoOriginalAutos, persistenciaAutos, type DependenciasAutos } from './persistencia';
 
@@ -62,6 +65,26 @@ describe('persistência local · da leitura ao descarte em PGlite', () => {
   });
   after(async () => { await db?.close(); });
   afterEach(async () => { await cliente(a).apagar(autosId); });
+
+  it('da fila à reabertura cifrada, a conta mantém as fontes do gabarito sem consumir outra unidade', async () => {
+    const [{ pedido: lote, gabarito }] = await loteDeAceite();
+    const fila = new FilaAutos({ NODE_ENV: 'test', AUTOS_OPERACAO_SIMULADA: 'sim' });
+    const id = fila.enfileirar({ ...lote, dono: a });
+    await fila.executar(responderLote);
+    const resumo = fila.consultar(a, id)!;
+    const entrega = fila.abrir(a, resumo.vinculo!);
+    assert.ok(entrega);
+    const p = pedido();
+    p.conteudo.estado = entrega;
+    assert.ok((await cliente(a).salvar(p)).ok);
+    const leitura = await cliente(a).abrir(autosId, 1);
+    assert.ok(leitura.ok);
+    const vazamento = !!fila.abrir(b, resumo.vinculo!) || (await cliente(b).abrir(autosId, 1)).ok;
+    const avaliacao = avaliarCaso({ gabarito, resumo, resultado: leitura.conteudo.estado, vazamento });
+    assert.equal(avaliacao.bloqueado, false);
+    assert.equal(avaliacao.referenciasCorretas, 10);
+    assert.equal(fila.consumo(a), 1);
+  });
 
   it('sem habilitação local, chave, sessão ativa ou confirmação da versão não grava', async () => {
     const falhar = async () => { throw new Error(sigilo); };
