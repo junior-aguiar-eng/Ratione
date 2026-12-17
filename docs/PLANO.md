@@ -612,9 +612,29 @@ pnpm --filter web exec tsx --test src/lib/autos/acesso.test.ts src/lib/autos/per
 
 **Resultado local.** O [relatório de operação e aceite](produto/IA_TAREFAS.md#12-operação-e-aceite-sintéticos-do-autos-f9-07) é reproduzível com `pnpm --filter web aceite:autos` e `pnpm --filter web aceite:autos --json`. Três casos em duas áreas produziram duas entregas, uma devolução por página sem leitura, um estorno e 13 de 13 referências corretas nas entregas. As dez chamadas simuladas tiveram estimativa total de US$ 0,001293, sem cobrança real. A fila foi retomada entre documentos. A reversão foi exercitada apenas com configuração local. Sem revisão humana e sem as condições de F9-06, a liberação continua pendente.
 
-**F9-08 · Auditoria e integração de F9-01 a F9-07 · em curso.**
+**F9-08 · Auditoria e integração de F9-01 a F9-07 · feito em 17/12/2026 no escopo local.**
 
 **Pronto quando** os contratos e as junções entre módulos tiverem sido verificados, as inconsistências reproduzidas tiverem correções com testes de regressão e o leitor, a impressão, a persistência local e o lote de aceite forem revalidados. Preservar as quatro ferramentas na entrada, a revisão humana pendente e as restrições de ativação. Sem chamadas pagas, migrações remotas ou deploy.
+
+#### Auditoria de integração do Autos (F9-08, 17/12/2026)
+
+A auditoria cobriu a sequência local entre `727eec9` e `cff9def`, com 75 arquivos no diff acumulado. As verificações usaram arquivos fictícios, respostas simuladas, PGlite e Chromium com sessão simulada. A revisão humana de F9-07 continua pendente por decisão do responsável.
+
+| Fase | Falha reproduzida ou lacuna de integração | Correção e evidência |
+|---|---|---|
+| F9-01 | Uma pessoa ou lacuna podia ter o mesmo identificador de um pedido e tornar a busca de salvos ambígua. | IDs únicos no conjunto navegável. As quebras de bloco de PDFs passam a acompanhar a versão para conferir a segmentação na reabertura. |
+| F9-02 | A identidade da conta podia mudar sem desmontar notas, diálogos e impressão. A busca ignorava correções e parte das origens de anexos. | A sessão do leitor e o atalho dependem da identidade autorizada. A última correção por data prevalece, com acesso ao original. O orçamento aparece em SIM-02 e SIM-03. |
+| F9-03 | A retomada reaproveitava uma página contraditória. Uma caixa de texto no Word podia duplicar conteúdo e ocultar uma página gráfica. | Erros de protocolo invalidam o cache parcial. O DOCX é percorrido uma vez. A página sem texto e com desenho fica pendente. O ensaio de 120 páginas leu 117 páginas textuais e duas imagens com OCR e manteve a folha em branco. |
+| F9-04 | A substituição de um volume mantinha decisões retiradas. IDs renomeados duplicavam eventos. A ordem da resposta podia trocar pedidos. | Cada versão substitui os recortes anteriores na projeção. A identidade é estável no reenvio. Vários pedidos exigem âncoras conferidas e comandos compostos ficam fora do ensaio. Os dois PDFs conservaram os dispositivos nas páginas 3 e 1. |
+| F9-05 | Trocar o lado ou as provas preservava a apreciação. Uma resposta atribuía ao orçamento um modelo de veículo ausente da fonte. | A revisão depende da tese inteira. A descrição se limita a tipo e cor. Conferidas as seis teses, as duas origens do orçamento e as 39 fragilidades no relatório. |
+| F9-06 | A limpeza liberava números de versões. A validação podia aceitar fonte de outra página ou negar um histórico após novas leituras. | Uma migração adicional mantém o contador por proprietário e autos até a exclusão explícita. A gravação e a reabertura conferem origens, parágrafos, sentido e dependências. Testes locais com duas contas. |
+| F9-07 | Reclassificar o trecho do pedido como alegação passava na conferência quando outra peça mencionava o pedido. | O gabarito agora exige função, peça e pedido. O teste integrado passou da fila à reabertura cifrada com a conta correta, dez referências e uma unidade. O lote completo manteve 13/13 referências, duas entregas e um estorno. |
+
+**Integração com o Ratione.** A página inicial e a lista de quatro ferramentas permanecem iguais à base. No piloto protegido, o painel de fontes oferece a leitura local dos trechos de uma decisão pelo componente de parágrafos do Argumenta. O painel mantém o ponto de origem na aba. Não há trânsito do texto pela URL nem substituição da análise aberta. Não se inicia chamada de IA ou contagem de prazo. A verificação de autoridades usa o índice sintético da F9-05.
+
+**Limites.** A tela permanece restrita ao exemplo do consórcio. A extração, a consolidação, a persistência e a fila foram exercitadas localmente. Não houve ativação de upload, uso de dados pessoais reais, homologação com login real, revisão jurídica, migração remota, cobrança ou publicação. A demonstração não comprova a capacidade de produção. Para as demais condições, ver F9-06, F9-07 e [RIPD §7.4](juridico/RIPD_ARGUMENTA.md#74-evidências-locais-do-autos-f9-06-17122026).
+
+**Validação local.** Instalação congelada, geração dos tipos de rota, typecheck, 1.600 testes sem falhas ou saltos, higiene do diff e build aprovados. A navegação foi exercitada nos componentes reais com identidade e navegação simuladas em Chromium nas larguras 360, 768 e 1366 px. O teste abriu o atalho, trocou a conta, verificou o descarte de rascunhos e voltou por teclado à decisão de origem. As impressões com e sem filtro tiveram 29 páginas A4 paisagem.
 
 #### Como executar e revisar a retomada
 

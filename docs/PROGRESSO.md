@@ -3,30 +3,29 @@
 _Atualizado em 2026-12-17._
 
 ## Etapa atual
-F9-07 — Operação, custo e aceite (status: parcial). Ensaio sintético local implementado. O responsável optou por manter pendente a revisão humana do lote.
+F9-08 — Auditoria de F9-01 a F9-07 concluída no escopo local. F9-06 e F9-07 continuam parciais para liberação.
 
 ## Branch
-`feat/f9-07-operacao-aceite`, sobre `2a8beba` (F9-06). Última referência remota conferida em `727eec9`. F9-00 a F9-07 permanecem locais.
+`feat/f9-08-auditoria-integracao`, sobre `cff9def`. Base remota conferida em `727eec9`. A sequência do Autos continua local.
 
 ## O que foi feito
-- Uma fila local com reserva, entrega, devolução, estorno, acesso do dono por vínculo opaco e retomada de imagem cifrada entre documentos. O ensaio usa a leitura simulada da F9-04.
-- O [lote de aceite](produto/IA_TAREFAS.md#12-operação-e-aceite-sintéticos-do-autos-f9-07) inclui dois titulares, duas áreas, anexo repetido, julgamentos divergentes e peça parcial. Duas entregas, uma devolução, um estorno e 13 de 13 referências corretas. O custo estimado das dez chamadas simuladas foi US$ 0,001293. Cobrança real zero.
-- Os testes negativos bloquearam inversão, fonte fabricada, vazamento entre contas e omissão. Conferidos reenvio, concorrência, limite local, falha do executor, reversão e recuperação sem consumo duplicado.
-- Geração dos tipos de rota, typecheck, 1.583 testes (12 novos, zero falhas ou saltos), build e higiene do diff aprovados.
+- [Auditoria por fase](PLANO.md#auditoria-de-integração-do-autos-f9-08-17122026) e correções de extração e vigência (`0855e81`), gabarito (`abe92c7`), versões e persistência (`838767f`), sessão e proveniência (`d8d1499`), leitura local do Argumenta (`fb22190`) e teste da fila até a reabertura cifrada (`dfd7038`).
+- Instalação congelada, tipos do Next, typecheck, 1.600 testes sem falhas ou saltos, build e higiene do diff aprovados. Reexecutados os ensaios de documentos, leitura de peças e aceite. O lote teve 13/13 referências corretas, duas entregas e uma devolução com estorno.
+- Chromium com sessão simulada em 360, 768 e 1366 px. Conferidos atalho, troca de conta, descarte de rascunhos, comparação, fontes, retorno por teclado, apreciações e impressão integral. Sem ativação, o componente do servidor omite o atalho e a página retorna 404.
 
 ## Decisões
-- O responsável escolheu para a simulação uma unidade por caso e versão entregues, com estorno na devolução. A estimativa técnica das chamadas permanece registrada mesmo se houver estorno.
-- A estimativa usa três caracteres por token e a tabela local. Não representa preço comercial. Não houve chamada paga, mudança nos planos, migração, publicação ou deploy.
+- O leitor do Argumenta abre os trechos da decisão selecionada dentro do painel. Não substitui a análise ativa nem inicia uma chamada de IA. A página inicial mantém quatro ferramentas.
+- A sequência de versões permanece após faxina até exclusão explícita dos autos ou da conta. A nova migração foi testada apenas em PGlite. Não houve cobrança, migração remota, push, PR ou deploy.
 
 ## Pendências
-- A revisão humana está pendente por escolha expressa. O resultado automático não autoriza liberar o produto.
-- A operação real depende também das condições da F9-06 e do RIPD §7.4. Não foram validados infraestrutura distribuída, recuperação durante uma chamada externa, dados reais ou custos de produção.
+- A revisão humana de F9-07 segue pendente por escolha expressa. A persistência de F9-06 continua desligada no produto. Conferir o RIPD §7.4 antes de qualquer ativação.
+- A navegação foi testada com sessão simulada. Não houve login real, dispositivo físico, validação jurídica ou teste de operação distribuída. A atualização das autoridades continua dependente de F3-09 e F4-07.
 
 ## Próximo passo
-Quando o responsável retomar o aceite, reproduzir `pnpm --filter web aceite:autos` e conferir os dois julgamentos do consórcio, a devolução da chave e a recusa da peça parcial. Para a medição por caso e área, usar `pnpm --filter web aceite:autos --json`.
+Quando o responsável solicitar a retomada do aceite, reproduzir `pnpm --filter web aceite:autos` e confrontar os comandos do consórcio, a devolução da chave e a peça parcial com as fontes. A revisão não autoriza publicação.
 
 ## Arquivos-chave
-- `docs/PLANO.md` e `docs/produto/IA_TAREFAS.md` — §10, F9-07, e §12.
-- `apps/web/src/lib/autos/{operacao,aceite}.ts` — fila, uso e conferência.
-- `apps/web/src/lib/ia/simularPeca.ts` — medição local por etapa.
-- `apps/web/scripts/documentos/simulacao/{lote,aceite}.ts` — casos, gabarito e reprodução.
+- `docs/PLANO.md` — §10, auditoria F9-08.
+- `docs/produto/IA_TAREFAS.md` e `docs/juridico/RIPD_ARGUMENTA.md` — critérios e limites.
+- `apps/web/src/lib/autos/`, `packages/autos/src/` e `apps/web/src/app/meu-espaco/autos/` — integrações, domínio e interface.
+- `supabase/migrations/20261217000002_autos_sequencia.sql` — sequência local.

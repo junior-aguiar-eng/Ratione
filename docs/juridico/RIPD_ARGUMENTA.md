@@ -170,6 +170,8 @@ Registro técnico separado das decisões de 05 e 06/11. O ensaio usa contas e do
 
 **Escopo do descarte.** No ensaio, cada gravação escolhe de um a sete dias. A versão inteira vence no primeiro prazo entre o escolhido e os das fontes vinculadas. O texto extraído, os excertos, as peças normalizadas, os pedidos, as notas e o histórico de revisão fazem parte do mesmo conteúdo cifrado. As apreciações de teses reabrem como rascunho. Não há índice de texto nem exportação persistente do servidor. O teste inspeciona metadados e respostas e observa o console do serviço na falha simulada. Não se verificaram logs de provedores, cópias externas ou eliminação física de backups.
 
+**Revisão de F9-08.** A faxina também elimina os vínculos da versão expirada. Para impedir a reutilização de números de versão após o descarte, a migração local `20261217000002_autos_sequencia.sql` mantém apenas o identificador da conta, o identificador opaco dos autos e o último número usado em `autos_sequencias`. Excluir explicitamente os autos ou a conta remove esse contador. A política de retenção desses metadados continua sujeita à revisão antes de qualquer ativação.
+
 Remover uma pasta ou um favorito solta apenas a referência. Remover um original ou uma análise de decisão vinculada descarta a versão dependente. Apagar os autos não exclui os originais. A exclusão da conta remove as linhas em cascata. Os serviços existentes continuam responsáveis pelos arquivos privados antes de excluir a conta. Os prazos de F5-10 não foram modificados.
 
 **Decisão operacional.** Manter a persistência desligada. A opção de leitura de Autos continua limitada ao exemplo sintético. As evidências acima não autorizam a guarda de autos reais.
