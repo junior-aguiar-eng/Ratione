@@ -636,6 +636,16 @@ A auditoria cobriu a sequência local entre `727eec9` e `cff9def`, com 75 arquiv
 
 **Validação local.** Instalação congelada, geração dos tipos de rota, typecheck, 1.600 testes sem falhas ou saltos, higiene do diff e build aprovados. A navegação foi exercitada nos componentes reais com identidade e navegação simuladas em Chromium nas larguras 360, 768 e 1366 px. O teste abriu o atalho, trocou a conta, verificou o descarte de rascunhos e voltou por teclado à decisão de origem. As impressões com e sem filtro tiveram 29 páginas A4 paisagem.
 
+**F9-09 · Preparação de privacidade do Autos · parcial em 17/12/2026. Controles locais e minutas preparados, sem ativação para arquivos reais.**
+
+Pronto quando a preparação local cobrir avisos distintos de envio e gravação, gestão e exclusão dos dados, retenção e limpeza de versões, restrição de logs, identificação e canal do encarregado, minutas, resposta a incidentes e registro das evidências em aberto. O responsável escolheu de um a sete dias por versão, com exclusão antecipada e limite pela primeira fonte vencida. O uso de arquivos reais continua bloqueado até revisão. Não ativar o piloto, publicar documentos ou modificar infraestrutura em produção nesta etapa.
+
+**Atualização de produção.** A [PR #265](https://github.com/junior-aguiar-eng/Ratione/pull/265) integrou F9-00 a F9-08 em `7b53126`. O [deploy](https://github.com/junior-aguiar-eng/Ratione/actions/runs/50181600087) e as duas migrações de estrutura ocorreram depois da auditoria local. O piloto permaneceu desligado. A leitura de metadados de 17/12 encontrou as tabelas do Autos vazias, RLS ativa, buckets de documentos e decisões privados e a limpeza horária de documentos habilitada.
+
+**F9-09 local.** O [dossiê](juridico/PRIVACIDADE_AUTOS.md) e o [RIPD §7.5](juridico/RIPD_ARGUMENTA.md#75-atualização-de-17122026-após-a-publicação-da-estrutura) registram a identidade e o canal do encarregado informados pelo responsável, os termos comerciais da Anthropic sem acordo especial de retenção e as decisões que continuam em aberto. A proposta 1.3 de Termos e Privacidade é local. A versão pública 1.2 ainda não reflete a designação informada.
+
+**Liberação pendente.** Conferir o ato, indicar substituto formal, avaliar conflito de interesses, testar o canal, aprovar e exercitar o procedimento de incidentes, confirmar contratos e mecanismo de transferência e revisar a comunicação de mudança dos textos. A preparação técnica não substitui os testes de homologação de descarte, recuperação, limites e chaves. Manter a revisão humana de F9-07 pendente.
+
 #### Como executar e revisar a retomada
 
 1. Atualizar `origin/main`, conferir `git status --short --branch` e `git worktree list`. Usar a base que contenha este plano, uma frente por ID, com o contrato do módulo já aprovado. A primeira tarefa de manutenção é F4-07. Para ativar F9-06, conferir primeiro as pendências do RIPD §7.4. A simulação de F9-07 não autoriza cobrança ou publicação. A apresentação de autoridades atuais depende também de F3-09, F4-07 e F5-04.

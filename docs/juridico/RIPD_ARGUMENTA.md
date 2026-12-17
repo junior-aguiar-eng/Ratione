@@ -1,6 +1,6 @@
 # RELATÓRIO DE IMPACTO À PROTEÇÃO DE DADOS PESSOAIS (RIPD): ARGUMENTA
 
-**Versão:** 0.3 (minuta) · **Elaborado em:** 04/11/2026 · **Revisado em:** 06/11/2026 · **Vigência:** [DATA_VIGENCIA]
+**Versão:** 0.4 (minuta interna) · **Elaborado em:** 04/11/2026 · **Revisado em:** 17/12/2026 · **Vigência:** [DATA_VIGENCIA]
 
 > RASCUNHO PARA REVISÃO DO RESPONSÁVEL E DO ADVOGADO DE DIREITO DIGITAL. Não publicar nem tratar como definitivo sem essa revisão.
 > **Como foi feito:** a descrição do tratamento e das salvaguardas vem do código e dos documentos do produto (`docs/produto/ARGUMENTA.md`, `IA_TAREFAS.md`, `PLANOS_E_COBRANCA.md`, `docs/juridico/POLITICA_DE_USO_DE_IA.md` e `POLITICA_DE_PRIVACIDADE.md`). O texto da lei foi lido na versão compilada do Planalto (Lei 13.709/2018, em 04/11/2026). Itens marcados **[CONFIRMAR]** dependem de decisão ou conferência do responsável; **[FUTURO]** descreve o que ainda não existe.
@@ -20,7 +20,7 @@ O PLANO (§8) exige este relatório **antes do Argumenta com upload de arquivos*
 | Controlador (conta, cobrança, uso) | [NOME_RESPONSAVEL], [CPF_OU_CNPJ]. Ainda não há pessoa jurídica (PLANO §8): o fornecedor é pessoa física **[CONFIRMAR]** |
 | Papel quanto ao conteúdo das decisões | **Operador**, em nome do usuário (que é o controlador do que cola). Política de Privacidade e minutas partem dessa premissa **[CONFIRMAR com o advogado: operador ou controlador conjunto, já que o Ratione decide meios e finalidade da análise]** |
 | Suboperadores | Anthropic (modelo de IA, API); Google Cloud (hospedagem, Cloud Run em São Paulo); Supabase (banco e autenticação) **[CONFIRMAR a região e o contrato de cada um]** |
-| Encarregado (art. 41) | [NOME] · [EMAIL_PRIVACIDADE] **[CONFIRMAR enquadramento como agente de pequeno porte, Res. CD/ANPD nº 2/2022, e se a dispensa vale aqui]** |
+| Encarregado (art. 41) | José Bonifácio de Aguiar Santos Júnior · contato@nexojuris.ia.br. Designação formal informada pelo responsável em 17/12/2026. Instrumento ainda não examinado. Substituto não indicado. Avaliação de conflito pendente. |
 | Tratamento coberto | **Hoje:** análise de decisão colada, sob demanda, três etapas de IA, sem guarda do texto. **[FUTURO]:** envio de arquivos com armazenamento privado e extração (F5-01 e F5-02) e **salvar a análise, com a decisão completa, por escolha expressa da pessoa (F5-10, versão 0.3)**, ambos só depois da revisão deste relatório (seção 7) |
 | Fora do escopo | PrazoZero, NormaViva e TeseMap, que não tratam dado pessoal de terceiros (só o do usuário, na conta) |
 
@@ -106,8 +106,8 @@ Escala: **probabilidade** (B baixa, M média, A alta) e **gravidade** (B, M, A) 
 | R1 | **Nome sem rótulo passa pela pseudonimização** e chega à Anthropic (a detecção é por padrões e rótulos; "não pega todo nome no meio do texto") | M | M | Tela mostra o texto como será enviado; usuário acrescenta nomes a ocultar; segunda detecção no servidor; aviso nas Políticas | **Médio.** O detector auxilia e não garante, e a tela diz isso ao usuário. Medição parcial em 04/11/2026 (seção 7.2): o que sobra no texto enviado são nomes de magistrados, ministros, relatores e doutrinadores (agentes em função pública e autores citados), nomes de lugares e logradouro sem número; a taxa real de nome de parte que passa será medida depois do lançamento, porque o corpus já tem as partes mascaradas à mão |
 | R2 | **Dado sensível, de criança ou processo em segredo de justiça** enviado pelo usuário | M | A | Aviso de que não se envia segredo de justiça; Termos transferem a base legal ao usuário; pseudonimização; sem guarda | **Médio.** Reforçar o aviso na tela antes do envio e, no upload, bloquear por padrão (seção 7.1, condição 3) |
 | R3 | **Reidentificação por contexto**: pseudonimização não é anonimização, o contexto (fatos, datas, cidade, cargo) pode identificar a pessoa | M | M | Não guardamos o texto; o provedor recebe o texto sem tabela de troca; sem perfil de titular | **Médio.** Tratar o texto enviado como dado pessoal em todo o relatório |
-| R4 | **Retenção e uso pelo provedor**: a Anthropic pode reter o conteúdo (monitoramento de política de uso, exigência legal; 30 dias conforme o artigo consultado) | M | M | Commercial Terms: sem treino por padrão; o Haiku 5.5 não está entre os modelos de retenção obrigatória (conferido em 25/10/2026) | **Médio, pendente.** **[CONFIRMAR no console e nos termos da conta]** e registrar aqui |
-| R5 | **Transferência internacional** (art. 33): o tratamento ocorre fora do Brasil, sem região brasileira | A | M | DPA com Cláusulas Contratuais Padrão incorporado aos Commercial Terms (art. 33, II, "b", **na forma informada pela Anthropic**); pseudonimização antes do envio | **Médio, pendente.** **[CONFIRMAR]** aceitação pela conta e o mecanismo aceito para a LGPD e para o regulamento da ANPD |
+| R4 | Retenção do provedor da API | M | M | Termos comerciais aceitos, sem acordo especial, segundo o responsável. A informação pública menciona até 30 dias com exceções. Ver [política de IA](POLITICA_DE_USO_DE_IA.md). | Pendente de comprovação da conta e das exceções. Não prometer retenção zero. |
+| R5 | Transferência internacional | A | M | Pseudonimização no navegador. O DPA público integra os termos comerciais da Anthropic. | Confirmar o mecanismo aplicável ao Brasil, subprocessadores, locais, informações ao titular e instrumentos contratuais. Não presumir equivalência automática de cláusulas estrangeiras. |
 | R6 | **Exposição de metadados** (`ia_uso`, `analises`, `rotulo` livre digitado pelo usuário, que pode conter nome) | B | M | RLS; sem texto; hash de 16 hex; limite de 80 caracteres no rótulo; retenção de 13 meses | **Baixo.** Avisar no campo do rótulo para não pôr nome de parte |
 | R7 | **Resultado errado** (a IA pode errar, omitir ou inventar, inclusive citações) leva o usuário a erro que prejudica um terceiro | M | M | Aviso de IA em todo resultado; parágrafo de origem; selo das citações; avaliação com 30 decisões (dispositivo 26 a 29 de 30, questões 91 de 101, citações com número ausente em 0,3%) | **Médio.** A ferramenta não decide sobre o titular (não é decisão automatizada, art. 20) |
 | R8 | **Acesso indevido** à conta do usuário ou ao painel administrativo | B | M | Sessão obrigatória; acesso administrativo restrito e registrado | **Baixo**, a confirmar |
@@ -176,13 +176,28 @@ Remover uma pasta ou um favorito solta apenas a referência. Remover um original
 
 **Decisão operacional.** Manter a persistência desligada. A opção de leitura de Autos continua limitada ao exemplo sintético. As evidências acima não autorizam a guarda de autos reais.
 
+### 7.5 Atualização de 17/12/2026 após a publicação da estrutura
+
+A seção 7.4 e as tabelas datadas acima registram o corte dos ensaios anteriores. A [PR 265](https://github.com/junior-aguiar-eng/Ratione/pull/265) foi integrada e as duas migrações do Autos foram aplicadas em produção em 17/12. As três tabelas estavam vazias na conferência de metadados, com RLS habilitada. Os buckets de documentos e análises são privados. O piloto e a guarda de versões reais permanecem desligados.
+
+| Condição | Evidência local desta revisão | Estado de liberação |
+|---|---|---|
+| Encarregado e resposta a incidentes | Nome e canal confirmados pelo responsável, textos 1.3 preparados, [procedimento](RESPOSTA_INCIDENTES.md) e [modelos internos](PRIVACIDADE_AUTOS.md). | Conferir ato, designar substituto, avaliar conflito, testar canal e aprovar procedimento. Ainda sem publicação. |
+| §7.1 · original | Aviso de retenção e confirmação específica antes da leitura do multipart. Acesso condicionado a sessão identificada e conta ativa. Exclusão antecipada e limpeza separadas da autorização para gravar. | Prévia de interação apenas em desenvolvimento. Não habilitar envio real. |
+| §7.3 · gravação | A confirmação do original não autoriza guardar decisão ou versão. O servidor confere finalidade, versão do aviso e prazo. No Autos, também confere identificador e número da versão. | Homologar fim a fim com material sintético. O recibo da interface não comprova sozinho a vontade da pessoa nem resolve a base legal. |
+| Guarda e descarte | O responsável escolheu de um a sete dias por versão, com exclusão antecipada e limite pela primeira fonte. A tela da conta oferece inventário e exclusão. Logs estruturados descartam mensagens e pilhas de exceção, referência e caminho concreto. | Um agendador de documentos estava habilitado a cada hora. A ampliação para versões e análises ainda é local. Confirmar execução, tratamento de cópias e descarte após restauração. |
+| Contratos e transferências | Aceite comercial e ausência de acordo especial informados. Documentos públicos consultados na data desta revisão. | Obter evidências restritas da conta e completar o [registro por fornecedor](PRIVACIDADE_AUTOS.md). |
+| Transparência e governança | Minutas e textos locais atualizados. | Revisão jurídica, adequação da vigência e comunicação da nova versão. Definir limites de armazenamento e responsabilidades por chaves, backups e resposta a incidentes. |
+
+Aprovação deste novo uso pendente. Não houve ativação, migração ou publicação na etapa F9-09.
+
 ## 8. Pendências do responsável
 
 | # | O que decidir ou conferir |
 |---|---|
 | 1 | Titularidade do serviço (pessoa física ou jurídica) e papel na LGPD (operador ou controlador conjunto) |
-| 2 | Encarregado: nome, canal e enquadramento como agente de pequeno porte (Res. CD/ANPD nº 2/2022) |
-| 3 | Treino e retenção pela Anthropic no console e nos termos da conta (R4) e o mecanismo da transferência internacional (R5) |
+| 2 | Conferir o instrumento de designação e o canal, designar substituto formal e documentar a análise de conflito de interesses. |
+| 3 | Arquivar evidência do regime da API e do mecanismo de transferência internacional para a conta em uso (R4 e R5). |
 | 4 | Revisão das políticas RLS de `ia_uso` e `analises`, agendamento do `pg_cron` e escopo do acesso administrativo |
 | 5 | Prazo de retenção dos arquivos: **decidido, 7 dias** (condição 2 da seção 7.1) |
 | 6 | Revisão desta minuta por advogado de direito digital e conferência da redação vigente de cada dispositivo citado antes de publicar |
@@ -197,6 +212,7 @@ Remover uma pasta ou um favorito solta apenas a referência. Remover um original
 | 0.1 | 04/11/2026 | Responsável | Confirmou o RIPD do Argumenta como está; os itens **[CONFIRMAR]** e a revisão por advogado seguem em aberto (seção 8) |
 | 0.2 | 05/11/2026 | Responsável decidiu; minuta ajustada | Seção 7 reescrita: de oito para cinco condições para ligar o upload, cada uma com a origem (lei ou escolha de proteção); a medição do detector e a revisão passam a acompanhar o uso |
 | 0.3 | 06/11/2026 | Responsável decidiu; minuta ajustada | Nova finalidade: salvar a análise (F5-10), com a decisão completa, por escolha expressa. Prazo de retenção escolhido pela pessoa, limite de 10 análises, exclusão em um clique. Acrescentados: item 9 do fluxo, linhas da seção 4.1, medida da seção 4.3, risco R11 e seção 7.3. Desligado até a aprovação |
+| 0.4 | 17/12/2026 | Minuta técnica | Atualização do Autos, retenção, contato, controles, evidências e pendências (§7.5). |
 
 **Aprovação:** [NOME_RESPONSAVEL] · [DATA]
 

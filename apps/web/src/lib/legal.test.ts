@@ -21,3 +21,10 @@ describe('Textos jurídicos: dados do responsável e registro do aceite', () => 
     assert.ok(!Number.isNaN(new Date(`${VIGENCIA_TEXTOS}T00:00:00Z`).getTime()));
   });
 });
+
+it('divulga o canal confirmado do encarregado e diferencia a nova versão do aceite anterior', async () => {
+  const { ENCARREGADO } = await import('./legal');
+  assert.equal(ENCARREGADO.nome, RESPONSAVEL.nome);
+  assert.equal(ENCARREGADO.email, 'contato@nexojuris.ia.br');
+  assert.notEqual(dadosDeAceite().termos_versao, '1.2');
+});

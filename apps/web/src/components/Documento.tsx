@@ -1,5 +1,5 @@
 import React from 'react';
-import { RESPONSAVEL, VERSAO_TEXTOS, VIGENCIA_TEXTOS } from '../lib/legal';
+import { ENCARREGADO, RESPONSAVEL, VERSAO_TEXTOS, VIGENCIA_TEXTOS } from '../lib/legal';
 import { dataCurta } from '../lib/datas';
 
 /** Estrutura das páginas jurídicas: seções numeradas, lista e a linha de versão. */
@@ -29,7 +29,7 @@ export function Destaque({ children }: { children: React.ReactNode }) {
 export function LinhaDeVersao() {
   return (
     <p className="text-sm text-ink-mute">
-      Versão {VERSAO_TEXTOS} · em vigor desde {dataCurta(VIGENCIA_TEXTOS)}
+      Versão {VERSAO_TEXTOS} · texto de {dataCurta(VIGENCIA_TEXTOS)}
     </p>
   );
 }
@@ -38,6 +38,14 @@ export function ContatoDoResponsavel() {
   return (
     <a href={`mailto:${RESPONSAVEL.email}`} className="text-brand-text underline underline-offset-2">
       {RESPONSAVEL.email}
+    </a>
+  );
+}
+
+export function ContatoDoEncarregado() {
+  return (
+    <a href={`mailto:${ENCARREGADO.email}`} className="break-words text-brand-text underline underline-offset-2">
+      {ENCARREGADO.email}
     </a>
   );
 }

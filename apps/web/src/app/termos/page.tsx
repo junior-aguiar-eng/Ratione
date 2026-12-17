@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import PageHeader from '../../components/PageHeader';
-import { ContatoDoResponsavel, Destaque, Documento, LinhaDeVersao, Lista, Secao } from '../../components/Documento';
+import { ContatoDoEncarregado, ContatoDoResponsavel, Destaque, Documento, LinhaDeVersao, Lista, Secao } from '../../components/Documento';
 import { RESPONSAVEL } from '../../lib/legal';
 
 export const metadata = { title: 'Termos de uso | Ratione' };
@@ -90,6 +90,15 @@ export default function TermosPage() {
 
         <Secao numero={7} titulo="O que você salva e escreve no Ratione">
           <p>
+            O Autos em demonstração usa peças fictícias. Não insira dados reais. Anotações da sessão podem aparecer na impressão.
+            O envio de arquivos reais e o salvamento de versões dos Autos continuam bloqueados até a revisão de privacidade.
+          </p>
+          <p>
+            A proposta para arquivos prevê confirmação antes do envio e a cada versão salva. O prazo de cada versão será de um a sete dias,
+            limitado pela primeira fonte que vencer. Consulte as regras de <Link href="/privacidade#retencao" className={link}>retenção e exclusão</Link>.
+            O aceite destes Termos não substitui essas confirmações nem autoriza, por si só, o uso de dados de terceiros.
+          </p>
+          <p>
             Você continua titular do que salvar em &ldquo;Meu espaço&rdquo; e do nome que der a um aviso por e-mail. Você nos autoriza apenas a
             hospedar e exibir esse conteúdo para você, para prestar o serviço. Esses campos <Destaque>não são o lugar para nome de partes, número
             de processo ou dado de cliente</Destaque>: o que você escrever ali é guardado e, no caso do aviso, enviado por e-mail (ver a Política
@@ -153,7 +162,7 @@ export default function TermosPage() {
 
         <Secao numero={14} titulo="Contato">
           <p>
-            Dúvidas, pedidos e reclamações: <ContatoDoResponsavel />. Assuntos de dados pessoais: o mesmo endereço (ver a{' '}
+            Dúvidas, pedidos e reclamações: <ContatoDoResponsavel />. Para falar com o encarregado, escreva para <ContatoDoEncarregado /> (ver a{' '}
             <Link href="/privacidade" className={link}>Política de privacidade</Link>).
           </p>
         </Secao>

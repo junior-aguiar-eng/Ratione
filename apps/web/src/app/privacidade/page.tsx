@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import PageHeader from '../../components/PageHeader';
-import { ContatoDoResponsavel, Destaque, Documento, LinhaDeVersao, Lista, Secao } from '../../components/Documento';
-import { RESPONSAVEL } from '../../lib/legal';
+import { ContatoDoEncarregado, Destaque, Documento, LinhaDeVersao, Lista, Secao } from '../../components/Documento';
+import { ENCARREGADO, RESPONSAVEL } from '../../lib/legal';
 
 export const metadata = { title: 'Privacidade | Ratione' };
 
@@ -14,12 +14,17 @@ export default function PrivacidadePage() {
       <Documento>
         <LinhaDeVersao />
 
-        <Secao numero={1} titulo="Quem é o responsável">
+        <Secao numero={1} titulo="Quem cuida dos seus dados" id="encarregado">
           <p>
-            O controlador dos dados pessoais é <Destaque>{RESPONSAVEL.nome}</Destaque>, pessoa física, responsável pelo Ratione. Ainda não há
-            encarregado designado: o canal para qualquer pedido sobre dados pessoais é <ContatoDoResponsavel />. Base legal: Lei 13.709/2018
-            (LGPD).
+            <Destaque>{RESPONSAVEL.nome}</Destaque>, pessoa física responsável pelo Ratione, é o controlador dos dados da conta e do uso da plataforma.
           </p>
+          <div className="rounded-lg border bg-surface p-5">
+            <h3 className="font-semibold text-ink">Encarregado pelo tratamento de dados pessoais</h3>
+            <p className="mt-2">{ENCARREGADO.nome}</p>
+            <ContatoDoEncarregado />
+            <p className="mt-2 text-sm text-ink-soft">Para fazer um pedido ou relatar um incidente, descreva o ocorrido sem anexar peças,
+              senhas, documentos de identidade ou dados de clientes.</p>
+          </div>
         </Secao>
 
         <Secao numero={2} titulo="O que guardamos e para quê">
@@ -73,11 +78,7 @@ export default function PrivacidadePage() {
 
         <Secao numero={3} titulo="Inteligência artificial">
           <p>
-            Os recursos de inteligência artificial funcionam em tarefas fechadas (sem conversa aberta) e só quando você os aciona. Na instalação
-            padrão, quando a inteligência artificial está habilitada, estão ativos dois recursos: a análise de uma decisão colada (Argumenta) e a
-            explicação de um dispositivo de lei (NormaViva). Outras três tarefas já implementadas no código permanecem desligadas por padrão até
-            habilitação específica (explicação de precedente no TeseMap, leitura de intimação colada no PrazoZero e relação entre uma questão da
-            análise e uma fonte pública).
+            Os recursos de inteligência artificial funcionam em tarefas fechadas (sem conversa aberta) e só quando você os aciona. A disponibilidade das tarefas varia por ferramenta. Confira o que será enviado antes de pedir a análise.
           </p>
           <Lista>
             <li>
@@ -90,24 +91,26 @@ export default function PrivacidadePage() {
               citação na base pública, sem enviar a decisão à IA.
             </li>
             <li>
-              <Destaque>Explicação por IA no NormaViva (ativa) e no TeseMap (desligada por padrão):</Destaque> para explicar um dispositivo de lei ou
+              <Destaque>Explicação por IA no NormaViva e no TeseMap:</Destaque> para explicar um dispositivo de lei ou
               um precedente, só o texto público da norma ou do precedente vai ao modelo. Nenhum dado seu é enviado; a explicação gerada sobre o
               texto público pode ficar em cache para reutilização em consultas futuras ao mesmo texto.
             </li>
             <li>
-              <Destaque>Leitura de intimação no PrazoZero e relação com o caso (desligadas por padrão):</Destaque> quando habilitadas, a leitura de
+              <Destaque>Leitura de intimação no PrazoZero e relação com o caso:</Destaque> quando habilitadas, a leitura de
               intimação colada aplica a mesma pseudonimização no navegador antes do envio e recusa no servidor texto com dado pessoal detectável; a relação
               com o caso envia apenas a questão e a conclusão já pseudonimizadas pela análise do Argumenta junto ao texto público da fonte.
             </li>
             <li>
               O texto que você envia (na decisão colada e, quando habilitados, na intimação ou na questão do caso) serve apenas para gerar a
-              resposta. Ele e o resultado não ficam guardados no servidor: ficam só na aba do navegador e somem quando você sai ou fecha a página.
+              resposta. Ele e o resultado não ficam guardados no servidor: ficam só na aba do navegador e podem permanecer durante a navegação interna até você recarregar ou fechar a aba.
               Guardamos só o registro de uso descrito no item 2.
             </li>
           </Lista>
           <p>
-            Os modelos são da Anthropic (Claude), que recebe o texto enviado como prestadora, nos termos do item 4. O resultado pode conter
-            erro: confira sempre nas fontes.
+            A Anthropic processa os pedidos enviados à API do Claude. O Ratione não possui acordo especial de retenção.
+            A <a className={link} href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data">política comercial do provedor</a> prevê
+            exclusão das entradas e respostas da API em até 30 dias, com exceções, inclusive por obrigação legal ou fiscalização de uso.
+            Não presuma retenção zero. Excluir dados no Ratione não antecipa automaticamente o descarte pelo provedor.
           </p>
         </Secao>
 
@@ -137,12 +140,27 @@ export default function PrivacidadePage() {
             <li>Autoridades, quando a lei exigir.</li>
           </Lista>
           <p>
-            Quando há tratamento fora do Brasil, ele ocorre nos termos do art. 33 da LGPD, com as garantias contratuais oferecidas por esses
-            prestadores.
+            Para solicitar informações sobre países de destino, prestadores, prazos e garantias contratuais, escreva para <ContatoDoEncarregado />.
+            Não inclua o conteúdo de um processo no pedido.
           </p>
         </Secao>
 
-        <Secao numero={5} titulo="Por quanto tempo guardamos">
+        <Secao numero={5} titulo="Por quanto tempo guardamos" id="retencao">
+          <p>
+            <Destaque>Autos em demonstração.</Destaque> O exemplo usa material fictício. Não insira dados reais nas notas.
+            Os rascunhos ficam na aba e podem sair na impressão. As cópias que você imprimir ou baixar ficam sob seu controle.
+          </p>
+          <p>
+            <Destaque>Arquivos reais e guarda de versões continuam bloqueados para revisão.</Destaque> A proposta prevê
+            guardar o original cifrado por até sete dias. O envio do original e a gravação de cada versão exigirão confirmações distintas.
+            Sua versão poderá conter nomes, textos extraídos, pedidos, notas e análises.
+          </p>
+          <p>
+            Você poderá escolher de um a sete dias por versão. Vale o prazo que terminar primeiro, incluindo o vencimento das fontes.
+            A versão vencida deixa de abrir e entra na limpeza periódica. Excluir uma fonte apaga as versões dependentes.
+            Excluir só a pasta mantém os autos. Excluir os autos preserva os originais.
+            Até excluir os autos ou a conta, o sistema conserva os identificadores da conta e dos autos e o último número de versão.
+          </p>
           <Lista>
             <li>Conta, perfil e registros salvos: enquanto você não os apagar nem excluir a conta.</li>
             <li>Avisos de prazo: até 30 dias depois do vencimento, quando são apagados automaticamente, ou antes, se você os apagar.</li>
@@ -160,14 +178,13 @@ export default function PrivacidadePage() {
           <p>A LGPD (art. 18) garante, entre outros, confirmação do tratamento, acesso, correção, eliminação, portabilidade e informação sobre compartilhamento. Em &ldquo;Minha conta&rdquo; você pode, sem falar com ninguém:</p>
           <Lista>
             <li>corrigir o perfil e trocar a senha;</li>
-            <li>baixar os seus dados (perfil, registros salvos, avisos, aceites dos Termos, registro de uso de inteligência artificial, análises, assinatura e cobranças);</li>
+            <li>baixar os dados da conta e o inventário de arquivos, análises salvas e autos, sem incluir o conteúdo das peças;</li>
             <li>ver o histórico de uso de inteligência artificial em &ldquo;Meu uso&rdquo;;</li>
-            <li>apagar os registros salvos e os avisos;</li>
+            <li>consultar prazos e solicitar a exclusão antecipada em <Link href="/conta#dados" className={link}>Minha conta</Link>, além de apagar registros e avisos;</li>
             <li>excluir a conta por completo (pede a senha atual e não pode ser desfeito).</li>
           </Lista>
           <p>
-            Para qualquer outro pedido, escreva para <ContatoDoResponsavel />; respondemos em até 15 dias. Você também pode reclamar à
-            Autoridade Nacional de Proteção de Dados (ANPD).
+            Para outros pedidos, escreva para <ContatoDoEncarregado />. Para confirmação ou acesso, a resposta simplificada é imediata ou a declaração completa é fornecida em até 15 dias a partir do pedido. Você também pode recorrer à ANPD.
           </p>
         </Secao>
 
