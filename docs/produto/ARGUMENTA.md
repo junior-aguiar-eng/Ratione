@@ -99,7 +99,7 @@ Depois que os fundamentos chegam, a tela confere a **citação** de cada um (`"C
 
 > **Decisões do responsável (04/11/2026):** os documentos ficam guardados por **7 dias** e depois são apagados sozinhos; cada arquivo tem no máximo **10 MB** e cada usuário, no máximo **10 arquivos** ao mesmo tempo. Aceita **PDF, DOCX e texto simples (.txt, UTF-8)**.
 
-**Estado:** a base de armazenamento está pronta e **desligada**. Sem `ARGUMENTA_UPLOAD_LIGADO=sim` e `DOCUMENTOS_CHAVE`, as rotas de envio e de listagem respondem 503 e nada é guardado. Ainda **não há tela** de envio, nem leitura do texto do documento (Docling, F5-02), nem análise sobre o arquivo: nada disto vai ao ar antes das condições da seção 7 do RIPD ([`../juridico/RIPD_ARGUMENTA.md`](../juridico/RIPD_ARGUMENTA.md)).
+**Estado:** a base de armazenamento está pronta e **desligada**. Sem `ARGUMENTA_UPLOAD_LIGADO=sim` e `DOCUMENTOS_CHAVE`, as rotas de envio e de listagem respondem 503 e nada é guardado. Ainda **não há tela** de envio. A extração de F9-03 é um ensaio local com arquivos sintéticos (§12). O uso de arquivos reais depende das condições da seção 7 do [RIPD](../juridico/RIPD_ARGUMENTA.md) e de F9-06.
 
 | O que | Como |
 |---|---|
@@ -148,3 +148,46 @@ Antes, a citação de um fundamento abria o NormaViva ou o TeseMap sem nenhuma r
 | Privacidade | O conteúdo **nunca vai à Anthropic nem a log**; o log leva só o motivo técnico. A IA continua recebendo só o texto pseudonimizado |
 
 **Para ligar (depois do RIPD 0.3):** aplicar a migração; criar o segredo `analises-chave` e o agendador (`docs/deploy/CLOUD_RUN.md`, seção "Análises salvas"); só então `ARGUMENTA_SALVAR_LIGADO=sim`.
+
+## 12. Extração local compartilhada com Autos (F9-03, 17/12/2026)
+
+O ensaio usa somente arquivos inventados. As rotas de produção, o banco e os serviços de IA não participam. Para reproduzir na raiz do repositório em Windows, use o workspace instalado, Python 3.11, `uv` e Tesseract com o idioma `eng`.
+
+~~~powershell
+uv venv --python 3.11 scratch/f903/venv
+uv pip install --python scratch/f903/venv/Scripts/python.exe -r apps/web/scripts/documentos/requirements.txt
+pnpm --filter web exec tsx --test src/lib/documentos/extrair.test.ts
+& ./scratch/f903/venv/Scripts/python.exe apps/web/scripts/documentos/ensaio.py
+~~~
+
+O teste TypeScript exercita o contrato sem exigir Python. O comando seguinte gera arquivos em diretório temporário e executa os leitores locais. Os PDFs com e sem índice têm quatro peças de 30 páginas, com uma folha em branco, duas imagens e 117 páginas com texto. O ensaio confere o título e as 30 linhas de cada folha textual, o texto das imagens no modo OCR, o DOCX com tabela e quebra explícita, o TXT e a recusa de uma cópia truncada do PDF.
+
+### Uso do resultado
+
+- Em `apps/web/src/lib/documentos/extrair.ts`, aguarde `extrairDocumento({ bytes, versao, sessao, sinal })`. A validação de conteúdo e o teto de 10 MiB são os de F5-01. O PDF conserva o número físico a partir de 1. TXT usa quebra de página e DOCX usa divisões explícitas do corpo. Ambos têm paginação lógica. O leitor do Word não reconstrói imagens, notas, cabeçalhos nem rodapés.
+- Crie uma sessão por operação com `criarSessaoExtracao(lerLocalmente({ python, motor, ocr }))`. O executável Python aponta para o ambiente isolado. Os motores são `nativo` e `docling`. Sem a opção `ocr`, imagens ficam pendentes. Com ela, só páginas sem texto são candidatas. Páginas mistas preservam o texto e pedem conferência das imagens. Uma folha em branco mantém seu lugar. Os marcadores indicam inícios a conferir, sem classificar a peça.
+- A sessão identifica o conteúdo por SHA-256 e versão. Chamadas simultâneas compartilham a leitura. Ao cancelar a última espera, o processo é interrompido. Repetir o pedido na mesma sessão aproveita as páginas concluídas. Uma resposta incompleta indica as posições ausentes. Um arquivo sem contagem confiável falha por inteiro. Ao terminar, use `sessao.limpar()` e descarte os resultados locais.
+- Em `lib/autos/documento.ts`, `documentoDosAutos` monta a versão documental do lote com os feitos de origem. Em `lib/argumenta/extracao.ts`, `prepararTrechoDaDecisao` usa o intervalo inclusivo selecionado, segmenta por página e pseudonimiza o conjunto com uma única tabela. Os limites do Argumenta continuam válidos. Um intervalo com imagem pendente ou erro é recusado. Conserve o resultado da extração para consultar os avisos e as posições dos fragmentos, que não fazem parte de `CasoAutosV1`.
+
+### Dependências e retenção
+
+As versões diretas estão em [requirements.txt](../../apps/web/scripts/documentos/requirements.txt). A leitura de PDF usa [pypdf](https://github.com/py-pdf/pypdf) (BSD-3-Clause). O comparativo usa [docling-parse](https://github.com/docling-project/docling-parse) (MIT), sem os modelos de layout do pipeline completo. Para imagens, [pypdfium2](https://github.com/pypdfium2-team/pypdfium2) (Apache-2.0 ou BSD-3-Clause), Pillow (MIT-CMU) e [Tesseract](https://github.com/tesseract-ocr/tesseract) (Apache-2.0). ReportLab (BSD) e psutil (BSD-3-Clause) servem à geração e à medição. O ensaio não redistribui binários. A distribuição do PDFium exigiria também as licenças dos componentes incluídos.
+
+O gerador remove os arquivos temporários ao sair normalmente. O leitor recebe os bytes por entrada padrão e devolve dados por página. Texto, imagens renderizadas e tabela de substituição ficam em memória. O relatório do ensaio registra contagens e medidas. Não há serviço Python persistente nem instalação na imagem de produção. A retenção de sete dias do armazenamento de F5-01 não se aplica ao ensaio.
+
+### Medição no PC em 17/12/2026
+
+Uma execução por modo, Windows, Python 3.11.16, Node 26.13.0 e Tesseract 5.4.0. O tempo inclui a inicialização do processo Node, o processo Python de leitura, as verificações e o segundo consumo do mesmo arquivo em memória. O pico é a soma aproximada da memória residente desses processos e seus filhos, amostrada a cada 25 ms. A geração dos arquivos é anterior à medição.
+
+| Modo no PDF de 120 páginas | Tempo | Pico de memória | Páginas com texto | Inícios localizados / esperados |
+|---|---:|---:|---:|---:|
+| Nativo sem índice | 2,95 s | 148,8 MiB | 117 | 0/4 |
+| Nativo com índice | 5,05 s | 176,9 MiB | 117 | 4/4 |
+| Nativo com índice e OCR sob demanda | 5,76 s | 181,3 MiB | 119 | 4/4 |
+| Docling Parse com índice, sem OCR | 17,62 s | 210,0 MiB | 117 | 4/4 |
+
+O índice veio de `pypdf` em todos os modos. Sem ele, ficaram quatro inícios sem indicação e nenhum indevido. A métrica verifica as posições dos marcadores, sem avaliar separação automática de peças jurídicas. O OCR coincidiu com os dois rótulos curtos em letras de forma. A página 5 permaneceu em branco. O modelo de idioma inglês não demonstra precisão em português.
+
+Na retomada, a primeira execução parou após a página 3. A segunda reutilizou essas páginas e leu as outras 117 (4,70 s e 154,9 MiB para o conjunto). No ensaio de formatos, as duas divisões de cada TXT e DOCX foram preservadas e o PDF truncado foi recusado (2,03 s e 149,4 MiB). Não houve cobrança de API. Energia e custo de operação em produção não foram estimados.
+
+O ensaio mantém a leitura nativa como padrão local e o OCR opcional. O parser do Docling recuperou a mesma quantidade de páginas textuais com maior tempo e memória nesta execução. Um único caso sintético não decide a arquitetura de produção nem mede o pipeline completo do Docling.

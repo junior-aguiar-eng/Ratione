@@ -24,7 +24,11 @@ export interface DecisaoPreparada {
 
 /** Segmenta e depois pseudonimiza (assim um nome quebrado entre duas linhas do PDF já chega inteiro à detecção). */
 export function prepararDecisao(texto: string, nomesExtras: readonly string[] = []): DecisaoPreparada {
-  const brutos = segmentar(texto);
+  return prepararParagrafos(segmentar(texto), nomesExtras);
+}
+
+/** Uma tabela de substituições para toda a decisão, inclusive quando segmentada por página. */
+export function prepararParagrafos(brutos: readonly string[], nomesExtras: readonly string[] = []): DecisaoPreparada {
   const { texto: trocado, substituicoes } = pseudonimizar(brutos.join('\n\n'), nomesExtras);
   const paragrafos = trocado.split('\n\n');
   return { paragrafos, substituicoes, caracteres: blocoDaDecisao(paragrafos).length };

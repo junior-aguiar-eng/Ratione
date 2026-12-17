@@ -3,29 +3,30 @@
 _Atualizado em 2026-12-17._
 
 ## Etapa atual
-F9-02 — Leitura do caso em Meu espaço (status: concluída localmente, desligada por padrão).
+F9-03 — Entrada e extração únicas (status: concluída localmente com arquivos sintéticos). F5-02 parcial.
 
 ## Branch
-`feat/f9-02-leitura-autos`, sobre `f1e8d4c` (F9-01) e `4fa14e8` (F9-00). Última base remota conferida em `727eec9`.
+`feat/f9-03-extracao-compartilhada`, sobre `a1e9332` (F9-02). A referência remota conferida foi `727eec9`. F9-00 a F9-03 continuam locais.
 
 ## O que foi feito
-- Leitor de demonstração em `/meu-espaco/autos`, com fontes, comparação, cronologia, busca, registros temporários e impressão integral. A página inicial mantém as quatro ferramentas.
-- Instalação congelada, geração de tipos, typecheck, build e suíte geral aprovados (1.511 testes, incluindo oito de apresentação e acesso). Os 602 testes da web passaram novamente após os ajustes de acesso e navegação.
-- Chromium isolado com conta simulada em 360, 768 e 1366 px. Conferidos teclado, retorno de foco, fontes, busca, notas, salvos, pedidos e PDF A4 paisagem com todos os 45 marcos e 104 excertos mesmo sob filtro.
+- Implementada a extração de PDF, DOCX e TXT por conteúdo e versão, compartilhada em memória. O Autos recebe a versão documental e o Argumenta prepara o intervalo de decisão com âncoras de parágrafo.
+- No PDF sintético de 120 páginas, a leitura nativa e o parser do Docling recuperaram as 117 páginas textuais. O OCR local acrescentou as duas imagens. A página em branco conservou o número. O ensaio de cancelamento preservou três páginas e retomou as outras 117.
+- Conferidas as duas divisões lógicas de DOCX e TXT, a recusa de PDF truncado e a ausência de nova extração no segundo consumo. Métodos, tempos, memória e reprodução em [ARGUMENTA §12](produto/ARGUMENTA.md#12-extração-local-compartilhada-com-autos-f9-03-17122026).
+- Geração dos tipos de rota, typecheck, suíte geral (1.523 testes) e build passaram. Após o teste adicional contra deslocamento de página, passaram novamente o typecheck, os 615 testes da web (13 de extração), o ensaio completo e o build.
 
 ## Decisões
-- Acesso autorizado apenas com `AUTOS_LIGADO=sim` no servidor, usuário validado e `conta_tem_acesso()` positiva. Sem ativação, o componente da página retorna 404 e a biblioteca omite o atalho.
-- Só o caso fictício da F9-01 é apresentado. As anotações vivem em memória e entram na impressão. Sem upload, IA, escrita remota ou consulta judicial.
+- O processo Python dura uma leitura. O padrão local é nativo, com OCR opcional. Sem marcadores, a divisão em peças requer conferência. A seleção do intervalo não classifica o tipo da peça.
+- Manter o piloto da interface desligado por padrão e sem envio. Não houve processamento de autos reais, chamada paga, migração, push, PR ou deploy.
 
 ## Pendências
-- Não houve login real no Supabase, homologação em dispositivo físico, publicação, migração ou deploy. F9-00 a F9-02 continuam locais.
-- A manutenção do STJ (F4-07), a triagem de F3-09 e os calendários de F2 continuam em frentes próprias.
+- A medição de OCR cobriu rótulos sintéticos curtos com modelo inglês. O pipeline completo do Docling e o OCR jurídico em português não foram avaliados. Arquivos reais continuam sujeitos ao RIPD §7.1 e à F9-06.
+- F4-07, F3-09 e calendários de F2 continuam em frentes próprias.
 
 ## Próximo passo
-Para F9-03, conferir o desenho de F5-01/02 e preparar o ensaio de extração com documentos sintéticos locais. A ativação do leitor e o uso de arquivos reais dependem de decisões separadas.
+Em F9-04, começar com testes de consolidação usando respostas simuladas e as âncoras da F9-03. Recusar trecho incompatível, dispositivo de outra decisão e alegação promovida a fato.
 
 ## Arquivos-chave
-- `docs/PLANO.md` — §10, F9, dependências e critérios de aceite.
-- `apps/web/src/app/meu-espaco/autos/` — rota, leitor, comparação e impressão.
-- `apps/web/src/lib/autos/` — acesso, apresentação e testes.
-- `packages/autos/src/exemplos/consorcio.ts` — caso sintético.
+- `docs/PLANO.md` — §10, F9-03 e F9-04.
+- `apps/web/src/lib/documentos/extrair.ts` e `extrair.test.ts` — contrato, sessão e testes.
+- `apps/web/src/lib/autos/documento.ts` e `apps/web/src/lib/argumenta/extracao.ts` — consumidores.
+- `apps/web/scripts/documentos/` — leitor local, dependências e ensaio reproduzível.
