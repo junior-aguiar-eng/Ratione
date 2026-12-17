@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "test": "tsx --test \"src/**/*.test.ts\"",
+    "aceite:autos": "tsx scripts/documentos/simulacao/aceite.ts",
     "avaliacao": "tsx scripts/avaliacao.ts",
     "avaliar-relacao": "tsx scripts/avaliar-relacao.ts",
     "intimacoes": "tsx scripts/intimacoes.ts"

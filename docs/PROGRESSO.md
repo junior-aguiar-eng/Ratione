@@ -3,30 +3,30 @@
 _Atualizado em 2026-12-17._
 
 ## Etapa atual
-F9-06 — Persistência, privacidade e autorização (status: parcial). Ensaio sintético local concluído. Persistência no produto desligada.
+F9-07 — Operação, custo e aceite (status: parcial). Ensaio sintético local implementado. O responsável optou por manter pendente a revisão humana do lote.
 
 ## Branch
-`feat/f9-06-persistencia-autos`, sobre `527c1e3` (F9-05). Última referência remota conferida em `727eec9`. F9-00 a F9-06 continuam locais.
+`feat/f9-07-operacao-aceite`, sobre `2a8beba` (F9-06). Última referência remota conferida em `727eec9`. F9-00 a F9-07 permanecem locais.
 
 ## O que foi feito
-- Migração aditiva aplicada somente em PGlite. Duas contas sintéticas, RLS de metadados, referências por proprietário, confirmação por finalidade, versões cifradas e reabertura após reiniciar o banco.
-- Exercitados vínculos cruzados, suspensão, sessão anônima, pasta removida, expiração antecipada, exclusão de origem, de autos e de conta, falha de limpeza com nova tentativa e recusa de conteúdo alterado.
-- Instalação congelada, tipos do Next, typecheck, 1.571 testes sem falhas ou saltos, higiene do diff e build aprovados. São 18 testes novos. Os comandos do ensaio estão em [PLANO §10, F9](PLANO.md#f9--conciliação-do-autos-com-o-ratione).
+- Uma fila local com reserva, entrega, devolução, estorno, acesso do dono por vínculo opaco e retomada de imagem cifrada entre documentos. O ensaio usa a leitura simulada da F9-04.
+- O [lote de aceite](produto/IA_TAREFAS.md#12-operação-e-aceite-sintéticos-do-autos-f9-07) inclui dois titulares, duas áreas, anexo repetido, julgamentos divergentes e peça parcial. Duas entregas, uma devolução, um estorno e 13 de 13 referências corretas. O custo estimado das dez chamadas simuladas foi US$ 0,001293. Cobrança real zero.
+- Os testes negativos bloquearam inversão, fonte fabricada, vazamento entre contas e omissão. Conferidos reenvio, concorrência, limite local, falha do executor, reversão e recuperação sem consumo duplicado.
+- Geração dos tipos de rota, typecheck, 1.583 testes (12 novos, zero falhas ou saltos), build e higiene do diff aprovados.
 
 ## Decisões
-- O ensaio guarda a versão cifrada no Postgres e vincula os recursos de origem sem duplicar os arquivos. O prazo local de um a sete dias é limitado pelo vencimento mais próximo das fontes. A pasta e os favoritos são opcionais.
-- O serviço recebe banco, sessão e chave por injeção apenas nos testes. A opção de leitura da interface não ativa a gravação. A interface continua em memória.
-- Nenhum dado real, provedor, push, PR, migração remota, novo segredo, agendador ou deploy.
+- O responsável escolheu para a simulação uma unidade por caso e versão entregues, com estorno na devolução. A estimativa técnica das chamadas permanece registrada mesmo se houver estorno.
+- A estimativa usa três caracteres por token e a tabela local. Não representa preço comercial. Não houve chamada paga, mudança nos planos, migração, publicação ou deploy.
 
 ## Pendências
-- A [matriz do RIPD §7.4](juridico/RIPD_ARGUMENTA.md#74-evidências-locais-do-autos-f9-06-17122026) separa evidências do ensaio das condições de liberação. Faltam decisões de retenção e limites, revisão de contratos, política, responsáveis, incidentes, chaves, backups e aprovação para o novo tratamento.
-- O ambiente real e a confirmação na interface não foram homologados. F3-09 e F4-07 continuam em frentes próprias.
+- A revisão humana está pendente por escolha expressa. O resultado automático não autoriza liberar o produto.
+- A operação real depende também das condições da F9-06 e do RIPD §7.4. Não foram validados infraestrutura distribuída, recuperação durante uma chamada externa, dados reais ou custos de produção.
 
 ## Próximo passo
-Revisar as pendências da F9-06 antes de qualquer ativação. A preparação local de F9-07 pode começar com testes de reserva e estorno simulados, sem cobrança ou publicação.
+Quando o responsável retomar o aceite, reproduzir `pnpm --filter web aceite:autos` e conferir os dois julgamentos do consórcio, a devolução da chave e a recusa da peça parcial. Para a medição por caso e área, usar `pnpm --filter web aceite:autos --json`.
 
 ## Arquivos-chave
-- `supabase/migrations/20261217000001_autos.sql` — esquema e ciclo de vida local.
-- `packages/db/src/autos.test.ts` e `apps/web/src/lib/autos/persistencia.test.ts` — banco e integração.
-- `apps/web/src/lib/autos/{acesso,conteudo,persistencia}.ts` — identidade, validação e cifragem.
-- `docs/PLANO.md` e `docs/juridico/RIPD_ARGUMENTA.md` — escopo e condições pendentes.
+- `docs/PLANO.md` e `docs/produto/IA_TAREFAS.md` — §10, F9-07, e §12.
+- `apps/web/src/lib/autos/{operacao,aceite}.ts` — fila, uso e conferência.
+- `apps/web/src/lib/ia/simularPeca.ts` — medição local por etapa.
+- `apps/web/scripts/documentos/simulacao/{lote,aceite}.ts` — casos, gabarito e reprodução.

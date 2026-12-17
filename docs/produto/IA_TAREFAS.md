@@ -147,6 +147,42 @@ pnpm --filter web exec tsx --test src/lib/autos/pecas.test.ts
 & ./scratch/f903/venv/Scripts/python.exe apps/web/scripts/documentos/simulacao/ensaio.py
 ~~~
 
+## 12. Operação e aceite sintéticos do Autos (F9-07)
+
+O responsável escolheu para o ensaio uma unidade por caso e versão entregues, com estorno na devolução. A revisão humana do lote permanece pendente por decisão de 17/12/2026. Esta regra de simulação não altera cotas comerciais, pagamentos, fundos ou permissões no produto.
+
+### Reprodução
+
+~~~powershell
+pnpm --filter web aceite:autos
+pnpm --filter web aceite:autos --json
+pnpm --filter web exec tsx --test src/lib/ia/executar.test.ts src/lib/autos/operacao.test.ts src/lib/autos/aceite.test.ts
+~~~
+
+O primeiro comando imprime um relatório em Markdown com os trechos fictícios para conferência humana. O segundo apresenta as medições por caso e área em JSON, sem transcrições ou vínculos de acesso. Um lote reprovado encerra o comando com código diferente de zero. O resultado automático favorável é `aguarda_revisao_humana`. A demonstração não produz autorização de publicação.
+
+### Fila e recuperação
+
+- `FilaAutos` mantém uma fila local. O pedido se identifica por proprietário, caso e versão. Dentro dele, a chave por proprietário, documento, versão documental e tarefa evita reler o mesmo anexo. Conteúdos conflitantes para uma identidade já usada são recusados.
+- O pedido começa em `aguardando`. Ao entrar em `em_analise`, reserva uma unidade. Cada passo processa até um documento. Em `disponivel`, uma única unidade é consumida e a conta pode abrir o resultado pelo vínculo opaco. Repetir o pedido não cria outro consumo. O saldo do ensaio é independente do número de peças e chamadas.
+- Em `devolvido`, o motivo fica visível e o resultado não fica acessível. A unidade reservada ou consumida é estornada uma vez. Sem saldo não há reserva. O custo simulado das tentativas já executadas permanece na medição.
+- O ensaio exporta uma imagem interna cifrada entre documentos e retoma a fila com a mesma chave efêmera. O teste também cobre a retomada após a entrega. Não existe garantia de retomada no meio de uma chamada externa nem fila persistente em produção.
+- A configuração é injetada apenas pelo ensaio. Exige `AUTOS_OPERACAO_SIMULADA=sim` e ambiente `test` ou `development`. Desligar devolve o trabalho pendente, libera reservas abertas e preserva o acesso às entregas anteriores da sessão. Reativar permite novos pedidos. A rota da F9-02 e a persistência de F9-06 permanecem independentes.
+
+### Medição local de 17/12/2026
+
+| Cenário | Área | Páginas sem leitura / total | Chamadas simuladas | Referências corretas | Custo estimado em US$ | Unidades líquidas |
+|---|---|---:|---:|---:|---:|---:|
+| Consórcio, anexo repetido e dois julgamentos divergentes | Consumidor | 0/4 | 7 | 10/10 | 0,000881 | 1 |
+| Devolução da chave | Civil | 0/1 | 3 | 3/3 | 0,000412 | 1 |
+| Depósito, segunda página pendente de OCR | Civil | 1/2 | 0 | Sem entrega | 0,000000 | 0 após estorno |
+
+O gabarito fica em `apps/web/scripts/documentos/simulacao/lote.ts`, separado da resposta. As referências conferem peça, documento, versão, página, parágrafo e trecho. A taxa por área usa a soma das referências corretas sobre a soma das referências avaliadas. Um caso sem referências tem taxa nula no JSON. A devolução prevista não entra como análise bem-sucedida. A contagem de páginas pendentes distingue imagem ou erro de uma página em branco.
+
+Os dois resultados opostos do consórcio correspondem a comandos diferentes. A conferência compara cada um com seu próprio gabarito. Não houve pedido omitido, inversão, fonte fabricada ou leitura entre as duas contas no lote de referência. Os testes negativos introduzem essas falhas separadamente e exigem bloqueio. O lote sintético não mede a precisão jurídica de um modelo.
+
+Para cada chamada, o simulador estima a quantidade de tokens pela extensão da entrada e do JSON de saída, com arredondamento para cima a cada três caracteres. Nas decisões, inclui instruções e mensagem do executor. A manifestação usa a tarifa de referência de `argumenta-estrutura`. O custo usa `custoUsd` e a tabela local de `politica.ts`, com soma em milionésimos de dólar. Os dez retornos simulados somaram US$ 0,001293. A cobrança real foi zero. Não entram nessa estimativa OCR, extração, armazenamento, trabalho humano, preços atuais de provedor ou margem comercial.
+
 O último comando gera dois PDFs temporários a partir de `volume.txt` e `recurso.txt`, confere os marcadores e usa a extração nativa. O cenário inclui uma manifestação, dois acórdãos e cinco eventos. Há quatro respostas simuladas no primeiro volume, zero na repetição e três no recurso. O dispositivo do primeiro acórdão está na página 3 e o do segundo na página 1 do outro PDF. As respostas divergem sobre o mesmo pedido. A ressalva anterior permanece no histórico e o novo alcance aguarda revisão. Os arquivos temporários são descartados ao fim do ensaio.
 
 ## 11. Confronto de teses e autoridades simuladas (F9-05)

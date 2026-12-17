@@ -602,11 +602,15 @@ pnpm --filter @ratione/db exec tsx --test src/autos.test.ts src/documentos-casos
 pnpm --filter web exec tsx --test src/lib/autos/acesso.test.ts src/lib/autos/persistencia.test.ts
 ~~~
 
-**F9-07 · Operação, custo e aceite · não iniciado · depende de F9-02 a F9-06.**
+**F9-07 · Operação, custo e aceite · parcial em 17/12/2026 · ensaio local feito, revisão humana pendente e ativação condicionada à F9-06.**
 
-- [ ] Registrar em `apps/web/src/lib/ia/executar.test.ts` e testes do serviço a reserva de uso, falha, estorno e repetição idempotente. Definir com o responsável o que consome uma análise de caso. Não cobrar por peça implicitamente nem transferir a medição de uma decisão curta para autos completos.
-- [ ] Ensaiar uma única fila com estados aguardando, em análise, devolvido com motivo e disponível com vínculo válido. Usar chave de trabalho por proprietário, documento, versão e tarefa. Acompanhar custo por caso, páginas sem leitura, taxa de referências corretas, pedidos omitidos e inversões de resultado por área.
+- [x] Registrar em `apps/web/src/lib/ia/executar.test.ts` e testes do serviço a reserva de uso, falha, estorno e repetição idempotente. Definir com o responsável o que consome uma análise de caso. Não cobrar por peça implicitamente nem transferir a medição de uma decisão curta para autos completos.
+- [x] Ensaiar uma única fila com estados aguardando, em análise, devolvido com motivo e disponível com vínculo válido. Usar chave de trabalho por proprietário, documento, versão e tarefa. Acompanhar custo por caso, páginas sem leitura, taxa de referências corretas, pedidos omitidos e inversões de resultado por área.
 - [ ] **Pronto quando** um lote de casos sintéticos diferentes, incluindo documentos repetidos, peças parciais e decisões divergentes, passar por revisão humana. Qualquer inversão de resultado, vazamento entre contas ou fonte fabricada bloqueia a liberação. Validar recuperação após interrupção sem cobrança repetida. Ativação por ambiente com reversão testada. Publicação é decisão separada.
+
+**Decisão para o ensaio.** O responsável escolheu uma análise por caso e versão entregues, com estorno na devolução. A unidade é reservada no início da análise. Reenviar o mesmo trabalho não gera outra reserva. A revisão humana dos três resultados permanece pendente por escolha expressa do responsável. A regra não altera os planos comerciais.
+
+**Resultado local.** O [relatório de operação e aceite](produto/IA_TAREFAS.md#12-operação-e-aceite-sintéticos-do-autos-f9-07) é reproduzível com `pnpm --filter web aceite:autos` e `pnpm --filter web aceite:autos --json`. Três casos em duas áreas produziram duas entregas, uma devolução por página sem leitura, um estorno e 13 de 13 referências corretas nas entregas. As dez chamadas simuladas tiveram estimativa total de US$ 0,001293, sem cobrança real. A fila foi retomada entre documentos. A reversão foi exercitada apenas com configuração local. Sem revisão humana e sem as condições de F9-06, a liberação continua pendente.
 
 #### Como executar e revisar a retomada
 
