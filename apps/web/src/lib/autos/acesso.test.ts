@@ -8,6 +8,13 @@ test('a URL direta do Autos está coberta pelo proxy de Meu espaço', () => {
   assert.equal(unstable_doesMiddlewareMatch({ config, nextConfig: {}, url: '/meu-espaco/autos' }), true);
 });
 
+test('uma sessão anônima não habilita Autos, mesmo com conta ativa', async () => {
+  assert.equal(await permiteAutos('sim', async () => ({
+    auth: { getUser: async () => ({ data: { user: { id: 'visitante', is_anonymous: true } }, error: null }) },
+    rpc: async () => ({ data: true, error: null })
+  })), false);
+});
+
 test('com o piloto desligado, nem atalho nem página consultam a sessão', async () => {
   let chamadas = 0;
   for (const valor of [undefined, '', 'true', 'nao']) {

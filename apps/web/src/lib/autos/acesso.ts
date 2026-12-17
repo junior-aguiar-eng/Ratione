@@ -1,8 +1,9 @@
 import { createServerClient } from '@supabase/ssr';
 import { cookies } from 'next/headers';
+import { usuarioAutenticadoNaoAnonimo } from '../sessaoValidada';
 
-interface Sessao {
-  auth: { getUser(): Promise<{ data: { user: { id: string } | null }; error: unknown }> };
+export interface Sessao {
+  auth: { getUser(): Promise<{ data: { user: { id: string; is_anonymous?: boolean } | null }; error: unknown }> };
   rpc(nome: 'conta_tem_acesso'): PromiseLike<{ data: unknown; error: unknown }>;
 }
 
@@ -16,19 +17,24 @@ async function criarSessao(): Promise<Sessao | null> {
   });
 }
 
+/** A identidade vem da sessão verificada no servidor, nunca do pedido de gravação. */
+export async function usuarioDosAutos(obterSessao: () => Promise<Sessao | null>) {
+  try {
+    const sessao = await obterSessao();
+    if (!sessao) return null;
+    const { data, error } = await sessao.auth.getUser();
+    const usuario = usuarioAutenticadoNaoAnonimo(data.user);
+    if (error || !usuario) return null;
+    const acesso = await sessao.rpc('conta_tem_acesso');
+    return !acesso.error && acesso.data === true ? usuario : null;
+  } catch {
+    return null;
+  }
+}
+
 /** O mesmo critério rege o atalho e a entrada direta, inclusive sem Supabase configurado. */
 export async function permiteAutos(
   flag: string | undefined, obterSessao: () => Promise<Sessao | null> = criarSessao
 ): Promise<boolean> {
-  if (flag !== 'sim') return false;
-  try {
-    const sessao = await obterSessao();
-    if (!sessao) return false;
-    const usuario = await sessao.auth.getUser();
-    if (usuario.error || !usuario.data.user) return false;
-    const acesso = await sessao.rpc('conta_tem_acesso');
-    return !acesso.error && acesso.data === true;
-  } catch {
-    return false;
-  }
+  return flag === 'sim' && (await usuarioDosAutos(obterSessao)) !== null;
 }

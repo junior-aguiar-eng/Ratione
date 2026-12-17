@@ -579,11 +579,28 @@ SIM-01  Ação principal
 
 **Verificação de F9-05.** Três questões do consórcio e seis teses em “Teses e provas”. A [conciliação editorial](produto/IA_TAREFAS.md#11-confronto-de-teses-e-autoridades-simuladas-f9-05) usa 36 excertos dos autos, seis citações fictícias e 39 fragilidades. São exemplos a conferir, sem migração de conteúdo privado ou validação jurídica. O índice em memória não consulta o corpus real. Apreciações e rascunhos duram apenas na tela e são incluídos na impressão. Não houve ativação da rota, provedor ou cobrança.
 
-**F9-06 · Persistência, privacidade e autorização · não iniciado · depende de F9-01 e da revisão F5-07/10.**
+**F9-06 · Persistência, privacidade e autorização · parcial em 17/12/2026 · implementação local feita, ativação pendente de F5-07/10 e das condições do novo uso.**
 
-- [ ] Antes de nova migração, desenhar o vínculo opcional à pasta e o ciclo de vida de originais, texto extraído, índices, análises derivadas, pedidos e notas. Reusar `public.documentos`, `public.analises_salvas` apenas no escopo de decisão e `public.itens_salvos`. Propor extensão mínima para versão do caso e referências por proprietário. Não alterar migrações antigas.
-- [ ] Testar primeiro em PGlite com `packages/db/src/documentos-casos-analises.test.ts` e novo `autos.test.ts`. Cobrir duas contas, tentativa de vínculo cruzado, suspensão, exclusão da conta, arquivo expirado, exclusão só da pasta e falha parcial da limpeza. Confirmar que nenhum trecho sobrevive indevidamente em índice, exportação do servidor ou log.
+**Desenho do ensaio local (17/12/2026).** Uma versão dos Autos pertence a uma conta e recebe identificador opaco e número de revisão. O vínculo com `casos` é opcional. Apagar a pasta solta as versões. Os originais permanecem em `documentos`. As referências a `analises_salvas` são apenas de decisões individuais. Os vínculos a `itens_salvos` só apontam para itens existentes, sem gravar neles conteúdo do processo. Todas as referências exigem o mesmo dono.
+
+| Dado | Persistência no ensaio | Descarte |
+|---|---|---|
+| Originais, decisões salvas e itens | Só identificadores de origem e proprietário. Os serviços de origem mantêm seus próprios prazos. | Excluir um original ou uma decisão de origem elimina a versão dependente. Remover um item da biblioteca solta só a referência. |
+| Texto extraído, excertos, pedidos, notas e análises derivadas | Conteúdo versionado e cifrado antes da gravação. No ensaio, o Postgres guarda os bytes cifrados e os vínculos na mesma transação. | Prazo escolhido por gravação, de um a sete dias no ensaio, limitado pelo primeiro vencimento das fontes. O usuário pode apagar os autos antes. A exclusão da conta abrange todas as versões. |
+| Índice, impressão e logs | Apenas chaves e datas no índice persistente. Busca e impressão continuam locais. Nenhum trecho em log ou exportação do servidor. | Vencimento impede reabertura antes da faxina. Uma falha de limpeza deve permitir nova tentativa sem reativar conteúdo. |
+
+O teto de sete dias e o armazenamento no Postgres são escolhas do ensaio sintético. Não estabelecem a retenção comercial de Autos nem mudam os prazos do Argumenta. A gravação exige aviso e confirmação em cada versão. Não ativar a persistência no produto antes de reunir as evidências de F9-06.
+
+- [x] Antes de nova migração, desenhar o vínculo opcional à pasta e o ciclo de vida de originais, texto extraído, índices, análises derivadas, pedidos e notas. Reusar `public.documentos`, `public.analises_salvas` apenas no escopo de decisão e `public.itens_salvos`. Propor extensão mínima para versão do caso e referências por proprietário. Não alterar migrações antigas.
+- [x] Testar primeiro em PGlite com `packages/db/src/documentos-casos-analises.test.ts` e novo `autos.test.ts`. Cobrir duas contas, tentativa de vínculo cruzado, suspensão, exclusão da conta, arquivo expirado, exclusão só da pasta e falha parcial da limpeza. Confirmar que nenhum trecho sobrevive indevidamente em índice, exportação do servidor ou log.
 - [ ] **Pronto quando** os ciclos forem demonstrados com dois usuários de teste, em ambiente autorizado, e as condições distintas de `docs/juridico/RIPD_ARGUMENTA.md` §§7.1 e 7.3 tiverem evidência para o novo uso. Conferir aviso, confirmação, cifragem, descarte, contratos do provedor, política, responsável e resposta a incidentes. Continuar desligado se faltar aprovação. Não executar migração remota nesta fase de planejamento.
+
+**Resultado local.** A migração aditiva `20261217000001_autos.sql` foi aplicada apenas a instâncias de PGlite de teste. O serviço `apps/web/src/lib/autos/persistencia.ts` usa a sessão validada, uma chave aleatória de ensaio e banco injetado. A aplicação não instancia esse serviço. Há testes para duas contas, papéis, confirmação por finalidade, integridade da cifra, descarte e reabertura após reinício. [Evidências e pendências do RIPD](juridico/RIPD_ARGUMENTA.md#74-evidências-locais-do-autos-f9-06-17122026). O ensaio não habilita envio, análise salva ou gravação de Autos no produto.
+
+~~~powershell
+pnpm --filter @ratione/db exec tsx --test src/autos.test.ts src/documentos-casos-analises.test.ts
+pnpm --filter web exec tsx --test src/lib/autos/acesso.test.ts src/lib/autos/persistencia.test.ts
+~~~
 
 **F9-07 · Operação, custo e aceite · não iniciado · depende de F9-02 a F9-06.**
 
@@ -593,7 +610,7 @@ SIM-01  Ação principal
 
 #### Como executar e revisar a retomada
 
-1. Atualizar `origin/main`, conferir `git status --short --branch` e `git worktree list`. Usar a base que contenha este plano, uma frente por ID, com o contrato do módulo já aprovado. A primeira tarefa de manutenção é F4-07. Para F9-06, começar pelo ciclo de vida e pelas condições de privacidade antes de propor migração. A apresentação de autoridades atuais depende também de F3-09, F4-07 e F5-04.
+1. Atualizar `origin/main`, conferir `git status --short --branch` e `git worktree list`. Usar a base que contenha este plano, uma frente por ID, com o contrato do módulo já aprovado. A primeira tarefa de manutenção é F4-07. Para ativar F9-06, conferir primeiro as pendências do RIPD §7.4. A simulação de F9-07 não autoriza cobrança ou publicação. A apresentação de autoridades atuais depende também de F3-09, F4-07 e F5-04.
 2. Primeiro escrever o teste que demonstra a falha ou o comportamento ausente, depois a menor alteração que o satisfaz. Usar `pnpm --filter @ratione/tesemap test` ou o pacote da etapa, depois a sequência comum abaixo. Para o contrato de Autos, usar `pnpm --filter @ratione/autos test` no novo pacote.
 3. Confirmar a revisão e o escopo de cada diff. Atualizar o estado do item aqui e reescrever `docs/PROGRESSO.md` na mesma entrega. Fazer um commit convencional por unidade revisável. Conferir checks do HEAD antes de propor integração.
 4. Em caso de regressão, desabilitar a rota e o processamento do Autos, preservar o acesso às quatro ferramentas e confirmar leitura do estado anterior. Uma falha de fonte mantém o último conjunto íntegro com data e aviso, sem substituição automática. Não apagar dados ou reverter esquema destrutivamente.

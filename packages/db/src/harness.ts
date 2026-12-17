@@ -30,6 +30,13 @@ const BASE_SUPABASE = `
 
 export const PASTA_MIGRACOES = join(__dirname, '../../../supabase/migrations');
 
+/** Reinicia o Postgres local a partir de uma imagem de teste, sem reaplicar as migrações. */
+export async function reabrirBanco(imagem: Blob): Promise<PGlite> {
+  const db = new PGlite({ extensions: { unaccent }, loadDataDir: imagem });
+  await db.waitReady;
+  return db;
+}
+
 /** `ate`: aplica só as migrações cujo nome é menor ou igual a ele (para testar uma migração sobre dados que já existiam). */
 export async function criarBanco(ate?: string): Promise<PGlite> {
   const db = new PGlite({ extensions: { unaccent } });
