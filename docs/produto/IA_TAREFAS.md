@@ -120,3 +120,100 @@ O veredito sobre cada citação vem da base, nunca do modelo.
 ## 9. Ligar e desligar
 
 Os módulos de IA ficam desligados até o responsável: (1) aplicar as migrações `20261022000001_explicacao_ia.sql` e `20261022000002_ia_tarefas.sql`; (2) guardar a chave da Anthropic no Secret Manager (`anthropic-api-key`) com acesso da conta de serviço do Cloud Run; (3) ligar apenas os módulos desejados nas variáveis de repositório (`IA_EXPLICACAO`, `IA_ARGUMENTA`, `IA_RELACAO`, `IA_INTIMACAO`, `IA_PRECEDENTE`, cada uma com `sim`) e fazer o deploy. O workflow anexa `ANTHROPIC_API_KEY` ao Cloud Run sempre que qualquer módulo estiver com `sim`; cada módulo liga e desliga de forma independente no servidor e no navegador (quando `IA_ARGUMENTA` não é definida ou fica vazia, o Argumenta herda `IA_EXPLICACAO` por compatibilidade). Desligar: ajustar a variável do módulo para `nao` e refazer o deploy, ou atualizar direto no Cloud Run com `gcloud run services update <serviço> --update-env-vars IA_EXPLICACAO_LIGADA=nao,...`.
+
+## 10. Leitura simulada do Autos (F9-04)
+
+### Escopo do ensaio
+
+A demonstração local recebe os arquivos fictícios de `apps/web/scripts/documentos/simulacao/`. A leitura de decisão passa pelo executor de `argumenta-estrutura`, `argumenta-questoes` e `argumenta-fundamentos`. A reserva, o usuário e as respostas são simulados em memória. Não há cliente de provedor, banco, cache compartilhado, navegação externa ou cobrança. A rota de IA e a tela de Autos continuam sem acesso a esse fluxo.
+
+Uma manifestação contém autoria, pedidos, alegações e provas indicadas pela parte. Os contratos de decisão não separam esses quatro campos. Por isso, `ESQUEMAS_SIMULADOS['autos-manifestacao']` no catálogo só admite essas referências. A chave não faz parte de `CATALOGO`, e `tarefaDoCatalogo` não a resolve como tarefa da API. Uma prova indicada continua sujeita a conferência.
+
+### De onde vem cada comando
+
+1. A entrada de `lerPecas` usa o resultado da extração de F9-03 e recortes previamente conferidos. Cada peça começa na página indicada e termina antes da próxima. O responsável pelo recorte informa o tipo, o autor, o feito, as datas, os pedidos cadastrados e, nas decisões, o intervalo de parágrafos do dispositivo. Para vários pedidos, informa também as âncoras de cada um em `ancorasPedidos`. A ordem da resposta simulada não identifica o pedido. A simulação não escolhe esses limites. Não há suporte a duas peças começando na mesma página.
+2. A segmentação preserva a página original. No PDF nativo, uma distância vertical de pelo menos 24 pontos entre fragmentos consecutivos que já estão em linhas distintas pode indicar uma quebra de bloco. A heurística só se aplica quando os fragmentos reproduzem o texto completo da página. Cada peça tem numeração de parágrafos e pseudonimização próprias. Só o tipo e os parágrafos pseudonimizados passam ao simulador. A tabela de substituição fica com o adaptador local.
+3. O ensaio exige trechos literais em um parágrafo por referência. A questão, o comando e seus fundamentos precisam corresponder ao texto da página. Um dispositivo transcrito de outro julgamento não pode substituir o intervalo conferido. A verificação de sentido cobre apenas as fórmulas simples de deferimento e indeferimento da massa fictícia. Outros comandos, paráfrases e respostas que perderiam itens durante a validação são recusados. Não há avaliação jurídica da correção do resultado.
+4. O pacote `@ratione/autos` recebe peças normalizadas, com origem `sugerido_ia`. A consolidação conserva as versões anteriores e ordena os eventos vigentes por data civil. Cada versão substitui o conjunto de peças do documento. Peças removidas permanecem apenas no histórico. A assinatura, o julgamento e a publicação são eventos independentes. O caso guarda as fontes. Alegações e comandos propostos permanecem separados dos fatos e pronunciamentos confirmados.
+5. O reenvio de uma peça conhecida não repete tarefas. Uma nova versão pode reaproveitar a leitura de um intervalo com texto e metadados idênticos. O pedido afetado ganha nova conclusão, com referências às versões atuais. A anterior sai de `vigentes` e fica em `historico` com as ressalvas. Resultados diferentes para o mesmo pedido geram um alerta. Só `revisarAlcance` registra a apreciação humana. O alerta não determina prevalência.
+
+### Reprodução local
+
+Com o workspace instalado, rode os dois testes na raiz. Para o terceiro comando, use o [ambiente isolado de F9-03](ARGUMENTA.md#12-extração-local-compartilhada-com-autos-f9-03-17122026).
+
+~~~powershell
+pnpm --filter @ratione/autos exec tsx --test src/consolidar.test.ts
+pnpm --filter web exec tsx --test src/lib/autos/pecas.test.ts
+& ./scratch/f903/venv/Scripts/python.exe apps/web/scripts/documentos/simulacao/ensaio.py
+~~~
+
+## 12. Operação e aceite sintéticos do Autos (F9-07)
+
+O responsável escolheu para o ensaio uma unidade por caso e versão entregues, com estorno na devolução. A revisão humana do lote permanece pendente por decisão de 17/12/2026. Esta regra de simulação não altera cotas comerciais, pagamentos, fundos ou permissões no produto.
+
+### Reprodução
+
+~~~powershell
+pnpm --filter web aceite:autos
+pnpm --filter web aceite:autos --json
+pnpm --filter web exec tsx --test src/lib/ia/executar.test.ts src/lib/autos/operacao.test.ts src/lib/autos/aceite.test.ts
+~~~
+
+O primeiro comando imprime um relatório em Markdown com os trechos fictícios para conferência humana. O segundo apresenta as medições por caso e área em JSON, sem transcrições ou vínculos de acesso. Um lote reprovado encerra o comando com código diferente de zero. O resultado automático favorável é `aguarda_revisao_humana`. A demonstração não produz autorização de publicação.
+
+### Fila e recuperação
+
+- `FilaAutos` mantém uma fila local. O pedido se identifica por proprietário, caso e versão. Dentro dele, a chave por proprietário, documento, versão documental e tarefa evita reler o mesmo anexo. Conteúdos conflitantes para uma identidade já usada são recusados.
+- O pedido começa em `aguardando`. Ao entrar em `em_analise`, reserva uma unidade. Cada passo processa até um documento. Em `disponivel`, uma única unidade é consumida e a conta pode abrir o resultado pelo vínculo opaco. Repetir o pedido não cria outro consumo. O saldo do ensaio é independente do número de peças e chamadas.
+- Em `devolvido`, o motivo fica visível e o resultado não fica acessível. A unidade reservada ou consumida é estornada uma vez. Sem saldo não há reserva. O custo simulado das tentativas já executadas permanece na medição.
+- O ensaio exporta uma imagem interna cifrada entre documentos e retoma a fila com a mesma chave efêmera. O teste também cobre a retomada após a entrega. Não existe garantia de retomada no meio de uma chamada externa nem fila persistente em produção.
+- A configuração é injetada apenas pelo ensaio. Exige `AUTOS_OPERACAO_SIMULADA=sim` e ambiente `test` ou `development`. Desligar devolve o trabalho pendente, libera reservas abertas e preserva o acesso às entregas anteriores da sessão. Reativar permite novos pedidos. A rota da F9-02 e a persistência de F9-06 permanecem independentes.
+
+### Medição local de 17/12/2026
+
+| Cenário | Área | Páginas sem leitura / total | Chamadas simuladas | Referências corretas | Custo estimado em US$ | Unidades líquidas |
+|---|---|---:|---:|---:|---:|---:|
+| Consórcio, anexo repetido e dois julgamentos divergentes | Consumidor | 0/4 | 7 | 10/10 | 0,000881 | 1 |
+| Devolução da chave | Civil | 0/1 | 3 | 3/3 | 0,000412 | 1 |
+| Depósito, segunda página pendente de OCR | Civil | 1/2 | 0 | Sem entrega | 0,000000 | 0 após estorno |
+
+O gabarito fica em `apps/web/scripts/documentos/simulacao/lote.ts`, separado da resposta. As referências conferem peça, documento, versão, página, parágrafo, trecho, função da citação e vínculo com o pedido. A menção de um pedido em um acórdão não supre a omissão na manifestação. A taxa por área usa a soma das referências corretas sobre a soma das referências avaliadas. Um caso sem referências tem taxa nula no JSON. A devolução prevista não entra como análise bem-sucedida. A contagem de páginas pendentes distingue imagem ou erro de uma página em branco.
+
+Os dois resultados opostos do consórcio correspondem a comandos diferentes. A conferência compara cada um com seu próprio gabarito. Não houve pedido omitido, inversão, fonte fabricada ou leitura entre as duas contas no lote de referência. Os testes negativos introduzem essas falhas separadamente e exigem bloqueio. O lote sintético não mede a precisão jurídica de um modelo.
+
+Para cada chamada, o simulador estima a quantidade de tokens pela extensão da entrada e do JSON de saída, com arredondamento para cima a cada três caracteres. Nas decisões, inclui instruções e mensagem do executor. A manifestação usa a tarifa de referência de `argumenta-estrutura`. O custo usa `custoUsd` e a tabela local de `politica.ts`, com soma em milionésimos de dólar. Os dez retornos simulados somaram US$ 0,001293. A cobrança real foi zero. Não entram nessa estimativa OCR, extração, armazenamento, trabalho humano, preços atuais de provedor ou margem comercial.
+
+O último comando gera dois PDFs temporários a partir de `volume.txt` e `recurso.txt`, confere os marcadores e usa a extração nativa. O cenário inclui uma manifestação, dois acórdãos e cinco eventos. Há quatro respostas simuladas no primeiro volume, zero na repetição e três no recurso. O dispositivo do primeiro acórdão está na página 3 e o do segundo na página 1 do outro PDF. As respostas divergem sobre o mesmo pedido. A ressalva anterior permanece no histórico e o novo alcance aguarda revisão. Os arquivos temporários são descartados ao fim do ensaio.
+
+## 11. Confronto de teses e autoridades simuladas (F9-05)
+
+A seção **Teses e provas** em `/meu-espaco/autos` usa o caso fictício de consórcio. Continuam valendo a opção de servidor e o controle de conta ativa da F9-02. Os números dos temas e da lei, os textos, as datas e o estado das fontes são dados de teste. Nenhum dos itens representa direito vigente.
+
+### Propostas e referências
+
+`respostaSimulada()` em `lib/autos/simularConfrontos.ts` fornece uma resposta fixa no esquema `autos-confrontos`. A resposta passa pelo esquema local do catálogo e pela conferência dos vínculos em `@ratione/autos`. Não há tarefa executável na rota de IA, acesso ao provedor ou gravação no banco. O esquema recusa campos de aprovação e exige duas partes diferentes por questão, teses identificadas e provas que existam no caso.
+
+| Questão | Teses | Excertos dos autos | Autoridades fictícias | Fragilidades |
+|---|---:|---:|---:|---:|
+| Escolha do veículo | 2 | 12 | 2 | 13 |
+| Alcance da extinção | 2 | 12 | 2 | 14 |
+| Divisão dos depósitos | 2 | 12 | 2 | 12 |
+| Total | 6 | 36 | 6 | 39 |
+
+A conciliação com a prévia é quantitativa. Os 36 excertos e as seis citações somam 42 referências. Cada excerto tem uma ressalva e três citações têm ressalvas adicionais. Esse material foi escrito para o exemplo, sem importar o protótipo ou atribuir validação por contagem. O painel de provas mostra a peça, o documento, a versão, a página, o trecho e sua fragilidade.
+
+### Conferência de uma autoridade
+
+A ponte `lib/autos/autoridades.ts` reutiliza `verificarCitacoes` com um índice local em memória. Ela separa citações encontradas, não localizadas e fora do acervo. Formato não reconhecido ou erro de leitura deixa a consulta indisponível. Uma ausência na busca não prova inexistência. A localização de um artigo não confirma o parágrafo solicitado. Um resultado ambíguo, parcial ou sem vínculo exato com uma única fonte não permite apreciar a passagem como conferida. Os links internos do índice de teste não são publicados como atalhos para fontes reais.
+
+1. **Origem.** A fonte precisa estar identificada, completa, revisada, datada e vigente no acervo fictício.
+2. **Correspondência do trecho.** A comparação exige a passagem completa, com normalização Unicode e de espaços. Omissão de uma negativa, recorte parcial ou paráfrase não passa.
+3. **Pertinência.** A pessoa avalia a relação entre a fonte e a tese e registra a justificativa.
+4. **Aplicabilidade temporal.** A referência do ensaio é a data da questão. Fora do intervalo da fonte não há suporte. Estar no intervalo ainda exige apreciação justificada.
+
+A indicação **Suporte na simulação** exige as duas primeiras verificações favoráveis e duas respostas humanas afirmativas e fundamentadas. Alterar os fundamentos, a tese, a parte, as provas, o argumento contrário, a distinção, a versão da fonte ou a data invalida o registro correspondente. Os rascunhos ficam na memória da tela, inclusive se faltar a fonte, e entram na impressão das três questões. Sair ou recarregar descarta a sessão.
+
+~~~powershell
+pnpm --filter @ratione/autos exec tsx --test src/confrontos.test.ts
+pnpm --filter web exec tsx --test src/lib/autos/autoridades.test.ts
+~~~

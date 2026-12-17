@@ -6,6 +6,10 @@ import { CATALOGO } from './catalogo';
 import { custoMaximoUsd, custoUsd, iaLigada } from './politica';
 import { explicarDispositivo, idDeDispositivoValido, mensagemDoDispositivo } from './tarefas/explicarDispositivo';
 import type { DispositivoParaExplicar } from './fontes/dispositivoDoBanco';
+import { simularLeitura, type MedicaoSimulada } from './simularPeca';
+import { respostas } from '../../../scripts/documentos/simulacao/cenario';
+import { FilaAutos } from '../autos/operacao';
+import { casoConsorcio, responderConsorcio } from '../../../scripts/documentos/simulacao/lote';
 
 const D: DispositivoParaExplicar = {
   id: 'LEI-13105-2015|corpo|art. 85',
@@ -22,6 +26,39 @@ const ENTRADA = { dispositivoId: D.id };
 const OK = JSON.stringify({ resumo: 'Quem perde paga os honorários do advogado de quem ganha.', explicacao: ['…'], termos: [{ termo: 'vencido', significado: 'a parte que perdeu' }], atencao: [] });
 const USO = { input_tokens: 900, output_tokens: 300 };
 const RENOVA = '2026-10-26T03:00:00.000Z';
+
+describe('Autos · medição do executor em simulação local', () => {
+  it('reserva o teto da tarefa e mede a tentativa rejeitada sem tratar a resposta como entrega', async () => {
+    const medicoes: MedicaoSimulada[] = [];
+    const simular = simularLeitura(() => ({ invalida: true }), m => medicoes.push(m));
+    await assert.rejects(simular('decisao', ['DECISÃO']), /argumenta-estrutura/);
+    assert.equal(medicoes.length, 1);
+    const m = medicoes[0];
+    assert.equal(m.tarefa, 'argumenta-estrutura');
+    assert.equal(m.situacao, 'invalida');
+    assert.equal(m.tetoUsd, custoMaximoUsd(CATALOGO['argumenta-estrutura']));
+    assert.ok(m.custoUsd > 0);
+    assert.equal(m.custoUsd, custoUsd(CATALOGO['argumenta-estrutura'].modelo, m.uso));
+  });
+
+  it('falha na segunda etapa estorna a unidade do caso e a repetição não reserva de novo', async () => {
+    const fila = new FilaAutos({ NODE_ENV: 'test', AUTOS_OPERACAO_SIMULADA: 'sim' });
+    const caso = await casoConsorcio();
+    const id = fila.enfileirar(caso);
+    await fila.executar((doc, tarefa, mensagem) => {
+      if (tarefa === 'argumenta-questoes') throw new Error('Falha simulada');
+      return responderConsorcio(doc, tarefa, mensagem);
+    });
+    const r = fila.consultar(caso.dono, id)!;
+    assert.equal(r.estado, 'devolvido');
+    assert.equal(r.motivo, 'falha_na_leitura');
+    assert.deepEqual(r.movimentos, ['reserva', 'estorno']);
+    assert.ok(r.custoUsd > 0);
+    assert.equal(fila.enfileirar(caso), id);
+    await fila.executar((_, tarefa) => respostas()[tarefa]);
+    assert.deepEqual(fila.consultar(caso.dono, id), r);
+  });
+});
 
 function deps(sobre: Partial<DependenciasExecucao> = {}) {
   const registro: string[] = [];

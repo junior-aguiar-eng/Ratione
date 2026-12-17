@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "test": "tsx --test \"src/**/*.test.ts\"",
+    "aceite:autos": "tsx scripts/documentos/simulacao/aceite.ts",
     "avaliacao": "tsx scripts/avaliacao.ts",
     "avaliar-relacao": "tsx scripts/avaliar-relacao.ts",
     "intimacoes": "tsx scripts/intimacoes.ts"
@@ -14,6 +15,7 @@
   "dependencies": {
     "@anthropic-ai/sdk": "^1.14.0",
     "@ratione/argumenta": "workspace:*",
+    "@ratione/autos": "workspace:*",
     "@ratione/core": "workspace:*",
     "@ratione/normaviva": "workspace:*",
     "@ratione/prazozero": "workspace:*",
@@ -33,6 +35,7 @@
     "zod": "^4.6.6"
   },
   "devDependencies": {
+    "@ratione/db": "workspace:*",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",

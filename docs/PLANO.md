@@ -1,6 +1,7 @@
 # RATIONE — PLANO ÚNICO
 
-> Atualizado em **25/10/2026**. Este é o **único** plano e o **único** lugar onde se vê o estado do projeto.
+> Atualizado em **17/12/2026**. Este é o **único** plano e o **único** lugar onde se vê o estado do projeto.
+> Para retomar, consulte [a auditoria e a conciliação do Autos no §10](#f9--conciliação-do-autos-com-o-ratione). As decisões anteriores continuam datadas nas fases de origem.
 > Ele substitui o Plano Mestre, o Plano de Execução e o Plano de Correções Visuais, arquivados em [`arquivo/`](arquivo/) apenas como origem do conteúdo. **Os arquivados não são seguidos.** Se algo estiver só neles, é lacuna deste plano e deve ser trazido para cá.
 
 ## Sumário
@@ -362,7 +363,7 @@ Em produção: 7.734 nós (STJ e STF) e as 5 relações validadas do grafo míni
 | ID | Item | Estado |
 |---|---|---|
 | F5-01 | Upload seguro (PDF, DOCX, texto), armazenamento privado criptografado, exclusão pelo usuário | parcial (04/11/2026): **base de armazenamento pronta e desligada**, sem tela. Decisões do responsável: 7 dias de retenção, 10 MB por arquivo, 10 arquivos por usuário. Feito: cifra AES-256-GCM com chave do ambiente antes de gravar, bucket privado, tabela só de metadados (nunca o nome nem o conteúdo), tipo pelo conteúdo, rotas de envio, listagem, exclusão e faxina por agendador, exclusão da conta que apaga os arquivos antes, testes (**configuração na nuvem feita em 04/11/2026**: migração `20261104000001_documentos.sql` aplicada; segredos `documento-chave` e `documentos-limpeza-segredo` criados, com permissão de leitura só para a conta de execução; agendador horário `ratione-documentos-limpar` ativo e testado; o envio segue **desligado** até a variável `ARGUMENTA_UPLOAD = sim`, que só deve ser criada depois do RIPD; passo a passo em `deploy/CLOUD_RUN.md`). Detalhes em [`produto/ARGUMENTA.md`](produto/ARGUMENTA.md) §9. **Falta:** tela de envio, leitura do texto (F5-02), pseudonimização do documento e as condições que faltam da seção 7.1 do RIPD (versão 0.2, de 05/11/2026: botão de exclusão e número de dias na Política, aviso antes do envio, DPA e retenção da Anthropic, encarregado e procedimento de incidente); a medição do detector de nomes passou a acompanhar o uso (seção 7.2) |
-| F5-02 | Worker Docling, parágrafos com âncoras (página e §) | não iniciado |
+| F5-02 | Worker Docling, parágrafos com âncoras (página e §) | parcial (17/12/2026): ensaio F9-03 com páginas, posições e parágrafos ancorados de arquivos sintéticos. Leitura nativa e comparação com o parser do Docling em processos locais. Sem worker persistente, integração de upload ou aprovação para arquivos reais |
 | F5-03 | Pipeline de 9 etapas com saída estruturada | parcial: etapas 1 a 4 sobre texto colado, pseudonimizado no navegador e sem guardar nada (tarefas `argumenta-estrutura`, `argumenta-questoes`, `argumenta-fundamentos`; [`produto/ARGUMENTA.md`](produto/ARGUMENTA.md)). **Aba "Mapa" (05/11/2026, decisão do responsável de começar por ela):** o mapa de argumentos e as teses por questão (fatos e provas → normas → doutrina → precedentes → raciocínio → conclusão) e a lista das normas e precedentes citados, **montados por código** a partir das etapas 2 e 4, sem chamada nova ao modelo, sem custo extra e sem juízo de valor (as etapas 6 e 9 do plano, na parte que não exige IA). **Falta:** a etapa 8, **fragilidades da fundamentação** (CPC, art. 489, § 1º), que exige decidir o posicionamento ("possível fragilidade", não parecer), mudar a regra atual de que a IA não avalia a decisão e um gabarito novo validado pelo revisor nas 30 decisões; e as estratégias (F6) |
 | F5-04 | Verificação de citações contra NormaViva e TeseMap | feito (04/11/2026): código conferido contra o banco com citações reais e **selo visto na tela em produção pelo responsável** ("Tema 793 do STF" como "Encontrada na base", com link; o "Fora da base" de "CF, art. 6º; CF, art. 196" era do reconhecedor anterior à correção de 04/11/2026, que agora deixa essa citação, com dois artigos, sem selo) (25/10/2026): reconhecimento determinístico, sem IA, da citação de cada fundamento (dispositivo de lei, súmula, tema, ADI/ADPF/ADC/ADO), conferida no banco público pelo navegador; selo "Encontrada" (com link), "Não localizada" ou "Fora da base". Não afirma que a citação é falsa e não confere o que o precedente diz. **Pronto quando:** reconhecedor com testes unitários; uma lista de citações reais conferida contra o banco de produção, com todas classificadas no estado certo; nenhuma citação fora da base marcada como inexistente; selo visível na tela em produção; nada novo guardado nem enviado ao servidor. **Feito no código (25/10/2026):** reconhecedor e verificador com testes (23 novos), selo na tela e formatos conferidos no banco de produção como visitante anônimo; falta a conferência da tela em produção depois do deploy. Detalhes em [`produto/ARGUMENTA.md`](produto/ARGUMENTA.md) §8 **CPC de 1973 (02/11/2026):** "CPC/73", "CPC de 1973", "CPC antigo" e "Lei 5.869" saem como `fora` (o código revogado não está na base), em vez de serem conferidos no CPC de 2015; "CPC/2015" e "CPC/15" passam a ser reconhecidos. Citação só com "CPC" segue lida como o de 2015, pois o reconhecedor não vê a data da decisão. **Citações reais do corpus (04/11/2026):** 483 citações distintas (gabaritos e Haiku) conferidas no banco de produção como visitante anônimo (`apps/web/scripts/conferir-citacoes.ts`): **165 "Encontrada", 0 "Não localizada", 86 "Fora da base" e 231 sem selo**; corrigidos o reconhecimento de alínea ("CP, art. 61, II, e"), "CF/88", "Constituição" sem "Federal", "CC/2002" e "inciso I", que caíam em "Fora da base" por engano; citação de norma da base com vários artigos, parágrafos ou incisos fica sem selo; "CPC, art. 543-C" (de 1973) sai "Fora da base". Nenhuma citação fora da base foi marcada como inexistente. **Correção vista em produção (05/11/2026):** "Tema Repetitivo nº 1150" saía sem selo (o reconhecedor só aceitava o número logo depois de "Tema"); agora aceita a natureza do tema no meio. |
 | F5-05 | Corpus de 30 decisões públicas e métricas de revisão | feito (04/11/2026; começou em 25/10/2026) | Corpus de **30 decisões e peças públicas** (STJ, TRF4, TST, TRT4, TJPA e TJAL; penal, civil, tributário, administrativo, previdenciário, trabalhista e saúde), com gabarito validado pelo revisor, e ferramentas para criar o caso, validar, rodar e medir (`pnpm --filter web avaliacao`; fluxo em `packages/argumenta/corpus/LEIA-ME.md`). **Pronto quando:** 30 decisões com gabarito validado, uma rodada completa com o relatório versionado, e a decisão sobre o modelo e o custo por análise registrada: **cumprido**. **Resultado final** (Haiku 5.5, 04/11/2026, [relatório](../packages/argumenta/corpus/resultados/2026-11-04T1454/relatorio.md)): dispositivo **26 de 30**, questões **91 de 101**, citações **160 de 192**, **0 de 90 saídas descartadas**, **US$ 0,0057 por decisão**, no máximo 20,9 s por chamada. **Decisão do responsável: Haiku 5.5** (o Sonnet 5.5 custou 17 vezes mais e não acertou mais; [relatório](../packages/argumenta/corpus/resultados/2026-11-03T1618/relatorio.md)); custo por análise em F5-06 e T-04. O dispositivo oscila entre rodadas com a mesma instrução (de 26 a 29 de 30): não vale instrução por caso. **O diário completo (rodadas, achados, correções de instrução e de gabarito) e as pendências, que estavam aqui, estão em [`produto/ARGUMENTA_AVALIACAO.md`](produto/ARGUMENTA_AVALIACAO.md).** |
@@ -397,7 +398,9 @@ Proposta de 23/10/2026 em [`produto/PLANOS_E_COBRANCA.md`](produto/PLANOS_E_COBR
 | T-05 | Horário fixo do responsável para validar calendário e cenários | não definido |
 | T-06 | Testes de bancada das fontes (`FONTES_E_PIPELINES.md` §5) | liberados: os hosts passaram a responder pelo script de acesso |
 
-### Próximos passos, em ordem
+### Sequência anterior de retomada (histórico de outubro e novembro)
+
+O quadro abaixo registra a ordem anterior. A fila atual, incluindo as duas rotinas de fontes e as dependências do Autos, está no [bloco F9](#f9--conciliação-do-autos-com-o-ratione).
 
 0. **Auditoria de 22/10/2026** (feita): Next.js 16.4.0 com falhas críticas trocado pela 16.4.2 e cabeçalhos de segurança HTTP (PR #114); página inicial com o grafo validado, código legado e duplicado removido e checagem de código morto no `tsc` (PR #115); documentação e branches (este bloco). Pendências que restaram (22/10/2026): nenhuma de validação. Os 57 casos do F3-07 foram validados; a issue #102 foi resolvida com a correção do `pnpm vigencia` (vetos não contam como alteração; aviso complexo que sai por consolidação vai para conferência); os cenários do F2-11 já estavam validados (314 de 314) e a pendência listada aqui antes estava errada.
 1. **F5 (Argumenta)**, iniciada em 22/10/2026 com as etapas 1 a 4 sobre texto colado. Estão feitos (04/11/2026): o corpus de 30 decisões e a medição do Haiku (F5-05), a verificação de citações (F5-04), a calibração do custo por análise (F5-06) e o RIPD do tratamento de hoje (F5-07). O envio de arquivos (F5-01) tem a base de armazenamento pronta, configurada e **desligada**; próximos passos de código: a tela de envio, a leitura do texto (F5-02) e as etapas 5 a 9 do pipeline (F5-03). O envio só liga depois das cinco condições da seção 7.1 do [RIPD](juridico/RIPD_ARGUMENTA.md) (versão 0.2, de 05/11/2026); preços, imposto (microempresa) e a revisão jurídica estão em T-01, T-03 e T-04. A F2 está fechada no que depende de nós (F2-02, F2-05 e F2-18 esperam os atos de 2027); a F3 e a F4 estão em produção (a F4 com verificação semanal das fontes; F4-06 descartado).
@@ -438,6 +441,220 @@ Pronto quando: o cliente lê o resultado, as questões e os fundamentos sem uma 
 Implementado: texto integral recolhido inicialmente; “Consultar texto da decisão” e “Ver no texto” abrem a leitura com os pontos citados destacados. Sem rótulos técnicos ou separadores por fragmento. As referências jurídicas reais e as páginas da demonstração continuam visíveis.
 
 Validação local: navegação em Chromium com sessão e respostas fictícias, referência individual e múltipla, rolagem ao ponto citado, 375 px sem transbordamento e zero erros de página. Os mesmos 94 parágrafos internos foram enviados às três etapas; nenhum diff em segmentação, tarefas de IA ou grafos. Prévia interativa aprovada pelo responsável em 24/10/2026, com autorização de commit, push e deploy. Cobrança permanece desligada.
+
+### F9 — Conciliação do Autos com o Ratione
+
+**Corte de 17/12/2026 · F9-00 · auditoria e plano de implementação.** Base examinada [main em 727eec9](https://github.com/junior-aguiar-eng/Ratione/commit/727eec9f64bea5e9c4db7d277bed8599cdf54df0). A auditoria cobre o repositório, os registros do GitHub e uma reprodução local. Não inclui inspeção do banco de produção, configuração de provedores, aceite jurídico nem navegação autenticada no ambiente publicado.
+
+**Decisão de produto de 17/12/2026.** Manter um único produto e um único acesso. O Autos organiza a história de vários feitos. O Argumenta continua responsável pela leitura de uma peça. O piloto fica dentro de “Meu espaço”, em rota própria e protegida, com um caso inteiramente sintético. A página inicial mantém as quatro ferramentas. Cobrança, tratamento de autos reais e publicação ficam fora do piloto.
+
+**Ordem de retomada.** Na manutenção, começar por F4-07, pois há uma falha reproduzível na verificação de precedentes. Em frentes distintas, triar F3-09 e a virada do calendário de F2. F9-01 e F9-02 usam dados simulados. O uso de fundamentos atuais, arquivos reais e IA paga depende de verificações próprias, descritas abaixo.
+
+#### Situação do repositório e do GitHub Actions
+
+| Evidência | Resultado auditado | Consequência |
+|---|---|---|
+| Base e passagem | A branch de preparação em `a683078` já está contida na principal pelo [PR 260](https://github.com/junior-aguiar-eng/Ratione/pull/260). O checkout inicial estava sete commits atrás e tinha conteúdo local não rastreado, preservado. | Não refazer o merge. Atualizar a referência remota antes de criar cada frente. |
+| [CI da main](https://github.com/junior-aguiar-eng/Ratione/actions/runs/46723704897) | Sucesso em 01/12, incluindo tipos, testes, oráculo, higiene e build. | A CI usa o corpus versionado. Seu sucesso não atesta a disponibilidade nem a atualidade das fontes. |
+| [Publicação](https://github.com/junior-aguiar-eng/Ratione/actions/runs/46724271153) | O job do Cloud Run registrou `ratione-web-00218-9zz` com 100% do tráfego naquele momento. | Recibo histórico. Não houve verificação de tráfego atual, login, Firebase ou serviço de dados em produção. |
+| [PR 264](https://github.com/junior-aguiar-eng/Ratione/pull/264) | Único PR aberto no corte. Dependabot, sete manifestos e lockfile, HEAD `5b1ce5e`, [CI aprovada](https://github.com/junior-aguiar-eng/Ratione/actions/runs/49255218067). | Revisar atualizações e revalidar o HEAD antes de integrar. Não misturar dependências com a conciliação. Os testes locais desta auditoria usaram a main. |
+| [TeseMap](https://github.com/junior-aguiar-eng/Ratione/actions/workflows/atualizar-tesemap.yml) | Oito execuções semanais visíveis, oito falhas. [26/10](https://github.com/junior-aguiar-eng/Ratione/actions/runs/40357135630) teve HTTP 504. Nas sete de [02/11](https://github.com/junior-aguiar-eng/Ratione/actions/runs/41511972279) a [15/12](https://github.com/junior-aguiar-eng/Ratione/actions/runs/49483068779) o leitor rejeitou o tipo do precedente. | F4-01 continua implementado. A conferência semanal está interrompida. A causa de outubro difere da falha reproduzida agora. |
+| [NormaViva](https://github.com/junior-aguiar-eng/Ratione/actions/runs/50091396660) | Execução diária de 17/12 concluída. As duas issues abertas são alertas de revisão, com novos comentários no próprio dia. | [256](https://github.com/junior-aguiar-eng/Ratione/issues/256#issuecomment-7811382703) tem oito normas com diferenças. [131](https://github.com/junior-aguiar-eng/Ratione/issues/131#issuecomment-7811390001) traz nove registros em quatro normas. As quatro também aparecem no primeiro alerta. |
+| Publicação na main | `.github/workflows/deploy.yml` escuta a conclusão da CI da principal e admite disparo manual. | Conferir as condições do workflow e autorização de publicação antes do merge, inclusive de documentação. Não usar merge como teste de implantação. |
+
+**Verificação local da base.** Node 26.13.0 e pnpm 11.19.0. Instalação com lockfile congelado, geração de tipos do Next, `pnpm typecheck`, `pnpm test` e `pnpm build` passaram. Foram 1.483 testes, sem falhas nem saltos, distribuídos entre core (10), banco (125), Argumenta (20), PrazoZero (500), NormaViva (157), TeseMap (77) e web (594). A reprodução com o CSV corrente falhou fora dessa suíte. O oráculo de prazos foi verificado na CI da base, sem nova execução local nesta frente documental.
+
+#### Pendências e sequência de correção
+
+**F4-07 · Restabelecer a conferência semanal do STJ · não iniciado · prioridade imediata.**
+
+A chamada de leitura `baixarConjunto()`, sem gravar corpus, reproduziu a falha em `packages/tesemap/src/stj/precedentes.ts:129`. O [catálogo de precedentes qualificados](https://dadosabertos.web.stj.jus.br/dataset/precedentes-qualificados) ofereceu dois recursos chamados `Temas.csv`. O coletor usa a primeira ocorrência pelo nome. Em 17/12, o [primeiro arquivo](https://dadosabertos.web.stj.jus.br/dataset/4238da2f-c07b-4c1a-b345-4402accacdcf/resource/df29da13-7d6b-41ba-ad96-cd1a5bbd191c/download/temas.csv) tinha 32 registros com `tipoPrecedente` vazio, distribuídos por 30 sequenciais, inclusive o primeiro registro. SHA-256 `d7d0326aa0ba05d3eec6e2662185c135adb0db9b73bd1ef28bc130ee20a62223`. A segunda cópia, de 13/11, também tinha campos vazios e rótulo truncado. Trocar a ordem não resolve. O manifesto local do STJ registra leitura em 22/10. Os logs antigos não permitem presumir a mesma linha em todas as datas.
+
+- [ ] Em `feat/f4-07-tipos-stj`, criar casos mínimos em `packages/tesemap/src/stj/stj.test.ts` e `src/atualizacao/verificar.test.ts` do mesmo pacote. Cobrir tipo vazio, desconhecido, nome de recurso duplicado, sequencial repetido, mudança de ordem e falha HTTP. Confirmar a regressão antes da correção.
+- [ ] Em `src/stj/coletar.ts`, conferir os IDs dos dois recursos contra o manifesto e o catálogo. Não escolher por posição. Se a origem for ambígua, registrar erro explícito com nome e ID. Não passar para gravação.
+- [ ] Em `src/stj/precedentes.ts` e `src/atualizacao/verificar.ts`, informar quantidade, tipo, sequência e origem dos rejeitados. Não preencher tipo por aproximação, descartar linhas silenciosamente nem converter ausência em exclusão de precedente. Preservar a última versão íntegra. Conferir o significado na fonte antes de admitir novo tipo.
+- [ ] Em `.github/workflows/atualizar-tesemap.yml`, distinguir falha de leitura de alteração a revisar. Manter 0 para leitura íntegra sem diferença, 2 para diferença válida, 1 para erro. Emitir diagnóstico útil também em 1, sem colocar o corpus incompleto na fila de publicação.
+- [ ] **Pronto quando** os testes distinguirem os três resultados, a leitura real aceitar um conjunto comprovadamente íntegro e a próxima execução autorizada confirmar o fluxo. Enquanto houver ambiguidade, manter a pendência aberta e indicar a data do último corpus. Atualização e carga no banco são entregas separadas.
+
+**F3-09 · Conciliar alertas do NormaViva · não iniciado · prioridade alta.**
+
+- [ ] Na frente `feat/f3-09-triagem-fontes`, reunir os alertas por norma, ato e versão. Comparar primeiro os quatro códigos comuns às duas issues e depois os quatro restantes da 256. Não contar os nove registros do Senado como nove alterações confirmadas.
+- [ ] A diferença da Constituição inclui 190 entradas novas segundo o robô. Verificar amostras no original compilado antes de decidir se são alterações normativas ou mudança de marcação. Separar ajuste do parser de revisão de conteúdo. Usar `packages/normaviva/src/atualizacao/{comparar,atualizar,feeds}.ts` e respectivos testes.
+- [ ] Em `packages/normaviva`, reproduzir `pnpm atualizar`, `pnpm feeds` e `pnpm vigencia` em cópia isolada. Revisar cada diferença com fonte, versão e data em `docs/produto/VERIFICACAO_FONTES.md`. Depois da revisão rodar `pnpm conferir`, `pnpm parsear`, `pnpm versoes` e `pnpm relacoes`. **Pronto quando** cada alerta tiver destino registrado, os testes estiverem verdes e a nova leitura não repetir diferenças já tratadas. Não fechar issues pelo sucesso do agendador.
+
+| Frente existente | O que retomar | O que não duplicar |
+|---|---|---|
+| F2-02, 05, 16 e 18 | Matriz por tribunal e ano para 2027, feriados locais, ressalvas do TJAL e selos ainda em curso. Há referências isoladas a 2027 em `packages/prazozero/src/calendario/eventos.ts`. Conferir cobertura por ato. | Uma data no cadastro não certifica o calendário inteiro. Toda mudança de regra exige cenários, oráculo e revisão. |
+| F3-05 e F3-08 | Rever a pendência de busca autenticada e a divergência entre notas antigas e F3-04/F3-07 já concluídos. Conferir ativação antes de anunciar explicação por IA. | Não refazer histórico, grafo ou corpus para o Autos. Busca semântica exige decisão própria, à luz do §2.5. |
+| F5-01/02/03 | Base de envio parcial, extração com página não iniciada e etapas 1 a 4 do texto colado. A análise de fragilidades ainda depende de posição de produto e gabarito humano. | Um serviço de arquivo, um extrator e uma leitura de decisão por versão. Não confundir existência de esquema com funcionalidade publicada. |
+| F5-07/08/09/10 | Rever RIPD para novos tratamentos. Manter navegação em memória, concluir conferência visual da exportação com exemplo autorizado e tratar análise salva em frente própria. | O registro “citado nas suas análises” depende de persistência aprovada. Não ligar gravação para viabilizar o piloto. |
+| F6, F7 e F8 | Parte das conexões e da exportação já existe em F5. Na F8 há cotas e administração. F8-05 ainda requer teste de pagamento e recibo. Reconciliar preços propostos com o custo por caso. | F4-06 descartou o adaptador ForgeLex. A menção antiga em F6 não reabre a decisão. Cobrança e monitoramento não integram o piloto. |
+| T-01 a T-05 | Manter separadas a estrutura empresarial, marca, revisão das minutas, custo efetivo, teto mensal e horário de revisão humana. Atualizar as decisões históricas do §12 só quando confirmadas. | Desenvolvimento com dados sintéticos pode prosseguir sem resolver a comercialização. |
+| Organização | Existem duas linhas F1-03, tipografia e página inicial. Referenciá-las também pelo título. Conferir o ambiente de nuvem de `docs/AMBIENTE.md` em sessão própria e comparar as cópias do utilitário de fontes antes de atualizá-lo. | Não renumerar o histórico nem assumir que o ambiente remoto foi configurado. |
+
+#### Divisão de responsabilidades proposta
+
+O requisito de produto é compreender vários feitos relacionados sem perder a origem de cada conclusão. A referência é a demonstração fictícia do Autos 2.0. Esta seção contém os critérios necessários para trabalhar sem o HTML original. O repositório é público. Nenhuma peça real, nome pessoal, identificador judicial de origem, caminho de máquina, imagem de autos ou cópia de protótipo privado entra em código, testes, logs ou artefatos de CI.
+
+| Capacidade | Responsável atual | Junção proposta e limite |
+|---|---|---|
+| Entrada, conta e pastas | `apps/web/src/app/meu-espaco/PastasDeCasos.tsx` e `supabase/migrations/20261105000001_casos.sql` | Reutilizar a pasta como vínculo opcional. `public.casos` guarda um nome, com teto de 50. Apagar a pasta solta os itens. Não armazenar conteúdo processual nela nem apagar autos por efeito colateral. |
+| Contexto transitório | `apps/web/src/lib/caso/{memoria,ligacao}.ts`, `FaixaDoCaso.tsx` e `RelacaoComOCaso.tsx` | `CasoEmMemoria` representa uma análise aberta. Conservar esse contrato. Passar ao Argumenta uma peça selecionada e voltar à origem por código opaco da sessão. Sem texto ou nomes na URL. |
+| Documento e análise salva | `lib/documentos`, `lib/analisesSalvas` e rotas correspondentes de `apps/web/src/app/api` | Um único original cifrado por usuário e versão. A análise salva é uma decisão com esquema próprio, até 5 MiB e 10 análises. Não usar seu JSON para guardar um processo inteiro. |
+| Procedência | `packages/core/src/procedencia.ts` | Reutilizar datas civis, origem da sugestão e validação humana. Manter a referência privada de página separada de `FonteSchema` para autoridades externas. Não inventar URL pública para um anexo. |
+| Leitura de peça | `packages/argumenta/src/{decisao,segmentar,pseudonimizar}.ts` e `apps/web/src/lib/ia/tarefas/argumenta.ts` | Reutilizar `prepararDecisao`, estrutura, questões e fundamentos quando a peça for decisão. Petição é manifestação de parte. Um pedido nunca vira dispositivo pelo tipo de texto. |
+| Confronto | F5-03, F6 e `apps/web/src/lib/argumenta/verificarCitacoes.ts` | Argumenta extrai os argumentos da peça. Autos liga os dois lados, provas, pedidos e lacunas entre peças. NormaViva fornece dispositivo e versão, TeseMap fornece precedente e força. Encontrar uma citação não valida a aplicação ao caso. |
+| Prazo | `apps/web/src/components/PrazoDoCaso.tsx` e `packages/prazozero` | Encaminhar o ato selecionado ao motor existente. Exigir confirmação de regime e ciência. Sem data final sugerida pela IA. |
+| Uso, custo e exportação | `apps/web/src/lib/ia/{catalogo,executar,politica}.ts`, `lib/uso.ts` e `app/argumenta/DocumentoImpresso.tsx` | Uma medição por operação. Compartilhar formatação e componentes de impressão quando compatíveis. O relatório de autos agrega vários feitos. Não criar outra carteira, plano, editor ou exportador de decisão. |
+| Domínio novo | `packages/autos`, com dependência interna apenas de `@ratione/core` | Dono dos vínculos entre feitos, pedidos, provas, pronunciamentos, pendências e versões. A composição prevista para a web fica em `apps/web/src/lib/autos`. Sem importação direta entre módulos de domínio. |
+
+**Limites a conciliar.** A demonstração aceitava 12 anexos, até 20 MiB cada e 50 MiB no lote. O validador do Ratione hoje prevê 10 MiB por arquivo, 10 por usuário e retenção padrão de sete dias. O texto colado admite 70 mil caracteres e 1.500 parágrafos por decisão. Manter os limites do servidor e os formatos já aceitos. O piloto não recebe arquivos. Medir com dados sintéticos maiores antes de decidir se há necessidade de mudar limites, formatos, infraestrutura ou contratos. O teto do arquivo não é o teto do texto.
+
+#### Como as peças se ligam no exemplo de aceite
+
+Usar identificadores didáticos como `SIM-01` a `SIM-08`. Construir oito volumes simulados e desenhar as relações abaixo a partir dos dados, sem codificar a árvore na tela.
+
+~~~text
+SIM-01  Ação principal
+└─ SIM-02  Cumprimento
+   ├─ SIM-03  Embargos à execução
+   │  └─ SIM-05  Recurso dos embargos
+   │     ├─ SIM-06  Embargos de declaração
+   │     ├─ SIM-07  Agravo interno sobre a inadmissão do extraordinário
+   │     └─ SIM-08  Reclamação
+   └─ SIM-04  Recurso do cumprimento
+~~~
+
+| Teste de aceite | Entrada sintética | Resultado observável |
+|---|---|---|
+| Dois resultados | SIM-04 mantém a extinção parcial. SIM-05 permite conversão em dinheiro. | O usuário compara dispositivos, autoria, fundamento e efeitos. A tela permite examinar coincidências e diferenças sem declarar automaticamente qual julgamento prevalece. |
+| Estado por volume | Ação suspensa, cumprimento arquivado, vista aberta no segundo recurso. | Três estados coexistem. A pendência remete à ordem de manifestação. Sem registro de ciência, nenhum contador é iniciado. |
+| Conferência financeira | Carta de R$ 50.000 e reparação de R$ 3.000. Guias simuladas de R$ 49.875 e R$ 3.125. | Total igual, distribuição diferente em R$ 125 por componente. A interface pede a memória de cálculo, sem atribuir causa à diferença. |
+| Fato e alegação | Uma parte afirma que a outra não escolheu o bem. Uma resposta traz um orçamento. | Mostrar as duas fontes, a data de cada uma e o que o orçamento não comprova. Presença do MP em ata não vira parecer. |
+| Documento repetido | Um anexo aparece em dois volumes. Depois chega uma nova decisão. | Deduplicar a extração, manter as duas referências de origem e apresentar ao usuário o que mudou e o que ficou pendente. |
+
+#### Execução por entregas
+
+**F9-00 · Auditoria e conciliação documental · feito nesta frente.** Critério de aceite documental cumprido com a identificação da base, dos testes, dos bloqueios, dos responsáveis funcionais e da primeira entrega. Uma mudança de arquitetura ou de custo exige decisão própria.
+
+**F9-01 · Contrato do caso e exemplo sintético · feito em 17/12/2026 · base F9-00.**
+
+- [x] Criar `packages/autos/package.json` e `tsconfig.json` seguindo o padrão dos demais pacotes. Começar por `src/caso.test.ts` e `src/exemplos/consorcio.ts`, escritos do zero. Testar dois feitos com o mesmo identificador externo, recurso sem origem, relação cíclica, referência de outro caso, página inexistente e repetição do mesmo lote. Cada erro deve identificar o vínculo recusado.
+- [x] Definir em `src/caso.ts` e exportar em `src/index.ts` o esquema versionado `CasoAutosV1`, `validarCaso(entrada: unknown): CasoAutosV1` e `aplicarLote(caso: CasoAutosV1, lote: LoteAutos): CasoAutosV1`. IDs internos independem do número CNJ. Manter relações tipadas entre feitos e tratar separadamente remissão, origem e recurso. Validar ciclos apenas na filiação.
+- [x] Cada afirmação aponta para `documentoId + versao + pagina + trecho` ou declara a lacuna e seu impacto. Distinguir ocorrência do fato, alegação, parecer, inferência, decisão e cumprimento. Associar um pedido a vários pronunciamentos por data e alcance. Conservar origem e histórico ao atualizar.
+- [x] **Pronto quando** o exemplo reproduzir oito volumes, seis participantes, 13 pedidos, 45 marcos, cinco questões, 12 fatos ou análises, dez lacunas e 104 excertos inventados. Os números são do teste, nunca quotas para autos novos. Repetir a importação não duplica registros nem apaga correções. Varrer a massa, os arquivos gerados e a impressão por dados pessoais e links locais, sem gravar identificadores reais em listas de teste.
+
+**Verificação local de F9-01.** O pacote `@ratione/autos` exporta `CasoAutosV1Schema`, os tipos, as duas operações e `exemploConsorcio()`. A importação usa o ID de cada registro e, nos documentos, também a versão. A mesma versão com texto idêntico pode receber novas origens. Conflitos são recusados e as correções humanas ficam separadas do original. Os 20 testes do pacote cobrem o contrato e o exemplo. A varredura incluiu fontes, saída do compilador, dados serializados e impressão técnica em memória. A impressão da interface pertence a F9-02.
+
+**F9-02 · Leitura do caso · feito em 17/12/2026 · base F9-01.**
+
+- [x] Criar `apps/web/src/app/meu-espaco/autos/page.tsx` e componentes locais. Integrar o acesso em `apps/web/src/app/meu-espaco/page.tsx`, inicialmente desligado no servidor. Conferir o matcher existente em `apps/web/src/proxy.ts`. Testar visitante, usuário ativo, conta suspensa e acesso por URL direta. Desativar deve retirar o atalho e a rota.
+- [x] Manter a identidade do Autos, com cabeçalho, ilustração e fontes em painel lateral. Ligar panorama breve e detalhado, mapa, participantes, pedidos e decisões, cronologia filtrável, teses e provas. Mostrar a comparação de pronunciamentos, a evolução do conflito e o quadro patrimonial. O estado é por feito e por data. O arquivamento de um incidente não encerra os demais.
+- [x] Em `apps/web/src/lib/autos/apresentacao.test.ts`, provar que autorização de levantamento não significa saque, ciência não se confunde com expedição e voto citado não muda o resultado do acórdão em análise. Comparar soma e rubricas em centavos. Diferença sem memória de cálculo permanece explicada como lacuna.
+- [x] **Pronto quando** a pessoa localizar a decisão e sua fonte, comparar dois recursos e voltar sem perder o ponto em 360, 768 e 1366 px e por teclado. Busca, salvos, notas e pedidos permanecem em sessão com aviso de descarte. Imprimir todas as seções em A4 paisagem mesmo com filtros ativos. Sem upload ficticiamente entregue, IA, escrita remota ou consulta de tribunal.
+
+**Verificação local de F9-02.** A rota `/meu-espaco/autos` e o atalho exigem `AUTOS_LIGADO=sim` no servidor, sessão validada e resposta positiva de `conta_tem_acesso()`. Sem a opção, o atalho fica oculto e a página retorna `notFound()`. O proxy já cobre `/meu-espaco/:path*`. O leitor usa apenas `exemploConsorcio()`. Os IDs editoriais da demonstração não generalizam a análise para casos reais. A impressão inclui notas e rascunhos da sessão. Acesso testado com respostas simuladas e interface verificada em Chromium isolado nas três larguras. Ainda não houve homologação com usuários reais ou em produção.
+
+**F9-03 · Entrada e extração únicas · feito em 17/12/2026 · ensaio local sobre F9-01 e F5-01/02.**
+
+- [x] Realizar o ensaio de F5-02 em arquivos sintéticos locais. Comparar extração nativa, marcadores e leitura de imagens sob demanda com a proposta Docling. Medir tempo, memória, páginas legíveis, custo e erros de separação. Documentar licença e retenção antes de adotar dependência. Nenhum serviço Python persistente está aprovado.
+- [x] Definir uma única fronteira `extrairDocumento(entrada): Promise<ResultadoExtracao>` em `apps/web/src/lib/documentos/extrair.ts` com página física, ordem, texto, posição quando disponível, método, versão e avisos. Alimentar os dois consumidores. Testar em `extrair.test.ts` página em branco, digitalização, documento truncado, marcadores ausentes, anexo repetido, cancelamento e retomada após erro.
+- [x] **Pronto quando** toda página tiver resultado ou motivo de falha, nenhum texto for truncado em silêncio e o mesmo arquivo puder ser usado por Argumenta e Autos sem nova extração. A simulação não depende de publicar a tela de envio. Para arquivos reais, aplicar o RIPD §7.1 e F9-06 antes de habilitar o fluxo.
+
+**Verificação de F9-03.** O [ensaio local](produto/ARGUMENTA.md#12-extração-local-compartilhada-com-autos-f9-03-17122026) cobre PDF, DOCX e TXT, incluindo cancelamento e retomada do PDF no leitor real. As páginas físicas são exclusivas de PDF. Cada sessão compartilha o resultado por conteúdo e versão. O Autos recebe o texto completo das páginas e o Argumenta prepara somente o intervalo de decisão selecionado. Os testes passaram com dados fictícios. Nenhuma mudança na interface ou ativação para arquivos reais.
+
+**F9-04 · Leitura assistida e consolidação · feito em 17/12/2026 · simulação local sobre F9-01/03.**
+
+- [x] Criar adaptador `apps/web/src/lib/autos/pecas.ts` e testes. Segmentar por peça, mapear o parágrafo pseudonimizado à página e conservar a tabela de substituição no cliente. Para decisões, usar as três tarefas registradas no Argumenta. Para manifestações, definir esquema próprio de autoria, pedidos e provas no catálogo existente apenas quando os contratos atuais não cobrirem a peça.
+- [x] Em `packages/autos/src/consolidar.ts`, receber resultados normalizados, nunca dados crus de provedor. Ordenar eventos por datas civis, preservar datas de assinatura, julgamento e publicação. Sinalizar incompatibilidade entre comandos e deixar o revisor ditar o alcance. Não substituir ressalvas humanas pela reexecução.
+- [x] **Pronto quando** testes com respostas simuladas recusarem trecho incompatível, dispositivo transcrito de outro julgamento e alegação promovida a fato. Um lote incremental deve recalcular só as peças novas e os vínculos afetados, invalidar conclusões dependentes e manter o histórico anterior. Sem consumo real antes de aprovação de custo e tratamento.
+
+**Verificação de F9-04.** O [ensaio reproduzível](produto/IA_TAREFAS.md#10-leitura-simulada-do-autos-f9-04) passou com dois PDFs fictícios, três peças, cinco eventos e sete respostas simuladas. A leitura depende de recortes e vínculos previamente conferidos. Só foram exercitados comandos simples e referências literais. A divergência entre os dispositivos gera um alerta e exige nova revisão do alcance. Versões, conclusões anteriores e ressalvas ficam em memória. A simulação não altera a interface, não habilita tarefa na API e não avalia desempenho de um modelo real.
+
+**F9-05 · Teses e autoridades · feito em 17/12/2026 para demonstração local · uso de autoridades atuais depende de F3-09, F4-07, F5-04 e F9-04.**
+
+- [x] Em `packages/autos/src/confrontos.ts` e `confrontos.test.ts`, vincular tese, parte, prova, argumento contrário, fragilidades, distinção e questão decisiva. Separar quatro verificações visíveis, de origem, correspondência do trecho, pertinência e aplicabilidade temporal. As duas últimas requerem apreciação fundamentada.
+- [x] Implementar a ponte de leitura em `apps/web/src/lib/autos/autoridades.ts`. Reutilizar `verificarCitacoes`. Preservar os estados de citação encontrada, não localizada e fora do corpus. Não tratar ausência na busca como inexistência de precedente. Fonte incompleta, sem revisão, superada ou cancelada não recebe selo de suporte atual.
+- [x] **Pronto quando** três confrontos e seis teses demonstrarem os dois lados, com referências e fragilidades rastreáveis. Reconciliar as 42 referências e 39 fragilidades da prévia como massa editorial a conferir. Nenhuma migra como validada por contagem. A interface distingue material simulado de legislação real e mantém rascunhos quando a fonte faltar. Para conteúdo jurídico novo, observar o §1 e registrar a leitura oficial.
+
+**Verificação de F9-05.** Três questões do consórcio e seis teses em “Teses e provas”. A [conciliação editorial](produto/IA_TAREFAS.md#11-confronto-de-teses-e-autoridades-simuladas-f9-05) usa 36 excertos dos autos, seis citações fictícias e 39 fragilidades. São exemplos a conferir, sem migração de conteúdo privado ou validação jurídica. O índice em memória não consulta o corpus real. Apreciações e rascunhos duram apenas na tela e são incluídos na impressão. Não houve ativação da rota, provedor ou cobrança.
+
+**F9-06 · Persistência, privacidade e autorização · parcial em 17/12/2026 · implementação local feita, ativação pendente de F5-07/10 e das condições do novo uso.**
+
+**Desenho do ensaio local (17/12/2026).** Uma versão dos Autos pertence a uma conta e recebe identificador opaco e número de revisão. O vínculo com `casos` é opcional. Apagar a pasta solta as versões. Os originais permanecem em `documentos`. As referências a `analises_salvas` são apenas de decisões individuais. Os vínculos a `itens_salvos` só apontam para itens existentes, sem gravar neles conteúdo do processo. Todas as referências exigem o mesmo dono.
+
+| Dado | Persistência no ensaio | Descarte |
+|---|---|---|
+| Originais, decisões salvas e itens | Só identificadores de origem e proprietário. Os serviços de origem mantêm seus próprios prazos. | Excluir um original ou uma decisão de origem elimina a versão dependente. Remover um item da biblioteca solta só a referência. |
+| Texto extraído, excertos, pedidos, notas e análises derivadas | Conteúdo versionado e cifrado antes da gravação. No ensaio, o Postgres guarda os bytes cifrados e os vínculos na mesma transação. | Prazo escolhido por gravação, de um a sete dias no ensaio, limitado pelo primeiro vencimento das fontes. O usuário pode apagar os autos antes. A exclusão da conta abrange todas as versões. |
+| Índice, impressão e logs | Apenas chaves e datas no índice persistente. Busca e impressão continuam locais. Nenhum trecho em log ou exportação do servidor. | Vencimento impede reabertura antes da faxina. Uma falha de limpeza deve permitir nova tentativa sem reativar conteúdo. |
+
+O teto de sete dias e o armazenamento no Postgres são escolhas do ensaio sintético. Não estabelecem a retenção comercial de Autos nem mudam os prazos do Argumenta. A gravação exige aviso e confirmação em cada versão. Não ativar a persistência no produto antes de reunir as evidências de F9-06.
+
+- [x] Antes de nova migração, desenhar o vínculo opcional à pasta e o ciclo de vida de originais, texto extraído, índices, análises derivadas, pedidos e notas. Reusar `public.documentos`, `public.analises_salvas` apenas no escopo de decisão e `public.itens_salvos`. Propor extensão mínima para versão do caso e referências por proprietário. Não alterar migrações antigas.
+- [x] Testar primeiro em PGlite com `packages/db/src/documentos-casos-analises.test.ts` e novo `autos.test.ts`. Cobrir duas contas, tentativa de vínculo cruzado, suspensão, exclusão da conta, arquivo expirado, exclusão só da pasta e falha parcial da limpeza. Confirmar que nenhum trecho sobrevive indevidamente em índice, exportação do servidor ou log.
+- [ ] **Pronto quando** os ciclos forem demonstrados com dois usuários de teste, em ambiente autorizado, e as condições distintas de `docs/juridico/RIPD_ARGUMENTA.md` §§7.1 e 7.3 tiverem evidência para o novo uso. Conferir aviso, confirmação, cifragem, descarte, contratos do provedor, política, responsável e resposta a incidentes. Continuar desligado se faltar aprovação. Não executar migração remota nesta fase de planejamento.
+
+**Resultado local.** A migração aditiva `20261217000001_autos.sql` foi aplicada apenas a instâncias de PGlite de teste. O serviço `apps/web/src/lib/autos/persistencia.ts` usa a sessão validada, uma chave aleatória de ensaio e banco injetado. A aplicação não instancia esse serviço. Há testes para duas contas, papéis, confirmação por finalidade, integridade da cifra, descarte e reabertura após reinício. [Evidências e pendências do RIPD](juridico/RIPD_ARGUMENTA.md#74-evidências-locais-do-autos-f9-06-17122026). O ensaio não habilita envio, análise salva ou gravação de Autos no produto.
+
+~~~powershell
+pnpm --filter @ratione/db exec tsx --test src/autos.test.ts src/documentos-casos-analises.test.ts
+pnpm --filter web exec tsx --test src/lib/autos/acesso.test.ts src/lib/autos/persistencia.test.ts
+~~~
+
+**F9-07 · Operação, custo e aceite · parcial em 17/12/2026 · ensaio local feito, revisão humana pendente e ativação condicionada à F9-06.**
+
+- [x] Registrar em `apps/web/src/lib/ia/executar.test.ts` e testes do serviço a reserva de uso, falha, estorno e repetição idempotente. Definir com o responsável o que consome uma análise de caso. Não cobrar por peça implicitamente nem transferir a medição de uma decisão curta para autos completos.
+- [x] Ensaiar uma única fila com estados aguardando, em análise, devolvido com motivo e disponível com vínculo válido. Usar chave de trabalho por proprietário, documento, versão e tarefa. Acompanhar custo por caso, páginas sem leitura, taxa de referências corretas, pedidos omitidos e inversões de resultado por área.
+- [ ] **Pronto quando** um lote de casos sintéticos diferentes, incluindo documentos repetidos, peças parciais e decisões divergentes, passar por revisão humana. Qualquer inversão de resultado, vazamento entre contas ou fonte fabricada bloqueia a liberação. Validar recuperação após interrupção sem cobrança repetida. Ativação por ambiente com reversão testada. Publicação é decisão separada.
+
+**Decisão para o ensaio.** O responsável escolheu uma análise por caso e versão entregues, com estorno na devolução. A unidade é reservada no início da análise. Reenviar o mesmo trabalho não gera outra reserva. A revisão humana dos três resultados permanece pendente por escolha expressa do responsável. A regra não altera os planos comerciais.
+
+**Resultado local.** O [relatório de operação e aceite](produto/IA_TAREFAS.md#12-operação-e-aceite-sintéticos-do-autos-f9-07) é reproduzível com `pnpm --filter web aceite:autos` e `pnpm --filter web aceite:autos --json`. Três casos em duas áreas produziram duas entregas, uma devolução por página sem leitura, um estorno e 13 de 13 referências corretas nas entregas. As dez chamadas simuladas tiveram estimativa total de US$ 0,001293, sem cobrança real. A fila foi retomada entre documentos. A reversão foi exercitada apenas com configuração local. Sem revisão humana e sem as condições de F9-06, a liberação continua pendente.
+
+**F9-08 · Auditoria e integração de F9-01 a F9-07 · feito em 17/12/2026 no escopo local.**
+
+**Pronto quando** os contratos e as junções entre módulos tiverem sido verificados, as inconsistências reproduzidas tiverem correções com testes de regressão e o leitor, a impressão, a persistência local e o lote de aceite forem revalidados. Preservar as quatro ferramentas na entrada, a revisão humana pendente e as restrições de ativação. Sem chamadas pagas, migrações remotas ou deploy.
+
+#### Auditoria de integração do Autos (F9-08, 17/12/2026)
+
+A auditoria cobriu a sequência local entre `727eec9` e `cff9def`, com 75 arquivos no diff acumulado. As verificações usaram arquivos fictícios, respostas simuladas, PGlite e Chromium com sessão simulada. A revisão humana de F9-07 continua pendente por decisão do responsável.
+
+| Fase | Falha reproduzida ou lacuna de integração | Correção e evidência |
+|---|---|---|
+| F9-01 | Uma pessoa ou lacuna podia ter o mesmo identificador de um pedido e tornar a busca de salvos ambígua. | IDs únicos no conjunto navegável. As quebras de bloco de PDFs passam a acompanhar a versão para conferir a segmentação na reabertura. |
+| F9-02 | A identidade da conta podia mudar sem desmontar notas, diálogos e impressão. A busca ignorava correções e parte das origens de anexos. | A sessão do leitor e o atalho dependem da identidade autorizada. A última correção por data prevalece, com acesso ao original. O orçamento aparece em SIM-02 e SIM-03. |
+| F9-03 | A retomada reaproveitava uma página contraditória. Uma caixa de texto no Word podia duplicar conteúdo e ocultar uma página gráfica. | Erros de protocolo invalidam o cache parcial. O DOCX é percorrido uma vez. A página sem texto e com desenho fica pendente. O ensaio de 120 páginas leu 117 páginas textuais e duas imagens com OCR e manteve a folha em branco. |
+| F9-04 | A substituição de um volume mantinha decisões retiradas. IDs renomeados duplicavam eventos. A ordem da resposta podia trocar pedidos. | Cada versão substitui os recortes anteriores na projeção. A identidade é estável no reenvio. Vários pedidos exigem âncoras conferidas e comandos compostos ficam fora do ensaio. Os dois PDFs conservaram os dispositivos nas páginas 3 e 1. |
+| F9-05 | Trocar o lado ou as provas preservava a apreciação. Uma resposta atribuía ao orçamento um modelo de veículo ausente da fonte. | A revisão depende da tese inteira. A descrição se limita a tipo e cor. Conferidas as seis teses, as duas origens do orçamento e as 39 fragilidades no relatório. |
+| F9-06 | A limpeza liberava números de versões. A validação podia aceitar fonte de outra página ou negar um histórico após novas leituras. | Uma migração adicional mantém o contador por proprietário e autos até a exclusão explícita. A gravação e a reabertura conferem origens, parágrafos, sentido e dependências. Testes locais com duas contas. |
+| F9-07 | Reclassificar o trecho do pedido como alegação passava na conferência quando outra peça mencionava o pedido. | O gabarito agora exige função, peça e pedido. O teste integrado passou da fila à reabertura cifrada com a conta correta, dez referências e uma unidade. O lote completo manteve 13/13 referências, duas entregas e um estorno. |
+
+**Integração com o Ratione.** A página inicial e a lista de quatro ferramentas permanecem iguais à base. No piloto protegido, o painel de fontes oferece a leitura local dos trechos de uma decisão pelo componente de parágrafos do Argumenta. O painel mantém o ponto de origem na aba. Não há trânsito do texto pela URL nem substituição da análise aberta. Não se inicia chamada de IA ou contagem de prazo. A verificação de autoridades usa o índice sintético da F9-05.
+
+**Limites.** A tela permanece restrita ao exemplo do consórcio. A extração, a consolidação, a persistência e a fila foram exercitadas localmente. Não houve ativação de upload, uso de dados pessoais reais, homologação com login real, revisão jurídica, migração remota, cobrança ou publicação. A demonstração não comprova a capacidade de produção. Para as demais condições, ver F9-06, F9-07 e [RIPD §7.4](juridico/RIPD_ARGUMENTA.md#74-evidências-locais-do-autos-f9-06-17122026).
+
+**Validação local.** Instalação congelada, geração dos tipos de rota, typecheck, 1.600 testes sem falhas ou saltos, higiene do diff e build aprovados. A navegação foi exercitada nos componentes reais com identidade e navegação simuladas em Chromium nas larguras 360, 768 e 1366 px. O teste abriu o atalho, trocou a conta, verificou o descarte de rascunhos e voltou por teclado à decisão de origem. As impressões com e sem filtro tiveram 29 páginas A4 paisagem.
+
+#### Como executar e revisar a retomada
+
+1. Atualizar `origin/main`, conferir `git status --short --branch` e `git worktree list`. Usar a base que contenha este plano, uma frente por ID, com o contrato do módulo já aprovado. A primeira tarefa de manutenção é F4-07. Para ativar F9-06, conferir primeiro as pendências do RIPD §7.4. A simulação de F9-07 não autoriza cobrança ou publicação. A apresentação de autoridades atuais depende também de F3-09, F4-07 e F5-04.
+2. Primeiro escrever o teste que demonstra a falha ou o comportamento ausente, depois a menor alteração que o satisfaz. Usar `pnpm --filter @ratione/tesemap test` ou o pacote da etapa, depois a sequência comum abaixo. Para o contrato de Autos, usar `pnpm --filter @ratione/autos test` no novo pacote.
+3. Confirmar a revisão e o escopo de cada diff. Atualizar o estado do item aqui e reescrever `docs/PROGRESSO.md` na mesma entrega. Fazer um commit convencional por unidade revisável. Conferir checks do HEAD antes de propor integração.
+4. Em caso de regressão, desabilitar a rota e o processamento do Autos, preservar o acesso às quatro ferramentas e confirmar leitura do estado anterior. Uma falha de fonte mantém o último conjunto íntegro com data e aviso, sem substituição automática. Não apagar dados ou reverter esquema destrutivamente.
+
+~~~powershell
+pnpm install --frozen-lockfile
+pnpm --filter web exec next typegen
+pnpm typecheck
+pnpm test
+git diff --check
+pnpm build
+~~~
+
+Se a frente alterar regra ou calendário, executar também `python packages/prazozero/cenarios/oraculo.py` e conferir o diff dos JSON e relatórios conforme `.github/workflows/ci.yml`. O teste do corpus local e a verificação das fontes vivas têm aceites diferentes. Não ativar upload, persistência, credenciais, pagamentos, consulta processual externa ou infraestrutura adicional como efeito lateral da conciliação.
+
+---
 
 ## 11. Riscos
 

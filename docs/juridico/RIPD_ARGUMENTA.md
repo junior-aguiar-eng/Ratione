@@ -155,6 +155,27 @@ O **upload de arquivos (R10)** só deve ser liberado quando as **cinco condiçõ
 
 Enquanto as condições 2 a 5 não estiverem cumpridas, a flag `ARGUMENTA_SALVAR_LIGADO` fica em `nao` e a tela não mostra o botão.
 
+### 7.4 Evidências locais do Autos (F9-06, 17/12/2026)
+
+Registro técnico separado das decisões de 05 e 06/11. O ensaio usa contas e documentos fictícios em PGlite, objetos privados simulados em memória e chaves aleatórias de teste. A aprovação do texto colado não abrange esse uso. A aplicação publicada não recebeu migração, segredo, rota de gravação, botão de salvamento ou agendador do Autos.
+
+| Condição | Evidência do ensaio | O que continua pendente |
+|---|---|---|
+| §7.1, itens 1 e 2 · arquivo original | O serviço `enviarDocumento` usa a cifra existente. O teste apaga o original com `apagarDocumento` e verifica o descarte da versão dependente. Vencimento e antecipação do prazo bloqueiam reabertura. | Conferir a infraestrutura autorizada, a exclusão pela interface e a política do novo uso. |
+| §7.1, item 3 · aviso de envio | `avisoOriginalAutos` informa a retenção, o descarte dos derivados, as restrições de conteúdo e a limitação do detector. O serviço exige confirmação específica. | Apresentar e validar o aviso antes de qualquer envio real. |
+| §7.1, itens 4 e 5 · terceiros e incidente | Nenhum provedor ou serviço remoto participou. | Confirmar contratos, retenção e transferência aplicáveis ao novo uso, responsável, canal e procedimento de incidente. |
+| §7.3, item 1 · salvamento | O servidor local cifra o conteúdo da versão com AES-256-GCM. O contexto autenticado inclui proprietário, identificador opaco e versão. A conta lê só metadados por RLS. Houve reabertura após reiniciar o banco, recusa de cifra alterada e teste de nova tentativa de faxina. | Decidir limites de tamanho e quantidade para Autos, custódia e rotação da chave, retenção em backups e execução periódica da limpeza. Validar o ambiente de destino. |
+| §7.3, item 2 · confirmação por versão | `avisoAutos` identifica o conteúdo guardado, o prazo e como apagar. Cada versão exige confirmação para aquele identificador e prazo. Confirmar o original não confirma o salvamento. | Conferir apresentação e compreensão na interface. O protocolo local não constitui comprovante de aceite obtido de uma pessoa. |
+| §7.3, itens 3 a 5 · governança | A documentação técnica descreve o ensaio. Os termos e a política pública permanecem inalterados. | Revisar política, termos, finalidade, papéis, prazos e condições de exclusão. Obter as aprovações do responsável e do advogado para o novo tratamento. |
+
+**Escopo do descarte.** No ensaio, cada gravação escolhe de um a sete dias. A versão inteira vence no primeiro prazo entre o escolhido e os das fontes vinculadas. O texto extraído, os excertos, as peças normalizadas, os pedidos, as notas e o histórico de revisão fazem parte do mesmo conteúdo cifrado. As apreciações de teses reabrem como rascunho. Não há índice de texto nem exportação persistente do servidor. O teste inspeciona metadados e respostas e observa o console do serviço na falha simulada. Não se verificaram logs de provedores, cópias externas ou eliminação física de backups.
+
+**Revisão de F9-08.** A faxina também elimina os vínculos da versão expirada. Para impedir a reutilização de números de versão após o descarte, a migração local `20261217000002_autos_sequencia.sql` mantém apenas o identificador da conta, o identificador opaco dos autos e o último número usado em `autos_sequencias`. Excluir explicitamente os autos ou a conta remove esse contador. A política de retenção desses metadados continua sujeita à revisão antes de qualquer ativação.
+
+Remover uma pasta ou um favorito solta apenas a referência. Remover um original ou uma análise de decisão vinculada descarta a versão dependente. Apagar os autos não exclui os originais. A exclusão da conta remove as linhas em cascata. Os serviços existentes continuam responsáveis pelos arquivos privados antes de excluir a conta. Os prazos de F5-10 não foram modificados.
+
+**Decisão operacional.** Manter a persistência desligada. A opção de leitura de Autos continua limitada ao exemplo sintético. As evidências acima não autorizam a guarda de autos reais.
+
 ## 8. Pendências do responsável
 
 | # | O que decidir ou conferir |

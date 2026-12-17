@@ -12,6 +12,7 @@ RUN npm install -g pnpm@11.19.0
 COPY pnpm-lock.yaml pnpm-workspace.yaml package.json ./
 COPY apps/web/package.json apps/web/
 COPY packages/argumenta/package.json packages/argumenta/
+COPY packages/autos/package.json packages/autos/
 COPY packages/core/package.json packages/core/
 COPY packages/db/package.json packages/db/
 COPY packages/normaviva/package.json packages/normaviva/
