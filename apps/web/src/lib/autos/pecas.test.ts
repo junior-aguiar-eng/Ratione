@@ -156,3 +156,57 @@ test('o PDF com blocos espaçados e quebras simples preserva a página e o pará
   assert.deepEqual(p.alegacoes[0], { pagina: 1, paragrafo: 2, trecho: 'Alega que a entrega não ocorreu.' });
   assert.equal(estado.caso.documentos.at(-1)?.paginas[0], primeira.texto);
 });
+
+test('substituir o volume retira da projeção as peças removidas, sem apagar decisões históricas', async () => {
+  const { estado, entrada, simular } = await ler();
+  const extracao = await extrairDocumento({ bytes: Buffer.from(entrada.extracao.paginas[0].texto), versao: 2 });
+  const novo = await lerPecas(estado, { ...entrada, extracao, recortes: [volume[0]] }, simular);
+  assert.deepEqual(novo.eventos.map(e => e.id), ['peticao']);
+  assert.deepEqual(novo.vigentes.get('p1')?.dependencias, [{ id: 'peticao', versao: 2 }]);
+  assert.equal(novo.pecas.length, 3);
+  assert.equal(novo.historico[0].dependencias.length, 2);
+  assert.equal(await lerPecas(novo, entrada, simular), novo);
+});
+
+test('IDs renomeados não duplicam as peças de uma versão já lida', async () => {
+  const { estado, entrada, simular } = await ler();
+  const recortes = volume.map(p => ({ ...p, id: p.id + '-outra' }));
+  await assert.rejects(lerPecas(estado, { ...entrada, recortes }, simular), /Conflito/);
+});
+
+test('não decide dois pedidos a partir do mesmo comando nem aceita comando composto como simples', async () => {
+  const { entrada } = await ler();
+  const base = iniciar();
+  base.caso.pedidos.push({ ...base.caso.pedidos[0], id: 'p2' });
+  const dupla = respostas();
+  const q = dupla['argumenta-questoes'].questoes[0];
+  dupla['argumenta-questoes'].questoes.push({ ...q, id: 'Q2' });
+  dupla['argumenta-estrutura'].resultado += ' ' + q.conclusao;
+  const recortes = structuredClone(volume);
+  recortes[1].pedidos.push('p2');
+  await assert.rejects(lerPecas(base, { ...entrada, recortes }, simularLeitura(id => dupla[id])), /pedido|âncora/i);
+  const comando = 'Defiro a entrega da carta e indefiro a multa.';
+  const s = respostas();
+  const ultima = entrada.extracao.paginas[2];
+  ultima.texto = ultima.texto.replace('Defiro a entrega da carta.', comando);
+  s['argumenta-estrutura'].resultado = comando;
+  s['argumenta-questoes'].questoes[0].conclusao = comando;
+  await assert.rejects(lerPecas(iniciar(), entrada, simularLeitura(id => s[id])), /comando/i);
+});
+
+test('atribui múltiplos pedidos pelas âncoras locais mesmo se a resposta vier em outra ordem', async () => {
+  const base = iniciar();
+  base.caso.pedidos.push({ ...base.caso.pedidos[0], id: 'p2' });
+  const dados = await arquivo('volume');
+  const extracao = await extrairDocumento({ bytes: Buffer.from(dados.paginas[0].texto + '\n\nRequer o recibo.'), versao: 1 });
+  const resposta = respostas();
+  resposta['autos-manifestacao'].pedidos.unshift({ paragrafo: 5, trecho: 'Requer o recibo.' });
+  const recorte = { ...volume[0], pedidos: ['p1', 'p2'], ancorasPedidos: [
+    { pedidoId: 'p1', paragrafo: 3 }, { pedidoId: 'p2', paragrafo: 5 }
+  ] };
+  const entrada = { documentoId: 'duas', extracao, recortes: [recorte], nomesExtras: ['Grupo Azul'] };
+  const novo = await lerPecas(base, entrada, simularLeitura(id => resposta[id]));
+  const p = novo.pecas[0];
+  assert.ok(p.tipo === 'manifestacao');
+  assert.deepEqual(p.pedidos.map(a => [a.pedidoId, a.fonte.paragrafo]), [['p2', 5], ['p1', 3]]);
+});

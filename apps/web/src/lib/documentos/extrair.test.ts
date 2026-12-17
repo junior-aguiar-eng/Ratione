@@ -201,3 +201,24 @@ test('uma cópia alterada não desloca a página de origem nem corrompe a sessã
   const original = await extrairDocumento(entrada);
   assert.deepEqual(original.paginas.map(p => p.texto), ['Primeira.', 'Segunda.']);
 });
+
+test('um erro de protocolo antes da última página não contamina a retomada', async () => {
+  const prontasPorTentativa: number[][] = [];
+  const sessao = criarSessaoExtracao(async function* ({ prontas }) {
+    prontasPorTentativa.push(prontas);
+    yield cabecalho;
+    if (prontasPorTentativa.length === 1) {
+      yield pagina(1, 'Duvidosa');
+      yield pagina(1, 'Contraditória');
+      return;
+    }
+    if (!prontas.includes(1)) yield pagina(1, 'Correta');
+    yield pagina(2, 'Segunda');
+    yield pagina(3, 'Terceira');
+  });
+  const pedido = { bytes, versao: 1, sessao };
+  await assert.rejects(extrairDocumento(pedido), /repetida/);
+  const recuperado = await extrairDocumento(pedido);
+  assert.deepEqual(prontasPorTentativa, [[], []]);
+  assert.equal(recuperado.paginas[0].texto, 'Correta');
+});

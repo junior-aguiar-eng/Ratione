@@ -5,10 +5,11 @@ import type { SimuladorPeca } from '../ia/simularPeca';
 import { prepararTrechoDaPeca } from '../argumenta/extracao';
 import { documentoDosAutos } from './documento';
 
-/** Metadados conferidos localmente. A ordem dos pedidos corresponde à das questões da peça. */
+/** Para vários pedidos, conferir a qual § cada um pertence antes de ler a resposta. */
 export type Recorte = Pick<PecaNormalizada, 'id' | 'feitoId' | 'autorId' | 'datas'> & {
   inicio: number;
   pedidos: string[];
+  ancorasPedidos?: { pedidoId: string; paragrafo: number; questao?: number }[];
 } & (
   | { tipo: 'manifestacao' }
   | { tipo: 'decisao'; dispositivo: { inicio: number; fim: number } }
@@ -18,6 +19,23 @@ export interface DocumentoParaLeitura {
   extracao: ResultadoExtracao;
   recortes: Recorte[];
   nomesExtras?: readonly string[];
+}
+
+export function conferirSentido(trecho: string, resultado: string) {
+  const sentido = /^Defiro (a|o) /i.test(trecho) ? 'acolhida'
+    : /^Indefiro (a|o) /i.test(trecho) ? 'rejeitada' : null;
+  if (resultado !== sentido || /\b(?:e|mas|porém|parcialmente|salvo|exceto)\b|[,;:!?]|\.(?!$)/iu.test(trecho)) {
+    throw new Error('Classificação incompatível ou comando sem conferência.');
+  }
+}
+
+function vincular(r: Recorte, paragrafo: number, questao?: number) {
+  if (!r.ancorasPedidos && r.pedidos.length === 1) return r.pedidos[0];
+  const encontrados = r.ancorasPedidos?.filter(a => a.paragrafo === paragrafo && a.questao === questao);
+  if (encontrados?.length !== 1 || !r.pedidos.includes(encontrados[0].pedidoId)) {
+    throw new Error('Falta âncora inequívoca para o pedido em ' + r.id);
+  }
+  return encontrados[0].pedidoId;
 }
 
 async function lerRecorte(
@@ -47,7 +65,7 @@ async function lerRecorte(
     if (saida.pedidos.length !== r.pedidos.length) throw new Error('Pedidos da manifestação sem correspondência.');
     return {
       ...base, tipo: 'manifestacao', autoria: fonte(saida.autoria),
-      pedidos: saida.pedidos.map((ref, i) => ({ pedidoId: r.pedidos[i], fonte: fonte(ref) })),
+      pedidos: saida.pedidos.map(ref => ({ pedidoId: vincular(r, ref.paragrafo), fonte: fonte(ref) })),
       alegacoes: saida.alegacoes.map(fonte), provasIndicadas: saida.provasIndicadas.map(fonte)
     };
   }
@@ -61,16 +79,14 @@ async function lerRecorte(
   if (questoes.length !== r.pedidos.length || estrutura.resultado !== questoes.map(q => q.conclusao).join(' ')) {
     throw new Error('Resultado sem correspondência com os pedidos e o dispositivo.');
   }
-  const comandos = questoes.map((q, i) => {
+  const comandos = questoes.map(q => {
     const [n] = q.paragrafosConclusao;
     if (q.resultado === 'pendente' || q.paragrafosConclusao.length !== 1 || n < limite.inicio || n > limite.fim) {
       throw new Error('Conclusão fora do dispositivo da própria decisão.');
     }
     const dispositivo = fonte({ paragrafo: n, trecho: q.conclusao });
     // O ensaio cobre ordens simples. Não extrapolar o sentido para fórmulas não calibradas.
-    const sentido = /^Defiro (a|o) /i.test(q.conclusao) ? 'acolhida'
-      : /^Indefiro (a|o) /i.test(q.conclusao) ? 'rejeitada' : null;
-    if (q.resultado !== sentido) throw new Error('Classificação incompatível ou comando sem conferência.');
+    conferirSentido(q.conclusao, q.resultado);
     if (q.paragrafos.length !== 1) throw new Error('Questão sem trecho único conferível.');
     const questao = fonte({ paragrafo: q.paragrafos[0], trecho: q.enunciado });
     const provas = fundamentos.filter(f => f.questao === q.id).map(f => {
@@ -79,7 +95,7 @@ async function lerRecorte(
       }
       return fonte({ paragrafo: f.paragrafos[0], trecho: f.descricao });
     });
-    return { pedidoId: r.pedidos[i], resultado: q.resultado, dispositivo, questao, fundamentos: provas };
+    return { pedidoId: vincular(r, n, questao.paragrafo), resultado: q.resultado, dispositivo, questao, fundamentos: provas };
   });
   return { ...base, tipo: 'decisao', intervaloDispositivo: limite, comandos };
 }
@@ -90,7 +106,8 @@ function mesmoRecorte(p: PecaNormalizada, r: Recorte, documentoId: string, fim: 
     p.autorId === r.autorId && p.feitoId === r.feitoId &&
     p.datas.assinatura === r.datas.assinatura && p.datas.julgamento === r.datas.julgamento &&
     p.datas.publicacao === r.datas.publicacao && vinculos.length === r.pedidos.length &&
-    vinculos.every((v, i) => v.pedidoId === r.pedidos[i]) &&
+    vinculos.every(v => r.pedidos.includes(v.pedidoId) && v.pedidoId === ('fonte' in v
+      ? vincular(r, v.fonte.paragrafo) : vincular(r, v.dispositivo.paragrafo, v.questao.paragrafo))) &&
     (p.tipo !== 'decisao' || (r.tipo === 'decisao' && p.intervaloDispositivo.inicio === r.dispositivo.inicio &&
       p.intervaloDispositivo.fim === r.dispositivo.fim));
 }
@@ -109,6 +126,10 @@ export async function lerPecas(estado: Consolidacao, entrada: DocumentoParaLeitu
   const novas: PecaNormalizada[] = [];
   const atuais = new Map(estado.pecas.map(p => [p.id, p]));
   const conhecidas = new Map(estado.pecas.filter(p => p.versao === extracao.versao).map(p => [p.id, p]));
+  const anteriores = [...conhecidas.values()].filter(p => p.documentoId === documentoId);
+  if (anteriores.length && (anteriores.length !== recortes.length || !anteriores.every(p => recortes.some(r => r.id === p.id)))) {
+    throw new Error('Conflito no conjunto de recortes desta versão.');
+  }
   for (const [i, recorte] of recortes.entries()) {
     const fim = (recortes[i + 1]?.inicio ?? extracao.total + 1) - 1;
     const conhecida = conhecidas.get(recorte.id);

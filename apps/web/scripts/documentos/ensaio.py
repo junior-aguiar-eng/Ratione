@@ -36,7 +36,7 @@ def gerar_pdf(destino, com_indice):
     pdf.save()
 
 
-def gerar_docx(destino):
+def gerar_docx(destino, adicional=""):
     with ZipFile(destino, "w") as arq:
         arq.writestr("[Content_Types].xml", """<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
         <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
@@ -48,7 +48,7 @@ def gerar_docx(destino):
         arq.writestr("word/document.xml", """<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
         <w:body><w:p><w:r><w:t>DECISÃO</w:t><w:br w:type="page"/><w:t>Pedido simulado.</w:t></w:r></w:p>
         <w:tbl><w:tr><w:tc><w:p><w:r><w:t>Última célula.</w:t></w:r></w:p></w:tc></w:tr></w:tbl>
-        </w:body></w:document>""")
+        """ + adicional + "</w:body></w:document>")
 
 
 def medir(pasta, modo):
@@ -78,6 +78,9 @@ if __name__ == "__main__":
         gerar_pdf(pasta / "indice.pdf", True)
         gerar_pdf(pasta / "sem-indice.pdf", False)
         gerar_docx(pasta / "peca.docx")
+        gerar_docx(pasta / "misto.docx", """<w:p><w:r><w:drawing><w:txbxContent>
+          <w:p><w:r><w:t>Caixa de texto.</w:t></w:r></w:p></w:txbxContent></w:drawing>
+          <w:br w:type="page"/><w:drawing/></w:r></w:p>""")
         (pasta / "peca.txt").write_text("DECISÃO\fTexto local.", encoding="utf-8")
         for modo in ("formatos", "sem-indice", "nativo", "ocr", "docling", "retomada"):
             medir(pasta, modo)

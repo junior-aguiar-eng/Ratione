@@ -17,6 +17,10 @@ async function ensaiar() {
   const entrada = { sessao, versao: 1, bytes: ler(modo === 'sem-indice' ? 'sem-indice.pdf' : 'indice.pdf') };
   if (modo === 'formatos') {
     const docx = await extrairDocumento({ ...entrada, bytes: ler('peca.docx') });
+    const misto = await extrairDocumento({ ...entrada, bytes: ler('misto.docx') });
+    assert.equal(misto.paginas[2].metodo, 'imagem');
+    assert.equal(misto.paginas[1].texto.match(/Caixa de texto/g)?.length, 1);
+    assert.throws(() => documentoDosAutos(misto, 'doc', ['v1']), /Página 3/);
     assert.deepEqual(docx.paginas.map(p => p.texto), ['DECISÃO', 'Pedido simulado.\n\nÚltima célula.']);
     const txt = await extrairDocumento({ ...entrada, bytes: ler('peca.txt') });
     assert.deepEqual(txt.paginas.map(p => p.texto), ['DECISÃO', 'Texto local.']);

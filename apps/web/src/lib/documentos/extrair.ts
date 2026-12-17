@@ -37,6 +37,8 @@ interface Trabalho {
   interessados: number;
 }
 
+class ErroDeProtocolo extends Error {}
+
 export function criarSessaoExtracao(leitor: Leitor = lerLocalmente()) {
   const trabalhos = new Map<string, Trabalho>();
   return {
@@ -78,7 +80,7 @@ async function executar(
       if (!iniciado) {
         const meta = cabecalho.parse(item);
         if (meta.marcadores.some(m => m.pagina > meta.total) || (t.cabecalho && t.cabecalho.total !== meta.total)) {
-          throw new Error('Contagem de páginas ou marcadores incompatíveis.');
+          throw new ErroDeProtocolo('Contagem de páginas ou marcadores incompatíveis.');
         }
         t.cabecalho = meta;
         iniciado = true;
@@ -86,7 +88,7 @@ async function executar(
       }
       const p = pagina.parse(item);
       if (p.numero > t.cabecalho!.total || paginas.has(p.numero)) {
-        throw new Error('Página repetida ou fora do intervalo: ' + p.numero);
+        throw new ErroDeProtocolo('Página repetida ou fora do intervalo: ' + p.numero);
       }
       paginas.set(p.numero, p);
       if (p.metodo !== 'erro') t.paginas.set(p.numero, p);
@@ -126,7 +128,11 @@ export async function extrairDocumento({
     t.pendente = executar(t, sessao.leitor, validacao.tipo, Buffer.from(bytes), versao, t.controle.signal)
       .catch(erro => {
         // Uma resposta contraditória ou rejeitada após a última página não é um cache válido.
-        if (t.paginas.size === t.cabecalho?.total || erro instanceof z.ZodError) t.paginas.clear();
+        if (t.paginas.size === t.cabecalho?.total || erro instanceof z.ZodError ||
+            erro instanceof ErroDeProtocolo || erro instanceof SyntaxError) {
+          t.paginas.clear();
+          t.cabecalho = undefined;
+        }
         throw erro;
       })
       .finally(() => { t.pendente = undefined; });

@@ -147,3 +147,11 @@ test('a mesma versão juntada em outro volume ganha uma origem sem duplicar text
   assert.deepEqual(aplicarLote(junto, lote), junto);
   assert.deepEqual(aplicarLote(junto, { casoId: 'c', documentos: c.documentos }), junto);
 });
+
+test('a chave de salvos identifica sem ambiguidade pessoas, lacunas e afirmações', () => {
+  const c = minimo();
+  for (const extra of [
+    { participantes: [{ id: 'f', papel: 'Parte', apoio: { excertos: ['e'] } }] },
+    { lacunas: [{ id: 'f', feitoId: 'a', falta: 'Recibo', impacto: 'Incerto' }] }
+  ]) assert.throws(() => validarCaso({ ...c, ...extra }), /ambíguo/);
+});

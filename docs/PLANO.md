@@ -612,6 +612,10 @@ pnpm --filter web exec tsx --test src/lib/autos/acesso.test.ts src/lib/autos/per
 
 **Resultado local.** O [relatório de operação e aceite](produto/IA_TAREFAS.md#12-operação-e-aceite-sintéticos-do-autos-f9-07) é reproduzível com `pnpm --filter web aceite:autos` e `pnpm --filter web aceite:autos --json`. Três casos em duas áreas produziram duas entregas, uma devolução por página sem leitura, um estorno e 13 de 13 referências corretas nas entregas. As dez chamadas simuladas tiveram estimativa total de US$ 0,001293, sem cobrança real. A fila foi retomada entre documentos. A reversão foi exercitada apenas com configuração local. Sem revisão humana e sem as condições de F9-06, a liberação continua pendente.
 
+**F9-08 · Auditoria e integração de F9-01 a F9-07 · em curso.**
+
+**Pronto quando** os contratos e as junções entre módulos tiverem sido verificados, as inconsistências reproduzidas tiverem correções com testes de regressão e o leitor, a impressão, a persistência local e o lote de aceite forem revalidados. Preservar as quatro ferramentas na entrada, a revisão humana pendente e as restrições de ativação. Sem chamadas pagas, migrações remotas ou deploy.
+
 #### Como executar e revisar a retomada
 
 1. Atualizar `origin/main`, conferir `git status --short --branch` e `git worktree list`. Usar a base que contenha este plano, uma frente por ID, com o contrato do módulo já aprovado. A primeira tarefa de manutenção é F4-07. Para ativar F9-06, conferir primeiro as pendências do RIPD §7.4. A simulação de F9-07 não autoriza cobrança ou publicação. A apresentação de autoridades atuais depende também de F3-09, F4-07 e F5-04.

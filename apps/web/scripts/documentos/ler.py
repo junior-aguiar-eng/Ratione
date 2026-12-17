@@ -25,26 +25,35 @@ def docx(dados, prontas):
     if corpo is None:
         raise ValueError("Corpo ausente")
     partes = [[]]
-    for paragrafo in corpo.iter(w + "p"):
-        if partes[-1]:
+    graficos = set()
+    # Um parágrafo dentro de uma caixa de texto também é descendente do parágrafo externo.
+    # Percorrer a árvore uma única vez evita repetir o trecho após uma quebra de página.
+    for no in corpo.iter():
+        if no.tag == w + "p" and partes[-1]:
             partes[-1].append("\n\n")
-        for no in paragrafo.iter():
-            if no.tag == w + "t":
-                partes[-1].append(no.text or "")
-            elif no.tag == w + "tab":
-                partes[-1].append("\t")
-            elif no.tag == w + "br" and no.get(w + "type") == "page":
-                partes.append([])
-            elif no.tag in (w + "br", w + "cr"):
-                partes[-1].append("\n")
+        elif no.tag == w + "t":
+            partes[-1].append(no.text or "")
+        elif no.tag == w + "tab":
+            partes[-1].append("\t")
+        elif no.tag == w + "br" and no.get(w + "type") == "page":
+            partes.append([])
+        elif no.tag in (w + "br", w + "cr"):
+            partes[-1].append("\n")
+        elif no.tag in (w + "drawing", w + "pict", w + "object"):
+            graficos.add(len(partes))
     emitir(total=len(partes), marcadores=[], avisos=[
         "DOCX limitado ao texto do corpo e tabelas. Imagens, cabeçalhos, notas e rodapés não foram lidos."
     ])
     for numero, trechos in enumerate(partes, 1):
         if numero not in prontas:
             texto = "".join(trechos)
-            emitir(numero=numero, texto=texto, metodo="nativo" if texto.strip() else "branco",
-                   posicoes=[], avisos=[])
+            metodo = "nativo" if texto.strip() else "branco"
+            avisos = []
+            if numero in graficos:
+                avisos.append("Elemento gráfico do DOCX sem leitura. Confira a imagem.")
+                if not texto.strip():
+                    metodo = "imagem"
+            emitir(numero=numero, texto=texto, metodo=metodo, posicoes=[], avisos=avisos)
 
 
 def marcadores(pdf, itens):

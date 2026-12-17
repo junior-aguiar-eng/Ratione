@@ -102,16 +102,21 @@ function concluir(pedidoId: string, relacionadas: PecaNormalizada[]): Conclusao 
   };
 }
 
-/** A versão mais recente de cada peça participa da leitura atual. As anteriores preservam suas fontes. */
+/** Só as peças da última leitura de cada documento permanecem vigentes, inclusive se o conjunto encolheu. */
+export function pecasVigentes(pecas: readonly PecaNormalizada[]) {
+  const versoes = new Map<string, number>();
+  for (const p of pecas) versoes.set(p.documentoId, Math.max(p.versao, versoes.get(p.documentoId) ?? 0));
+  return pecas.filter(p => p.versao === versoes.get(p.documentoId));
+}
+
 export function consolidar(estado: Consolidacao, lote: readonly PecaNormalizada[]): Consolidacao {
   if (!lote.length) return estado;
-  const atuais = new Map(estado.pecas.map(p => [p.id, p]));
-  const alteradas = new Set<string>();
+  const conhecidas = new Map(estado.pecas.map(p => [p.id, p]));
   const afetados = new Set<string>();
   const novas: PecaNormalizada[] = [];
   for (const entrada of lote) {
     const p = PecaNormalizadaSchema.parse(entrada);
-    const anterior = atuais.get(p.id);
+    const anterior = conhecidas.get(p.id);
     if (anterior) {
       if (p.versao <= anterior.versao) {
         const existente = [...estado.pecas, ...novas].find(a => a.id === p.id && a.versao === p.versao);
@@ -121,28 +126,37 @@ export function consolidar(estado: Consolidacao, lote: readonly PecaNormalizada[
       if (anterior.documentoId !== p.documentoId || anterior.tipo !== p.tipo || anterior.feitoId !== p.feitoId) {
         throw new Error('Origem da peça alterada sem novo identificador.');
       }
-      for (const id of pedidos(anterior)) afetados.add(id);
+    }
+    if (estado.pecas.some(a => a.documentoId === p.documentoId && a.versao >= p.versao)) {
+      throw new Error('Conflito de versão do documento ' + p.documentoId);
     }
     conferir(estado.caso, p);
     novas.push(p);
-    atuais.set(p.id, p);
+    conhecidas.set(p.id, p);
+  }
+  if (!novas.length) return estado;
+  const pecas = [...estado.pecas, ...novas];
+  const atuais = pecasVigentes(pecas);
+  const documentos = new Set(novas.map(p => p.documentoId));
+  const alteradas = new Set<string>();
+  for (const p of [...pecasVigentes(estado.pecas), ...atuais]) {
+    if (!documentos.has(p.documentoId)) continue;
     alteradas.add(p.id);
     for (const id of pedidos(p)) afetados.add(id);
   }
-  if (!novas.length) return estado;
   const vigentes = new Map(estado.vigentes);
   const historico = [...estado.historico];
   for (const id of afetados) {
     const anterior = vigentes.get(id);
     if (anterior) historico.push(anterior);
-    const relacionadas = [...atuais.values()].filter(p => pedidos(p).includes(id));
+    const relacionadas = atuais.filter(p => pedidos(p).includes(id));
     if (relacionadas.length) vigentes.set(id, concluir(id, relacionadas));
     else vigentes.delete(id);
   }
   const eventos = estado.eventos.filter(e => !alteradas.has(e.id));
-  for (const id of alteradas) eventos.push(...eventosDaPeca(atuais.get(id)!));
+  for (const p of atuais) if (alteradas.has(p.id)) eventos.push(...eventosDaPeca(p));
   eventos.sort((a, b) => a.data.localeCompare(b.data) || ordem.indexOf(a.tipo) - ordem.indexOf(b.tipo) || a.id.localeCompare(b.id));
-  return { caso: estado.caso, pecas: [...estado.pecas, ...novas], eventos, vigentes, historico };
+  return { caso: estado.caso, pecas, eventos, vigentes, historico };
 }
 
 export function revisarAlcance(

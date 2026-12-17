@@ -140,8 +140,11 @@ function conferirVinculos(c: Caso, erro: (mensagem: string) => void) {
     else if (!pagina.includes(e.trecho)) erro(ref + ' sem correspondência do trecho');
   }
   const alvos = new Set<string>();
+  const navegaveis = new Set([...c.participantes, ...c.lacunas].map(r => r.id));
+  if (navegaveis.size !== c.participantes.length + c.lacunas.length) erro('ID ambíguo nos registros salvos');
   for (const nome of ['pedidos', 'pronunciamentos', 'marcos', 'questoes', 'fatos'] as const) {
     for (const item of c[nome]) {
+      if (navegaveis.has(item.id)) erro('ID ambíguo nos registros salvos ' + item.id);
       if (alvos.has(item.id)) erro('Alvo de correção ambíguo ' + item.id);
       alvos.add(item.id);
     }
