@@ -5,7 +5,7 @@
 import { cookies } from 'next/headers';
 import { createServerClient } from '@supabase/ssr';
 import { createClient } from '@supabase/supabase-js';
-import { usuarioAutenticadoNaoAnonimo } from '../sessaoValidada';
+import { usuarioDosAutos } from '../autos/acesso';
 import { lerConfigDeAnalisesSalvas } from './config';
 import { dependenciasPadrao, type DependenciasDeAnalisesSalvas, type DependenciasDeApagarAnalise } from './servico';
 import { armazenamentoEBanco } from './supabase';
@@ -29,12 +29,12 @@ export async function contextoDeAnalises(): Promise<ContextoDeAnalises | null> {
   const sessao = createServerClient(url, publicavel, {
     cookies: { getAll: () => armazem.getAll(), setAll: lista => lista.forEach(({ name, value, options }) => armazem.set(name, value, options)) }
   });
-  const { data } = await sessao.auth.getUser();
+  const usuario = await usuarioDosAutos(async () => sessao);
   const servidor = createClient(url, secreta, { auth: { persistSession: false, autoRefreshToken: false } });
   const reais = armazenamentoEBanco(servidor);
   const config = lerConfigDeAnalisesSalvas(process.env);
   return {
-    usuario: usuarioAutenticadoNaoAnonimo(data.user),
+    usuario,
     completo: config ? { chave: config.chave, ...dependenciasPadrao(), ...reais } : null,
     basico: { ...dependenciasPadrao(), ...reais }
   };

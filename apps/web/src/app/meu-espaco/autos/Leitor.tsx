@@ -20,6 +20,7 @@ import { Fonte } from './Painel';
 import { Lista, Secoes, secoes } from './Secoes';
 import Ilustracao from './Ilustracao';
 import Impressao from './Impressao';
+import PreviaGuarda from './PreviaGuarda';
 import './autos.css';
 
 const icones = {
@@ -149,7 +150,7 @@ function LeituraDaSessao({ caso: c, confrontos }: DadosDoLeitor) {
             })}
           </nav>
           <p className="mt-2 text-xs leading-relaxed text-ink-soft lg:px-3">
-            Busca, salvos, notas e marcações de pedidos são descartados ao sair ou recarregar.
+            Use apenas dados fictícios. Busca, salvos, notas e marcações são descartados ao sair ou recarregar.
           </p>
         </div>
         <section aria-labelledby="autos-titulo" className="min-w-0 rounded-xl border bg-surface p-5 shadow-card sm:p-7">
@@ -200,6 +201,7 @@ function LeituraDaSessao({ caso: c, confrontos }: DadosDoLeitor) {
           </>}
         </section>
       </div>
+      {process.env.NODE_ENV === 'development' && <PreviaGuarda/>}
       {par && <Comparacao leitura={l} inicial={par} acoes={acoes} fechar={() => comparar('')}/>}
       {fonte && <Fonte leitura={l} item={fonte} fechar={() => abrir(null)}/>}
     </div>

@@ -3,29 +3,31 @@
 _Atualizado em 2026-12-17._
 
 ## Etapa atual
-F9-08 — Auditoria de F9-01 a F9-07 concluída no escopo local. F9-06 e F9-07 continuam parciais para liberação.
+F9-09 — Preparação de privacidade do Autos (status: parcial). Preparação local concluída. A ativação para arquivos reais continua bloqueada até a revisão.
 
 ## Branch
-`feat/f9-08-auditoria-integracao`, sobre `cff9def`. Base remota conferida em `727eec9`. A sequência do Autos continua local.
+`feat/f9-09-privacidade-autos` sobre `7b53126`, merge da [PR #265](https://github.com/junior-aguiar-eng/Ratione/pull/265). A versão anterior foi publicada e as duas migrações do Autos foram aplicadas. Não reaplicar. As alterações desta frente não foram publicadas.
 
 ## O que foi feito
-- [Auditoria por fase](PLANO.md#auditoria-de-integração-do-autos-f9-08-17122026) e correções de extração e vigência (`0855e81`), gabarito (`abe92c7`), versões e persistência (`838767f`), sessão e proveniência (`d8d1499`), leitura local do Argumenta (`fb22190`) e teste da fila até a reabertura cifrada (`dfd7038`).
-- Instalação congelada, tipos do Next, typecheck, 1.600 testes sem falhas ou saltos, build e higiene do diff aprovados. Reexecutados os ensaios de documentos, leitura de peças e aceite. O lote teve 13/13 referências corretas, duas entregas e uma devolução com estorno.
-- Chromium com sessão simulada em 360, 768 e 1366 px. Conferidos atalho, troca de conta, descarte de rascunhos, comparação, fontes, retorno por teclado, apreciações e impressão integral. Sem ativação, o componente do servidor omite o atalho e a página retorna 404.
+- Proposta local de Termos e Privacidade 1.3, RIPD 0.4, registro de operações, minutas para suplência e conflito, roteiro de incidentes e conferência de fontes. A política pública 1.2 ainda não reflete a designação informada.
+- Avisos separados para arquivo, decisão e versão dos Autos. Inventário e exclusão pela conta, confirmação de finalidade e prazo, checagem de conta ativa, descarte de versões pela rotina de limpeza e redução de conteúdo em logs.
+- Consultas de metadados em produção confirmaram tabelas do Autos vazias, RLS, buckets privados e agendamento horário dos documentos. A ampliação da limpeza ainda é local.
+- A suíte completa passou com 1.607 testes. Após o teste adicional de falha síncrona, passaram novamente os 679 testes da web, typecheck e build. Chromium em 360, 768 e 1366 px com inventário e exclusão simulados. Sem upload real.
 
 ## Decisões
-- O leitor do Argumenta abre os trechos da decisão selecionada dentro do painel. Não substitui a análise ativa nem inicia uma chamada de IA. A página inicial mantém quatro ferramentas.
-- A sequência de versões permanece após faxina até exclusão explícita dos autos ou da conta. A nova migração foi testada apenas em PGlite. Não houve cobrança, migração remota, push, PR ou deploy.
+- O responsável informou a designação de José Bonifácio de Aguiar Santos Júnior, com canal público contato@nexojuris.ia.br, e a ausência de substituto. Termos comerciais da Anthropic aceitos, sem acordo especial de retenção, conforme informado pelo responsável.
+- Guarda proposta de um a sete dias por versão, com exclusão antecipada e limite pela fonte que vencer primeiro. O prazo do provedor é independente. A revisão humana da F9-07 segue pendente.
+- Não houve alteração em produção, migração, push, deploy, envio de mensagens externas ou chamada paga.
 
 ## Pendências
-- A revisão humana de F9-07 segue pendente por escolha expressa. A persistência de F9-06 continua desligada no produto. Conferir o RIPD §7.4 antes de qualquer ativação.
-- A navegação foi testada com sessão simulada. Não houve login real, dispositivo físico, validação jurídica ou teste de operação distribuída. A atualização das autoridades continua dependente de F3-09 e F4-07.
+- Conferir o ato formal e documentar a avaliação de conflito, indicar substituto formal e homologar o canal. Revisar e exercitar o procedimento de incidente.
+- Confirmar contratos, retenção e transferências por fornecedor. Revisar limites, chaves e backups. Antes de publicar os textos, confirmar vigência e comunicação da mudança e obter revisão jurídica. O piloto segue desligado.
 
 ## Próximo passo
-Quando o responsável solicitar a retomada do aceite, reproduzir `pnpm --filter web aceite:autos` e confrontar os comandos do consórcio, a devolução da chave e a peça parcial com as fontes. A revisão não autoriza publicação.
+Revisar o [dossiê de privacidade](juridico/PRIVACIDADE_AUTOS.md) e a [matriz do RIPD §7.5](juridico/RIPD_ARGUMENTA.md#75-atualização-de-17122026-após-a-publicação-da-estrutura). Preparar a publicação da identificação do encarregado separadamente da decisão de tratar documentos reais.
 
 ## Arquivos-chave
-- `docs/PLANO.md` — §10, auditoria F9-08.
-- `docs/produto/IA_TAREFAS.md` e `docs/juridico/RIPD_ARGUMENTA.md` — critérios e limites.
-- `apps/web/src/lib/autos/`, `packages/autos/src/` e `apps/web/src/app/meu-espaco/autos/` — integrações, domínio e interface.
-- `supabase/migrations/20261217000002_autos_sequencia.sql` — sequência local.
+- `docs/PLANO.md` — §10 F9-09.
+- `docs/juridico/RESPOSTA_INCIDENTES.md` e `docs/produto/VERIFICACAO_FONTES.md` §29 — procedimento e referências.
+- `apps/web/src/lib/privacidade/` e `apps/web/src/app/conta/GuardasDaConta.tsx` — avisos e gestão de dados.
+- `docs/produto/ARGUMENTA.md` §13 — contratos e testes da proposta.

@@ -4,7 +4,7 @@ import { createServerClient } from '@supabase/ssr';
 import { createClient } from '@supabase/supabase-js';
 import { apagarDocumento, dependenciasPadrao } from '../../../../lib/documentos/servico';
 import { armazenamentoEBanco } from '../../../../lib/documentos/supabase';
-import { usuarioAutenticadoNaoAnonimo } from '../../../../lib/sessaoValidada';
+import { usuarioDosAutos } from '../../../../lib/autos/acesso';
 import { veioDoSite } from '../../../../lib/origem';
 import { registrar } from '../../../../lib/log';
 
@@ -30,8 +30,7 @@ export async function DELETE(request: Request, { params }: { params: Promise<{ i
   const sessao = createServerClient(url, publicavel, {
     cookies: { getAll: () => armazem.getAll(), setAll: lista => lista.forEach(({ name, value, options }) => armazem.set(name, value, options)) }
   });
-  const { data } = await sessao.auth.getUser();
-  const usuario = usuarioAutenticadoNaoAnonimo(data.user);
+  const usuario = await usuarioDosAutos(async () => sessao);
   if (!usuario) return NextResponse.json({ mensagem: 'Entre na sua conta.' }, { status: 401 });
 
   try {
