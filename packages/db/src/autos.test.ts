@@ -161,11 +161,26 @@ describe('Autos · duas contas sintéticas em PGlite', () => {
     assert.equal((await servico<{ total: number }>(limpar)).total, 0);
   });
 
+  it('a limpeza da versão mais recente não torna seu número reutilizável', async () => {
+    const id = randomUUID();
+    const f = await origens(b);
+    await gravarPara(b, id, fontesB);
+    await gravarPara(b, id, f, 2);
+    await db.query('delete from public.documentos where id=$1', [f.doc]);
+    assert.equal(await ler(b, id, 2), null);
+    await assert.rejects(gravarPara(b, id, fontesB, 2), /versão/);
+    await gravarPara(b, id, fontesB, 3);
+    assert.ok(await ler(b, id, 3));
+    assert.equal(await ler(b, id, 2), null);
+    await servico(apagar, [b, id]);
+    assert.equal((await db.query('select 1 from public.autos_sequencias where autos_id=$1', [id])).rows.length, 0);
+  });
+
   it('excluir a conta remove versões e referências em cascata sem afetar a outra', async () => {
     const id = randomUUID();
     await gravarPara(b, id, fontesB);
     await db.query('delete from auth.users where id=$1', [a]);
-    for (const tabela of ['autos_versoes', 'autos_referencias']) {
+    for (const tabela of ['autos_versoes', 'autos_referencias', 'autos_sequencias']) {
       assert.equal((await db.query('select 1 from public.' + tabela + ' where usuario_id=$1', [a])).rows.length, 0);
     }
     assert.ok(await ler(b, id));

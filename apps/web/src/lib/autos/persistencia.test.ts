@@ -61,7 +61,7 @@ describe('persistência local · da leitura ao descarte em PGlite', () => {
     }
   });
   after(async () => { await db?.close(); });
-  afterEach(async () => { await db.query('delete from public.autos_versoes'); });
+  afterEach(async () => { await cliente(a).apagar(autosId); });
 
   it('sem habilitação local, chave, sessão ativa ou confirmação da versão não grava', async () => {
     const falhar = async () => { throw new Error(sigilo); };
@@ -93,6 +93,46 @@ describe('persistência local · da leitura ao descarte em PGlite', () => {
     for (const dias of [0, 8]) {
       const r = await cliente(a).salvar({ ...p, dias, confirmacao: { ...p.confirmacao, dias } });
       assert.deepEqual(r, { ok: false, motivo: 'entrada_invalida' });
+    }
+  });
+
+  it('recusa textos de origens distintas associados indevidamente ao mesmo arquivo', async () => {
+    const p = pedido();
+    p.conteudo.origens = origens.map(o => ({ ...o, originalId: origens[0].originalId }));
+    assert.equal((await cliente(a).salvar(p)).ok, false);
+  });
+
+  it('preserva as dependências históricas de um volume atualizado duas vezes após o recurso', async () => {
+    const p = pedido();
+    p.conteudo.origens = [...origens];
+    for (const versao of [2, 3]) {
+      const extracao = { ...await arquivo('volume'), versao };
+      p.conteudo.estado = await lerPecas(p.conteudo.estado, {
+        documentoId: 'volume', extracao, recortes: volume, nomesExtras: ['Grupo Azul']
+      }, simularLeitura(id => respostas()[id]));
+      const originalId = origens.find(o => o.documentoId === 'volume')!.originalId;
+      p.conteudo.origens.push({ documentoId: 'volume', versao, originalId });
+    }
+    assert.ok((await cliente(a).salvar(p)).ok);
+    const r = await cliente(a).abrir(autosId, 1);
+    assert.ok(r.ok);
+    assert.deepEqual(r.conteudo.estado.historico, p.conteudo.estado.historico);
+  });
+
+  it('não reabre a transcrição de outro julgamento como se fosse o dispositivo nem aceita inversão', async () => {
+    const inicial = await lerPecas(iniciar(), {
+      documentoId: 'volume', extracao: await arquivo('volume'), recortes: volume, nomesExtras: ['Grupo Azul']
+    }, simularLeitura(id => respostas()[id]));
+    for (const transcricao of [true, false]) {
+      const p = pedido();
+      p.conteudo.estado = structuredClone(inicial);
+      p.conteudo.origens = origens.filter(o => o.documentoId !== 'recurso');
+      const decisao = p.conteudo.estado.pecas[1];
+      assert.ok(decisao.tipo === 'decisao');
+      const comando = decisao.comandos[0];
+      comando.resultado = 'rejeitada';
+      if (transcricao) comando.dispositivo = { pagina: 2, paragrafo: 7, trecho: 'Indefiro a entrega da carta.' };
+      assert.equal((await cliente(a).salvar(p)).ok, false);
     }
   });
 

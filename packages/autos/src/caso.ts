@@ -28,7 +28,8 @@ const colecoes = z.strictObject({
   participantes: lista(z.strictObject({ id, papel: texto, apoio })),
   // Uma versão tem um só texto, ainda que juntada a vários feitos.
   documentos: lista(z.strictObject({
-    id, versao: positivo, feitos: z.array(id).min(1), paginas: z.array(z.string()).min(1)
+    id, versao: positivo, feitos: z.array(id).min(1), paginas: z.array(z.string()).min(1),
+    quebras: z.array(z.array(positivo)).optional()
   })),
   excertos: lista(z.strictObject({
     id, casoId: id, documentoId: id, versao: positivo, pagina: positivo, trecho: texto
@@ -129,6 +130,10 @@ function conferirVinculos(c: Caso, erro: (mensagem: string) => void) {
   const documentos = new Map(c.documentos.map(d => [chave(d), d]));
   for (const d of c.documentos) {
     for (const feito of d.feitos) exigir('documento ' + chave(d), 'feitos', feito);
+    if (d.quebras && (d.quebras.length !== d.paginas.length || d.quebras.some((q, i) =>
+      q.some((offset, j) => d.paginas[i][offset - 1] !== '\n' || (j > 0 && offset <= q[j - 1]))))) {
+      erro('Quebras incompatíveis com as páginas de ' + chave(d));
+    }
   }
   for (const e of c.excertos) {
     const ref = 'excerto ' + e.id + ' em ' + e.documentoId + ' v' + e.versao + ' página ' + e.pagina;
@@ -191,6 +196,7 @@ export function aplicarLote(caso: CasoAutosV1, lote: LoteAutos): CasoAutosV1 {
         destino.push(item);
         existentes.set(k, item);
       } else if ('paginas' in anterior && 'paginas' in item &&
+        JSON.stringify(anterior.quebras) === JSON.stringify(item.quebras) &&
         anterior.paginas.length === item.paginas.length &&
         anterior.paginas.every((pagina, i) => pagina === item.paginas[i])) {
         // A nova juntada expande a procedência da versão sem alterar o seu conteúdo.
