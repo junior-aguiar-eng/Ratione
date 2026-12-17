@@ -1,5 +1,6 @@
 import type { QualquerTarefa } from './contrato';
 import { z } from 'zod';
+import { ConfrontosSchema } from '@ratione/autos';
 import { explicarDispositivo } from './tarefas/explicarDispositivo';
 import { argumentaEstrutura, argumentaFundamentos, argumentaQuestoes } from './tarefas/argumenta';
 import { relacionarComOCaso } from './tarefas/relacionarComOCaso';
@@ -26,6 +27,7 @@ export type IdTarefa = keyof typeof CATALOGO;
 // F9-04. Contrato local de demonstração, sem registro de tarefa executável em /api/ia.
 const referencia = z.strictObject({ paragrafo: z.int().positive(), trecho: z.string().trim().min(1) });
 export const ESQUEMAS_SIMULADOS = {
+  'autos-confrontos': ConfrontosSchema,
   'autos-manifestacao': z.strictObject({
     autoria: referencia,
     pedidos: z.array(referencia),

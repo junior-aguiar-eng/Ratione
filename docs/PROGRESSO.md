@@ -3,31 +3,30 @@
 _Atualizado em 2026-12-17._
 
 ## Etapa atual
-F9-04 — Leitura assistida e consolidação (status: concluída em simulação local).
+F9-05 — Teses e autoridades (status: demonstração local concluída com dados fictícios).
 
 ## Branch
-`feat/f9-04-leitura-assistida`, sobre `2c0ceb8` (F9-03). Última referência remota conferida em `727eec9`. F9-00 a F9-04 continuam locais.
+`feat/f9-05-teses-autoridades`, sobre `d29362a` (F9-04). Última referência remota conferida em `727eec9`. F9-00 a F9-05 continuam locais.
 
 ## O que foi feito
-- Adicionados o adaptador de peças, o esquema local de manifestações e a consolidação por pedido e versão. As três tarefas do Argumenta usam o executor com respostas simuladas.
-- O [ensaio reproduzível](produto/IA_TAREFAS.md#10-leitura-simulada-do-autos-f9-04) leu uma manifestação e dois acórdãos em dois PDFs sintéticos. Conferiu cinco eventos, sete respostas, os dispositivos nas páginas 3 e 1 dos respectivos arquivos e a revisão anterior preservada após o conflito.
-- O reenvio não repetiu tarefas. O teste de nova versão confirmou que só a decisão alterada exigiu nova leitura. Trechos incompatíveis, comandos transcritos de outro julgamento e alegações apresentadas como fatos foram recusados.
-- Geração dos tipos de rota, typecheck, 1.540 testes (16 novos, nenhuma falha ou salto), ensaio em PDF e build aprovados.
+- Três confrontos e seis teses em “Teses e provas”, com argumentos contrários, distinções, provas, fragilidades e apreciação humana por tese. [Ensaio e conciliação editorial](produto/IA_TAREFAS.md#11-confronto-de-teses-e-autoridades-simuladas-f9-05).
+- A suíte geral passou com 1.551 testes. Após incluir a norma fictícia e dois testes adicionais, passaram os 634 testes da web, typecheck e build. São 13 testes específicos novos, seis no domínio e sete na web.
+- Chromium isolado com sessão simulada em 360, 768 e 1366 px. Conferidos teclado, retorno de foco, preservação dos rascunhos, apreciação e impressão em A4 paisagem. Os dois PDFs de 29 páginas incluíram os três confrontos e as 39 fragilidades, inclusive com filtro ativo.
 
 ## Decisões
-- Os recortes, tipos, autores, datas e vínculos de pedido vêm de metadados locais conferidos. A tabela de substituições fica no adaptador. A sugestão não substitui os registros já confirmados do caso.
-- O modelo não determina prevalência. Cada mudança de vínculo retira a conclusão anterior de vigência e mantém a ressalva no histórico. A nova conclusão aguarda revisão de alcance.
-- A tela do Autos e a lista de tarefas executáveis pela API não mudaram. Sem provedor, dados reais, gravação remota, push, PR, migração ou deploy.
+- A conciliação é quantitativa. As 42 referências são 36 excertos do caso e seis autoridades inventadas. Não houve migração ou validação de conteúdo privado.
+- A ponte usa `verificarCitacoes` com banco em memória. Só há suporte na simulação após conferir origem, trecho e duas apreciações fundamentadas. Uma fonte ausente preserva o rascunho. O material é descartado ao sair da tela.
+- O piloto continua desligado por padrão. Não houve acesso a autoridades reais, chamada de provedor, gravação remota, push, PR, migração ou deploy.
 
 ## Pendências
-- O ensaio exige trechos literais e comandos simples de deferimento e indeferimento. A segmentação por página não cobre duas peças iniciadas na mesma página. Ainda faltam validação jurídica, documentos reais autorizados e avaliação de modelos.
-- Uso de autoridades atuais depende de F3-09, F4-07 e F5-04. Uso de dados reais continua sujeito ao RIPD §7.1 e à F9-06.
+- Autoridades atuais dependem da retomada de F3-09 e F4-07 e da conferência das fontes de F5-04. Não houve homologação com conta real, dispositivo físico ou revisão jurídica.
+- F9-06 depende da revisão de F5-07/10 e das condições de privacidade para o novo tratamento.
 
 ## Próximo passo
-Na demonstração de F9-05, começar pelos testes de confronto com teses e provas fictícias. Separar origem, correspondência literal, pertinência e aplicabilidade temporal.
+Em F9-06, desenhar o vínculo opcional à pasta e o ciclo de vida de originais, extrações, índices, análises, pedidos e notas. Conferir o RIPD §§7.1 e 7.3 antes de propor alterações de persistência.
 
 ## Arquivos-chave
-- `docs/PLANO.md` — §10, F9-04 e F9-05.
-- `apps/web/src/lib/autos/pecas.ts` e `apps/web/src/lib/ia/simularPeca.ts` — leitura local e respostas simuladas.
-- `packages/autos/src/consolidar.ts` — cronologia, vínculos, histórico e revisão.
-- `apps/web/scripts/documentos/simulacao/` — fontes sintéticas e ensaio.
+- `docs/PLANO.md` — §10, F9-05 e F9-06.
+- `packages/autos/src/confrontos.ts` — vínculos e quatro verificações.
+- `apps/web/src/lib/autos/{autoridades,simularConfrontos,revisaoTeses}.ts` — leitura de citações, simulação e apreciações.
+- `apps/web/src/app/meu-espaco/autos/Confrontos.tsx` — leitor e impressão.

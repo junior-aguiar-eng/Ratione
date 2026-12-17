@@ -8,6 +8,9 @@ import {
 } from 'lucide-react';
 import type { CasoAutosV1 } from '@ratione/autos';
 import { apresentar, buscar, type Registro } from '@/lib/autos/apresentacao';
+import type { ConfrontoLido } from '@/lib/autos/autoridades';
+import type { Rascunhos } from '@/lib/autos/revisaoTeses';
+import { Confrontos } from './Confrontos';
 import { Button } from '@/components/ui/button';
 import { Input, campoClasses } from '@/components/ui/input';
 import { NativeSelect } from '@/components/ui/native-select';
@@ -29,7 +32,7 @@ function alternar(ids: string[], id: string) {
   return ids.includes(id) ? ids.filter(i => i !== id) : [...ids, id];
 }
 
-export default function Leitor({ caso: c }: { caso: CasoAutosV1 }) {
+export default function Leitor({ caso: c, confrontos }: { caso: CasoAutosV1; confrontos: ConfrontoLido[] }) {
   const l = useMemo(() => apresentar(c), [c]);
   const [aba, mudar] = useState<Aba>('Panorama');
   const [detalhado, detalhar] = useState(false);
@@ -43,7 +46,8 @@ export default function Leitor({ caso: c }: { caso: CasoAutosV1 }) {
   const [pedido, redigir] = useState('');
   const campo = useRef<HTMLInputElement>(null);
   const titulo = useRef<HTMLHeadingElement>(null);
-  const temEdicao = Boolean(notas || pedido || salvos.length || revistos.length);
+  const [rascunhos, escrever] = useState<Rascunhos>({});
+  const temEdicao = Boolean(notas || pedido || salvos.length || revistos.length || Object.keys(rascunhos).length);
 
   useEffect(() => {
     if (!temEdicao) return;
@@ -149,7 +153,14 @@ export default function Leitor({ caso: c }: { caso: CasoAutosV1 }) {
               </NativeSelect>
             </div>}
           </div>
-          {aba === 'Busca' ? <>
+          {aba === 'Teses e provas' ? <>
+            <Confrontos pares={confrontos} l={l} rascunhos={rascunhos}
+              editar={(id, r) => escrever(atuais => ({ ...atuais, [id]: r }))}/>
+            <details className="mt-6 border-t pt-4">
+              <summary className="mb-4 cursor-pointer font-medium text-brand-text">Registros e questões do caso</summary>
+              <Secoes secao={aba} c={c} l={l} acoes={acoes}/>
+            </details>
+          </> : aba === 'Busca' ? <>
             <Input ref={campo} className="scroll-mt-28" type="search" aria-label="Buscar nos autos" placeholder="Busque por trecho, decisão ou volume"
               value={busca} onChange={e => pesquisar(e.target.value)}/>
             {busca.trim() && <>
@@ -179,6 +190,7 @@ export default function Leitor({ caso: c }: { caso: CasoAutosV1 }) {
       {par && <Comparacao leitura={l} inicial={par} acoes={acoes} fechar={() => comparar('')}/>}
       {fonte && <Fonte leitura={l} item={fonte} fechar={() => abrir(null)}/>}
     </div>
-    <Impressao c={c} l={l} notas={notas} pedido={pedido} revistos={revistos} salvos={salvos}/>
+    <Impressao c={c} l={l} notas={notas} pedido={pedido} revistos={revistos} salvos={salvos}
+      confrontos={confrontos} rascunhos={rascunhos}/>
   </div>;
 }

@@ -4,3 +4,7 @@ export {
   consolidar, iniciarConsolidacao, revisarAlcance, PecaNormalizadaSchema,
   type Consolidacao, type PecaNormalizada, type FontePeca
 } from './consolidar';
+export {
+  ConfrontosSchema, conferirConfrontos, verificarSuporte,
+  type Tese, type FonteDeAutoridade, type Apreciacao, type ParecerDaTese
+} from './confrontos';

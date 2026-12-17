@@ -109,5 +109,11 @@ body:has(.autos-painel[open]) { overflow: hidden; }
   .autos-impressao .autos-valores article { padding-block: 1mm; }
   .autos-impressao .autos-valores + p { padding-top: 2mm; }
   .autos-impressao .autos-par { grid-template-columns: 1fr 1fr; }
+  .autos-impressao .autos-confronto .autos-par > div { break-inside: auto; }
+  .autos-impressao .autos-confronto h4 { font-size: 12pt; line-height: 1.25; }
+  .autos-impressao .autos-confronto blockquote { font-size: 10pt; line-height: 1.3; margin-block: 1mm; }
+  .autos-impressao .autos-provas { break-inside: avoid; margin-top: 4mm; }
+  .autos-impressao .autos-par + .autos-provas { break-before: page; }
+  .autos-impressao .autos-provas ol { columns: 2; column-gap: 10mm; }
   .autos-impressao small { display: block; color: #42505c; font-size: 8pt; }
 }

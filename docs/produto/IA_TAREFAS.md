@@ -148,3 +148,36 @@ pnpm --filter web exec tsx --test src/lib/autos/pecas.test.ts
 ~~~
 
 O último comando gera dois PDFs temporários a partir de `volume.txt` e `recurso.txt`, confere os marcadores e usa a extração nativa. O cenário inclui uma manifestação, dois acórdãos e cinco eventos. Há quatro respostas simuladas no primeiro volume, zero na repetição e três no recurso. O dispositivo do primeiro acórdão está na página 3 e o do segundo na página 1 do outro PDF. As respostas divergem sobre o mesmo pedido. A ressalva anterior permanece no histórico e o novo alcance aguarda revisão. Os arquivos temporários são descartados ao fim do ensaio.
+
+## 11. Confronto de teses e autoridades simuladas (F9-05)
+
+A seção **Teses e provas** em `/meu-espaco/autos` usa o caso fictício de consórcio. Continuam valendo a opção de servidor e o controle de conta ativa da F9-02. Os números dos temas e da lei, os textos, as datas e o estado das fontes são dados de teste. Nenhum dos itens representa direito vigente.
+
+### Propostas e referências
+
+`respostaSimulada()` em `lib/autos/simularConfrontos.ts` fornece uma resposta fixa no esquema `autos-confrontos`. A resposta passa pelo esquema local do catálogo e pela conferência dos vínculos em `@ratione/autos`. Não há tarefa executável na rota de IA, acesso ao provedor ou gravação no banco. O esquema recusa campos de aprovação e exige duas partes diferentes por questão, teses identificadas e provas que existam no caso.
+
+| Questão | Teses | Excertos dos autos | Autoridades fictícias | Fragilidades |
+|---|---:|---:|---:|---:|
+| Escolha do veículo | 2 | 12 | 2 | 13 |
+| Alcance da extinção | 2 | 12 | 2 | 14 |
+| Divisão dos depósitos | 2 | 12 | 2 | 12 |
+| Total | 6 | 36 | 6 | 39 |
+
+A conciliação com a prévia é quantitativa. Os 36 excertos e as seis citações somam 42 referências. Cada excerto tem uma ressalva e três citações têm ressalvas adicionais. Esse material foi escrito para o exemplo, sem importar o protótipo ou atribuir validação por contagem. O painel de provas mostra a peça, o documento, a versão, a página, o trecho e sua fragilidade.
+
+### Conferência de uma autoridade
+
+A ponte `lib/autos/autoridades.ts` reutiliza `verificarCitacoes` com um índice local em memória. Ela separa citações encontradas, não localizadas e fora do acervo. Formato não reconhecido ou erro de leitura deixa a consulta indisponível. Uma ausência na busca não prova inexistência. A localização de um artigo não confirma o parágrafo solicitado. Um resultado ambíguo, parcial ou sem vínculo exato com uma única fonte não permite apreciar a passagem como conferida. Os links internos do índice de teste não são publicados como atalhos para fontes reais.
+
+1. **Origem.** A fonte precisa estar identificada, completa, revisada, datada e vigente no acervo fictício.
+2. **Correspondência do trecho.** A comparação exige a passagem completa, com normalização Unicode e de espaços. Omissão de uma negativa, recorte parcial ou paráfrase não passa.
+3. **Pertinência.** A pessoa avalia a relação entre a fonte e a tese e registra a justificativa.
+4. **Aplicabilidade temporal.** A referência do ensaio é a data da questão. Fora do intervalo da fonte não há suporte. Estar no intervalo ainda exige apreciação justificada.
+
+A indicação **Suporte na simulação** exige as duas primeiras verificações favoráveis e duas respostas humanas afirmativas e fundamentadas. Alterar os fundamentos, a tese, a versão da fonte ou a data invalida o registro correspondente. Os rascunhos ficam na memória da tela, inclusive se faltar a fonte, e entram na impressão das três questões. Sair ou recarregar descarta a sessão.
+
+~~~powershell
+pnpm --filter @ratione/autos exec tsx --test src/confrontos.test.ts
+pnpm --filter web exec tsx --test src/lib/autos/autoridades.test.ts
+~~~

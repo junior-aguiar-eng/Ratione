@@ -1,10 +1,14 @@
-import { memo } from 'react';
+import { Fragment, memo } from 'react';
+import type { ConfrontoLido } from '@/lib/autos/autoridades';
+import type { Rascunhos } from '@/lib/autos/revisaoTeses';
+import { ConfrontosImpressos } from './Confrontos';
 import type { CasoAutosV1 } from '@ratione/autos';
 import type { Leitura } from '@/lib/autos/apresentacao';
 import { Secoes, secoes } from './Secoes';
 
 /** Relatório completo independente da aba, dos filtros e dos painéis abertos. */
-export default memo(function Impressao({ c, l, notas, pedido, revistos, salvos }: {
+export default memo(function Impressao({ c, l, notas, pedido, revistos, salvos, confrontos, rascunhos }: {
+  confrontos: ConfrontoLido[]; rascunhos: Rascunhos;
   c: CasoAutosV1; l: Leitura; notas: string; pedido: string; revistos: string[]; salvos: string[];
 }) {
   function referencias(id: string) {
@@ -13,10 +17,13 @@ export default memo(function Impressao({ c, l, notas, pedido, revistos, salvos }
   }
   return <div className="autos-impressao">
     <h1>Autos · {c.titulo}</h1>
-    {secoes.map(secao => <section key={secao}>
-      <h2>{secao}</h2>
-      <Secoes secao={secao} c={c} l={l} acoes={referencias}/>
-    </section>)}
+    {secoes.map(secao => <Fragment key={secao}>
+      <section>
+        <h2>{secao}</h2>
+        <Secoes secao={secao} c={c} l={l} acoes={referencias}/>
+      </section>
+      {secao === 'Teses e provas' && <ConfrontosImpressos pares={confrontos} l={l} rascunhos={rascunhos}/>}
+    </Fragment>)}
     <section className="autos-fontes">
       <h2>Fontes do caso simulado</h2>
       {c.excertos.map(e => <article key={e.id}>
