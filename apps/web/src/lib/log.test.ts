@@ -25,3 +25,16 @@ describe('Logs estruturados', () => {
     assert.deepStrictEqual(descreverErro('texto'), { erro_nome: 'NaoErro', erro_mensagem: 'texto' });
   });
 });
+
+describe('Proteção dos dados de processos', () => {
+  it('não exporta mensagens, pilhas, referência de conteúdo ou caminho concreto ao registro externo', () => {
+    const amostra = 'TRECHO-PRIVADO-DA-PECA';
+    const linha = linhaDeLog('ERROR', 'Falha ao ler', {
+      erro_mensagem: amostra, erro_pilha: amostra, referencia: amostra, caminho: '/api/documentos/' + amostra,
+      rota: '/api/documentos/[id]', status: 500
+    });
+    assert.ok(!linha.includes(amostra));
+    assert.equal(JSON.parse(linha).status, 500);
+    assert.equal(JSON.parse(linha).rota, '/api/documentos/[id]');
+  });
+});

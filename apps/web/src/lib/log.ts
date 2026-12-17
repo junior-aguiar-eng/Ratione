@@ -28,7 +28,10 @@ export function descreverErro(erro: unknown): { erro_nome: string; erro_mensagem
 }
 
 export function linhaDeLog(gravidade: Gravidade, mensagem: string, campos: Campos = {}): string {
-  return JSON.stringify({ severity: gravidade, message: mensagem, ...campos });
+  // Somente o identificador da rota, nunca o caminho concreto nem a exceção bruta do provedor.
+  const tecnicos = { ...campos };
+  for (const k of ['erro_mensagem', 'erro_pilha', 'referencia', 'caminho']) delete tecnicos[k];
+  return JSON.stringify({ severity: gravidade, message: mensagem, ...tecnicos });
 }
 
 export function registrar(gravidade: Gravidade, mensagem: string, campos: Campos = {}): void {
