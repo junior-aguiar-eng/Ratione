@@ -32,10 +32,16 @@ export function prepararTrechoDaPeca(
   resultado: ResultadoExtracao, inicio: number, fim: number, nomesExtras: readonly string[] = []
 ) {
   const paginas = paginasParaLeitura(resultado, inicio, fim);
+  return prepararPaginas(paginas.map(p => ({
+    numero: p.numero, texto: textoComQuebras(p.texto, quebrasDeBloco(p))
+  })), nomesExtras);
+}
+
+export function prepararPaginas(paginas: readonly { numero: number; texto: string }[], nomesExtras: readonly string[] = []) {
   const brutos: string[] = [];
   const ancoras: { pagina: number; ordem: number }[] = [];
   for (const p of paginas) {
-    for (const paragrafo of segmentar(textoComQuebras(p.texto, quebrasDeBloco(p)))) {
+    for (const paragrafo of segmentar(p.texto)) {
       brutos.push(paragrafo);
       ancoras.push({ pagina: p.numero, ordem: brutos.length });
     }

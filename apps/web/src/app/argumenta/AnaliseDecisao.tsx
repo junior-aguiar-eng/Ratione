@@ -27,6 +27,7 @@ import MapaView from './MapaView';
 import SeloCitacao from './SeloCitacao';
 import SugeridosDaQuestao from './SugeridosDaQuestao';
 import DocumentoImpresso from './DocumentoImpresso';
+import ParagrafosDaDecisao from './ParagrafosDaDecisao';
 import { montarDocumento, nomeDoArquivo } from '../../lib/argumenta/documento';
 import { baixarDocx } from '../../lib/argumenta/baixarDocx';
 import { estadoInicialAnalise } from '../../lib/argumenta/estadoAnalise';
@@ -568,15 +569,7 @@ export default function AnaliseDecisao() {
         <CartaoDeLeitura className={`${textoAberto ? 'lg:col-span-5 lg:sticky lg:top-24' : 'hidden'} overflow-hidden p-0 gap-0`} id="texto-da-decisao" aria-label="Texto completo da decisão">
           <h3 className="px-5 py-3 text-sm font-semibold text-ink border-b border-line bg-surface-2">Texto completo da decisão</h3>
           <div ref={listaRef} className="relative max-h-[560px] overflow-y-auto px-5 py-4 space-y-3">
-            {enviada.paragrafos.map((p, i) => (
-              <p
-                key={i}
-                data-paragrafo={i + 1}
-                className={`rounded-sm px-3 py-2 font-serif text-[15px] leading-relaxed text-ink ${ativos.includes(i + 1) ? 'bg-brand-tint border-l-[3px] border-brand' : ''}`}
-              >
-                {r(p)}
-              </p>
-            ))}
+            <ParagrafosDaDecisao decisao={enviada} ativos={ativos}/>
           </div>
         </CartaoDeLeitura>
 

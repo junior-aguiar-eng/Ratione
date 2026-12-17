@@ -69,3 +69,15 @@ test('cada excerto do orçamento leva aos dois volumes em que foi juntado', () =
   assert.deepEqual(l.origens('e13-1'), ['SIM-02', 'SIM-03']);
   assert.ok(buscar(l.registros, 'SIM-03').some(r => r.id === 'm13'));
 });
+
+test('o leitor do Argumenta recebe apenas os trechos da decisão escolhida, sem misturar petição ou voto citado', () => {
+  const c = exemploConsorcio();
+  const l = apresentar(c);
+  const decisao = l.paraArgumenta('dec31');
+  assert.ok(decisao);
+  assert.deepEqual(decisao.ancoras.map(a => a.pagina), [1, 2, 3]);
+  assert.equal(decisao.paragrafos[0], 'A segunda turma admite a conversão em dinheiro.');
+  assert.doesNotMatch(decisao.paragrafos.join(' '), /primeira turma|orçamento/i);
+  assert.equal(l.paraArgumenta('p4'), null);
+  assert.equal(l.paraArgumenta('m34'), null);
+});

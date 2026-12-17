@@ -1,5 +1,6 @@
 import type { CasoAutosV1 as Caso } from '@ratione/autos';
 import { dataCurta } from '../datas';
+import { prepararPaginas } from '../argumenta/extracao';
 
 export type Registro = {
   id: string;
@@ -103,9 +104,19 @@ export function apresentar(c: Caso) {
   });
   for (const p of c.participantes) incluir('Participante', { ...p, texto: p.papel });
   const registro = (id: string) => registros.find(r => r.id === id)!;
+  function paraArgumenta(id: string) {
+    const d = decisoes.find(d => d.id === id);
+    if (!d || !('excertos' in d.apoio)) return null;
+    const trechos = d.apoio.excertos.map(excerto);
+    const [origem] = trechos;
+    if (!trechos.every(e => e.documentoId === origem.documentoId && e.versao === origem.versao)) return null;
+    // Nunca enviar o volume inteiro ou o conteúdo de outros registros para o leitor.
+    return prepararPaginas(trechos.sort((a, b) => a.pagina - b.pagina)
+      .map(e => ({ numero: e.pagina, texto: e.trecho })));
+  }
   const recursos = [decisao('dec27'), decisao('dec31')];
   return {
-    registros, registro, marcos, decisoes, mapa, feito, autor, excerto, origens, lacuna, recursos,
+    registros, registro, marcos, decisoes, mapa, feito, autor, excerto, origens, lacuna, recursos, paraArgumenta,
     levantamento: { ordem: decisao('dec16'), lacuna: lacuna('l3') },
     vista: { ordem: marco('m45'), lacuna: lacuna('l4') },
     evolucao: ['m7', 'm12', 'm13', 'm17', 'm27', 'm31', 'm36', 'm45'].map(marco),

@@ -1,4 +1,5 @@
-import { useLayoutEffect, useRef, type ReactNode } from 'react';
+import { useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import ParagrafosDaDecisao from '../../argumenta/ParagrafosDaDecisao';
 import { X } from 'lucide-react';
 import type { Leitura, Registro } from '@/lib/autos/apresentacao';
 import { Button } from '@/components/ui/button';
@@ -16,7 +17,7 @@ export function Painel({ titulo, fechar, amplo, children }: {
   }, []);
 
   return (
-    <dialog ref={ref} aria-label={titulo} onCancel={e => { e.preventDefault(); fechar(); }}
+    <dialog ref={ref} aria-label={titulo} onCancel={e => { e.preventDefault(); e.stopPropagation(); fechar(); }}
       className={'autos-painel ' + (amplo ? 'autos-amplo' : '')}
       onClick={e => { if (e.target === ref.current) fechar(); }}>
       <div className="min-h-full">
@@ -32,10 +33,31 @@ export function Painel({ titulo, fechar, amplo, children }: {
 
 export function Fonte({ leitura: l, item, fechar }: { leitura: Leitura; item: Registro; fechar: () => void }) {
   const { apoio } = item;
+  const [selecao, selecionar] = useState<ReturnType<Leitura['paraArgumenta']>>(null);
+  const [erro, avisar] = useState(false);
+  const codigo = useId();
   return (
     <Painel titulo={'excertos' in apoio ? 'Fontes do registro' : 'Lacuna documental'} fechar={fechar}>
       <p className="eyebrow">{item.categoria} {item.feitoId && ' · ' + l.feito(item.feitoId).externo}</p>
       <h3 className="mt-2 font-serif text-xl font-semibold">{item.texto}</h3>
+      {l.decisoes.some(d => d.id === item.id) && 'excertos' in apoio && <>
+        <Button variant="secondary" className="mt-4" aria-controls={codigo} aria-expanded={!!selecao}
+          onClick={() => {
+            try {
+              const trecho = l.paraArgumenta(item.id);
+              selecionar(trecho);
+              avisar(!trecho);
+            } catch { avisar(true); }
+          }}>Ler trechos com o Argumenta</Button>
+        {erro && <p role="status">Confira as fontes separadamente. Não foi possível montar uma decisão única.</p>}
+        {selecao && <Painel titulo="Argumenta · Leitura local" fechar={() => selecionar(null)}>
+          <div id={codigo} className="space-y-3">
+            <p className="text-sm text-ink-soft">Trechos da decisão simulada. Nenhuma análise de IA será iniciada.</p>
+            <ParagrafosDaDecisao decisao={selecao} ancoras={selecao.ancoras}/>
+            <Button variant="secondary" onClick={() => selecionar(null)}>Voltar à fonte</Button>
+          </div>
+        </Painel>}
+      </>}
       {item.anterior && item.revisao && <details className="mt-3 text-sm text-ink-soft">
         <summary className="cursor-pointer">Revisado em {dataCurta(item.revisao.em)} · Ver original</summary>
         <p className="my-2">{item.anterior.texto}</p>
