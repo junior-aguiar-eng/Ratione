@@ -448,7 +448,7 @@ Validação local: navegação em Chromium com sessão e respostas fictícias, r
 
 **Recomendação.** Manter um único produto e um único acesso. O Autos organiza a história de vários feitos. O Argumenta continua responsável pela leitura de uma peça. Na primeira entrega, abrir o Autos dentro de “Meu espaço”, em rota própria e protegida, com um caso inteiramente sintético. Adiar a decisão de incluir uma quinta ferramenta na página inicial até validar o uso. Nada aqui autoriza alteração do produto, cobrança, tratamento de autos reais ou publicação.
 
-**Ordem de retomada.** Começar por F4-07, pois há uma falha reproduzível na verificação de precedentes. Em frentes distintas, triar F3-09 e a virada do calendário de F2. F9-01 e F9-02 podem avançar com dados simulados sem esperar a atualização das fontes. O uso de fundamentos atuais, arquivos reais e IA paga depende de verificações próprias, descritas abaixo.
+**Ordem de retomada.** Na manutenção, começar por F4-07, pois há uma falha reproduzível na verificação de precedentes. Em frentes distintas, triar F3-09 e a virada do calendário de F2. O responsável priorizou F9-01 em 17/12. F9-02 pode avançar com dados simulados sem esperar a atualização das fontes. O uso de fundamentos atuais, arquivos reais e IA paga depende de verificações próprias, descritas abaixo.
 
 #### Situação do repositório e do GitHub Actions
 
@@ -506,7 +506,7 @@ O requisito de produto é compreender vários feitos relacionados sem perder a o
 | Confronto | F5-03, F6 e `apps/web/src/lib/argumenta/verificarCitacoes.ts` | Argumenta extrai os argumentos da peça. Autos liga os dois lados, provas, pedidos e lacunas entre peças. NormaViva fornece dispositivo e versão, TeseMap fornece precedente e força. Encontrar uma citação não valida a aplicação ao caso. |
 | Prazo | `apps/web/src/components/PrazoDoCaso.tsx` e `packages/prazozero` | Encaminhar o ato selecionado ao motor existente. Exigir confirmação de regime e ciência. Sem data final sugerida pela IA. |
 | Uso, custo e exportação | `apps/web/src/lib/ia/{catalogo,executar,politica}.ts`, `lib/uso.ts` e `app/argumenta/DocumentoImpresso.tsx` | Uma medição por operação. Compartilhar formatação e componentes de impressão quando compatíveis. O relatório de autos agrega vários feitos. Não criar outra carteira, plano, editor ou exportador de decisão. |
-| Domínio novo | `packages/autos` proposto, com dependência interna apenas de `@ratione/core` | Dono dos vínculos entre feitos, pedidos, provas, pronunciamentos, pendências e versões. A composição vive em `apps/web/src/lib/autos`. Sem importação direta entre módulos de domínio. |
+| Domínio novo | `packages/autos`, com dependência interna apenas de `@ratione/core` | Dono dos vínculos entre feitos, pedidos, provas, pronunciamentos, pendências e versões. A composição prevista para a web fica em `apps/web/src/lib/autos`. Sem importação direta entre módulos de domínio. |
 
 **Limites a conciliar.** A demonstração aceitava 12 anexos, até 20 MiB cada e 50 MiB no lote. O validador do Ratione hoje prevê 10 MiB por arquivo, 10 por usuário e retenção padrão de sete dias. O texto colado admite 70 mil caracteres e 1.500 parágrafos por decisão. Manter os limites do servidor e os formatos já aceitos. O piloto não recebe arquivos. Medir com dados sintéticos maiores antes de decidir se há necessidade de mudar limites, formatos, infraestrutura ou contratos. O teto do arquivo não é o teto do texto.
 
@@ -535,14 +535,16 @@ SIM-01  Ação principal
 
 #### Execução por entregas
 
-**F9-00 · Auditoria e conciliação documental · feito nesta frente.** Critério de aceite documental cumprido com a identificação da base, dos testes, dos bloqueios, dos responsáveis funcionais e da primeira entrega. As etapas de produto abaixo continuam não iniciadas. Antes de começar, confirmar a opção de rota protegida em “Meu espaço” e a permanência das quatro ferramentas atuais na entrada. Uma mudança de arquitetura ou de custo exige decisão própria.
+**F9-00 · Auditoria e conciliação documental · feito nesta frente.** Critério de aceite documental cumprido com a identificação da base, dos testes, dos bloqueios, dos responsáveis funcionais e da primeira entrega. Antes da interface de F9-02, confirmar a opção de rota protegida em “Meu espaço” e a permanência das quatro ferramentas atuais na entrada. Uma mudança de arquitetura ou de custo exige decisão própria.
 
-**F9-01 · Contrato do caso e exemplo sintético · não iniciado · depende de F9-00.**
+**F9-01 · Contrato do caso e exemplo sintético · feito em 17/12/2026 · base F9-00.**
 
-- [ ] Criar `packages/autos/package.json` e `tsconfig.json` seguindo o padrão dos demais pacotes. Começar por `src/caso.test.ts` e `src/exemplos/consorcio.ts`, escritos do zero. Testar dois feitos com o mesmo identificador externo, recurso sem origem, relação cíclica, referência de outro caso, página inexistente e repetição do mesmo lote. Cada erro deve identificar o vínculo recusado.
-- [ ] Definir em `src/caso.ts` e exportar em `src/index.ts` o esquema versionado `CasoAutosV1`, `validarCaso(entrada: unknown): CasoAutosV1` e `aplicarLote(caso: CasoAutosV1, lote: LoteAutos): CasoAutosV1`. IDs internos independem do número CNJ. Manter relações tipadas entre feitos e tratar separadamente remissão, origem e recurso. Validar ciclos apenas na filiação.
-- [ ] Cada afirmação aponta para `documentoId + versao + pagina + trecho` ou declara a lacuna e seu impacto. Distinguir ocorrência do fato, alegação, parecer, inferência, decisão e cumprimento. Associar um pedido a vários pronunciamentos por data e alcance. Conservar origem e histórico ao atualizar.
-- [ ] **Pronto quando** o exemplo reproduzir oito volumes, seis participantes, 13 pedidos, 45 marcos, cinco questões, 12 fatos ou análises, dez lacunas e 104 excertos inventados. Os números são do teste, nunca quotas para autos novos. Repetir a importação não duplica registros nem apaga correções. Varrer a massa, os arquivos gerados e a impressão por dados pessoais e links locais, sem gravar identificadores reais em listas de teste.
+- [x] Criar `packages/autos/package.json` e `tsconfig.json` seguindo o padrão dos demais pacotes. Começar por `src/caso.test.ts` e `src/exemplos/consorcio.ts`, escritos do zero. Testar dois feitos com o mesmo identificador externo, recurso sem origem, relação cíclica, referência de outro caso, página inexistente e repetição do mesmo lote. Cada erro deve identificar o vínculo recusado.
+- [x] Definir em `src/caso.ts` e exportar em `src/index.ts` o esquema versionado `CasoAutosV1`, `validarCaso(entrada: unknown): CasoAutosV1` e `aplicarLote(caso: CasoAutosV1, lote: LoteAutos): CasoAutosV1`. IDs internos independem do número CNJ. Manter relações tipadas entre feitos e tratar separadamente remissão, origem e recurso. Validar ciclos apenas na filiação.
+- [x] Cada afirmação aponta para `documentoId + versao + pagina + trecho` ou declara a lacuna e seu impacto. Distinguir ocorrência do fato, alegação, parecer, inferência, decisão e cumprimento. Associar um pedido a vários pronunciamentos por data e alcance. Conservar origem e histórico ao atualizar.
+- [x] **Pronto quando** o exemplo reproduzir oito volumes, seis participantes, 13 pedidos, 45 marcos, cinco questões, 12 fatos ou análises, dez lacunas e 104 excertos inventados. Os números são do teste, nunca quotas para autos novos. Repetir a importação não duplica registros nem apaga correções. Varrer a massa, os arquivos gerados e a impressão por dados pessoais e links locais, sem gravar identificadores reais em listas de teste.
+
+**Verificação local de F9-01.** O pacote `@ratione/autos` exporta `CasoAutosV1Schema`, os tipos, as duas operações e `exemploConsorcio()`. A importação usa o ID de cada registro e, nos documentos, também a versão. A mesma versão com texto idêntico pode receber novas origens. Conflitos são recusados e as correções humanas ficam separadas do original. Os 20 testes do pacote cobrem o contrato e o exemplo. A varredura incluiu fontes, saída do compilador, dados serializados e impressão técnica em memória. A impressão da interface pertence a F9-02.
 
 **F9-02 · Leitura do caso · não iniciado · depende de F9-01.**
 
@@ -583,8 +585,8 @@ SIM-01  Ação principal
 
 #### Como executar e revisar a retomada
 
-1. Atualizar `origin/main`, conferir `git status --short --branch` e `git worktree list`. Usar a base que contenha este plano, uma frente por ID, com o contrato do módulo já aprovado. A primeira tarefa de manutenção é F4-07. A primeira tarefa de produto é F9-01.
-2. Primeiro escrever o teste que demonstra a falha ou o comportamento ausente, depois a menor alteração que o satisfaz. Usar `pnpm --filter @ratione/tesemap test` ou o pacote da etapa, depois a sequência comum abaixo. Para F9-01, configurar `pnpm --filter @ratione/autos test` no novo pacote.
+1. Atualizar `origin/main`, conferir `git status --short --branch` e `git worktree list`. Usar a base que contenha este plano, uma frente por ID, com o contrato do módulo já aprovado. A primeira tarefa de manutenção é F4-07. A próxima etapa de produto após o contrato é F9-02.
+2. Primeiro escrever o teste que demonstra a falha ou o comportamento ausente, depois a menor alteração que o satisfaz. Usar `pnpm --filter @ratione/tesemap test` ou o pacote da etapa, depois a sequência comum abaixo. Para o contrato de Autos, usar `pnpm --filter @ratione/autos test` no novo pacote.
 3. Confirmar a revisão e o escopo de cada diff. Atualizar o estado do item aqui e reescrever `docs/PROGRESSO.md` na mesma entrega. Fazer um commit convencional por unidade revisável. Conferir checks do HEAD antes de propor integração.
 4. Em caso de regressão, desabilitar a rota e o processamento do Autos, preservar o acesso às quatro ferramentas e confirmar leitura do estado anterior. Uma falha de fonte mantém o último conjunto íntegro com data e aviso, sem substituição automática. Não apagar dados ou reverter esquema destrutivamente.
 

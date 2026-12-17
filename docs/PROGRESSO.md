@@ -3,30 +3,30 @@
 _Atualizado em 2026-12-17._
 
 ## Etapa atual
-F9-00 — auditoria e plano de conciliação entre Ratione e Autos (status: concluída nesta branch). Produto F9-01 a F9-07 não iniciado.
+F9-01 — Contrato do caso e exemplo sintético (status: concluída localmente).
 
 ## Branch
-`feat/f9-00-conciliacao-autos`, a partir de `origin/main` em `727eec9` (PR #262). O PR #260 já foi integrado. Esta entrega é documental e local.
+`feat/f9-01-contrato-autos`, sobre `4fa14e8` (F9-00). A `main` local foi atualizada por fast-forward para `727eec9`, igual à `origin/main` conferida nesta sessão. O PR #260 já estava integrado. O PR #264 segue separado.
 
 ## O que foi feito
-- Auditados o §10, os módulos, as migrações, o PR #264, as issues #131 e #256 e os fluxos de CI, publicação, NormaViva e TeseMap. Evidências e roteiro em [PLANO §10, F9](PLANO.md#f9--conciliação-do-autos-com-o-ratione).
-- Instalação congelada, geração de tipos, typecheck, 1.483 testes e build locais aprovados na base. O oráculo passou na CI da base. Não foi executado novamente nesta frente.
-- Reproduzida sem gravação a falha de leitura do STJ em `packages/tesemap/src/stj/precedentes.ts:129`. O recurso corrente de temas apresentou 32 linhas sem tipo em 30 sequenciais.
+- Criado `@ratione/autos` com contrato versionado, validação de filiação e fontes, importação incremental e caso fictício de oito volumes. Os critérios de quantidade estão no [PLANO §10, F9](PLANO.md#f9--conciliação-do-autos-com-o-ratione).
+- Instalação congelada, tipos do Next, typecheck, suíte geral (1.503 testes, zero falhas e zero saltos) e build passaram. Após explicitar as exportações, passaram novamente o typecheck geral e os 20 testes e build do Autos.
+- Ensaio avulso com 10 mil feitos encadeados e 5 mil páginas curtas simuladas. Varredura dos dados, código, arquivos gerados e impressão técnica em memória sem ocorrências dos padrões pesquisados. Não houve ensaio de extração de PDFs nem de impressão da interface.
 
 ## Decisões
-- Proposta para aprovação de produto: Autos organiza feitos e vínculos em “Meu espaço”. Argumenta lê decisões. Reutilizar procedência, documentos, cotas e navegação. Preservar a pasta existente e a autonomia dos módulos.
-- Usar exclusivamente o exemplo fictício criado para demonstração, sem dados pessoais, PDFs de origem ou referências locais no repositório público. Nada de acompanhamento processual ou integração com ForgeLex nesta frente.
+- O responsável priorizou F9-01. A manutenção do STJ continua em F4-07.
+- O caso fica em memória. Novas juntadas da mesma versão preservam todas as origens. Uma correção referencia a afirmação original. A importação recusa conteúdo conflitante sob a mesma chave.
 
 ## Pendências
-- F4-07 primeiro. F3-09 e a revisão dos calendários de F2 seguem frentes próprias. PR #264 continua separado. Reconsultar estado remoto antes de operar.
-- F9-01 é a primeira tarefa de produto após a revisão do plano. Envio, análises salvas, provedor e custos têm condições próprias. Ver RIPD §§7.1 e 7.3.
-- Falta confirmar o ambiente da nuvem em sessão própria. O workflow de publicação segue a CI da main. Não houve push, PR novo, merge, migração, ativação ou deploy.
+- Confirmar a entrada protegida em “Meu espaço” para F9-02 e a manutenção das quatro ferramentas na página inicial. Sem interface do Autos, upload, IA, persistência ou alteração de produção nesta entrega.
+- F4-07, F3-09 e calendários de F2 seguem em frentes próprias. A suíte local usa o corpus versionado. A falha de leitura do STJ registrada em F9-00 permanece aberta.
+- F9-00 e F9-01 estão locais. Não houve push, PR novo, merge ou deploy.
 
 ## Próximo passo
-Na base que contenha este plano, abrir a frente `feat/f4-07-tipos-stj` e escrever em `packages/tesemap/src/stj/stj.test.ts` o teste de tipo vazio com sequencial repetido. Rodar `pnpm --filter @ratione/tesemap test` e confirmar a falha esperada antes de ajustar a leitura. Não atualizar o corpus durante o diagnóstico.
+Após confirmar a entrada de F9-02, partir da base que contém F9-01 e escrever os testes de leitura dos dois recursos em `apps/web/src/lib/autos/apresentacao.test.ts` usando `exemploConsorcio()`.
 
 ## Arquivos-chave
-- `docs/PLANO.md` — prioridades, responsabilidades, dependências e aceites no §10.
-- `packages/tesemap/src/stj/{coletar,precedentes}.ts` e `packages/tesemap/src/atualizacao/verificar.ts` — seleção de recurso, interpretação e revisão semanal.
-- `docs/produto/ARGUMENTA.md`, `docs/juridico/RIPD_ARGUMENTA.md` e `supabase/migrations/20261105000001_casos.sql` — limites de reaproveitamento.
-- `docs/AMBIENTE.md` — preparação da sessão na nuvem.
+- `docs/PLANO.md` — §10, F9, aceites e ordem das frentes.
+- `packages/autos/src/caso.ts` e `caso.test.ts` — contrato e importação.
+- `packages/autos/src/exemplos/consorcio.ts` e `consorcio.test.ts` — exemplo e conferência.
+- `apps/web/src/app/meu-espaco/page.tsx` e `apps/web/src/proxy.ts` — entrada e proteção a verificar em F9-02.
