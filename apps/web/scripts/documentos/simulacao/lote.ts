@@ -56,28 +56,28 @@ async function civil(id: 'chave' | 'parcial'): Promise<PedidoLocal> {
 export async function loteDeAceite(): Promise<{ pedido: PedidoLocal; gabarito: Gabarito }[]> {
   return [
     { pedido: await casoConsorcio(), gabarito: {
-      caso: 'sim', versao: 1, area: 'Consumidor', estado: 'disponivel', pedidos: ['p1'], conflitos: 1,
+      caso: 'sim', versao: 1, area: 'Consumidor', estado: 'disponivel', pedidos: [['peticao', 'p1']], conflitos: 1,
       comandos: [['primeiro', 'p1', 'acolhida'], ['segundo', 'p1', 'rejeitada']],
       referencias: [
-        ['peticao', 'volume', 1, 1, 1, 'Grupo Azul apresenta manifestação.'],
-        ['peticao', 'volume', 1, 1, 2, 'Alega que a entrega não ocorreu.'],
-        ['peticao', 'volume', 1, 1, 3, 'Requer a entrega da carta.'],
-        ['peticao', 'volume', 1, 1, 4, 'Indica o orçamento como prova.'],
-        ['primeiro', 'volume', 1, 2, 2, 'A entrega deve prosseguir?'],
-        ['primeiro', 'volume', 1, 3, 5, 'O recibo não registra entrega.'],
-        ['primeiro', 'volume', 1, 3, 7, 'Defiro a entrega da carta.'],
-        ['segundo', 'recurso', 1, 1, 2, 'A entrega deve prosseguir?'],
-        ['segundo', 'recurso', 1, 1, 3, 'O comprovante registra entrega.'],
-        ['segundo', 'recurso', 1, 1, 5, 'Indefiro a entrega da carta.']
+        ['peticao', 'volume', 1, 1, 1, 'Grupo Azul apresenta manifestação.', 'autoria', null],
+        ['peticao', 'volume', 1, 1, 2, 'Alega que a entrega não ocorreu.', 'alegacao', null],
+        ['peticao', 'volume', 1, 1, 3, 'Requer a entrega da carta.', 'pedido', 'p1'],
+        ['peticao', 'volume', 1, 1, 4, 'Indica o orçamento como prova.', 'prova', null],
+        ['primeiro', 'volume', 1, 2, 2, 'A entrega deve prosseguir?', 'questao', 'p1'],
+        ['primeiro', 'volume', 1, 3, 5, 'O recibo não registra entrega.', 'fundamento', 'p1'],
+        ['primeiro', 'volume', 1, 3, 7, 'Defiro a entrega da carta.', 'dispositivo', 'p1'],
+        ['segundo', 'recurso', 1, 1, 2, 'A entrega deve prosseguir?', 'questao', 'p1'],
+        ['segundo', 'recurso', 1, 1, 3, 'O comprovante registra entrega.', 'fundamento', 'p1'],
+        ['segundo', 'recurso', 1, 1, 5, 'Indefiro a entrega da carta.', 'dispositivo', 'p1']
       ]
     } },
     { pedido: await civil('chave'), gabarito: {
-      caso: 'chave', versao: 1, area: 'Civil', estado: 'disponivel', pedidos: ['p2'], conflitos: 0,
+      caso: 'chave', versao: 1, area: 'Civil', estado: 'disponivel', pedidos: [['sentenca', 'p2']], conflitos: 0,
       comandos: [['sentenca', 'p2', 'acolhida']],
       referencias: [
-        ['sentenca', 'chave', 1, 1, 2, 'A chave deve ser devolvida?'],
-        ['sentenca', 'chave', 1, 1, 3, 'O termo registra o fim da ocupação.'],
-        ['sentenca', 'chave', 1, 1, 5, 'Defiro a devolução da chave.']
+        ['sentenca', 'chave', 1, 1, 2, 'A chave deve ser devolvida?', 'questao', 'p2'],
+        ['sentenca', 'chave', 1, 1, 3, 'O termo registra o fim da ocupação.', 'fundamento', 'p2'],
+        ['sentenca', 'chave', 1, 1, 5, 'Defiro a devolução da chave.', 'dispositivo', 'p2']
       ]
     } },
     { pedido: await civil('parcial'), gabarito: {

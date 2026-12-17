@@ -69,3 +69,26 @@ test('omissão de um pedido, perda da entrega e lote vazio não passam como suce
   assert.equal(consolidarAceite([avaliarCaso(c)]).estado, 'bloqueado');
   assert.equal(consolidarAceite([]).estado, 'bloqueado');
 });
+
+test('as menções de um acórdão não compensam um pedido reclassificado como alegação', async () => {
+  const lote = await executarLote();
+  const c = lote[0];
+  const p = c.resultado!.pecas[0];
+  assert.ok(p.tipo === 'manifestacao');
+  p.alegacoes.push(p.pedidos[0].fonte);
+  p.pedidos = [];
+  const r = avaliarCaso(c);
+  assert.equal(r.pedidosOmitidos, 1);
+  assert.equal(r.referenciasCorretas, 9);
+  assert.equal(consolidarAceite(lote.map(avaliarCaso)).estado, 'bloqueado');
+});
+
+test('trocar o papel das fontes legítimas ou usar outra peça não passa no gabarito', async () => {
+  const [c] = await executarLote();
+  const p = c.resultado!.pecas[0];
+  assert.ok(p.tipo === 'manifestacao');
+  [p.alegacoes[0], p.pedidos[0].fonte] = [p.pedidos[0].fonte, p.alegacoes[0]];
+  const r = avaliarCaso(c);
+  assert.equal(r.referenciasCorretas, 8);
+  assert.equal(r.bloqueado, true);
+});

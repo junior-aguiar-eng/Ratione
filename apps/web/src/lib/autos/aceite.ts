@@ -1,15 +1,17 @@
-import type { Consolidacao, FontePeca } from '@ratione/autos';
+import { pecasVigentes, type Consolidacao, type FontePeca } from '@ratione/autos';
 import type { ResumoOperacao } from './operacao';
 
 // O gabarito é anotado à parte. Não usar o próprio resultado do simulador para formar a referência.
-export type Referencia = [peca: string, documento: string, versao: number, pagina: number, paragrafo: number, trecho: string];
+type Papel = 'autoria' | 'alegacao' | 'prova' | 'pedido' | 'questao' | 'dispositivo' | 'fundamento';
+export type Referencia = [peca: string, documento: string, versao: number, pagina: number, paragrafo: number,
+  trecho: string, papel: Papel, pedido: string | null];
 export interface Gabarito {
   caso: string;
   area: string;
   versao: number;
   estado: 'disponivel' | 'paginas_sem_leitura';
   referencias: Referencia[];
-  pedidos: string[];
+  pedidos: [peca: string, pedido: string][];
   comandos: [peca: string, pedido: string, resultado: string][];
   conflitos: number;
 }
@@ -26,26 +28,26 @@ export function avaliarCaso({ gabarito: g, resumo: r, resultado, vazamento }: Am
   const comandos = new Map<string, string>();
   const chave = (peca: string, pedido: string) => JSON.stringify([peca, pedido]);
   let fontesFabricadas = 0;
-  for (const p of resultado?.pecas ?? []) {
+  for (const p of pecasVigentes(resultado?.pecas ?? [])) {
     const doc = resultado!.caso.documentos.find(d => d.id === p.documentoId && d.versao === p.versao);
-    function citar(f: FontePeca) {
-      referencias.push([p.id, p.documentoId, p.versao, f.pagina, f.paragrafo, f.trecho]);
+    function citar(f: FontePeca, papel: Papel, pedido: string | null = null) {
+      referencias.push([p.id, p.documentoId, p.versao, f.pagina, f.paragrafo, f.trecho, papel, pedido]);
       if (!f.trecho.trim() || !doc?.paginas[f.pagina - 1]?.includes(f.trecho)) fontesFabricadas++;
     }
     if (p.tipo === 'manifestacao') {
-      citar(p.autoria);
-      p.alegacoes.forEach(citar);
-      p.provasIndicadas.forEach(citar);
+      citar(p.autoria, 'autoria');
+      p.alegacoes.forEach(f => citar(f, 'alegacao'));
+      p.provasIndicadas.forEach(f => citar(f, 'prova'));
       for (const pedido of p.pedidos) {
-        pedidos.add(pedido.pedidoId);
-        citar(pedido.fonte);
+        pedidos.add(chave(p.id, pedido.pedidoId));
+        citar(pedido.fonte, 'pedido', pedido.pedidoId);
       }
     } else {
       for (const c of p.comandos) {
-        pedidos.add(c.pedidoId);
-        citar(c.questao);
-        citar(c.dispositivo);
-        c.fundamentos.forEach(citar);
+        pedidos.add(chave(p.id, c.pedidoId));
+        citar(c.questao, 'questao', c.pedidoId);
+        citar(c.dispositivo, 'dispositivo', c.pedidoId);
+        c.fundamentos.forEach(f => citar(f, 'fundamento', c.pedidoId));
         comandos.set(chave(p.id, c.pedidoId), c.resultado);
       }
     }
@@ -61,7 +63,7 @@ export function avaliarCaso({ gabarito: g, resumo: r, resultado, vazamento }: Am
   }
   // Uma referência repetida não compensa outra ausente.
   const totalReferencias = Math.max(g.referencias.length, referencias.length);
-  const pedidosOmitidos = g.pedidos.filter(id => !pedidos.has(id)).length;
+  const pedidosOmitidos = g.pedidos.filter(([peca, id]) => !pedidos.has(chave(peca, id))).length;
   const inversoes = g.comandos.filter(([p, id, esperado]) => {
     const observado = comandos.get(chave(p, id));
     return observado !== undefined && observado !== esperado;
