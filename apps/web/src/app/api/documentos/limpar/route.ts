@@ -5,6 +5,9 @@ import { dependenciasPadrao, limparVencidos } from '../../../../lib/documentos/s
 import { armazenamentoEBanco } from '../../../../lib/documentos/supabase';
 import { limparSegredo } from '../../../../lib/lembretes';
 import { registrar } from '../../../../lib/log';
+import { limparGuardas } from '../../../../lib/privacidade/guarda';
+import { limparVencidas } from '../../../../lib/analisesSalvas/servico';
+import { armazenamentoEBanco as bancoAnalises } from '../../../../lib/analisesSalvas/supabase';
 
 /**
  * F5-01: faxina dos documentos vencidos. Quem chama é o agendador (Cloud Scheduler, a cada hora), com
@@ -34,8 +37,21 @@ export async function POST(request: Request) {
   }
   try {
     const servidor = createClient(url, secreta, { auth: { persistSession: false, autoRefreshToken: false } });
-    const apagados = await limparVencidos({ ...dependenciasPadrao(), ...armazenamentoEBanco(servidor) }, 200, 20);
-    return NextResponse.json({ apagados });
+    const resultado = await limparGuardas({
+      documentos: () => limparVencidos({ ...dependenciasPadrao(), ...armazenamentoEBanco(servidor) }, 200, 20),
+      analises: () => limparVencidas({ ...dependenciasPadrao(), ...bancoAnalises(servidor) }, 200, 20),
+      autos: async () => {
+        let total = 0;
+        for (let lote = 0; lote < 20; lote++) {
+          const { data, error } = await servidor.rpc('limpar_autos_vencidos', { p_limite: 200 });
+          if (error || !Number.isInteger(data) || data < 0 || data > 200) throw new Error('Falha no descarte de versões.');
+          total += data;
+          if (data < 200) break;
+        }
+        return total;
+      }
+    });
+    return NextResponse.json(resultado);
   } catch (e) {
     registrar('ERROR', 'Documentos: erro na limpeza', { erro_mensagem: (e as Error).message });
     return NextResponse.json({ mensagem: 'Não foi possível concluir a limpeza.' }, { status: 500 });

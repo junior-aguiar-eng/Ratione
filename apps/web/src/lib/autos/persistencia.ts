@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { cifrar, decifrar } from '../documentos/cifra';
-import { LIMITES_DE_DOCUMENTO } from '../documentos/validar';
+import { avisoArquivo, avisoAutos, diasDeGuarda as dias, VERSAO_AVISOS } from '../privacidade/avisos';
+export { avisoArquivo as avisoOriginalAutos, avisoAutos } from '../privacidade/avisos';
 import { enviarDocumento, type DependenciasDeDocumentos } from '../documentos/servico';
 import { usuarioDosAutos, type Sessao } from './acesso';
 import { restaurarAutos, serializarAutos, validarConteudoAutos } from './conteudo';
@@ -12,39 +13,17 @@ export interface DependenciasAutos {
   simulacao?: { chave: Buffer; documentos?: DependenciasDeDocumentos };
 }
 
-const dias = z.int().min(1).max(LIMITES_DE_DOCUMENTO.retencaoDias);
 const identidade = { autosId: z.uuid().toLowerCase(), versao: z.int().positive(), dias };
-const aviso = 'Guardar o caso, textos extraídos, nomes, pedidos, notas e leituras em uma versão cifrada. ' +
-  'O prazo pode diminuir se uma fonte expirar ou for excluída. Exclua os autos para remover todas as versões. ' +
-  'Não use autos reais neste ensaio. A pseudonimização pode falhar. Não envie material sigiloso, ' +
-  'dados sensíveis ou de crianças sem autorização e base adequada.';
-
-function textoDaVersao(prazo: number) {
-  return aviso + ' O limite escolhido é de ' + prazo + (prazo === 1 ? ' dia.' : ' dias.');
-}
-
-export function avisoAutos(autosId: string, versao: number, prazo: number) {
-  const dados = z.strictObject(identidade).parse({ autosId, versao, dias: prazo });
-  return { ...dados, texto: textoDaVersao(dados.dias) };
-}
-
-export function avisoOriginalAutos(prazo: number) {
-  return {
-    dias: dias.parse(prazo),
-    texto: 'Guardar somente o arquivo sintético cifrado por até ' + prazo + (prazo === 1 ? ' dia.' : ' dias.') +
-      ' Excluir o original também remove as versões dependentes. Não use documentos reais, sigilosos, de crianças' +
-      ' ou com dados sensíveis neste ensaio. O detector de nomes pode falhar. Salvar o caso exige outra confirmação.'
-  };
-}
-
 const pedido = z.strictObject({
   ...identidade,
   pastaId: z.uuid().nullable().default(null),
   itens: z.array(z.uuid()).default([]),
-  confirmacao: z.strictObject({ ...identidade, texto: z.string(), aceito: z.literal(true) }),
+  confirmacao: z.strictObject({
+    ...identidade, finalidade: z.literal('autos'), versaoAviso: z.literal(VERSAO_AVISOS),
+    texto: z.string(), aceito: z.literal(true)
+  }),
   conteudo: z.unknown()
-}).refine(p => p.confirmacao.autosId === p.autosId && p.confirmacao.versao === p.versao &&
-  p.confirmacao.dias === p.dias && p.confirmacao.texto === textoDaVersao(p.dias));
+});
 
 const contexto = (usuario: string, id: string, versao: number) =>
   ['autos', 1, usuario.toLowerCase(), id.toLowerCase(), versao].join('/');
@@ -62,8 +41,9 @@ export function persistenciaAutos(dep: DependenciasAutos) {
       }
       const dono = await usuarioDosAutos(dep.sessao);
       if (!dono) return indisponivel;
-      const esperado = avisoOriginalAutos(documentos.retencaoDias);
+      const esperado = avisoArquivo(documentos.retencaoDias);
       const aceite = z.strictObject({
+        finalidade: z.literal(esperado.finalidade), versaoAviso: z.literal(esperado.versaoAviso),
         dias: z.literal(esperado.dias), texto: z.literal(esperado.texto), aceito: z.literal(true)
       });
       if (!aceite.safeParse(confirmacao).success) return invalido;
@@ -81,6 +61,9 @@ export function persistenciaAutos(dep: DependenciasAutos) {
       const r = pedido.safeParse(entrada);
       if (!r.success) return invalido;
       const p = r.data;
+      const c = p.confirmacao;
+      if (c.autosId !== p.autosId || c.versao !== p.versao || c.dias !== p.dias ||
+          c.texto !== avisoAutos(p.autosId, p.versao, p.dias).texto) return invalido;
       let conteudo;
       try {
         conteudo = validarConteudoAutos(p.conteudo);

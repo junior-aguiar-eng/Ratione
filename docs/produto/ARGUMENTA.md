@@ -191,3 +191,37 @@ O índice veio de `pypdf` em todos os modos. Sem ele, ficaram quatro inícios se
 Na retomada, a primeira execução parou após a página 3. A segunda reutilizou essas páginas e leu as outras 117 (4,70 s e 154,9 MiB para o conjunto). No ensaio de formatos, as duas divisões de cada TXT e DOCX foram preservadas e o PDF truncado foi recusado (2,03 s e 149,4 MiB). Não houve cobrança de API. Energia e custo de operação em produção não foram estimados.
 
 O ensaio mantém a leitura nativa como padrão local e o OCR opcional. O parser do Docling recuperou a mesma quantidade de páginas textuais com maior tempo e memória nesta execução. Um único caso sintético não decide a arquitetura de produção nem mede o pipeline completo do Docling.
+
+## 13. Privacidade e gestão de dados (F9-09, proposta de 17/12/2026)
+
+O upload real e o salvamento de Autos continuam bloqueados. O ensaio de desenvolvimento em “Meu espaço” mostra avisos apenas quando o leitor sintético está disponível e o Next roda em desenvolvimento. A prévia não oferece seletor de arquivo nem envia a confirmação. O componente `ConfirmarGuarda` inicia desmarcado e descarta a seleção ao trocar finalidade, prazo ou versão e depois de confirmar.
+
+O código local altera o contrato das gravações ainda desativadas do Argumenta. O cliente deve enviar em cada POST o cabeçalho `X-Ratione-Confirmacao` gerado por `reciboDeCiencia` para o aviso exibido. O servidor compara finalidade, versão do aviso e prazo. Em `/api/documentos`, o GET habilitado informa `retencaoDias` e o POST exige a confirmação antes de processar o corpo. Em `/api/analises-salvas`, o prazo é a escolha da decisão individual. O serviço local de Autos usa o objeto completo com identificador opaco e versão. Esses sinais são declarações de interface. Não substituem autenticação nem uma trilha de aceite homologada.
+
+**Minha conta.** O inventário consulta apenas metadados pelas políticas do usuário, separa originais, decisões individuais e autos e agrupa as versões ativas. O download da conta inclui esse resumo. A exclusão de originais e decisões usa as rotas existentes. A nova rota `DELETE /api/autos/[id]` exige mesma origem, titular identificado e ativo, e chama `apagar_autos` com o identificador do usuário obtido no servidor. Não foi criada rota de gravação de Autos. Os vínculos e a sequência dependem das migrações de dezembro.
+
+**Faxina.** A revisão da rota já agendada `/api/documentos/limpar` também chama a limpeza das análises salvas e `limpar_autos_vencidos`. As três rotinas são independentes. Uma falha produz resposta de erro para repetição e não cancela as demais. Conferir o agendamento antes de acrescentar nova rotina para evitar duplicidade. Os testes não exercitam contas de produção.
+
+~~~powershell
+pnpm --filter web exec tsx --test src/lib/privacidade/guarda.test.ts src/lib/autos/persistencia.test.ts src/lib/log.test.ts src/lib/legal.test.ts
+~~~
+
+Antes de publicar, conferir [pendências e registro de operações](../juridico/PRIVACIDADE_AUTOS.md) e [RIPD §7.5](../juridico/RIPD_ARGUMENTA.md#75-atualização-de-17122026-após-a-publicação-da-estrutura).
+
+## 14. Homologação sintética do Autos (F9-10)
+
+Na raiz do projeto, com as dependências instaladas, execute o teste curto ou o lote de PDFs. O teste curto também integra `pnpm test`. O lote completo exige o ambiente Python da extração descrito acima e Tesseract com `eng`. O executável é procurado em `scratch/f903/venv` e, se ausente, usa-se `python` do sistema.
+
+~~~powershell
+pnpm --filter web exec tsx --test src/lib/autos/homologacao.test.ts
+pnpm --filter web homologar:autos
+~~~
+
+O comando não recebe arquivos nem argumentos. `scripts/documentos/simulacao/processo.py` gera PDFs em memória. Cada escala usa o mesmo litígio fictício sobre a entrega de uma carta. São três páginas do volume inicial, uma do recurso e o restante de contestação, complementos e anexos. O cadastro auxiliar em texto não entra na contagem das páginas. Os recortes de defesa começam a cada 50 páginas, com índice e intervalos conhecidos. Não se mede a detecção automática de limites.
+
+1. O serviço guarda os originais em memória após confirmação específica. O teste extrai os bytes recuperados com a chave correta e confere o último item das folhas textuais. Uma página é só imagem e outra tem imagem e texto. Nesta última, o leitor preserva o texto e pede conferência visual. O OCR usa uma legenda simples, sem avaliar manuscritos ou a precisão em português.
+2. Uma execução separada sem OCR deve devolver o caso, sem chamada de leitura, e estornar a reserva simulada. Com OCR, a fila deduplica a repetição do volume, processa um documento e retoma da imagem cifrada. As respostas locais citam também a legenda reconhecida e o fim de cada bloco. A unidade é por caso e versão entregues. O reenvio e a reabertura não consomem outra unidade.
+3. A gravação da versão exige nova confirmação e respeita o vencimento mais próximo. O ensaio reinicia o PGlite, compara o conteúdo e as fontes com o gabarito, confere o inventário com as políticas de acesso de duas contas e encerra a fila. As chaves são aleatórias. Não há chamadas ao modelo, a pagamentos ou a banco remoto.
+4. Com 100 páginas, exclui-se uma fonte e a versão dependente desaparece. Com 500, antecipa-se o vencimento de uma fonte no banco de teste e simula-se uma falha de limpeza seguida de repetição. Com 1.000, excluem-se os autos ativos e verifica-se a permanência dos originais antes de encerrar o ensaio.
+
+**Interpretação.** O JSON separa entregas e devoluções sem OCR. O custo usa três caracteres por token e a tabela local da simulação F9-07, sem extração, infraestrutura ou revisão. Os tempos incluem a geração, os dois percursos de leitura e a restauração do banco. Os testes cobrem os serviços locais com sessão simulada. Não há rota de gravação do Autos, autorização para upload real, contratação de IA ou aprovação humana implícita.

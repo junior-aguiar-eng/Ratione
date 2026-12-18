@@ -24,4 +24,4 @@ Usamos **cookies** e o **armazenamento local do navegador** (`localStorage`) par
 - Cookies **não essenciais** só serão ativados **após o seu consentimento**, que pode ser **alterado a qualquer momento** pelo painel de preferências.
 
 ## 3. Contato
-[EMAIL_PRIVACIDADE]
+contato@nexojuris.ia.br

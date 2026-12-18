@@ -1,6 +1,6 @@
 # RATIONE — PLANO ÚNICO
 
-> Atualizado em **17/12/2026**. Este é o **único** plano e o **único** lugar onde se vê o estado do projeto.
+> Atualizado em **18/12/2026**. Este é o **único** plano e o **único** lugar onde se vê o estado do projeto.
 > Para retomar, consulte [a auditoria e a conciliação do Autos no §10](#f9--conciliação-do-autos-com-o-ratione). As decisões anteriores continuam datadas nas fases de origem.
 > Ele substitui o Plano Mestre, o Plano de Execução e o Plano de Correções Visuais, arquivados em [`arquivo/`](arquivo/) apenas como origem do conteúdo. **Os arquivados não são seguidos.** Se algo estiver só neles, é lacuna deste plano e deve ser trazido para cá.
 
@@ -248,7 +248,7 @@ Pesquisa de autoridade (localizar, verificar, obter metadados) passa por um **Ju
 | Marca | Busca exata "RATIONE" no INPI em 07/10/2026: nada; falta busca por radical e fonética (RATIO, RACION, RAZION), classes 9, 41, 42, 45, e depósito |
 | Termos, contrato, privacidade, cookies, uso de IA, aviso legal | **Minutas redigidas** em [`juridico/`](juridico/); revisão por advogado de direito digital pendente |
 | DPA e transferência internacional | Contratos com nuvem, e-mail, IA e pagamento (LGPD, art. 33). **IA (decidido em 25/10/2026):** fica na API da Anthropic, sem exigência de região (não há região Brasil), com a pseudonimização no navegador; saldo esgotado ou chave inválida geram alerta por e-mail (`CLOUD_RUN.md`) |
-| ROPA, RIPD, encarregado (DPO) | RIPD antes do Argumenta; verificar enquadramento como agente de pequeno porte (Res. CD/ANPD 2/2022) |
+| Registro de operações, RIPD e encarregado | Ver [avaliação de porte](juridico/PRIVACIDADE_AUTOS.md#avaliação-de-pequeno-porte) e F9-09. Manter a indicação e os prazos ordinários enquanto o enquadramento permanece em análise. |
 | Política de IA | Transparência sobre sugestões automáticas; seguir as recomendações da OAB sobre IA generativa |
 | Retenção mínima de dados | **Decidido em 25/10/2026:** só o estritamente necessário. Limpeza diária por prazo (`limpar_dados_vencidos()`, `pg_cron`): uso de IA e análises 13 meses; ações administrativas 12 meses; avisos de prazo 30 dias após o vencimento; avisos do Mercado Pago 90 dias. Conta, perfil, registros e aceites ficam até a exclusão da conta; cobranças e assinaturas, enquanto a conta existir e, **depois da exclusão, só o registro financeiro mínimo sem identificar a pessoa, por 5 anos (provisório; o contador confirma)** (decidido em 26/10/2026, migração `20261026000002`, **a aplicar**). **Migração `20261025000001` aplicada no Supabase em 25/10/2026** (função, privilégios e agendamento `limpeza-por-prazo` conferidos; nenhuma linha vencida na primeira conferência) |
 | Licenças de dados | Respeitar os termos de cada fonte (ex.: dados abertos do STJ) |
@@ -635,6 +635,32 @@ A auditoria cobriu a sequência local entre `727eec9` e `cff9def`, com 75 arquiv
 **Limites.** A tela permanece restrita ao exemplo do consórcio. A extração, a consolidação, a persistência e a fila foram exercitadas localmente. Não houve ativação de upload, uso de dados pessoais reais, homologação com login real, revisão jurídica, migração remota, cobrança ou publicação. A demonstração não comprova a capacidade de produção. Para as demais condições, ver F9-06, F9-07 e [RIPD §7.4](juridico/RIPD_ARGUMENTA.md#74-evidências-locais-do-autos-f9-06-17122026).
 
 **Validação local.** Instalação congelada, geração dos tipos de rota, typecheck, 1.600 testes sem falhas ou saltos, higiene do diff e build aprovados. A navegação foi exercitada nos componentes reais com identidade e navegação simuladas em Chromium nas larguras 360, 768 e 1366 px. O teste abriu o atalho, trocou a conta, verificou o descarte de rascunhos e voltou por teclado à decisão de origem. As impressões com e sem filtro tiveram 29 páginas A4 paisagem.
+
+**F9-09 · Preparação de privacidade do Autos · feito em 18/12/2026 no escopo local. Arquivos reais bloqueados.**
+
+Pronto quando a preparação local cobrir avisos distintos de envio e gravação, gestão e exclusão dos dados, retenção e limpeza de versões, restrição de logs, identificação e canal do encarregado, minutas, resposta a incidentes e registro das evidências em aberto. O responsável escolheu de um a sete dias por versão, com exclusão antecipada e limite pela primeira fonte vencida. O uso de arquivos reais continua bloqueado até revisão. Não ativar o piloto, publicar documentos ou modificar infraestrutura em produção nesta etapa.
+
+**Atualização de produção.** A [PR #265](https://github.com/junior-aguiar-eng/Ratione/pull/265) integrou F9-00 a F9-08 em `7b53126`. O [deploy](https://github.com/junior-aguiar-eng/Ratione/actions/runs/50181600087) e as duas migrações de estrutura ocorreram depois da auditoria local. O piloto permaneceu desligado. A leitura de metadados de 17/12 encontrou as tabelas do Autos vazias, RLS ativa, buckets de documentos e decisões privados e a limpeza horária de documentos habilitada.
+
+**F9-09 local.** O [dossiê](juridico/PRIVACIDADE_AUTOS.md) e o [RIPD §7.5](juridico/RIPD_ARGUMENTA.md#75-atualização-de-17122026-após-a-publicação-da-estrutura) registram a identidade e o canal do encarregado informados pelo responsável, os termos comerciais da Anthropic sem acordo especial de retenção e as decisões que continuam em aberto. A proposta 1.3 de Termos e Privacidade é local. A versão pública 1.2 ainda não reflete a designação informada.
+
+**Gestão individual.** O administrador atende pelo canal único, verifica os controles e segue o [roteiro de incidentes](juridico/RESPOSTA_INCIDENTES.md) com um registro por evento. A suplência assinada foi informada. Conferir os atos em privado, tratar conflitos e validar o canal. A revisão jurídica T-03 é uma decisão do projeto. O porte é plausível, mas faltam comprovação econômica e conclusão sobre os riscos de decisões reais identificáveis no uso restrito. Manter a indicação e os prazos ordinários. A eventual dispensa não revoga atos existentes.
+
+**Preparação concluída.** Os avisos, o inventário da conta, as confirmações distintas, a proteção de logs e o descarte têm testes locais. O [exercício de incidente](juridico/RESPOSTA_INCIDENTES.md#exercício-local-de-18122026) usa a falha de limpeza e a recuperação da F9-10. Antes de qualquer liberação, rever finalidades, contratos, transferências, vigência e comunicação dos textos. Conferir o canal, os instrumentos e a recuperação com os prestadores. A revisão humana da F9-07 permanece pendente.
+
+**F9-10 · Homologação local de ponta a ponta · feito em 18/12/2026, na frente da F9-09.**
+
+Pronto quando processos sintéticos de 100, 500 e 1.000 páginas passarem pela extração local, OCR de anexos, leitura simulada de petição, contestação, julgamentos divergentes e recurso, retomada, gravação cifrada e descarte. Conferir as fontes após reabrir o banco, a separação de duas contas, limites, chaves, exclusão antecipada, vencimento, devolução de peça parcial e estimativa por caso sem consumo real. Documentar o exercício de incidente e manter a revisão humana pendente. Nenhum arquivo do usuário, serviço remoto, mudança de ambiente, cobrança ou ativação comercial.
+
+**Resultado sintético.** [Como reproduzir](produto/ARGUMENTA.md#14-homologação-sintética-do-autos-f9-10) com `pnpm --filter web homologar:autos`. Cada execução usa PDFs gerados em memória, Tesseract local, respostas fixas, objetos cifrados em memória e duas contas em PGlite. A fila retomada não repetiu o consumo. O resultado reaberto manteve a divergência dos julgamentos e as fontes, inclusive a transcrição de OCR e o último item dos blocos.
+
+| Páginas | Referências conferidas | Chamadas simuladas | Estimativa local em US$ | Descarte exercitado |
+|---:|---:|---:|---:|---|
+| 100 | 21/21 | 9 | 0,005003 | Exclusão antecipada da fonte e da versão dependente |
+| 500 | 61/61 | 17 | 0,022545 | Vencimento, falha parcial e repetição da limpeza |
+| 1.000 | 111/111 | 27 | 0,044475 | Exclusão dos autos sem apagar os originais |
+
+**Limites.** Três escalas do mesmo caso, três unidades de teste nas entregas e três estornos em execuções separadas sem OCR. Nenhum pedido omitido, inversão, fonte fabricada ou acesso cruzado nas verificações. Custo real zero. A estimativa cobre apenas mensagens e respostas simuladas. O ensaio não mede qualidade jurídica de um modelo, precisão de OCR em peças reais ou capacidade de produção. A página mista requer conferência visual. Nenhuma integração de upload ou pagamento foi ativada.
 
 #### Como executar e revisar a retomada
 

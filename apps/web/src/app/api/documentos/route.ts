@@ -7,7 +7,8 @@ import { dependenciasPadrao, enviarDocumento, listarDocumentos, type Dependencia
 import { armazenamentoEBanco } from '../../../lib/documentos/supabase';
 import { LIMITES_DE_DOCUMENTO } from '../../../lib/documentos/validar';
 import { lerFormDataLimitado } from '../../../lib/corpoJson';
-import { usuarioAutenticadoNaoAnonimo } from '../../../lib/sessaoValidada';
+import { usuarioDosAutos } from '../../../lib/autos/acesso';
+import { avisoArquivo, CABECALHO_CIENCIA, confirmacaoValida } from '../../../lib/privacidade/avisos';
 import { veioDoSite } from '../../../lib/origem';
 import { registrar } from '../../../lib/log';
 
@@ -30,10 +31,10 @@ async function contexto() {
   const sessao = createServerClient(url, publicavel, {
     cookies: { getAll: () => armazem.getAll(), setAll: lista => lista.forEach(({ name, value, options }) => armazem.set(name, value, options)) }
   });
-  const { data } = await sessao.auth.getUser();
+  const usuario = await usuarioDosAutos(async () => sessao);
   const servidor = createClient(url, secreta, { auth: { persistSession: false, autoRefreshToken: false } });
   const dep: DependenciasDeDocumentos = { chave: config.chave, retencaoDias: config.retencaoDias, ...dependenciasPadrao(), ...armazenamentoEBanco(servidor) };
-  return { usuario: usuarioAutenticadoNaoAnonimo(data.user), dep };
+  return { usuario, dep };
 }
 
 export async function POST(request: Request) {
@@ -41,6 +42,9 @@ export async function POST(request: Request) {
   if (!ctx) return NextResponse.json(NAO_HABILITADO, { status: 503 });
   if (!veioDoSite(request)) return NextResponse.json({ mensagem: 'Origem não permitida.' }, { status: 403 });
   if (!ctx.usuario) return NextResponse.json({ mensagem: 'Entre na sua conta para enviar um documento.' }, { status: 401 });
+  if (!confirmacaoValida(request.headers.get(CABECALHO_CIENCIA), avisoArquivo(ctx.dep.retencaoDias))) {
+    return NextResponse.json({ mensagem: 'Confira o prazo e confirme o envio deste arquivo.' }, { status: 400 });
+  }
 
   // Lê em streaming até o limite (com folga para o envelope multipart), evitando buffering ilimitado sem content-length
   const lido = await lerFormDataLimitado(request, LIMITES_DE_DOCUMENTO.maxBytes + 64 * 1024);
@@ -66,7 +70,8 @@ export async function GET() {
   if (!ctx) return NextResponse.json(NAO_HABILITADO, { status: 503 });
   if (!ctx.usuario) return NextResponse.json({ mensagem: 'Entre na sua conta.' }, { status: 401 });
   try {
-    return NextResponse.json({ documentos: await listarDocumentos(ctx.usuario.id, ctx.dep) });
+    return NextResponse.json({ documentos: await listarDocumentos(ctx.usuario.id, ctx.dep), retencaoDias: ctx.dep.retencaoDias },
+      { headers: { 'Cache-Control': 'private, no-store' } });
   } catch (e) {
     registrar('ERROR', 'Documentos: erro ao listar', { erro_mensagem: (e as Error).message });
     return NextResponse.json({ mensagem: 'Não foi possível listar os arquivos agora.' }, { status: 500 });

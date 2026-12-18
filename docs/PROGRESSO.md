@@ -1,31 +1,30 @@
 # Progresso
 
-_Atualizado em 2026-12-17._
+_Atualizado em 2026-12-18._
 
 ## Etapa atual
-F9-08 — Auditoria de F9-01 a F9-07 concluída no escopo local. F9-06 e F9-07 continuam parciais para liberação.
+F9-09 e F9-10 concluídas no escopo local. O Autos segue bloqueado para arquivos reais. Sem ativação comercial.
 
 ## Branch
-`feat/f9-08-auditoria-integracao`, sobre `cff9def`. Base remota conferida em `727eec9`. A sequência do Autos continua local.
+`feat/f9-09-privacidade-autos` sobre `7b53126`, integração da [PR #265](https://github.com/junior-aguiar-eng/Ratione/pull/265). As migrações anteriores já foram aplicadas. Não reaplicar. A frente local não foi publicada.
 
 ## O que foi feito
-- [Auditoria por fase](PLANO.md#auditoria-de-integração-do-autos-f9-08-17122026) e correções de extração e vigência (`0855e81`), gabarito (`abe92c7`), versões e persistência (`838767f`), sessão e proveniência (`d8d1499`), leitura local do Argumenta (`fb22190`) e teste da fila até a reabertura cifrada (`dfd7038`).
-- Instalação congelada, tipos do Next, typecheck, 1.600 testes sem falhas ou saltos, build e higiene do diff aprovados. Reexecutados os ensaios de documentos, leitura de peças e aceite. O lote teve 13/13 referências corretas, duas entregas e uma devolução com estorno.
-- Chromium com sessão simulada em 360, 768 e 1366 px. Conferidos atalho, troca de conta, descarte de rascunhos, comparação, fontes, retorno por teclado, apreciações e impressão integral. Sem ativação, o componente do servidor omite o atalho e a página retorna 404.
+- Preparação de privacidade, textos 1.3 locais, RIPD 0.5, procedimento individual e exercício de falha parcial na limpeza. A versão publicada 1.2 ainda não reflete o encarregado informado.
+- Homologação local de 100, 500 e 1.000 páginas com 193/193 referências, duas contas, retomada, cifra, reabertura do PGlite, exclusão e vencimento. Três devoluções sem OCR com estorno. Nenhuma cobrança real.
+- Passaram typecheck, 1.612 testes, build, ensaio do lote F9-07 e Chromium em 360, 768 e 1366 px com inventário e exclusão simulados. A interface e os serviços foram testados separadamente.
 
 ## Decisões
-- O leitor do Argumenta abre os trechos da decisão selecionada dentro do painel. Não substitui a análise ativa nem inicia uma chamada de IA. A página inicial mantém quatro ferramentas.
-- A sequência de versões permanece após faxina até exclusão explícita dos autos ou da conta. A nova migração foi testada apenas em PGlite. Não houve cobrança, migração remota, push, PR ou deploy.
+- Manter a gestão individual, a indicação, a suplência informada e os prazos ordinários, sem presumir dispensa de pequeno porte. Atos privados não examinados.
+- Guarda de um a sete dias com limite pela primeira fonte vencida e exclusão antecipada. Termos comerciais da Anthropic informados sem acordo especial de retenção.
+- F9-06 e F9-07 continuam parciais para ativação. Revisão humana do lote pendente por decisão do responsável.
 
 ## Pendências
-- A revisão humana de F9-07 segue pendente por escolha expressa. A persistência de F9-06 continua desligada no produto. Conferir o RIPD §7.4 antes de qualquer ativação.
-- A navegação foi testada com sessão simulada. Não houve login real, dispositivo físico, validação jurídica ou teste de operação distribuída. A atualização das autoridades continua dependente de F3-09 e F4-07.
+- Conferir atos, conflito de interesses e canal. Confirmar titularidade, receita efetiva, eventual grupo e impacto do uso de decisões identificáveis antes de invocar a dispensa.
+- Para uso real, concluir revisão das bases legais, contratos, transferências, avisos e restauração dos prestadores. Conferir desempenho e OCR em ambiente autorizado. A limpeza ampliada continua local.
 
 ## Próximo passo
-Quando o responsável solicitar a retomada do aceite, reproduzir `pnpm --filter web aceite:autos` e confrontar os comandos do consórcio, a devolução da chave e a peça parcial com as fontes. A revisão não autoriza publicação.
+Revisar as referências e a devolução do lote de `pnpm --filter web aceite:autos` quando o responsável decidir retomar a avaliação humana. A publicação dos textos e a ativação de documentos reais são decisões separadas.
 
 ## Arquivos-chave
-- `docs/PLANO.md` — §10, auditoria F9-08.
-- `docs/produto/IA_TAREFAS.md` e `docs/juridico/RIPD_ARGUMENTA.md` — critérios e limites.
-- `apps/web/src/lib/autos/`, `packages/autos/src/` e `apps/web/src/app/meu-espaco/autos/` — integrações, domínio e interface.
-- `supabase/migrations/20261217000002_autos_sequencia.sql` — sequência local.
+- [Plano §10](PLANO.md), [homologação](produto/ARGUMENTA.md#14-homologação-sintética-do-autos-f9-10) e `apps/web/scripts/documentos/simulacao/homologar.ts`.
+- [Avaliação de porte](juridico/PRIVACIDADE_AUTOS.md), [incidentes](juridico/RESPOSTA_INCIDENTES.md) e [RIPD §7.5](juridico/RIPD_ARGUMENTA.md#75-atualização-de-17122026-após-a-publicação-da-estrutura).

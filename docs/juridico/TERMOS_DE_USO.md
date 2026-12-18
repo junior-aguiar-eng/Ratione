@@ -1,7 +1,7 @@
 # TERMOS DE USO E CONDIÇÕES DE CONTRATAÇÃO — RATIONE
 
 **Versão:** [VERSAO] · **Vigência:** [DATA_VIGENCIA]
-**Fornecedor:** [NOME_RESPONSAVEL], [CPF_OU_CNPJ], [ENDERECO] · **Contato:** [EMAIL_CONTATO]
+**Fornecedor:** [NOME_RESPONSAVEL], [CPF_OU_CNPJ], [ENDERECO] · **Contato:** contato@nexojuris.ia.br
 
 > RASCUNHO PARA REVISÃO DO ADVOGADO RESPONSÁVEL. Ver `README.md` desta pasta.
 > **Atualizado em 25/10/2026 conforme o código e os documentos do produto** (`docs/produto/PLANOS_E_COBRANCA.md`, `docs/produto/ARGUMENTA.md`, `docs/produto/IA_TAREFAS.md`). Itens marcados **[CONFIRMAR]** dependem de decisão ou de conferência do responsável; **[FUTURO]** descreve o que ainda não está no ar (cobrança, envio de arquivos).
@@ -36,10 +36,12 @@
 ## 6. Conteúdo enviado por você
 6.1. Você mantém a titularidade do conteúdo que enviar (ex.: decisões, peças, textos).
 6.2. Você nos concede **licença limitada, não exclusiva e revogável**, apenas para **processar** o conteúdo (e, quando houver armazenamento **[FUTURO]**, hospedá-lo e exibi-lo) com a finalidade de prestar o serviço contratado.
-6.3. **Você declara ter base legal e autorização** para enviar o conteúdo, inclusive quando houver **dados pessoais de terceiros, dados de clientes ou documentos protegidos por sigilo profissional ou segredo de justiça**. Você é o **responsável por decidir se pode enviar** cada documento.
+6.3. Só utilize material que esteja autorizado a tratar. Não envie processos em segredo de justiça ou com dados de crianças. Dados sensíveis exigem base adequada. A confirmação na tela não substitui a autorização e a base legal necessárias para tratar dados de terceiros.
 6.4. Recomendamos **remover ou ocultar dados pessoais** antes do envio. Nos recursos de IA, a Plataforma faz **pseudonimização automática no seu navegador**, antes do envio: troca por marcadores identificadores formatados (CPF, CNPJ, RG, OAB, e-mail, telefone, CEP, endereço e número de processo) e nomes de partes e advogados indicados por rótulos. Ela **não pega todo nome** que aparece no meio do texto e **não elimina** a sua responsabilidade: confira o texto que será enviado e acrescente os nomes que faltarem.
 6.5. **O Ratione não utiliza o conteúdo enviado por você para treinar modelos de IA** nem o inclui em bases públicas. Sobre o provedor de IA, ver o item 4 da Política de Uso de IA e a Política de Privacidade. **[CONFIRMAR]**
-6.6. Você pode **excluir** o seu conteúdo a qualquer momento (ver Política de Privacidade).
+6.6. O envio de originais e a gravação de versões dos Autos permanecem bloqueados até revisão. O piloto oferece apenas conteúdo fictício. Não insira dados reais nos campos livres. As anotações da sessão podem ser impressas.
+6.7. A guarda proposta exige uma confirmação para o original e outra para cada versão. O original ficará cifrado por até sete dias. A versão terá de um a sete dias, com vencimento antecipado se uma das fontes vencer ou for excluída. A gravação não implica envio à IA.
+6.8. A exclusão de pasta solta o vínculo. Excluir os autos remove suas versões e o contador, preservando os originais. Apagar um arquivo ou uma decisão de origem também apaga as versões dependentes. Cópias baixadas ou impressas ficam sob controle de quem as gerou.
 
 ## 7. Conteúdo jurídico e fontes
 7.1. Textos de leis, decretos, decisões judiciais e demais atos oficiais são **de livre utilização** (Lei 9.610/1998, art. 8º, IV). A Plataforma os organiza, indexa e apresenta **com indicação da fonte e da data de coleta**.
@@ -82,7 +84,7 @@
 
 ## 11. Disponibilidade e suporte
 11.1. Empregamos esforços razoáveis para manter a Plataforma disponível, mas **não garantimos funcionamento ininterrupto**. Podem ocorrer manutenções e indisponibilidades de fontes externas (ex.: sites de tribunais).
-11.2. O suporte é prestado por [EMAIL_CONTATO], em dias úteis.
+11.2. O suporte é prestado por contato@nexojuris.ia.br, em dias úteis.
 
 ## 12. Propriedade intelectual
 12.1. A marca **Ratione**, o código, o design e as bases organizadas pertencem ao Fornecedor. Nenhuma licença é concedida além do **direito pessoal, limitado, revogável e não exclusivo de uso** durante a vigência da contratação.
@@ -111,4 +113,4 @@
 17.4. Comunicações serão feitas pelos canais cadastrados na conta.
 
 ## 18. Contato
-Dúvidas, pedidos e reclamações: [EMAIL_CONTATO]. Assuntos de dados pessoais: [EMAIL_PRIVACIDADE].
+Dúvidas, pedidos e reclamações: contato@nexojuris.ia.br. Assuntos de dados pessoais: contato@nexojuris.ia.br.

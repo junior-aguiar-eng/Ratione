@@ -18,7 +18,7 @@ async function criarSessao(): Promise<Sessao | null> {
 }
 
 /** A identidade vem da sessão verificada no servidor, nunca do pedido de gravação. */
-export async function usuarioDosAutos(obterSessao: () => Promise<Sessao | null>) {
+export async function usuarioDosAutos(obterSessao: () => Promise<Sessao | null> = criarSessao) {
   try {
     const sessao = await obterSessao();
     if (!sessao) return null;

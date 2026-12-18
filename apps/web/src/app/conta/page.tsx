@@ -18,6 +18,8 @@ import { NativeSelect } from '@/components/ui/native-select';
 import { Label } from '@/components/ui/label';
 import { cardClasses } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
+import GuardasDaConta from './GuardasDaConta';
+import { inventario } from '../../lib/privacidade/inventario';
 
 const PROFISSOES = [
   ['', 'Prefiro não informar'],
@@ -152,6 +154,7 @@ export default function ContaPage() {
         return;
       }
       const [perfilRes, itensRes, casosRes, avisosRes, aceitesRes, usoDeIaRes, analisesRes, assinaturasRes, cobrancasRes] = respostas;
+      const guardas = await inventario(sb, usuario.id);
       const conteudo = JSON.stringify(
         {
           exportadoEm: new Date().toISOString(),
@@ -159,6 +162,7 @@ export default function ContaPage() {
           perfil: perfilRes.data,
           itensSalvos: itensRes.data,
           casos: casosRes.data,
+          guardas,
           avisosPorEmail: avisosRes.data,
           aceitesDosTermos: aceitesRes.data,
           usoDeIa: usoDeIaRes.data,
@@ -331,7 +335,7 @@ export default function ContaPage() {
             Seus dados (LGPD)
           </h2>
           <p className="text-sm text-ink-soft leading-relaxed">
-            Você pode baixar tudo o que o Ratione guarda sobre você, apagar seus registros salvos ou excluir a conta por completo. As regras de
+            O download inclui dados da conta e o inventário de arquivos, análises salvas e autos. O conteúdo das peças não entra no arquivo. As regras de
             retenção e exclusão estão na{' '}
             <Link href="/privacidade" className="underline underline-offset-2">
               Política de privacidade
@@ -360,6 +364,7 @@ export default function ContaPage() {
               </div>
             </Notice>
           )}
+          <GuardasDaConta key={usuario.id} titular={usuario.id} />
         </section>
 
         <form onSubmit={excluirConta} className={cn(cardClasses, 'p-6 flex flex-col gap-5')} aria-label="Excluir conta">

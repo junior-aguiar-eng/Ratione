@@ -1,7 +1,8 @@
 import { NextResponse } from 'next/server';
 import { contextoDeAnalises, NAO_HABILITADO } from '../../../lib/analisesSalvas/contexto';
 import { analisesQueCitam, listarAnalises, salvarAnalise } from '../../../lib/analisesSalvas/servico';
-import { LIMITES_DE_ANALISE_SALVA } from '../../../lib/analisesSalvas/validar';
+import { LIMITES_DE_ANALISE_SALVA, lerPrazo } from '../../../lib/analisesSalvas/validar';
+import { avisoAnalise, CABECALHO_CIENCIA, confirmacaoValida } from '../../../lib/privacidade/avisos';
 import { lerJsonLimitado } from '../../../lib/corpoJson';
 import { veioDoSite } from '../../../lib/origem';
 import { registrar } from '../../../lib/log';
@@ -33,6 +34,10 @@ export async function POST(request: Request) {
     pedido = null;
   }
   if (!pedido || typeof pedido !== 'object') return NextResponse.json({ mensagem: 'Pedido inválido.' }, { status: 400 });
+  const prazo = lerPrazo(pedido.prazo);
+  if (!prazo || !confirmacaoValida(request.headers.get(CABECALHO_CIENCIA), avisoAnalise(prazo))) {
+    return NextResponse.json({ mensagem: 'Escolha o prazo e confirme a guarda desta decisão.' }, { status: 400 });
+  }
 
   try {
     const r = await salvarAnalise(ctx.usuario.id, { conteudo: pedido.conteudo, prazo: pedido.prazo, rotulo: pedido.rotulo }, ctx.completo);
@@ -55,7 +60,7 @@ export async function GET(request: Request) {
   if (cita !== null && !CITACAO.test(cita)) return NextResponse.json({ mensagem: 'Citação inválida.' }, { status: 400 });
   try {
     const analises = cita ? await analisesQueCitam(ctx.usuario.id, cita, ctx.basico) : await listarAnalises(ctx.usuario.id, ctx.basico);
-    return NextResponse.json({ analises, salvarLigado: ctx.completo !== null });
+    return NextResponse.json({ analises, salvarLigado: ctx.completo !== null }, { headers: { 'Cache-Control': 'private, no-store' } });
   } catch (e) {
     registrar('ERROR', 'Análises salvas: erro ao listar', { erro_mensagem: (e as Error).message });
     return NextResponse.json({ mensagem: 'Não foi possível listar as análises agora.' }, { status: 500 });
