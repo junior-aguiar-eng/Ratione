@@ -662,9 +662,11 @@ Pronto quando processos sintéticos de 100, 500 e 1.000 páginas passarem pela e
 
 **Limites.** Três escalas do mesmo caso, três unidades de teste nas entregas e três estornos em execuções separadas sem OCR. Nenhum pedido omitido, inversão, fonte fabricada ou acesso cruzado nas verificações. Custo real zero. A estimativa cobre apenas mensagens e respostas simuladas. O ensaio não mede qualidade jurídica de um modelo, precisão de OCR em peças reais ou capacidade de produção. A página mista requer conferência visual. Nenhuma integração de upload ou pagamento foi ativada.
 
-**F9-11 · Backup automático criptografado do Ratione · em curso em 18/12/2026.**
+**F9-11 · Backup automático criptografado do Ratione · feito em 18/12/2026 no escopo local.**
 
 Pronto quando houver rotina diária preparada e desativada para copiar o esquema público persistente em pasta local compatível com o Drive, com chave independente, integridade autenticada, rotação e falhas visíveis. Excluir conteúdo temporário e vínculos com objetos privados. Testar primeiro a recusa de chave incorreta, adulteração e cópia incompleta em `packages/db`. Depois restaurar dados sintéticos com as migrações do Ratione em PostgreSQL descartável, conferir isolamento entre contas e exclusões. Registrar em `docs/deploy` os limites, a recuperação, os benefícios aplicáveis e a estimativa de custos. Validar com a sequência comum abaixo. Sem dados reais, sincronização, alteração de faturamento, infraestrutura ou ativação.
+
+**Evidência local.** O [manual de recuperação e custos](deploy/BACKUP.md) descreve a tarefa diária desativada, retenção de sete dias, limite de 512 MiB e a dependência do Auth. Em `pnpm --filter @ratione/db homologar:backup`, PostgreSQL 18 com 37 migrações recuperou os itens de duas contas com RLS e reteve o contador opaco, sem reintroduzir dados de documentos, análises salvas, versões ou referências temporárias. O arquivo truncado foi rejeitado e uma segunda restauração não sobrescreveu a primeira. A suíte passou com 1.618 testes. Nenhum agendamento registrado, chave permanente, sincronização, uso de dados reais ou serviço pago ativado.
 
 #### Como executar e revisar a retomada
 

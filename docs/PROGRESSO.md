@@ -3,28 +3,27 @@
 _Atualizado em 2026-12-18._
 
 ## Etapa atual
-F9-09 e F9-10 concluídas no escopo local. O Autos segue bloqueado para arquivos reais. Sem ativação comercial.
+F9-11 — Backup automático criptografado do Ratione (concluída no escopo local). Nenhuma rotina ativada.
 
 ## Branch
-`feat/f9-09-privacidade-autos` sobre `7b53126`, integração da [PR #265](https://github.com/junior-aguiar-eng/Ratione/pull/265). As migrações anteriores já foram aplicadas. Não reaplicar. A frente local não foi publicada.
+`feat/f9-11-backup-criptografado` sobre `ead7f26`, integração da [PR #268](https://github.com/junior-aguiar-eng/Ratione/pull/268). Implementação local em `fd275d7`.
 
 ## O que foi feito
-- Preparação de privacidade, textos 1.3 locais, RIPD 0.5, procedimento individual e exercício de falha parcial na limpeza. A versão publicada 1.2 ainda não reflete o encarregado informado.
-- Homologação local de 100, 500 e 1.000 páginas com 193/193 referências, duas contas, retomada, cifra, reabertura do PGlite, exclusão e vencimento. Três devoluções sem OCR com estorno. Nenhuma cobrança real.
-- Passaram typecheck, 1.612 testes, build, ensaio do lote F9-07 e Chromium em 360, 768 e 1366 px com inventário e exclusão simulados. A interface e os serviços foram testados separadamente.
+- Cópia cifrada do esquema público persistente, rotação após verificação, restauração restrita a banco local e definição diária desativada. Manual com custos e limites.
+- PostgreSQL 18 descartável com 37 migrações, duas contas e arquivos sintéticos de backup. Verificados isolamento, integridade, exclusão dos dados temporários e preservação do contador.
+- Passaram tipos de rota, typecheck, 1.618 testes, build e higiene do diff. A definição do Agendador foi inspecionada em memória.
 
 ## Decisões
-- Manter a gestão individual, a indicação, a suplência informada e os prazos ordinários, sem presumir dispensa de pequeno porte. Atos privados não examinados.
-- Guarda de um a sete dias com limite pela primeira fonte vencida e exclusão antecipada. Termos comerciais da Anthropic informados sem acordo especial de retenção.
-- F9-06 e F9-07 continuam parciais para ativação. Revisão humana do lote pendente por decisão do responsável.
+- Pasta local compatível com Drive para computador, sem sincronizar. Fora da cópia ficam Auth, objetos privados, dados temporários dos Autos e vínculos dependentes. Nenhum serviço pago ativado.
+- Sete dias de retenção local e limite de 512 MiB por dump. A lixeira externa, se usada, tem ciclo próprio.
 
 ## Pendências
-- Conferir atos, conflito de interesses e canal. Confirmar titularidade, receita efetiva, eventual grupo e impacto do uso de decisões identificáveis antes de invocar a dispensa.
-- Para uso real, concluir revisão das bases legais, contratos, transferências, avisos e restauração dos prestadores. Conferir desempenho e OCR em ambiente autorizado. A limpeza ampliada continua local.
+- Validar custódia e recuperação da chave, identidade e gatilhos externos, reconciliação das exclusões, franquia de saída e retenção antes do uso real. Sem conexão à produção, chave permanente ou registro da tarefa.
+- Continuam pendentes os requisitos de privacidade e revisão humana das F9-06 a F9-10. Autos permanece bloqueado para arquivos reais. Não reaplicar migrações anteriores em produção.
 
 ## Próximo passo
-Revisar as referências e a devolução do lote de `pnpm --filter web aceite:autos` quando o responsável decidir retomar a avaliação humana. A publicação dos textos e a ativação de documentos reais são decisões separadas.
+Repetir `pnpm --filter @ratione/db homologar:backup` no ambiente local de destino e revisar o procedimento de recuperação das identidades antes de decidir sobre a ativação.
 
 ## Arquivos-chave
-- [Plano §10](PLANO.md), [homologação](produto/ARGUMENTA.md#14-homologação-sintética-do-autos-f9-10) e `apps/web/scripts/documentos/simulacao/homologar.ts`.
-- [Avaliação de porte](juridico/PRIVACIDADE_AUTOS.md), [incidentes](juridico/RESPOSTA_INCIDENTES.md) e [RIPD §7.5](juridico/RIPD_ARGUMENTA.md#75-atualização-de-17122026-após-a-publicação-da-estrutura).
+- [Plano §10](PLANO.md), [manual de backup](deploy/BACKUP.md), `packages/db/src/backup/` e `scripts/backup-tarefa.ps1`.
+- [Privacidade](juridico/PRIVACIDADE_AUTOS.md), [resposta a incidentes](juridico/RESPOSTA_INCIDENTES.md) e [homologação do Autos](produto/ARGUMENTA.md#14-homologação-sintética-do-autos-f9-10).
