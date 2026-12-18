@@ -2,6 +2,7 @@
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
+import Paineis from '@/components/Paineis';
 import { Bookmark, Check, ExternalLink, Search } from 'lucide-react';
 import PageHeader from '../../components/PageHeader';
 import Notice from '../../components/Notice';
@@ -40,6 +41,7 @@ export default function TeseMapPage() {
   const [tribunal, setTribunal] = useState('');
   const [especieId, setEspecieId] = useState('');
   const [lista, setLista] = useState<NoTese[]>([]);
+  const [mostrarResultados, setMostrarResultados] = useState(true);
   const [buscando, setBuscando] = useState(false);
   const [noId, setNoId] = useState<string | null>(null);
   const [aberto, setAberto] = useState<Vizinhanca | null>(null);
@@ -80,6 +82,7 @@ export default function TeseMapPage() {
   useEffect(() => {
     if (!db || !cobertura || semDados) return;
     const minha = ++sequencia.current;
+    setMostrarResultados(true);
     setBuscando(true);
     const t = setTimeout(async () => {
       try {
@@ -230,15 +233,15 @@ export default function TeseMapPage() {
 
       {erro && <Notice tom="warn" titulo="Não consegui ler o TeseMap">{erro}</Notice>}
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mt-4">
-        <section className="lg:col-span-3 flex flex-col gap-2 lg:sticky lg:top-24" aria-label="Resultados" aria-live="polite">
+      <Paineis tipo="resultados" nome="resultados" aberto={mostrarResultados} aoAlternar={setMostrarResultados}>
+        <section className="flex flex-col gap-2 lg:sticky lg:top-24" aria-label="Resultados" aria-live="polite">
           <p className="text-sm text-ink-mute">
             {buscando ? 'Pesquisando…' : `${lista.length}${lista.length === 40 ? '+' : ''} de ${total.toLocaleString('pt-BR')} · mais recentemente julgados primeiro`}
           </p>
           {!buscando && lista.length === 0 ? (
             <EmptyState titulo="Nada encontrado">Tente o número do tema (ex.: 1076) ou uma palavra da tese.</EmptyState>
           ) : (
-            <ul className="flex flex-col gap-2 lg:max-h-[calc(100vh-11rem)] lg:overflow-y-auto pr-1">
+            <ul className="flex flex-col gap-2 max-h-[42dvh] lg:max-h-[calc(100dvh-11rem)] overflow-y-auto pr-1 print:max-h-none print:overflow-visible">
               {lista.map(n => (
                 <li key={n.id}>
                   <button
@@ -257,14 +260,14 @@ export default function TeseMapPage() {
           )}
         </section>
 
-        <div className="lg:col-span-9 flex flex-col gap-6 min-w-0">
+        <div className="flex flex-col gap-6 min-w-0">
           {!noId && <EmptyState titulo="Escolha um precedente">Pesquise ou escolha um item da lista para ver a tese, a fonte e as relações validadas.</EmptyState>}
           {noId && abrindo && !no && <p className="text-sm text-ink-soft">Abrindo…</p>}
           {noId && !abrindo && !aberto && !erro && <Notice tom="info" titulo="Precedente não encontrado">Este precedente não está na base ou ainda não passou pela validação.</Notice>}
 
           {aberto && no && (
-            <div className="grid grid-cols-1 xl:grid-cols-3 gap-6 items-start">
-              <div className="xl:col-span-2 flex flex-col gap-6 min-w-0">
+            <Paineis tipo="contexto" nome="contexto do precedente" lado="fim">
+              <div className="flex flex-col gap-6 min-w-0">
                 <CartaoDeLeitura aria-label="Precedente selecionado">
                   <div className="flex flex-col gap-3">
                     <div className="flex flex-wrap items-center gap-2">
@@ -279,7 +282,7 @@ export default function TeseMapPage() {
                   {texto(no.detalhes.questao) && (
                     <div className="flex flex-col gap-1">
                       <h3 className="text-sm font-semibold text-ink">Questão submetida a julgamento</h3>
-                      <p className="text-base text-ink-soft leading-relaxed">{texto(no.detalhes.questao)}</p>
+                      <p className="leitura-corrida text-base text-ink-soft leading-relaxed">{texto(no.detalhes.questao)}</p>
                     </div>
                   )}
     
@@ -290,7 +293,7 @@ export default function TeseMapPage() {
                   ) : (
                     <div className="flex flex-col gap-1">
                       <h3 className="text-sm font-semibold text-ink">{no.tipo === 'sumula' ? 'Enunciado' : 'Tese firmada'}</h3>
-                      <p className="font-serif text-lg text-ink leading-[1.7] border-l-2 border-brand pl-5 whitespace-pre-line" data-testid="tese-firmada">
+                      <p className="leitura-corrida font-serif text-lg text-ink leading-[1.7] border-l-2 border-brand pl-5 whitespace-pre-line" data-testid="tese-firmada">
                         {no.descricao}
                       </p>
                     </div>
@@ -319,7 +322,7 @@ export default function TeseMapPage() {
                 {no.detalhes.teseFirmada !== false && <ExplicacaoDoPrecedente key={`explicacao-${no.id}`} noId={no.id} />}
               </div>
               <aside
-                className="xl:col-span-1 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-1 gap-4 items-start xl:sticky xl:top-24 xl:max-h-[calc(100vh-7rem)] xl:overflow-y-auto xl:pb-2"
+                className="contexto-tese grid grid-cols-1 md:grid-cols-2 gap-4 items-start"
                 aria-label="Contexto do precedente"
               >
                 <LigacoesEntreTribunais ligados={ligados} onAbrir={setNoId} />
@@ -327,7 +330,7 @@ export default function TeseMapPage() {
                 <Atalhos no={no} />
                 <DadosComplementares no={no} />
               </aside>
-            </div>
+            </Paineis>
           )}
 
           {aberto && no && (
@@ -345,7 +348,7 @@ export default function TeseMapPage() {
             </section>
           )}
         </div>
-      </div>
+      </Paineis>
     </div>
   );
 }
@@ -414,8 +417,8 @@ function DadosComplementares({ no }: { no: NoTese }) {
   if (rg.length > 0) linhas.push(['Repercussão geral no STF', rg.map(r => `Tema ${r.numero}${r.descricao ? `: ${r.descricao}` : ''}`).join(' | ')]);
   if (linhas.length === 0) return null;
   return (
-    <CartaoDeContexto titulo="Dados do julgamento" className="md:col-span-2 xl:col-span-1 text-sm">
-      <dl className="grid grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-[11rem_1fr] xl:grid-cols-1 xl:gap-y-0.5 xl:[&>dd]:mb-2">
+    <CartaoDeContexto titulo="Dados do julgamento" className="md:col-span-2 @container/dados text-sm [overflow-wrap:anywhere]">
+      <dl className="grid grid-cols-1 gap-x-6 gap-y-0.5 [&>dd]:mb-2 @lg/dados:grid-cols-[11rem_1fr] @lg/dados:gap-y-2 @lg/dados:[&>dd]:mb-0">
         {linhas.map(([k, v]) => (
           <React.Fragment key={k}>
             <dt className="text-ink-mute">{k}</dt>

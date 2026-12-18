@@ -9,7 +9,7 @@ const link = 'text-brand-text underline underline-offset-2';
 
 export default function TermosPage() {
   return (
-    <div className="max-w-3xl">
+    <div className="mx-auto w-full max-w-[84ch] [overflow-wrap:anywhere]">
       <PageHeader eyebrow="Transparência" title="Termos de uso" description="Condições para usar o Ratione durante o beta gratuito." />
       <Documento>
         <LinhaDeVersao />

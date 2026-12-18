@@ -30,7 +30,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="font-sans flex flex-col min-h-screen">
         <Navbar />
-        <main className="flex-1 max-w-[1320px] w-full mx-auto px-5 sm:px-8 py-10">{children}</main>
+        <main className="moldura flex-1 min-w-0 py-6 sm:py-8 lg:py-10">{children}</main>
         <Footer />
       </body>
     </html>

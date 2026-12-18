@@ -47,8 +47,8 @@ export default function PainelDoUsuario({ nome }: { nome: string | null }) {
   }, []);
 
   return (
-    <div data-testid="painel-do-usuario" className="pt-10 sm:pt-14 pb-10 flex flex-col gap-8">
-      <section className="flex flex-col gap-5 max-w-3xl">
+    <div data-testid="painel-do-usuario" className="pt-3 sm:pt-6 pb-10 flex flex-col gap-8">
+      <section className="flex flex-col gap-5 campo-busca">
         <div className="flex flex-col gap-2">
           <p className="eyebrow">Seu painel</p>
           <h1 className="font-serif text-4xl sm:text-5xl font-semibold tracking-tight text-ink leading-[1.08]">{nome ? `Olá, ${nome}.` : 'Olá.'}</h1>

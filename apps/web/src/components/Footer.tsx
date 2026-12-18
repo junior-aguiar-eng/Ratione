@@ -14,7 +14,7 @@ const LINK = 'text-base text-ink-soft hover:text-ink transition-colors';
 export default function Footer() {
   return (
     <footer className="border-t border-line mt-24 bg-surface/40">
-      <div className="max-w-[1320px] mx-auto px-5 sm:px-8 pt-14 pb-10">
+      <div className="moldura pt-14 pb-10">
         <div className="grid gap-10 md:grid-cols-[1.6fr_1fr_1fr]">
           <div className="max-w-sm">
             <Link href="/" aria-label="Ratione, página inicial">

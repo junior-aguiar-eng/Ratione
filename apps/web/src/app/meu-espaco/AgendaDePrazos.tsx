@@ -26,7 +26,7 @@ export function AgendaView({ grupos, onCancelar, onExportar }: { grupos: GrupoDa
       </div>
       <p className="text-sm text-ink-soft mt-1">Os prazos para os quais você pediu aviso por e-mail. Confira sempre o calendário do tribunal.</p>
 
-      <div className="mt-4 flex flex-col gap-6">
+      <div className="mt-4 grid gap-6 grid-cols-[repeat(auto-fit,minmax(min(100%,24rem),1fr))] [overflow-wrap:anywhere]">
         {grupos.map(g => (
           <div key={g.id}>
             <h3 className="eyebrow">{g.titulo}</h3>

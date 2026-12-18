@@ -1,14 +1,16 @@
-import { useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { useId, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import ParagrafosDaDecisao from '../../argumenta/ParagrafosDaDecisao';
 import { X } from 'lucide-react';
 import type { Leitura, Registro } from '@/lib/autos/apresentacao';
 import { Button } from '@/components/ui/button';
+import { Divisoria, useLarguraPainel } from '@/components/Paineis';
 import { dataCurta } from '@/lib/datas';
 
 export function Painel({ titulo, fechar, amplo, children }: {
   titulo: string; fechar: () => void; amplo?: boolean; children: ReactNode;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
+  const ajuste = useLarguraPainel('fontes');
   // Fechar antes da remoção do nó devolve o foco ao botão que abriu o painel.
   useLayoutEffect(() => {
     const janela = ref.current!;
@@ -19,13 +21,17 @@ export function Painel({ titulo, fechar, amplo, children }: {
   return (
     <dialog ref={ref} aria-label={titulo} onCancel={e => { e.preventDefault(); e.stopPropagation(); fechar(); }}
       className={'autos-painel ' + (amplo ? 'autos-amplo' : '')}
+      style={!amplo && ajuste.largura ? { '--largura-fonte': ajuste.largura + 'px' } as CSSProperties : undefined}
       onClick={e => { if (e.target === ref.current) fechar(); }}>
       <div className="min-h-full">
         <div className="sticky top-0 z-10 flex items-center justify-between gap-2 border-b bg-surface px-5 py-4">
           <h2 className="font-serif text-2xl font-semibold">{titulo}</h2>
           <Button variant="ghost" size="icon" aria-label="Fechar e voltar" onClick={fechar}><X size={20} /></Button>
         </div>
-        <div className="p-5 sm:p-7">{children}</div>
+        {!amplo && <div className="sticky top-1/3 z-10 hidden h-0 w-7 lg:block">
+          <Divisoria nome={titulo} lado="fim" ajuste={ajuste} />
+        </div>}
+        <div className={amplo ? 'p-4 sm:p-6 xl:p-8' : 'p-4 sm:p-7 lg:pl-9'}>{children}</div>
       </div>
     </dialog>
   );

@@ -8,7 +8,7 @@ export default function ParagrafosDaDecisao({ decisao, ativos = [], ancoras }: {
 }) {
   return decisao.paragrafos.map((p, i) => (
     <p key={i} data-paragrafo={i + 1}
-      className={`rounded-sm px-3 py-2 font-serif text-[15px] leading-relaxed text-ink ${ativos.includes(i + 1) ? 'bg-brand-tint border-l-[3px] border-brand' : ''}`}>
+      className={`leitura-corrida rounded-sm px-3 py-2 font-serif text-base leading-relaxed text-ink ${ativos.includes(i + 1) ? 'bg-brand-tint border-l-[3px] border-brand' : ''}`}>
       {ancoras && <span className="mb-1 block font-sans text-xs font-semibold text-brand-text">
         Página {ancoras[i].pagina} · Trecho {i + 1}
       </span>}

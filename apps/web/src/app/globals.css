@@ -239,7 +239,74 @@ html .react-flow__controls-button svg {
   fill: currentColor;
 }
 
+/* O cabeçalho, a área de trabalho e o rodapé compartilham a mesma borda. */
+.moldura {
+  width: 100%;
+  padding-inline: clamp(1rem, 4vw, 2rem);
+}
+
+@media screen and (min-width: 64rem) {
+  .moldura { padding-inline: clamp(1.5rem, 5% - 2rem, 3.5%); }
+}
+
+.paineis {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 1.5rem;
+}
+.paineis > * { min-width: 0; }
+.controle-paineis { display: none; }
+
+/* Algumas teses não têm dados complementares nem referências laterais. */
+.paineis:has(> .contexto-tese:empty) { display: block; }
+.paineis:has(> .contexto-tese:empty) > .controle-paineis,
+.paineis > .contexto-tese:empty { display: none; }
+
+@media screen {
+  .area-paineis { container: trabalho / inline-size; }
+  .leitura-corrida { max-width: 88ch; overflow-wrap: anywhere; }
+  .campo-busca { width: min(100%, max(48rem, 58%)); }
+}
+
+/* O contexto do TeseMap é uma segunda divisão, limitada pelo painel que o contém. */
+@media screen and (min-width: 64rem) {
+  @container trabalho (min-width: 52rem) {
+    .paineis {
+      --trilho: 2.25rem;
+      --principal: minmax(0, 1fr);
+      gap: 0;
+      grid-template-columns: var(--lateral) var(--trilho) var(--principal);
+    }
+    .paineis[data-lado="fim"] { grid-template-columns: var(--principal) var(--trilho) var(--lateral); }
+    .paineis[data-expandido="false"][data-lado="inicio"] { grid-template-columns: var(--trilho) var(--principal); }
+    .paineis[data-expandido="false"][data-lado="fim"] { grid-template-columns: var(--principal) var(--trilho); }
+    .paineis[data-expandido="false"][data-lado="inicio"] > :first-child,
+    .paineis[data-expandido="false"][data-lado="fim"] > :last-child { display: none; }
+    .controle-paineis {
+      display: flex;
+      align-items: center;
+      flex-direction: column;
+      gap: .5rem;
+      position: sticky;
+      top: 6rem;
+    }
+    .paineis > .contexto-tese {
+      grid-template-columns: minmax(0, 1fr);
+      position: sticky;
+      top: 6rem;
+      max-height: calc(100dvh - 7rem);
+      overflow-y: auto;
+      padding-bottom: .5rem;
+    }
+    .contexto-tese > * { grid-column: auto; }
+  }
+}
+
 @media print {
+  .moldura { padding: 0; }
+  .paineis { display: block; }
+  .paineis > :is(aside, section) { max-height: none; overflow: visible; position: static; }
   header,
   footer,
   .no-print {

@@ -31,8 +31,8 @@ export function Comparacao({ leitura: l, acoes, fechar, inicial }: {
   const par = ids.map(id => l.decisoes.find(d => d.id === id)!);
   const comuns = par[0].pedidos.filter(a => par[1].pedidos.some(b => a.pedidoId === b.pedidoId));
   return <Painel titulo="Comparar decisões" fechar={fechar} amplo>
-    <div className="grid gap-6 sm:grid-cols-2">
-      {par.map((d, i) => <div key={i} className="min-w-0">
+    <div className="grid gap-6 md:grid-cols-2 xl:gap-8">
+      {par.map((d, i) => <div key={i} className="min-w-0 flex flex-col [&>article]:flex-1">
         <NativeSelect aria-label={'Decisão ' + (i + 1)} value={d.id} className="mb-4"
           onChange={e => definir(ids.map((v, j) => j === i ? e.target.value : v))}>
           {l.decisoes.map(op => <option key={op.id} value={op.id} disabled={ids[1 - i] === op.id}>

@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
+import Paineis from '@/components/Paineis';
 import {
   ArrowLeft, Bookmark, BookOpen, CalendarDays, ChevronRight, CircleHelp, FileText, Files, GitFork,
   GitCompareArrows, Landmark, ListChecks, NotebookPen, Printer, Scale, Search, Users, Wallet
@@ -126,7 +127,7 @@ function LeituraDaSessao({ caso: c, confrontos }: DadosDoLeitor) {
           <p className="mt-1.5 text-sm text-ink-soft">{c.feitos.length} volumes · {c.pedidos.length} pedidos · {c.marcos.length} marcos</p>
         </div>
       </div>
-      <div className="autos-layout">
+      <Paineis tipo="menu" nome="seções do caso">
         <div className="autos-menu">
           <nav className="hidden lg:block" aria-label="Seções do caso">
             {secoes.map(s => {
@@ -200,7 +201,7 @@ function LeituraDaSessao({ caso: c, confrontos }: DadosDoLeitor) {
               volume={volume} revistos={revistos} revisar={id => revisar(ids => alternar(ids, id))}/>
           </>}
         </section>
-      </div>
+      </Paineis>
       {process.env.NODE_ENV === 'development' && <PreviaGuarda/>}
       {par && <Comparacao leitura={l} inicial={par} acoes={acoes} fechar={() => comparar('')}/>}
       {fonte && <Fonte leitura={l} item={fonte} fechar={() => abrir(null)}/>}

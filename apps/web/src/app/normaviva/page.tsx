@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { BookOpen, Bookmark, Check, ExternalLink, History, Link2, Quote, Search } from 'lucide-react';
 import PageHeader from '../../components/PageHeader';
+import Paineis from '@/components/Paineis';
 import Notice from '../../components/Notice';
 import { CartaoDeContexto, CartaoDeLeitura } from '../../components/Cartoes';
 import { dataCurta, hojeIso } from '../../lib/datas';
@@ -161,7 +162,7 @@ export default function NormaVivaPage() {
 
       {/* Pesquisa */}
       <section aria-label="Pesquisar dispositivo" className="flex flex-col gap-4">
-        <div className="relative max-w-2xl">
+        <div className="relative campo-busca">
           <Search className="w-5 h-5 text-ink-mute absolute left-3.5 top-1/2 -translate-y-1/2" aria-hidden />
           <Input
             type="search"
@@ -194,13 +195,13 @@ export default function NormaVivaPage() {
       <FaixaDoCaso ferramenta="normaviva" destinoId={itemId} className="mt-8" />
 
       {itemId && (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 mt-8 items-start">
+        <div className="mt-8">
           {abrindo && !detalhe ? (
-            <div className="lg:col-span-12 h-48 rounded-xl bg-surface-2 animate-pulse" aria-hidden />
+            <div className="h-48 rounded-xl bg-surface-2 animate-pulse" aria-hidden />
           ) : (
             detalhe && (
-              <>
-                <div className="lg:col-span-8 flex flex-col gap-5 min-w-0">
+              <Paineis tipo="historico" nome="histórico e relações" lado="fim">
+                <div className="flex flex-col gap-5 min-w-0">
                   {/* Texto da lei: o cartão de leitura. O texto completo, com todos os parágrafos, incisos e alíneas, fica sempre à vista */}
                   <CartaoDeLeitura aria-label={`${detalhe.dispositivo.rotulo} · ${detalhe.norma.nome}`}>
                     <header className="flex flex-col gap-4">
@@ -246,7 +247,7 @@ export default function NormaVivaPage() {
 
                     {situacao?.tipo === 'texto_da_epoca' ? (
                       <>
-                        <div className="font-serif text-lg leading-[1.75] text-ink border-l-2 border-brand pl-6" data-testid="texto-da-epoca">
+                        <div className="leitura-corrida font-serif text-lg leading-[1.75] text-ink border-l-2 border-brand pl-6" data-testid="texto-da-epoca">
                           <p>
                             <span className="font-semibold">{ultimoPasso(detalhe.dispositivo.rotulo)}</span> {situacao.versao.texto}
                           </p>
@@ -270,7 +271,7 @@ export default function NormaVivaPage() {
                       </Notice>
                     ) : (
                       <>
-                        <div className="font-serif text-lg leading-[1.75] text-ink border-l-2 border-brand pl-6 flex flex-col gap-3" data-testid="texto-do-dispositivo">
+                        <div className="leitura-corrida font-serif text-lg leading-[1.75] text-ink border-l-2 border-brand pl-6 flex flex-col gap-3" data-testid="texto-do-dispositivo">
                           {detalhe.texto.map(t => (
                             <p key={t.id} style={{ marginLeft: `${Math.min(profundidade(t.rotulo), 4) * 1.25}rem` }} className={t.revogado ? 'text-ink-mute' : ''}>
                               <span className="font-semibold">{ultimoPasso(t.rotulo)}</span>{' '}
@@ -339,7 +340,7 @@ export default function NormaVivaPage() {
 
                 {/* Contexto: acompanha a leitura numa coluna fixa, em cartões pequenos */}
                 <aside
-                  className="lg:col-span-4 flex flex-col gap-4 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto lg:pb-2"
+                  className="flex flex-col gap-4 lg:sticky lg:top-24 lg:max-h-[calc(100dvh-7rem)] lg:overflow-y-auto lg:pb-2"
                   aria-label="Histórico e relações do dispositivo"
                 >
                   <CartaoDeContexto titulo="Histórico da redação" icone={<History />}>
@@ -440,7 +441,7 @@ export default function NormaVivaPage() {
                     </dl>
                   </CartaoDeContexto>
                 </aside>
-              </>
+              </Paineis>
             )
           )}
         </div>

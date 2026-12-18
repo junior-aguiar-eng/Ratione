@@ -295,9 +295,9 @@ export default function Biblioteca({ titularAutos }: { titularAutos: string | nu
       ) : visiveis.length === 0 ? (
         <EmptyState titulo="Nenhum registro encontrado">Altere o filtro ou a pesquisa.</EmptyState>
       ) : (
-        <ul className="divide-y divide-line border-y border-line mt-4">
+        <ul className="grid gap-x-8 grid-cols-[repeat(auto-fit,minmax(min(100%,34rem),1fr))] border-t border-line mt-4">
           {visiveis.map(r => (
-            <li key={r.id} className="flex items-start justify-between gap-4 py-5">
+            <li key={r.id} className="flex min-w-0 items-start justify-between gap-4 py-5 border-b border-line [overflow-wrap:anywhere]">
               <div className="min-w-0 flex flex-col gap-1">
                 <Link href={r.url} className="self-start text-lg font-medium text-ink hover:text-brand-text">
                   {r.titulo}

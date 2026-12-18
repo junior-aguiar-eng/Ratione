@@ -145,7 +145,7 @@ export default function MeuUsoPage() {
               </h2>
               <p className="text-sm text-ink-soft">A cota renova em {dataCurta(plano.fim)}.</p>
             </div>
-            <Card className="divide-y divide-line">
+            <Card className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,22rem),1fr))]">
               {cotas.map(c => {
                 const pct = percentualDeUso(c.usadas, c.quantidade);
                 return (

@@ -9,7 +9,7 @@ const link = 'text-brand-text underline underline-offset-2';
 
 export default function PrivacidadePage() {
   return (
-    <div className="max-w-3xl">
+    <div className="mx-auto w-full max-w-[84ch] [overflow-wrap:anywhere]">
       <PageHeader eyebrow="Transparência" title="Privacidade" description="O que o Ratione guarda sobre você, por quê, com quem e como apagar." />
       <Documento>
         <LinhaDeVersao />
