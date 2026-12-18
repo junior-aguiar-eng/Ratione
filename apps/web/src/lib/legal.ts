@@ -17,7 +17,7 @@ export const ENCARREGADO = {
 
 export const VERSAO_TEXTOS = '1.3';
 /** ISO. */
-export const VIGENCIA_TEXTOS = '2026-12-17';
+export const VIGENCIA_TEXTOS = '2026-12-18';
 
 /**
  * Enviado no cadastro (`signUp`, `options.data`): qual versão dos Termos a pessoa aceitou ao marcar a caixa.
