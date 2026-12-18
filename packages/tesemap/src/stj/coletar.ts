@@ -13,7 +13,8 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { join } from 'node:path';
 import { USER_AGENT_NAVEGADOR as USER_AGENT } from '@ratione/core';
-import { lerPrecedentes } from './precedentes';
+import { exigirCobertura, lerPrecedentes } from './precedentes';
+import { carregarPrecedentesStj, manifestoStj } from './corpus';
 
 const PORTAL = 'https://dadosabertos.web.stj.jus.br';
 const CONJUNTO = 'precedentes-qualificados';
@@ -55,9 +56,22 @@ async function pedir(url: string): Promise<Response> {
 }
 
 interface RecursoCkan {
+  id: string;
   name: string;
   url: string;
   last_modified: string | null;
+}
+
+/** O catálogo pode conter várias gerações com o mesmo nome. Uma troca de ID pede revisão. */
+export function selecionarRecurso(recursos: RecursoCkan[], esperado: ArquivoStj): RecursoCkan {
+  const url = new URL(esperado.url);
+  const id = url.pathname.match(/\/resource\/([^/]+)\//)?.[1];
+  const candidatos = recursos.filter(r => r.name.toLowerCase() === esperado.nome.toLowerCase());
+  const mesmos = candidatos.filter(r => r.id === id);
+  if (!id || url.origin !== PORTAL || mesmos.length !== 1 || mesmos[0].url !== esperado.url) {
+    throw Error(`${esperado.nome}: origem ausente ou ambígua. ID esperado ${id ?? 'inválido'}, IDs recebidos: ${candidatos.map(r => r.id).join(', ') || 'nenhum'}`);
+  }
+  return mesmos[0];
 }
 
 export interface ConjuntoBaixado {
@@ -74,10 +88,11 @@ export async function baixarConjunto(): Promise<ConjuntoBaixado> {
   const recursos = meta.result.resources;
   const bytes: Record<string, Buffer> = {};
   const arquivos: ArquivoStj[] = [];
+  const atual = manifestoStj();
   for (const nome of ['Temas.csv', 'Processos.csv'] as const) {
-    const rec = recursos.find(r => r.name.toLowerCase() === nome.toLowerCase());
-    if (!rec) throw new Error(`o conjunto ${CONJUNTO} não tem mais o recurso ${nome}`);
-    if (new URL(rec.url).hostname !== new URL(PORTAL).hostname) throw new Error(`${nome}: URL fora do portal do STJ (${rec.url})`);
+    const esperado = atual.arquivos.filter(a => a.nome === nome);
+    if (esperado.length !== 1) throw Error(`${nome}: conferir o manifesto do STJ`);
+    const rec = selecionarRecurso(recursos, esperado[0]);
     const b = Buffer.from(await (await pedir(rec.url)).arrayBuffer());
     if (b.length < 50_000) throw new Error(`${nome}: ${b.length} bytes, pequeno demais para o arquivo esperado`);
     bytes[nome] = b;
@@ -91,7 +106,7 @@ export async function baixarConjunto(): Promise<ConjuntoBaixado> {
     });
   }
   // Valida o layout e o conteúdo antes de qualquer gravação
-  const precedentes = lerPrecedentes(bytes['Temas.csv'].toString('utf-8'), bytes['Processos.csv'].toString('utf-8'));
+  const precedentes = lerPrecedentes(bytes['Temas.csv'].toString('utf-8'), bytes['Processos.csv'].toString('utf-8'), arquivos[0].url);
   const manifesto: ManifestoStj = {
     conjunto: CONJUNTO,
     titulo: meta.result.title,
@@ -106,6 +121,7 @@ export async function baixarConjunto(): Promise<ConjuntoBaixado> {
 
 async function main() {
   const { manifesto, bytes, precedentes } = await baixarConjunto();
+  exigirCobertura(carregarPrecedentesStj(), precedentes);
   const arquivos = manifesto.arquivos;
   mkdirSync(PASTA, { recursive: true });
   for (const a of arquivos) writeFileSync(join(PASTA, a.arquivo), gzipSync(bytes[a.nome], { level: 9 }));

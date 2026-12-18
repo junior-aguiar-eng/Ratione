@@ -67,6 +67,13 @@ jobs:
 
       - name: Falhar se a verificação deu erro
         if: steps.verificar.outputs.codigo != '0' && steps.verificar.outputs.codigo != '2'
+        working-directory: packages/tesemap
         run: |
-          echo "pnpm verificar:tesemap terminou com código ${{ steps.verificar.outputs.codigo }} (o portal do STJ pode estar fora do ar; veja o log)"
+          echo "### TeseMap · leitura interrompida" >> "$GITHUB_STEP_SUMMARY"
+          if [ -f corpus/atualizacao-relatorio.md ]; then
+            cat corpus/atualizacao-relatorio.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Falha antes de gerar o diagnóstico. Veja o log da etapa Verificar." >> "$GITHUB_STEP_SUMMARY"
+          fi
+          echo "::error::Sem comparação válida. O corpus e o banco foram preservados."
           exit 1

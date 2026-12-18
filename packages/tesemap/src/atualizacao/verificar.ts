@@ -16,7 +16,7 @@ import { juntarEspacos } from '@ratione/core';
 import { join } from 'node:path';
 import { baixarConjunto, type ManifestoStj } from '../stj/coletar';
 import { carregarPrecedentesStj, manifestoStj } from '../stj/corpus';
-import { temTeseFirmada, type PrecedenteStj } from '../stj/precedentes';
+import { exigirCobertura, temTeseFirmada, type PrecedenteStj } from '../stj/precedentes';
 import { manifestoSumulasStj } from '../stj/sumulas-corpus';
 import { manifestoStf } from '../stf/corpus';
 
@@ -29,7 +29,7 @@ const noGrafo = (p: PrecedenteStj) => temTeseFirmada(p) && !p.cancelado && (p.ti
 export interface MudancasNosPrecedentes {
   /** Passou a ter nó no grafo: precedente novo com tese, ou tese firmada agora. */
   entram: string[];
-  /** Deixou de ter nó: cancelado, tese retirada ou precedente que sumiu do arquivo. */
+  /** Deixou de ter nó por cancelamento ou tese retirada. */
   saem: string[];
   /** Continua no grafo com outra tese. */
   teseAlterada: string[];
@@ -38,6 +38,7 @@ export interface MudancasNosPrecedentes {
 }
 
 export function compararPrecedentes(antes: PrecedenteStj[], depois: PrecedenteStj[]): MudancasNosPrecedentes {
+  exigirCobertura(antes, depois);
   const a = new Map(antes.map(p => [p.id, p]));
   const d = new Map(depois.map(p => [p.id, p]));
   const m: MudancasNosPrecedentes = { entram: [], saem: [], teseAlterada: [], situacaoAlterada: [] };
@@ -51,7 +52,6 @@ export function compararPrecedentes(antes: PrecedenteStj[], depois: PrecedenteSt
       else if (velho.situacao !== novo.situacao) m.situacaoAlterada.push(id);
     }
   }
-  for (const [id, velho] of a) if (!d.has(id) && noGrafo(velho)) m.saem.push(id);
   const ordem = (x: string, y: string) => x.localeCompare(y, 'pt-BR', { numeric: true });
   return { entram: m.entram.sort(ordem), saem: m.saem.sort(ordem), teseAlterada: m.teseAlterada.sort(ordem), situacaoAlterada: m.situacaoAlterada.sort(ordem) };
 }
@@ -117,14 +117,35 @@ export function relatorioEmMarkdown(r: RelatorioAtualizacao): string {
   return L.join('\n');
 }
 
+type Leitura = { manifesto: ManifestoStj; precedentes: PrecedenteStj[] };
+type Resultado = { codigo: 0 | 2; relatorio: RelatorioAtualizacao } | { codigo: 1; ultimoCorpus: string; erro: string };
+
+export async function verificarAtualizacao(hoje: string, baixar: () => Promise<Leitura> = baixarConjunto): Promise<Resultado> {
+  const atual = manifestoStj();
+  try {
+    const baixado = await baixar();
+    const mudou = baixado.manifesto.arquivos.some(n => atual.arquivos.find(a => a.nome === n.nome)?.sha256 !== n.sha256);
+    const mudancas = mudou ? compararPrecedentes(carregarPrecedentesStj(), baixado.precedentes) : null;
+    const relatorio = montarRelatorio(hoje, atual, baixado.manifesto, mudancas, fontesManuaisVencidas(hoje, entradasManuais()));
+    return { codigo: relatorio.haOQueFazer ? 2 : 0, relatorio };
+  } catch (e) {
+    return { codigo: 1, ultimoCorpus: atual.lidoEm, erro: e instanceof Error ? e.message : String(e) };
+  }
+}
+
 async function main() {
   const hoje = new Date().toISOString().slice(0, 10);
-  const atual = manifestoStj();
-  const baixado = await baixarConjunto();
-  const mudou = baixado.manifesto.arquivos.some(n => atual.arquivos.find(a => a.nome === n.nome)?.sha256 !== n.sha256);
-  const mudancas = mudou ? compararPrecedentes(carregarPrecedentesStj(), baixado.precedentes) : null;
-  const relatorio = montarRelatorio(hoje, atual, baixado.manifesto, mudancas, fontesManuaisVencidas(hoje, entradasManuais()));
+  const resultado = await verificarAtualizacao(hoje);
   const pasta = join(__dirname, '..', '..', 'corpus');
+  process.exitCode = resultado.codigo;
+  if (resultado.codigo === 1) {
+    const aviso = `Falha de leitura do TeseMap em ${hoje}. Corpus de ${resultado.ultimoCorpus} preservado. Nenhuma mudança enviada para revisão.`;
+    writeFileSync(join(pasta, 'atualizacao-relatorio.json'), JSON.stringify(resultado, null, 2) + '\n');
+    writeFileSync(join(pasta, 'atualizacao-relatorio.md'), `${aviso}\n\n    ${resultado.erro.replace(/\s+/g, ' ')}\n`);
+    console.error(aviso, resultado.erro);
+    return;
+  }
+  const { relatorio } = resultado;
   writeFileSync(join(pasta, 'atualizacao-relatorio.json'), JSON.stringify(relatorio, null, 2) + '\n', 'utf-8');
   writeFileSync(join(pasta, 'atualizacao-relatorio.md'), relatorioEmMarkdown(relatorio), 'utf-8');
 
@@ -138,7 +159,6 @@ async function main() {
     }
   }
   for (const f of relatorio.fontesManuais) console.log(`Fonte manual com ${f.dias} dias (lida em ${f.lidoEm}): ${f.fonte}. Como renovar: ${f.comoRenovar}`);
-  process.exitCode = relatorio.haOQueFazer ? 2 : 0;
 }
 
 if (require.main === module) {

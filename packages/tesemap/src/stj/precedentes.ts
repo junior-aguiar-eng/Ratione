@@ -120,26 +120,49 @@ export function ehSituacaoCancelada(situacao: string): boolean {
 }
 
 /** Junta as linhas repetidas de cada precedente, somando os Temas de Repercussão Geral ligados, e anexa os processos. */
-export function lerPrecedentes(temasCsv: string, processosCsv: string): PrecedenteStj[] {
+export function lerPrecedentes(temasCsv: string, processosCsv: string, origem = 'Temas.csv'): PrecedenteStj[] {
   const linhas = lerCsv(temasCsv);
   exigirColunas(linhas, COLUNAS_TEMAS, 'Temas.csv');
   const processos = lerProcessos(processosCsv);
   const porSeq = new Map<string, PrecedenteStj>();
+  const rejeitados = new Map<string, string[]>();
+  for (const l of linhas) {
+    const valor = l.tipoPrecedente.trim();
+    const sequencial = l.sequencialPrecedente.trim();
+    const tipo = TipoSchema.safeParse(valor);
+    if (!tipo.success) {
+      const seqs = rejeitados.get(valor) ?? [];
+      seqs.push(sequencial || '(ausente)');
+      rejeitados.set(valor, seqs);
+    }
+  }
+  if (rejeitados.size) {
+    const todos = [...rejeitados.values()].flat();
+    const grupos = [...rejeitados].map(([valor, seqs]) =>
+      `${valor || '(vazio)'}: ${seqs.length} registro(s), sequenciais ${[...new Set(seqs)].join(', ')}`);
+    throw Error(`Temas.csv: tipoPrecedente inválido em ${todos.length} registros, ${new Set(todos).size} sequenciais. ${grupos.join(' | ')}. Origem: ${origem}`);
+  }
   for (const l of linhas) {
     const tipo = TipoSchema.parse(l.tipoPrecedente.trim());
     const numero = Number(l.numeroPrecedente.trim());
     if (!Number.isInteger(numero) || numero <= 0) throw new Error(`Temas.csv: número inválido "${l.numeroPrecedente}" (sequencial ${l.sequencialPrecedente})`);
     const rg: RepercussaoGeralLigada | null = l.numeroRepercussaoGeralSTF.trim() ? { numero: l.numeroRepercussaoGeralSTF.trim(), descricao: textoOuNulo(l.descricaoRepercussaoGeral) } : null;
-    const existente = porSeq.get(l.sequencialPrecedente);
+    const sequencial = l.sequencialPrecedente.trim();
+    if (!sequencial) throw Error(`Temas.csv: sequencial ausente em ${tipo} ${numero}. Origem: ${origem}`);
+    const situacao = l.situacao.trim();
+    const tese = textoOuNulo(l.teseFirmada);
+    const existente = porSeq.get(sequencial);
     if (existente) {
       if (existente.tipo !== tipo || existente.numero !== numero) throw new Error(`Temas.csv: sequencial ${l.sequencialPrecedente} aparece com dois precedentes diferentes`);
+      if (existente.situacao !== situacao || existente.tese !== tese) {
+        throw Error(`Temas.csv: sequencial ${sequencial} com tese ou situação divergente. Origem: ${origem}`);
+      }
       if (rg && !existente.repercussaoGeral.some(x => x.numero === rg.numero)) existente.repercussaoGeral.push(rg);
       continue;
     }
-    const situacao = l.situacao.trim();
-    porSeq.set(l.sequencialPrecedente, {
+    porSeq.set(sequencial, {
       id: `STJ-${ROTULO_ID[tipo]}-${numero}`,
-      sequencial: l.sequencialPrecedente.trim(),
+      sequencial,
       tipo,
       numero,
       dataPrimeiraAfetacao: dataOuNula(l.dataPrimeiraAfetacao),
@@ -148,7 +171,7 @@ export function lerPrecedentes(temasCsv: string, processosCsv: string): Preceden
       situacao,
       cancelado: ehSituacaoCancelada(situacao),
       questao: textoOuNulo(l.questaoSubmetidaAJulgamento),
-      tese: textoOuNulo(l.teseFirmada),
+      tese,
       informacoesComplementares: textoOuNulo(l.informacoesComplementares),
       delimitacao: textoOuNulo(l.delimitacaoJulgado),
       entendimentoAnterior: textoOuNulo(l.entendimentoAnterior),
@@ -159,7 +182,7 @@ export function lerPrecedentes(temasCsv: string, processosCsv: string): Preceden
       orgaoJulgador: textoOuNulo(l.orgaoJulgador),
       assuntos: textoOuNulo(l.Assuntos),
       repercussaoGeral: rg ? [rg] : [],
-      processos: processos.get(l.sequencialPrecedente.trim()) ?? []
+      processos: processos.get(sequencial) ?? []
     });
   }
   const ids = new Set<string>();
@@ -176,4 +199,14 @@ export function lerPrecedentes(temasCsv: string, processosCsv: string): Preceden
  */
 export function temTeseFirmada(p: Pick<PrecedenteStj, 'tese'>): boolean {
   return !!p.tese && !/^\*?\s*aguardando\s+a\s+publica/i.test(p.tese);
+}
+
+/** O desaparecimento de uma linha não documenta cancelamento ou retirada de tese. */
+export function exigirCobertura(antes: PrecedenteStj[], depois: PrecedenteStj[]) {
+  const ids = new Set(depois.map(p => p.id));
+  const ausentes = antes.filter(p => !ids.has(p.id));
+  if (ausentes.length) {
+    const amostra = ausentes.slice(0, 30).map(p => `${p.id} (sequencial ${p.sequencial})`);
+    throw Error(`Temas.csv: ${ausentes.length} precedente(s) ausente(s). Conferir na fonte: ${amostra.join(', ')}`);
+  }
 }

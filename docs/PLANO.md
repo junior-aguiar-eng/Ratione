@@ -466,15 +466,17 @@ Validação local: navegação em Chromium com sessão e respostas fictícias, r
 
 #### Pendências e sequência de correção
 
-**F4-07 · Restabelecer a conferência semanal do STJ · não iniciado · prioridade imediata.**
+**F4-07 · Restabelecer a conferência semanal do STJ · parcial em 18/12/2026 · conferência corrigida, fonte incompleta.**
 
 A chamada de leitura `baixarConjunto()`, sem gravar corpus, reproduziu a falha em `packages/tesemap/src/stj/precedentes.ts:129`. O [catálogo de precedentes qualificados](https://dadosabertos.web.stj.jus.br/dataset/precedentes-qualificados) ofereceu dois recursos chamados `Temas.csv`. O coletor usa a primeira ocorrência pelo nome. Em 17/12, o [primeiro arquivo](https://dadosabertos.web.stj.jus.br/dataset/4238da2f-c07b-4c1a-b345-4402accacdcf/resource/df29da13-7d6b-41ba-ad96-cd1a5bbd191c/download/temas.csv) tinha 32 registros com `tipoPrecedente` vazio, distribuídos por 30 sequenciais, inclusive o primeiro registro. SHA-256 `d7d0326aa0ba05d3eec6e2662185c135adb0db9b73bd1ef28bc130ee20a62223`. A segunda cópia, de 13/11, também tinha campos vazios e rótulo truncado. Trocar a ordem não resolve. O manifesto local do STJ registra leitura em 22/10. Os logs antigos não permitem presumir a mesma linha em todas as datas.
 
-- [ ] Em `feat/f4-07-tipos-stj`, criar casos mínimos em `packages/tesemap/src/stj/stj.test.ts` e `src/atualizacao/verificar.test.ts` do mesmo pacote. Cobrir tipo vazio, desconhecido, nome de recurso duplicado, sequencial repetido, mudança de ordem e falha HTTP. Confirmar a regressão antes da correção.
-- [ ] Em `src/stj/coletar.ts`, conferir os IDs dos dois recursos contra o manifesto e o catálogo. Não escolher por posição. Se a origem for ambígua, registrar erro explícito com nome e ID. Não passar para gravação.
-- [ ] Em `src/stj/precedentes.ts` e `src/atualizacao/verificar.ts`, informar quantidade, tipo, sequência e origem dos rejeitados. Não preencher tipo por aproximação, descartar linhas silenciosamente nem converter ausência em exclusão de precedente. Preservar a última versão íntegra. Conferir o significado na fonte antes de admitir novo tipo.
-- [ ] Em `.github/workflows/atualizar-tesemap.yml`, distinguir falha de leitura de alteração a revisar. Manter 0 para leitura íntegra sem diferença, 2 para diferença válida, 1 para erro. Emitir diagnóstico útil também em 1, sem colocar o corpus incompleto na fila de publicação.
+- [x] Em `feat/f4-07-tipos-stj`, criar casos mínimos em `packages/tesemap/src/stj/stj.test.ts` e `src/atualizacao/verificar.test.ts` do mesmo pacote. Cobrir tipo vazio, desconhecido, nome de recurso duplicado, sequencial repetido, mudança de ordem e falha HTTP. Confirmar a regressão antes da correção.
+- [x] Em `src/stj/coletar.ts`, conferir os IDs dos dois recursos contra o manifesto e o catálogo. Não escolher por posição. Se a origem for ambígua, registrar erro explícito com nome e ID. Não passar para gravação.
+- [x] Em `src/stj/precedentes.ts` e `src/atualizacao/verificar.ts`, informar quantidade, tipo, sequência e origem dos rejeitados. Não preencher tipo por aproximação, descartar linhas silenciosamente nem converter ausência em exclusão de precedente. Preservar a última versão íntegra. Conferir o significado na fonte antes de admitir novo tipo.
+- [x] Em `.github/workflows/atualizar-tesemap.yml`, distinguir falha de leitura de alteração a revisar. Manter 0 para leitura íntegra sem diferença, 2 para diferença válida, 1 para erro. Emitir diagnóstico útil também em 1, sem colocar o corpus incompleto na fila de publicação.
 - [ ] **Pronto quando** os testes distinguirem os três resultados, a leitura real aceitar um conjunto comprovadamente íntegro e a próxima execução autorizada confirmar o fluxo. Enquanto houver ambiguidade, manter a pendência aberta e indicar a data do último corpus. Atualização e carga no banco são entregas separadas.
+
+**Conferência de 18/12/2026.** O catálogo apresentou dois pares de mesmo nome. Para Temas e Processos, respectivamente, o manifesto aponta para os recursos iniciados em `df29da13` e `7ed21202`. Os outros, `764de222` e `aea4af55`, são de novembro. A rotina confere os IDs e URLs, sinaliza contradições no mesmo sequencial e recusa ausências sem sugerir exclusão. A leitura real saiu com código 1 e identificou 32 registros com tipo vazio em 30 sequenciais. O último conjunto íntegro do repositório continua sendo o de 22/10/2026. Sem carga ou alteração do corpus. Repetir a verificação quando o STJ publicar os tipos.
 
 **F3-09 · Conciliar alertas do NormaViva · não iniciado · prioridade alta.**
 
