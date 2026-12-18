@@ -6,6 +6,8 @@
  * descarta `<script>`, `<style>` e tudo o que estiver tachado (`<strike>`, `<s>`, `<del>` ou `<span style="text-decoration:line-through">`), porque texto tachado é a
  * redação que perdeu a vigência (regra 3 do PLANO, §1: vale o que não está tachado).
  */
+import { marcaDaLinha } from './dispositivos';
+
 const ENTIDADES: Record<string, string> = {
   nbsp: ' ', amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", ordm: 'º', ordf: 'ª', deg: '°', sect: '§',
   ccedil: 'ç', Ccedil: 'Ç', atilde: 'ã', Atilde: 'Ã', otilde: 'õ', Otilde: 'Õ', aacute: 'á', Aacute: 'Á', eacute: 'é', Eacute: 'É',
@@ -110,5 +112,51 @@ export function paragrafosComTachado(html: string): ParagrafoComTachado[] {
     if (ignorado < 0) ignorado = 0;
   }
   fecha();
-  return saida;
+  return reunirAlineasRevogadas(saida);
+}
+
+/**
+ * O Planalto às vezes tacha o inciso inteiro, conserva o aviso de revogação
+ * de cada alínea e em seguida republica o mesmo inciso com as alíneas revogadas.
+ * O rótulo resgatado do tachado não pode criar uma segunda alínea no caput.
+ * Só reunimos os blocos contíguos com a mesma numeração e o mesmo ato.
+ */
+function reunirAlineasRevogadas(ps: ParagrafoComTachado[]): ParagrafoComTachado[] {
+  const resultado: ParagrafoComTachado[] = [];
+  const aviso = /^([a-z])\)\s*\(Revogad[oa] pel[ao] (.+)\)$/i;
+  for (let i = 0; i < ps.length; i++) {
+    const p = ps[i];
+    const antiga = p.tachados.length === 2 ? marcaDaLinha(p.tachados[0], true) : undefined;
+    const ato = antiga?.tipo === 'inciso' && p.texto.match(aviso)?.[2];
+    if (!ato) {
+      resultado.push(p);
+      continue;
+    }
+    const letras: string[] = [];
+    let j = i;
+    while (j < ps.length) {
+      const m = ps[j].texto.match(aviso);
+      const historico = ps[j].tachados;
+      if (!m || m[2] !== ato || historico.length !== (i === j ? 2 : 1) ||
+          !historico.at(-1)!.startsWith(m[1] + ')') || letras.includes(m[1])) break;
+      letras.push(m[1]);
+      j++;
+    }
+    const novo = ps[j];
+    const marca = novo && marcaDaLinha(novo.texto, true);
+    const redacao = `(Redação dada pela ${ato})`;
+    if (!letras.length || marca?.tipo !== 'inciso' || marca.numero !== antiga.numero ||
+        !novo.texto.endsWith(redacao) || !letras.every((letra, k) =>
+          ps[j + k + 1]?.texto === `${letra}) (revogada); ${redacao}`)) {
+      resultado.push(p);
+      continue;
+    }
+    resultado.push({ texto: novo.texto, tachados: [p.tachados[0], ...novo.tachados] });
+    for (let k = 0; k < letras.length; k++) {
+      const atual = ps[j + k + 1];
+      resultado.push({ texto: atual.texto, tachados: [ps[i + k].tachados.at(-1)!, ...atual.tachados] });
+    }
+    i = j + letras.length;
+  }
+  return resultado;
 }

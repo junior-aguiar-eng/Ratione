@@ -274,7 +274,7 @@ Migração `supabase/migrations/20261019000001_normaviva.sql` (**ainda não apli
 
 ## 20. Atualização do corpus e fila de revisão (F3-06), 19/10/2026
 
-Código em `packages/normaviva/src/atualizacao/` (`pnpm atualizar`, a partir de `packages/normaviva`). Relê as 28 normas no Planalto, compara com o corpus e põe em `corpus/fila-revisao.json` a mudança de **texto de lei**; a nova leitura espera em `corpus/pendentes/`. `pnpm atualizar aprovar ID` aceita (substitui o HTML do corpus e o manifesto; depois rodar `pnpm conferir && pnpm parsear && pnpm versoes && pnpm relacoes`) e `pnpm atualizar rejeitar ID` descarta. **Nada muda no corpus sem aprovação.** Código de saída 2 quando entra item novo na fila (para o agendador alertar), 1 em erro de execução; falha de rede numa norma aparece como `erro` e não derruba as outras.
+Código em `packages/normaviva/src/atualizacao/` (`pnpm atualizar`, a partir de `packages/normaviva`). Relê as 28 normas no Planalto, compara com o corpus e põe em `corpus/fila-revisao.json` a mudança de **texto de lei**; a nova leitura espera em `corpus/pendentes/`. Confira todas as diferenças com `pnpm atualizar comparar ID` e use o campo `versao` do resultado no lugar de `VERSAO`. `pnpm atualizar aprovar ID VERSAO` aceita (substitui o HTML do corpus e o manifesto; depois rodar `pnpm conferir && pnpm parsear && pnpm versoes && pnpm relacoes`) e `pnpm atualizar rejeitar ID VERSAO` descarta. **Nada muda no corpus sem aprovação.** Código de saída 2 quando entra item novo na fila (para o agendador alertar), 1 em erro de execução; falha de rede numa norma aparece como `erro` e não derruba as outras.
 
 **Achado que mudou o desenho:** o SHA-256 dos bytes **não serve sozinho** para detectar mudança. Na primeira execução real, **27 das 28 páginas já diferiam em bytes poucas horas depois da coleta, com o texto idêntico** (parte volátil da página do Planalto). Por isso a decisão é pelo diff dos dispositivos (`comparar.ts`: dispositivo novo, removido, com texto, continuação ou anotação alterados, ou que passou a revogado); mudança só de página vira `so_pagina` no relatório e o corpus não é tocado. O SHA-256 continua no manifesto como registro de integridade da leitura. **Limite:** mudança fora dos dispositivos (preâmbulo, cabeçalhos de livro e capítulo) não é detectada.
 
@@ -446,3 +446,28 @@ A releitura de 28 normas retornou oito diferenças e 19 mudanças apenas de pág
 | [CTB](https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm) | `e47bf3656a6e` → `23f843245e74` | 26 diferenças de texto, nove anotações e um sinal de revogação. A amostra inclui pontuação em notas e marcação nos arts. 77-A e 77-B. Separar correções editoriais de conteúdo antes de aceitar a versão. |
 
 Os [alertas do Senado](https://github.com/junior-aguiar-eng/Ratione/issues/131) se resumiram a seis pares de norma e ato. As EC 142 e 143 e a Lei 15.579 constaram tanto na ficha quanto na lista anual. Preservar a data de assinatura mesmo quando a data da ficha for outra. A Lei 15.555 veio da ficha. A Lei 15.588 e a MP 1.405 vieram da lista. As [diferenças do Planalto](https://github.com/junior-aguiar-eng/Ratione/issues/256) continuam na revisão de conteúdo. A triagem não altera o corpus ou o banco.
+
+## 31. Conferência das versões (F3-09)
+
+Leitura em 18/12/2026. Os oito pares de arquivos da [triagem anterior](#30-triagem-das-fontes-do-normaviva-em-18122026-f3-09) conferiram com os SHA-256 da fila e do manifesto. O resultado abaixo é uma comparação editorial, sem aprovação de vigência e sem substituir o corpus.
+
+### Constituição
+
+- A [página compilada](https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm) e a [página do manifesto](https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm) passam do § 16 ao § 19 do art. 195. Os §§ 17 e 18 constam da [EC 132, de 20/12/2023](https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm) e da [edição consultada do Senado](https://legis.senado.leg.br/norma/579494/publicacao/16434817). A página do Senado não contém as duas emendas mais recentes da candidata. O confronto serve para localizar a lacuna. Não inferir revogação nem recompor texto por colagem.
+- No art. 126 do ADCT, o HTML mantém avisos nas alíneas tachadas antes de repetir o inciso I e as alíneas a e b com anotação de revogação. A [EC 143, de 11/12/2026, art. 8º](https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc143.htm#art8) identifica as alíneas sob o inciso I. O parser agora preserva o histórico sob esse inciso e evita criar mais duas alíneas diretamente sob o artigo. Nenhum trecho tachado entra como redação vigente.
+- Das 188 inclusões restantes, 80 têm remissão à [EC 142, de 03/12/2026](https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc142.htm) e 108 à EC 143. Não são 188 atos. Os quatro sinais de revogação são os do art. 144, III e § 3º, e os dois do ADCT. Nas 20 diferenças de texto, conferir também o art. 7º, XV, a continuação do art. 130-A, § 2º, e o deslocamento do rodapé a partir do art. 138 do ADCT. Com as duas ausências, são 214 diferenças.
+
+### Outras sete normas
+
+| Norma | Diferenças | Destino da conferência |
+|---|---:|---|
+| Código Civil | 1 | Confrontar o art. 206, § 6º, com os arts. 1º e 2º da [Lei 15.579](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15579.htm). |
+| ECA | 6 | Conferir cinco diferenças de texto e uma revogação com a [Lei 15.555](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15555.htm). |
+| Lei 11.343 | 5 | As cinco trazem referência à [MP 1.405](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/mpv/mpv1405.htm). Verificar sua situação na data da decisão de carga. |
+| CPC | 1 | O § 2º do art. 1.041 da candidata remete à [Lei 13.256, art. 2º](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/lei/l13256.htm#art2). Conferir a retificação da página separadamente da vigência e do art. 1.042. |
+| Código Penal e CLT | 4 | Dois registros por norma, apenas nas anotações. Conferir os vínculos de remissão indicados no §30. |
+| CTB | 36 | Revisar 26 diferenças de texto, nove de anotação e o sinal de revogação do parágrafo único do art. 323. Conferir em separado os resíduos de pontuação dos arts. 77-A a 77-E. |
+
+### Decisão sobre uma leitura
+
+Em `packages/normaviva`, rode `pnpm atualizar` e `pnpm atualizar comparar ID`. O segundo comando não altera o corpus ou a fila. Ele informa as URLs, as datas, os hashes, a redação com as continuações e as anotações e o identificador `versao`. A amostra do agendador continua limitada a 40 registros por norma. Para aceitar ou recusar, use o identificador completo em `pnpm atualizar aprovar ID VERSAO` ou `pnpm atualizar rejeitar ID VERSAO`. Uma nova coleta que altere os bytes exige outra conferência. O arquivo `.fila-revisao.lock` impede duas operações simultâneas na mesma cópia. Após encerramento abrupto, confira o PID, os arquivos e o manifesto antes de remover uma trava órfã.

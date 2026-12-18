@@ -2,8 +2,9 @@
  * Atualização do corpus e fila de revisão (F3-06). A partir de `packages/normaviva`:
  *
  *   pnpm atualizar              # relê as 28 normas no Planalto e compara com o corpus; mudança vai para a fila de revisão
- *   pnpm atualizar aprovar ID   # o revisor aceita a nova leitura: ela substitui a do corpus e o manifesto é atualizado
- *   pnpm atualizar rejeitar ID  # o revisor descarta a nova leitura (a anterior continua valendo)
+ *   pnpm atualizar comparar ID  # confere os arquivos e mostra todas as diferenças, sem alterar a fila
+ *   pnpm atualizar aprovar ID VERSAO   # aceita o par conferido e atualiza o manifesto
+ *   pnpm atualizar rejeitar ID VERSAO  # descarta a candidata conferida
  *
  * O SHA-256 dos bytes NÃO decide sozinho: em 19/10/2026, 27 das 28 páginas já diferiam em bytes poucas horas depois da coleta, sem
  * nenhuma mudança no texto (parte volátil da página do Planalto). Só entra na fila a mudança de TEXTO DE LEI, medida pelo diff dos
@@ -12,12 +13,13 @@
  * Código de saída: 0 sem mudança de texto de lei; 2 quando há item novo na fila (para o agendador alertar); 1 em erro de execução.
  * Falha de rede numa norma não derruba as outras e não apaga nada: aparece como `erro` no relatório.
  */
+import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { gunzipSync, gzipSync } from 'node:zlib';
 import { join } from 'node:path';
 import { baixarNorma, detectarCharset, type EntradaManifesto } from '../coleta/coletar';
 import { NORMAS_PLANALTO } from '../coleta/normas';
-import { compararHtml, type ResumoDaMudanca } from './comparar';
+import { compararHtml, diferencasDoHtml, type ResumoDaMudanca } from './comparar';
 
 const PASTA = join(__dirname, '..', '..', 'corpus');
 const MANIFESTO = join(PASTA, 'planalto', 'manifesto.json');
@@ -124,18 +126,48 @@ async function atualizar(): Promise<number> {
   return novosNaFila > 0 ? 2 : 0;
 }
 
-function revisar(id: string, decisao: 'aprovada' | 'rejeitada'): number {
+/** Nunca atribui o parecer da fila a uma versão diferente da que foi lida. */
+export function conferirVersoes(item: ItemDaFila, anterior: EntradaManifesto, base: Buffer, candidata: Buffer) {
+  const hash = (bytes: Buffer) => createHash('sha256').update(bytes).digest('hex');
+  if (anterior.id !== item.normaId || item.entradaNova.id !== item.normaId ||
+      anterior.arquivo !== item.entradaNova.arquivo || anterior.sha256 !== item.shaAntigo ||
+      item.entradaNova.sha256 !== item.shaNovo || hash(base) !== item.shaAntigo || hash(candidata) !== item.shaNovo) {
+    throw Error(`A versão de ${item.normaId} diverge da fila. Refaça a leitura e confira as diferenças.`);
+  }
+  return diferencasDoHtml(detectarCharset(base, null).texto, detectarCharset(candidata, null).texto);
+}
+
+export function identificarComparacao(item: ItemDaFila): string {
+  return createHash('sha256').update(JSON.stringify([item.normaId, item.shaAntigo, item.shaNovo])).digest('hex');
+}
+
+export function exigirComparacao(item: ItemDaFila, versao?: string) {
+  if (versao !== identificarComparacao(item)) {
+    throw Error(`Comparação ausente ou desatualizada. Rode pnpm atualizar comparar ${item.normaId} e use o campo versao.`);
+  }
+}
+
+function revisar(id: string, decisao: 'aprovada' | 'rejeitada' | 'comparar', versao?: string): number {
   const fila = lerJson<ItemDaFila[]>(FILA, []);
   const item = fila.find(f => f.normaId === id && f.status === 'pendente');
   if (!item) {
     console.error(`Sem pendência na fila para ${id}.`);
     return 1;
   }
-  const pendente = join(PENDENTES, item.entradaNova.arquivo);
+  const manifesto: EntradaManifesto[] = JSON.parse(readFileSync(MANIFESTO, 'utf-8'));
+  const i = manifesto.findIndex(m => m.id === id);
+  if (i < 0) throw Error(`Norma ausente do manifesto: ${id}`);
+  const anterior = manifesto[i];
+  const pendente = join(PENDENTES, anterior.arquivo);
+  const destino = join(PASTA, 'planalto', anterior.arquivo);
+  const diferencas = conferirVersoes(item, anterior, gunzipSync(readFileSync(destino)), gunzipSync(readFileSync(pendente)));
+  if (decisao === 'comparar') {
+    console.log(JSON.stringify({ normaId: id, versao: identificarComparacao(item), anterior, candidata: item.entradaNova, diferencas }, null, 2));
+    return 0;
+  }
+  exigirComparacao(item, versao);
   if (decisao === 'aprovada') {
-    const manifesto: EntradaManifesto[] = JSON.parse(readFileSync(MANIFESTO, 'utf-8'));
-    const i = manifesto.findIndex(m => m.id === id);
-    renameSync(pendente, join(PASTA, 'planalto', item.entradaNova.arquivo));
+    renameSync(pendente, destino);
     manifesto[i] = item.entradaNova;
     gravarJson(MANIFESTO, manifesto);
     console.log(`Aprovada: ${id} atualizado no corpus. Rode agora: pnpm conferir && pnpm parsear && pnpm versoes && pnpm relacoes`);
@@ -150,14 +182,31 @@ function revisar(id: string, decisao: 'aprovada' | 'rejeitada'): number {
   return 0;
 }
 
-async function main() {
-  const [cmd, id] = process.argv.slice(2);
-  if (cmd === 'aprovar' || cmd === 'rejeitar') {
-    if (!id) throw new Error(`Uso: pnpm atualizar ${cmd} <ID da norma>`);
-    process.exitCode = revisar(id, cmd === 'aprovar' ? 'aprovada' : 'rejeitada');
-    return;
+/** Um único escritor por checkout, inclusive durante o download da nova fila. */
+export async function comFilaExclusiva(pasta: string, operar: () => number | Promise<number>): Promise<number> {
+  const trava = join(pasta, '.fila-revisao.lock');
+  try {
+    writeFileSync(trava, String(process.pid), { flag: 'wx' });
+  } catch (e) {
+    if ((e as NodeJS.ErrnoException).code !== 'EEXIST') throw e;
+    throw Error('Fila em uso. Aguarde a operação em andamento. Se houve interrupção, confira o PID em .fila-revisao.lock.');
   }
-  process.exitCode = await atualizar();
+  try {
+    return await operar();
+  } finally {
+    rmSync(trava);
+  }
+}
+
+async function main() {
+  const [cmd, id, versao] = process.argv.slice(2);
+  process.exitCode = await comFilaExclusiva(PASTA, () => {
+    if (!cmd) return atualizar();
+    if (!id || !['comparar', 'aprovar', 'rejeitar'].includes(cmd)) {
+      throw Error('Use pnpm atualizar, pnpm atualizar comparar ID ou pnpm atualizar aprovar/rejeitar ID VERSAO.');
+    }
+    return revisar(id, cmd === 'comparar' ? cmd : cmd === 'aprovar' ? 'aprovada' : 'rejeitada', versao);
+  });
 }
 
 if (require.main === module) main().catch(e => {
