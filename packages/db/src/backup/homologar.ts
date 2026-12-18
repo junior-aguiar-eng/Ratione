@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { randomBytes, randomUUID } from 'node:crypto';
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import { BASE_SUPABASE, PAPEIS_SUPABASE, PASTA_MIGRACOES } from '../harness';
 import { executar } from './operacao';
 
@@ -63,33 +63,57 @@ try {
     (select count(*) from autos_versoes), (select count(*) from autos_referencias),
     (select count(*) from autos_sequencias);`;
   assert.equal(sql(origem, contagens), '2|2|1|1|1|1|1');
-  executar(['copiar'], env);
+  // Excede o buffer do pipe com dados pouco compressíveis, sem usar arquivos externos.
+  sql(origem, `insert into public.itens_salvos(usuario_id, modulo, tipo, titulo, dados)
+    select '${a}', 'PrazoZero', 'prazo', 'volume', jsonb_build_object('texto', string_agg(md5(i::text), '' order by i))
+    from generate_series(1, 160000) i group by (i-1)/1600;`);
+  const resumo = "select md5(string_agg(dados::text, '' order by id)) from itens_salvos where titulo='volume';";
+  // Mesma ação e diretório de trabalho do Agendador, com ambiente exclusivamente sintético.
+  const saida = execFileSync(process.execPath, ['--import', 'tsx', 'src/backup/cli.ts', 'copiar'], {
+    cwd: resolve(__dirname, '../..'), env, stdio: 'pipe', encoding: 'utf8', timeout: 60_000,
+  });
   assert.equal(readdirSync(pasta).length, 1);
-  const arquivo = join(pasta, readdirSync(pasta)[0]);
+  const nome = readdirSync(pasta)[0];
+  const arquivo = join(pasta, nome);
   // O provedor de identidade e as extensões são pré-requisitos independentes do dump público.
   sql(destino, BASE_SUPABASE +
     'create extension unaccent with schema extensions;' + usuarios);
   const local = { ...env, PGDATABASE: destino };
   const restaurar = () => executar(['restaurar', arquivo], local);
   const bytes = readFileSync(arquivo);
+  assert.deepEqual(JSON.parse(saida), { copia: nome, bytes: bytes.length, removidas: 0 });
+  assert.ok(bytes.length > 2 * 1024 * 1024);
   writeFileSync(arquivo, bytes.subarray(0, -1));
   assert.throws(restaurar);
   assert.equal(sql(destino, "select count(*) from pg_tables where schemaname='public';"), '0');
   writeFileSync(arquivo, bytes);
+  sql(destino, 'create table public.ocupado(id integer);');
+  assert.throws(restaurar, /destino ocupado/i);
+  sql(destino, 'drop table public.ocupado;');
   const inicio = performance.now();
   restaurar();
   const ms = Math.round(performance.now() - inicio);
-  assert.equal(sql(destino, contagens), '2|2|0|0|0|0|1');
+  assert.equal(sql(destino, contagens), '2|102|0|0|0|0|1');
+  assert.equal(sql(destino, resumo), sql(origem, resumo));
   const inventario = "select tablename, rowsecurity from pg_tables where schemaname='public' order by tablename;";
   assert.equal(sql(destino, inventario), sql(origem, inventario));
   for (const [usuario, titulo] of [[a, 'item A'], [b, 'item B']]) {
     assert.equal(sql(destino, `set role authenticated; set request.jwt.claim.sub = '${usuario}';
-      select titulo from public.itens_salvos;`), titulo);
+      select titulo from public.itens_salvos where titulo <> 'volume';`), titulo);
   }
-  assert.throws(restaurar); // Sem sobrescrever o banco restaurado.
-  assert.equal(sql(destino, contagens), '2|2|0|0|0|0|1');
+  assert.throws(restaurar, /destino ocupado/i);
+  assert.equal(sql(destino, contagens), '2|102|0|0|0|0|1');
+  sql(origem, 'create table public.pendente_de_classificacao(id integer);');
+  assert.throws(() => executar(['copiar'], env), /cobertura/i);
+  sql(origem, 'drop table public.pendente_de_classificacao; alter table public.cobrancas set schema auth;');
+  assert.throws(() => executar(['copiar'], env), /cobertura/i);
+  assert.equal(readdirSync(pasta).length, 1);
+  assert.deepEqual(readFileSync(arquivo), bytes);
   console.log({ migracoes: migracoes.length, bytes: bytes.length, restauracaoMs: ms, contas: 2 });
 } finally {
-  if (id) execFileSync('docker', ['stop', '-t', '3', id], { stdio: 'pipe' });
-  rmSync(raiz, { recursive: true, force: true });
+  try {
+    if (id) execFileSync('docker', ['stop', '-t', '3', id], { stdio: 'pipe' });
+  } finally {
+    rmSync(raiz, { recursive: true, force: true });
+  }
 }
