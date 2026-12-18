@@ -1,6 +1,14 @@
 # Recuperação do banco do Ratione · F9-11
 
-**Preparação local em 18/12/2026.** Nenhuma rotina instalada, chave permanente criada ou pasta sincronizada. O procedimento de teste funciona sem conta externa. Uma cópia no mesmo computador continua exposta à perda do disco.
+**Operação em 18/12/2026.** Após a integração da [PR #269](https://github.com/junior-aguiar-eng/Ratione/pull/269) e autorização específica, o operador ativou a cópia diária do banco em máquina local. A publicação do site e o agendamento na máquina são independentes. O repositório mantém um modelo de tarefa desabilitado para novas instalações. Não há sincronização com Drive.
+
+### Como conferir a instalação existente
+
+No perfil do operador, abrir o Agendador de Tarefas e localizar a tarefa diária do Ratione. Conferir a ação, o diretório de trabalho, o último resultado e a próxima execução. Na pasta de trabalho ficam `execucoes.log` (horário UTC e código), `ultima-copia.json` (último sucesso), o diretório `copias` e a instalação isolada da ferramenta. Não publicar esses arquivos. Um recibo antigo não comprova a execução de hoje. Não criar outra tarefa nem gerar outra chave para a instalação atual.
+
+- O leitor dedicado usa TLS com verificação do servidor, transação somente leitura por padrão e acesso entre contas para a cópia. O PostgreSQL exige leitura das tabelas mesmo para obter o bloqueio de leitura das quatro que fornecem apenas a estrutura. A checagem confirmou leitura das 26 tabelas, nenhuma concessão de escrita nelas e ausência de leitura de `auth.users` e `storage.objects`. A conta pode consultar as colunas cifradas, mas não recebeu as chaves da aplicação.
+- O acesso local à pasta foi restrito ao operador. Credencial e chave ficam protegidas pelo Windows no contexto do usuário. A ação prepara a chave para o processo e fecha o arquivo temporário ao terminar. Preservar o perfil e suas chaves de proteção. A recuperação após perda da máquina depende de custódia independente da chave e das cópias. Essa recuperação não foi demonstrada.
+- Uma execução direta e outra iniciada pelo Agendador geraram arquivos distintos. Ambos foram reabertos, autenticados e lidos integralmente pelo `pg_restore` com a saída descartada. Conferiram-se 22 entradas de dados e a exclusão das quatro tabelas temporárias. A restauração em outro banco usou somente dados sintéticos.
 
 ## Repetir o ensaio
 
@@ -47,9 +55,9 @@ $tarefa.Settings | Format-List Enabled,StartWhenAvailable,RestartCount,MultipleI
 $tarefa.Triggers | Format-List StartBoundary,DaysInterval
 ~~~
 
-O script apenas monta a definição em memória. O horário é 04h30 locais, diário, com sessão interativa, privilégios limitados, recuperação de horário perdido e duas novas tentativas a intervalos de 15 minutos. Ignora sobreposição e limita a execução a uma hora. A definição nasce desabilitada. Registro no Agendador de Tarefas, habilitação e eventual sincronização são decisões posteriores e independentes.
+O script apenas monta a definição em memória. O horário é 04h30 locais, diário, com sessão interativa, privilégios limitados, recuperação de horário perdido e duas novas tentativas a intervalos de 15 minutos. Ignora sobreposição e limita a execução a uma hora. A definição nasce desabilitada. Na instalação existente, a ação local fornece as credenciais protegidas antes de chamar o mesmo comando do modelo.
 
-Se ativado, conferir diariamente o último resultado, a existência de uma cópia válida com menos de 24 horas e o espaço livre. Tratar atraso, erro e falta de sincronização como incidente. O objetivo de perda máxima de 24 horas depende de execuções bem-sucedidas. Computador desligado ou sem sessão pode ampliar a perda. Não há alerta remoto. Repetir o ensaio mensalmente e após mudanças de versão ou de chave.
+Conferir diariamente o último resultado, a existência de uma cópia válida com menos de 24 horas e o espaço livre. Tratar atraso ou erro como incidente. O objetivo de perda máxima de 24 horas depende de execuções bem-sucedidas. Computador desligado ou sem sessão pode ampliar a perda. Não há alerta remoto. Repetir o ensaio mensalmente e após mudanças de versão ou de chave.
 
 ### Recuperação em quarentena
 
