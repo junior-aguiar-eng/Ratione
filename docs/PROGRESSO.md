@@ -1,33 +1,30 @@
 # Progresso
 
-_Atualizado em 2026-12-17._
+_Atualizado em 2026-12-18._
 
 ## Etapa atual
-F9-09 — Preparação de privacidade do Autos (status: parcial). Preparação local concluída. A ativação para arquivos reais continua bloqueada até a revisão.
+F9-09 — Privacidade do Autos e gestão individual (parcial). A revisão local mantém o bloqueio de documentos reais.
 
 ## Branch
-`feat/f9-09-privacidade-autos` sobre `7b53126`, merge da [PR #265](https://github.com/junior-aguiar-eng/Ratione/pull/265). A versão anterior foi publicada e as duas migrações do Autos foram aplicadas. Não reaplicar. As alterações desta frente não foram publicadas.
+`feat/f9-09-privacidade-autos` sobre `7b53126`, integração da [PR #265](https://github.com/junior-aguiar-eng/Ratione/pull/265). As duas migrações do Autos já foram aplicadas nessa entrega anterior. Não reaplicar. F9-09 não publicada.
 
 ## O que foi feito
-- Proposta local de Termos e Privacidade 1.3, RIPD 0.4, registro de operações, minutas para suplência e conflito, roteiro de incidentes e conferência de fontes. A política pública 1.2 ainda não reflete a designação informada.
-- Avisos separados para arquivo, decisão e versão dos Autos. Inventário e exclusão pela conta, confirmação de finalidade e prazo, checagem de conta ativa, descarte de versões pela rotina de limpeza e redução de conteúdo em logs.
-- Consultas de metadados em produção confirmaram tabelas do Autos vazias, RLS, buckets privados e agendamento horário dos documentos. A ampliação da limpeza ainda é local.
-- A suíte completa passou com 1.607 testes. Após o teste adicional de falha síncrona, passaram novamente os 679 testes da web, typecheck e build. Chromium em 360, 768 e 1366 px com inventário e exclusão simulados. Sem upload real.
+- Minuta 1.3 dos textos, RIPD 0.5, avaliação de porte, registro de operações e procedimento individual de incidentes. A versão publicada 1.2 ainda não reflete a indicação do encarregado.
+- Mantidos avisos e confirmações separados, cifra, autorização, gestão e exclusão pela conta, limpeza e redução de logs. A lista resume versões vigentes e não mostra o contador residual isolado.
+- Passaram typecheck, 1.608 testes, build e ensaio local em Chromium a 360, 768 e 1366 px com inventário e exclusão simulados. A simulação de pseudonimização mostrou risco residual em texto livre.
 
 ## Decisões
-- O responsável informou a designação de José Bonifácio de Aguiar Santos Júnior, com canal público contato@nexojuris.ia.br, e a ausência de substituto. Termos comerciais da Anthropic aceitos, sem acordo especial de retenção, conforme informado pelo responsável.
-- Guarda proposta de um a sete dias por versão, com exclusão antecipada e limite pela fonte que vencer primeiro. O prazo do provedor é independente. A revisão humana da F9-07 segue pendente.
-- Não houve alteração em produção, migração, push, deploy, envio de mensagens externas ou chamada paga.
+- O administrador atende pelo canal único. Ato de suplência assinado informado, sem exame dos documentos. Informações privadas fora do Git.
+- Enquadramento econômico plausível. Manter a indicação e os prazos ordinários enquanto houver dúvida sobre alto risco. A revisão de T-03 é pontual.
+- Guarda de um a sete dias por versão, limitada pelo primeiro vencimento das fontes, com exclusão antecipada. Termos comerciais da Anthropic aceitos sem acordo especial de retenção, conforme informado. Revisão humana da F9-07 pendente.
 
 ## Pendências
-- Conferir o ato formal e documentar a avaliação de conflito, indicar substituto formal e homologar o canal. Revisar e exercitar o procedimento de incidente.
-- Confirmar contratos, retenção e transferências por fornecedor. Revisar limites, chaves e backups. Antes de publicar os textos, confirmar vigência e comunicação da mudança e obter revisão jurídica. O piloto segue desligado.
+- Conferir os atos em privado, autonomia e funcionamento do canal. Confirmar titularidade, receita efetiva, eventual grupo e impacto sobre terceiros no uso atual antes de invocar a dispensa.
+- Para o uso real, rever bases legais, contratos, transferências e avisos. Simular incidente e homologar descarte, recuperação, limites e chaves. A ampliação da limpeza permanece local.
 
 ## Próximo passo
-Revisar o [dossiê de privacidade](juridico/PRIVACIDADE_AUTOS.md) e a [matriz do RIPD §7.5](juridico/RIPD_ARGUMENTA.md#75-atualização-de-17122026-após-a-publicação-da-estrutura). Preparar a publicação da identificação do encarregado separadamente da decisão de tratar documentos reais.
+Registrar em privado a avaliação de conflito e a conclusão sobre o risco do texto colado. Rever a divulgação da identidade e do canal do encarregado sem condicionar essa correção à ativação do Autos.
 
 ## Arquivos-chave
-- `docs/PLANO.md` — §10 F9-09.
-- `docs/juridico/RESPOSTA_INCIDENTES.md` e `docs/produto/VERIFICACAO_FONTES.md` §29 — procedimento e referências.
-- `apps/web/src/lib/privacidade/` e `apps/web/src/app/conta/GuardasDaConta.tsx` — avisos e gestão de dados.
-- `docs/produto/ARGUMENTA.md` §13 — contratos e testes da proposta.
+- [Avaliação de porte e rotina](juridico/PRIVACIDADE_AUTOS.md), [incidentes](juridico/RESPOSTA_INCIDENTES.md) e [fontes §29](produto/VERIFICACAO_FONTES.md#29-privacidade-do-autos).
+- [RIPD §7.5](juridico/RIPD_ARGUMENTA.md#75-atualização-de-17122026-após-a-publicação-da-estrutura) e [contratos da F9-09](produto/ARGUMENTA.md#13-privacidade-e-gestão-de-dados-f9-09-proposta-de-17122026).

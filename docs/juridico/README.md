@@ -10,9 +10,9 @@
 | `POLITICA_DE_PRIVACIDADE.md` | LGPD: papéis, bases legais, direitos, transferência internacional, retenção |
 | `POLITICA_DE_USO_DE_IA.md` | Transparência, limites e responsabilidade no uso de IA |
 | `POLITICA_DE_COOKIES.md` | Cookies e armazenamento local |
-| `RIPD_ARGUMENTA.md` | Relatório de impacto (LGPD, art. 38) do Argumenta: tipos de dados, metodologia e segurança, riscos e condições para liberar o upload (minuta 0.4 de 17/12/2026) |
-| [PRIVACIDADE_AUTOS.md](PRIVACIDADE_AUTOS.md) | Registro de operações, evidências, minutas internas e decisões em aberto |
-| [RESPOSTA_INCIDENTES.md](RESPOSTA_INCIDENTES.md) | Procedimento para aprovação, contenção, comunicação e registro |
+| [RIPD_ARGUMENTA.md](RIPD_ARGUMENTA.md) | Relatório de impacto do Argumenta e condições para liberar arquivos e gravação (minuta 0.5) |
+| [PRIVACIDADE_AUTOS.md](PRIVACIDADE_AUTOS.md) | Rotina individual, avaliação de pequeno porte, registro de operações e evidências pendentes |
+| [RESPOSTA_INCIDENTES.md](RESPOSTA_INCIDENTES.md) | Roteiro individual de contenção, comunicação e registro |
 | `AVISO_LEGAL.md` | Aviso curto de ferramenta de apoio (exibir nos módulos) |
 
 ## Campos a preencher (busque por `[ ]` nos arquivos)
@@ -25,7 +25,7 @@
 4. **Papéis na LGPD:** *controlador* para dados de conta/cobrança; *operador* para documentos e dados processuais que o usuário envia (o usuário é o controlador). Confirmar.
 5. **Segredo de justiça e sigilo profissional (Lei 8.906/1994; Código de Ética da OAB):** o upload de peças com dados de clientes exige cautela do advogado. A minuta transfere ao usuário a declaração de base legal e oferece pseudonimização.
 6. **Transferência internacional (LGPD, art. 33) e Regulamento da ANPD sobre o tema:** verificar o mecanismo adotado com cada provedor. O DPA da Anthropic (Cláusulas Contratuais Padrão) é incorporado aos Commercial Terms; confirmar a aceitação pela conta e a região. **Treino e retenção pelo provedor:** ver o item 4 de `POLITICA_DE_USO_DE_IA.md`.
-7. **Encarregado.** Identidade e canal informados em 17/12. Conferir o ato, a substituição, o atendimento e a autonomia. Ver o dossiê de privacidade do Autos.
+7. **Privacidade na gestão individual.** O responsável informou indicação e suplência formalizadas. Conferir atos, atendimento e conflitos. A [avaliação de porte](PRIVACIDADE_AUTOS.md#avaliação-de-pequeno-porte) ainda não fundamenta dispensa. A revisão jurídica prevista em T-03 é uma decisão do projeto, sem exigência de advogado permanente.
 8. **Pacote avulso de análises:** fora da primeira versão; se entrar, a validade (12 meses na minuta antiga) deve ser avaliada à luz do CDC. Não há mais "créditos": a unidade é a análise.
 9. **Foro e arbitragem:** consumidor tem foro do próprio domicílio; confirmar a cláusula.
 10. **Recomendações da OAB sobre IA generativa:** conferir a versão vigente e alinhar a política.

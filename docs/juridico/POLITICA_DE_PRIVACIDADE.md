@@ -15,7 +15,7 @@
 | Situação | Nosso papel | Observação |
 |---|---|---|
 | Dados da sua conta, uso da Plataforma e cobrança | **Controlador** | Definimos finalidades e meios |
-| **Documentos e dados que você envia** para análise (ex.: decisões e peças, com dados de partes) | **Operador** | **Você é o controlador** desses dados; tratamos somente para prestar o serviço, conforme suas instruções. Hoje o texto enviado à IA é tratado só de forma **transitória**, sem armazenamento **[CONFIRMAR o enquadramento]** |
+| **Documentos e dados que você envia** para análise | **Operador quando atuamos sob instruções do controlador** | Verificar quem define a finalidade e os meios de cada operação. O texto colado no Argumenta não fica salvo pelo Ratione para consulta posterior. O provedor tem prazo próprio. **[CONFIRMAR o enquadramento por finalidade antes do uso real no Autos]** |
 
 ## 3. Dados que tratamos
 | Categoria | Exemplos | Origem |
@@ -83,7 +83,9 @@ Os prestadores podem tratar dados fora do Brasil. A página de transparência pr
 
 ## 9. Seus direitos (LGPD, art. 18)
 Você pode, a qualquer tempo e mediante requisição a contato@nexojuris.ia.br: confirmar a existência de tratamento; **acessar**; **corrigir**; **anonimizar, bloquear ou eliminar**; pedir **portabilidade**; obter informação sobre **compartilhamento**; saber das consequências de **não consentir**; **revogar o consentimento**; **opor-se** a tratamento em desconformidade; e **peticionar à ANPD**.
-Em Minha conta, o download inclui os dados cadastrais e de uso e um inventário de arquivos, análises salvas e autos. O conteúdo das peças não acompanha o download. Consulte ali os prazos e a exclusão antecipada. Para confirmação ou acesso, a resposta simplificada é imediata ou a declaração completa é fornecida em até 15 dias do pedido. Quando operador, o Ratione encaminha a demanda ao controlador competente e documenta a assistência.
+Em Minha conta, consulte os prazos e a exclusão antecipada. O download inclui dados cadastrais e de uso e um resumo dos arquivos, análises salvas e versões vigentes, sem o conteúdo das peças. As versões aparecem agrupadas por autos, com o próximo vencimento. Vencida a última versão, o contador remanescente fica fora da lista. Para pedir sua exclusão, use o canal de privacidade.
+
+Para confirmação ou acesso, a resposta simplificada é imediata ou a declaração completa é fornecida em até 15 dias do pedido. Quando operador, o Ratione encaminha a demanda ao controlador competente e documenta a assistência.
 
 ## 10. Segurança
 Adotamos medidas técnicas e organizacionais, incluindo: **criptografia em trânsito e em repouso**, controle de acesso por usuário (isolamento de dados), senhas com *hash*, **segredos fora do código**, monitoramento, **backups** e revisão de dependências. Nenhum sistema é totalmente imune; em caso de **incidente relevante**, comunicaremos a **ANPD** e os titulares nos termos da LGPD (art. 48).

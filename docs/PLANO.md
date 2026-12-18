@@ -1,6 +1,6 @@
 # RATIONE — PLANO ÚNICO
 
-> Atualizado em **17/12/2026**. Este é o **único** plano e o **único** lugar onde se vê o estado do projeto.
+> Atualizado em **18/12/2026**. Este é o **único** plano e o **único** lugar onde se vê o estado do projeto.
 > Para retomar, consulte [a auditoria e a conciliação do Autos no §10](#f9--conciliação-do-autos-com-o-ratione). As decisões anteriores continuam datadas nas fases de origem.
 > Ele substitui o Plano Mestre, o Plano de Execução e o Plano de Correções Visuais, arquivados em [`arquivo/`](arquivo/) apenas como origem do conteúdo. **Os arquivados não são seguidos.** Se algo estiver só neles, é lacuna deste plano e deve ser trazido para cá.
 
@@ -248,7 +248,7 @@ Pesquisa de autoridade (localizar, verificar, obter metadados) passa por um **Ju
 | Marca | Busca exata "RATIONE" no INPI em 07/10/2026: nada; falta busca por radical e fonética (RATIO, RACION, RAZION), classes 9, 41, 42, 45, e depósito |
 | Termos, contrato, privacidade, cookies, uso de IA, aviso legal | **Minutas redigidas** em [`juridico/`](juridico/); revisão por advogado de direito digital pendente |
 | DPA e transferência internacional | Contratos com nuvem, e-mail, IA e pagamento (LGPD, art. 33). **IA (decidido em 25/10/2026):** fica na API da Anthropic, sem exigência de região (não há região Brasil), com a pseudonimização no navegador; saldo esgotado ou chave inválida geram alerta por e-mail (`CLOUD_RUN.md`) |
-| ROPA, RIPD, encarregado (DPO) | RIPD antes do Argumenta; verificar enquadramento como agente de pequeno porte (Res. CD/ANPD 2/2022) |
+| Registro de operações, RIPD e encarregado | Ver [avaliação de porte](juridico/PRIVACIDADE_AUTOS.md#avaliação-de-pequeno-porte) e F9-09. Manter a indicação e os prazos ordinários enquanto o enquadramento permanece em análise. |
 | Política de IA | Transparência sobre sugestões automáticas; seguir as recomendações da OAB sobre IA generativa |
 | Retenção mínima de dados | **Decidido em 25/10/2026:** só o estritamente necessário. Limpeza diária por prazo (`limpar_dados_vencidos()`, `pg_cron`): uso de IA e análises 13 meses; ações administrativas 12 meses; avisos de prazo 30 dias após o vencimento; avisos do Mercado Pago 90 dias. Conta, perfil, registros e aceites ficam até a exclusão da conta; cobranças e assinaturas, enquanto a conta existir e, **depois da exclusão, só o registro financeiro mínimo sem identificar a pessoa, por 5 anos (provisório; o contador confirma)** (decidido em 26/10/2026, migração `20261026000002`, **a aplicar**). **Migração `20261025000001` aplicada no Supabase em 25/10/2026** (função, privilégios e agendamento `limpeza-por-prazo` conferidos; nenhuma linha vencida na primeira conferência) |
 | Licenças de dados | Respeitar os termos de cada fonte (ex.: dados abertos do STJ) |
@@ -636,7 +636,7 @@ A auditoria cobriu a sequência local entre `727eec9` e `cff9def`, com 75 arquiv
 
 **Validação local.** Instalação congelada, geração dos tipos de rota, typecheck, 1.600 testes sem falhas ou saltos, higiene do diff e build aprovados. A navegação foi exercitada nos componentes reais com identidade e navegação simuladas em Chromium nas larguras 360, 768 e 1366 px. O teste abriu o atalho, trocou a conta, verificou o descarte de rascunhos e voltou por teclado à decisão de origem. As impressões com e sem filtro tiveram 29 páginas A4 paisagem.
 
-**F9-09 · Preparação de privacidade do Autos · parcial em 17/12/2026. Controles locais e minutas preparados, sem ativação para arquivos reais.**
+**F9-09 · Preparação de privacidade do Autos · parcial em 18/12/2026. Controles locais e minutas preparados, sem ativação para arquivos reais.**
 
 Pronto quando a preparação local cobrir avisos distintos de envio e gravação, gestão e exclusão dos dados, retenção e limpeza de versões, restrição de logs, identificação e canal do encarregado, minutas, resposta a incidentes e registro das evidências em aberto. O responsável escolheu de um a sete dias por versão, com exclusão antecipada e limite pela primeira fonte vencida. O uso de arquivos reais continua bloqueado até revisão. Não ativar o piloto, publicar documentos ou modificar infraestrutura em produção nesta etapa.
 
@@ -644,7 +644,9 @@ Pronto quando a preparação local cobrir avisos distintos de envio e gravação
 
 **F9-09 local.** O [dossiê](juridico/PRIVACIDADE_AUTOS.md) e o [RIPD §7.5](juridico/RIPD_ARGUMENTA.md#75-atualização-de-17122026-após-a-publicação-da-estrutura) registram a identidade e o canal do encarregado informados pelo responsável, os termos comerciais da Anthropic sem acordo especial de retenção e as decisões que continuam em aberto. A proposta 1.3 de Termos e Privacidade é local. A versão pública 1.2 ainda não reflete a designação informada.
 
-**Liberação pendente.** Conferir o ato, indicar substituto formal, avaliar conflito de interesses, testar o canal, aprovar e exercitar o procedimento de incidentes, confirmar contratos e mecanismo de transferência e revisar a comunicação de mudança dos textos. A preparação técnica não substitui os testes de homologação de descarte, recuperação, limites e chaves. Manter a revisão humana de F9-07 pendente.
+**Gestão individual.** O administrador atende pelo canal único, verifica os controles e segue o [roteiro de incidentes](juridico/RESPOSTA_INCIDENTES.md) com um registro por evento. A suplência assinada foi informada. Conferir os atos em privado, tratar conflitos e validar o canal. A revisão jurídica T-03 é uma decisão do projeto. O porte é plausível, mas faltam comprovação econômica e conclusão sobre os riscos de decisões reais identificáveis no uso restrito. Manter a indicação e os prazos ordinários. A eventual dispensa não revoga atos existentes.
+
+**Liberação pendente.** Revisar as finalidades, os contratos, as transferências e a comunicação da nova versão. Testar o procedimento de incidentes e homologar descarte, recuperação, limites e chaves com material sintético. Manter a revisão humana de F9-07 pendente e os arquivos reais bloqueados.
 
 #### Como executar e revisar a retomada
 
