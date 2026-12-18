@@ -637,6 +637,16 @@
           "nome": "Emenda Constitucional nº 140 de 16/10/2026",
           "assinatura": "2026-10-16",
           "publicacao": "2026-10-16"
+        },
+        "emenda-constitucional:142:2026": {
+          "nome": "Emenda Constitucional nº 142 de 03/12/2026",
+          "assinatura": "2026-12-03",
+          "publicacao": "2026-12-03"
+        },
+        "emenda-constitucional:143:2026": {
+          "nome": "Emenda Constitucional nº 143 de 11/12/2026",
+          "assinatura": "2026-12-11",
+          "publicacao": "2026-12-13"
         }
       }
     },

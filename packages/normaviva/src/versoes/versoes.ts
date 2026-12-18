@@ -39,7 +39,7 @@ export interface VersaoNormativa {
   /** ISO. Provisório (ver acima). Nulo só quando nem a data completa do ato se conhece. */
   vigenteDe: string | null;
   anoDoAto: number | null;
-  vigenciaConfirmada: false;
+  vigenciaConfirmada: boolean;
   /** Sempre nulo: o corpus só tem a redação vigente. */
   vigenteAte: null;
   revogado: boolean;
@@ -118,6 +118,15 @@ export function versaoDoDispositivo(normaId: string, d: DispositivoParseado, dat
       anoDoAto: null,
       revogado: d.revogado
     };
+  }
+  // EC 141/2026, art. 10, I. O inciso XV é a exceção à vigência na publicação.
+  if (normaId === 'CF-1988' && d.escopo === 'corpo' && d.rotulo === 'art. 7º, XV' &&
+      atual.ato.chave === 'emenda-constitucional:141:2026' && atual.ato.publicacao === '2026-10-16') {
+    return { ...base, ...atual, vigenteDe: '2026-12-16', vigenciaConfirmada: true, revogado: d.revogado };
+  }
+  // O Planalto combina "(revogado)" com "(Redação dada pela ...)" nestas emendas.
+  if (normaId === 'CF-1988' && d.revogado && /^emenda-constitucional:14[23]:2026$/.test(atual.ato.chave)) {
+    return { ...base, ...atual, origem: 'revogado', revogado: true };
   }
   return { ...base, origem: atual.origem, ato: atual.ato, vigenteDe: atual.vigenteDe, anoDoAto: atual.anoDoAto, revogado: d.revogado || atual.origem === 'revogado' };
 }

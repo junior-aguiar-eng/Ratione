@@ -6,7 +6,8 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { join } from 'node:path';
 import { detectarCharset, type EntradaManifesto } from '../coleta/coletar';
-import { paragrafosDoHtml, parsearDispositivos } from '../parser';
+import { parsearDispositivos } from '../parser';
+import { paragrafosDaNorma } from '../constitucional/edicao';
 import { versoesDaNorma, type DatasDaNorma } from './versoes';
 
 const PASTA = join(__dirname, '..', '..', 'corpus');
@@ -18,7 +19,7 @@ function main() {
   const semData: Record<string, string[]> = {};
   for (const m of manifesto) {
     const html = detectarCharset(gunzipSync(readFileSync(join(PASTA, 'planalto', m.arquivo))), null).texto;
-    const { dispositivos } = parsearDispositivos(paragrafosDoHtml(html));
+    const { dispositivos } = parsearDispositivos(paragrafosDaNorma(m.id, html));
     const versoes = versoesDaNorma(m.id, dispositivos, datas.normas[m.id]);
     const conta = (f: (v: (typeof versoes)[number]) => boolean) => versoes.filter(f).length;
     const r = {

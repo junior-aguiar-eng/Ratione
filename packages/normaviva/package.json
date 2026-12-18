@@ -6,6 +6,7 @@
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",
   "exports": {
+    "./fontes-constitucionais": "./src/constitucional/fontes.ts",
     ".": {
       "types": "./src/index.ts",
       "import": "./src/index.ts",
@@ -48,6 +49,7 @@
     "test": "tsx --test \"src/**/*.test.ts\"",
     "coletar": "tsx src/coleta/coletar.ts",
     "conferir": "tsx src/coleta/conferir.ts",
+    "conferir:cf": "tsx src/constitucional/verificar.ts",
     "coletar:anotadas": "tsx src/coleta/coletar-anotadas.ts",
     "parsear": "tsx src/parser/verificar.ts",
     "versoes": "tsx src/versoes/verificar.ts",

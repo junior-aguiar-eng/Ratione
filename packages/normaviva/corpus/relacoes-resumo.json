@@ -1,26 +1,26 @@
 {
   "total": {
-    "alteracoes": 10074,
-    "remissoes": 3182,
-    "mesma": 952,
-    "presumido": 1775,
-    "explicito": 195,
+    "alteracoes": 10270,
+    "remissoes": 3210,
+    "mesma": 969,
+    "presumido": 1774,
+    "explicito": 207,
     "externo": 260,
-    "comDestinoNoCorpus": 3008,
-    "semDestinoNoCorpus": 174
+    "comDestinoNoCorpus": 3034,
+    "semDestinoNoCorpus": 176
   },
   "normas": [
     {
       "id": "CF-1988",
-      "dispositivos": 3334,
-      "alteracoes": 1628,
-      "remissoes": 654,
-      "mesma": 103,
-      "presumido": 442,
-      "explicito": 92,
+      "dispositivos": 3523,
+      "alteracoes": 1824,
+      "remissoes": 682,
+      "mesma": 120,
+      "presumido": 441,
+      "explicito": 104,
       "externo": 17,
-      "comDestinoNoCorpus": 634,
-      "semDestinoNoCorpus": 20
+      "comDestinoNoCorpus": 660,
+      "semDestinoNoCorpus": 22
     },
     {
       "id": "DL-2848-1940",

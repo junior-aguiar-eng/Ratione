@@ -2,6 +2,7 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import {
+  filtrarTextoNaData,
   carregarDetalhe,
   emLotes,
   IDS_POR_CONSULTA,
@@ -10,6 +11,18 @@ import {
   type Norma,
   type Relacao
 } from './normaviva';
+
+it('na consulta do artigo inteiro oculta o inciso posterior à data e seus filhos, sem ocultar os irmãos', () => {
+  const texto = [
+    { rotulo: 'art. 7º' },
+    { rotulo: 'art. 7º, XV', inicioRedacao: '2026-12-16' },
+    { rotulo: 'art. 7º, XV, a)', inicioRedacao: '2000-01-01' },
+    { rotulo: 'art. 7º, XVI', inicioRedacao: '1988-10-05' }
+  ];
+  assert.deepEqual(filtrarTextoNaData(texto, '2026-12-15'), [texto[0], texto[3]]);
+  assert.deepEqual(filtrarTextoNaData(texto, '2026-12-16'), texto);
+  assert.deepEqual(filtrarTextoNaData(texto, ''), texto);
+});
 
 describe('Consulta em lotes (F3-05: o .in() vai na URL)', () => {
   it('parte os ids em lotes, junta as linhas na ordem e nenhuma consulta passa do tamanho', async () => {

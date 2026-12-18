@@ -13,9 +13,10 @@ import { lerBusca, lerNormaViva, urlDoNormaViva } from '../../lib/parametrosSalv
 import FaixaDoCaso from '../../components/FaixaDoCaso';
 import RelacaoComOCaso from '../../components/RelacaoComOCaso';
 import { obterSupabase } from '../../lib/supabase/client';
-import { carregarDetalhe, listarNormas, pesquisar, type Detalhe, type Norma, type ResultadoDaBusca } from '../../lib/normaviva';
+import { carregarDetalhe, filtrarTextoNaData, listarNormas, pesquisar, type Detalhe, type Norma, type ResultadoDaBusca } from '../../lib/normaviva';
 import { ROTULO_ESCOPO, ROTULO_ORIGEM, ROTULO_RELACAO, situacaoEm, textoDoAvisoFuturo } from '../../lib/normavivaApresentacao';
 import { avisosDoArtigo } from '@ratione/normaviva/vigencia-futura';
+import { fontesCF, hashEdicaoCF } from '@ratione/normaviva/fontes-constitucionais';
 import { linhaDoTempo } from '../../lib/linhaDoTempo';
 import { DiffTexto, LinhaDoTempo } from './Historico';
 import ExplicacaoIA from './ExplicacaoIA';
@@ -129,6 +130,9 @@ export default function NormaVivaPage() {
   // A redação anterior mais recente e a atual: o que o dispositivo mudou na última alteração que a base conhece
   const anterior = detalhe?.versoes.find(v => v.vigente_ate) ?? null;
   const usandoHoje = dataConsulta !== '' && dataConsulta === hoje;
+  const textoNaData = filtrarTextoNaData(detalhe?.texto ?? [], dataConsulta);
+  const temComplemento = detalhe?.norma.id === 'CF-1988' && detalhe.norma.fonte_sha256 === hashEdicaoCF &&
+    textoNaData.some(t => /^art\. 195, § (17|18)$/.test(t.rotulo));
 
   const salvar = () => {
     if (!detalhe) return;
@@ -136,7 +140,7 @@ export default function NormaVivaPage() {
       modulo: 'NormaViva',
       tipo: 'norma',
       titulo: `${detalhe.dispositivo.rotulo} · ${detalhe.norma.nome}`,
-      detalhe: `Texto lido do Planalto em ${dataCurta(detalhe.norma.lido_em)}`,
+      detalhe: `Texto ${temComplemento ? 'conferido com Câmara e Senado' : 'lido do Planalto'} em ${dataCurta(detalhe.norma.lido_em)}`,
       url: urlDoNormaViva({ dispositivoId: detalhe.dispositivo.id, em: usandoHoje ? undefined : dataConsulta })
     });
   };
@@ -272,7 +276,7 @@ export default function NormaVivaPage() {
                     ) : (
                       <>
                         <div className="leitura-corrida font-serif text-lg leading-[1.75] text-ink border-l-2 border-brand pl-6 flex flex-col gap-3" data-testid="texto-do-dispositivo">
-                          {detalhe.texto.map(t => (
+                          {textoNaData.map(t => (
                             <p key={t.id} style={{ marginLeft: `${Math.min(profundidade(t.rotulo), 4) * 1.25}rem` }} className={t.revogado ? 'text-ink-mute' : ''}>
                               <span className="font-semibold">{ultimoPasso(t.rotulo)}</span>{' '}
                               {t.revogado && t.texto === '' ? '(Revogado)' : t.texto}
@@ -280,6 +284,11 @@ export default function NormaVivaPage() {
                             </p>
                           ))}
                         </div>
+                        {textoNaData.length < detalhe.texto.length && (
+                          <Notice tom="info" titulo="Texto parcial nesta data">
+                            Foram omitidas subdivisões cuja redação atual é posterior à data consultada.
+                          </Notice>
+                        )}
                         {situacao && (
                           <Notice tom="info" titulo="Vigência">
                             {situacao.aviso}
@@ -317,6 +326,14 @@ export default function NormaVivaPage() {
                       </section>
                     )}
 
+                    {temComplemento && (
+                      <Notice tom="info" titulo="Fontes dos §§ 17 e 18 do art. 195">
+                        A página do Planalto consultada em {dataCurta(detalhe.norma.lido_em)} passou do § 16 ao § 19.
+                        Os dois parágrafos da <a href={fontesCF.emenda132} className="underline" target="_blank" rel="noopener noreferrer">EC 132/2023</a> foram
+                        preservados após conferência na <a href={fontesCF.camara} className="underline" target="_blank" rel="noopener noreferrer">Câmara</a> e
+                        no <a href={fontesCF.senado} className="underline" target="_blank" rel="noopener noreferrer">Senado</a>.
+                      </Notice>
+                    )}
                     <div className="flex flex-wrap gap-2 no-print border-t border-line pt-5">
                       <Button variant="secondary" type="button" onClick={salvar}>
                         {salvo ? <Check className="w-4 h-4 text-ok-text" /> : <Bookmark className="w-4 h-4" />}

@@ -147,7 +147,7 @@ export function exigirComparacao(item: ItemDaFila, versao?: string) {
   }
 }
 
-function revisar(id: string, decisao: 'aprovada' | 'rejeitada' | 'comparar', versao?: string): number {
+async function revisar(id: string, decisao: 'aprovada' | 'rejeitada' | 'comparar', versao?: string): Promise<number> {
   const fila = lerJson<ItemDaFila[]>(FILA, []);
   const item = fila.find(f => f.normaId === id && f.status === 'pendente');
   if (!item) {
@@ -160,13 +160,18 @@ function revisar(id: string, decisao: 'aprovada' | 'rejeitada' | 'comparar', ver
   const anterior = manifesto[i];
   const pendente = join(PENDENTES, anterior.arquivo);
   const destino = join(PASTA, 'planalto', anterior.arquivo);
-  const diferencas = conferirVersoes(item, anterior, gunzipSync(readFileSync(destino)), gunzipSync(readFileSync(pendente)));
+  const bytes = gunzipSync(readFileSync(pendente));
+  const diferencas = conferirVersoes(item, anterior, gunzipSync(readFileSync(destino)), bytes);
   if (decisao === 'comparar') {
     console.log(JSON.stringify({ normaId: id, versao: identificarComparacao(item), anterior, candidata: item.entradaNova, diferencas }, null, 2));
     return 0;
   }
   exigirComparacao(item, versao);
   if (decisao === 'aprovada') {
+    if (id === 'CF-1988') {
+      const { exigirConferencia } = await import('../constitucional/verificar');
+      await exigirConferencia(detectarCharset(bytes, null).texto);
+    }
     renameSync(pendente, destino);
     manifesto[i] = item.entradaNova;
     gravarJson(MANIFESTO, manifesto);

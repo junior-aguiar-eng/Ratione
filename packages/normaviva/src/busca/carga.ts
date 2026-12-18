@@ -7,8 +7,9 @@ import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { join } from 'node:path';
 import { detectarCharset, type EntradaManifesto } from '../coleta/coletar';
-import { paragrafosDoHtml, parsearDispositivos, type DispositivoParseado } from '../parser';
-import { versoesDaNorma, type DatasDaNorma, type VersaoNormativa } from '../versoes';
+import { parsearDispositivos, type DispositivoParseado } from '../parser';
+import { paragrafosDaNorma } from '../constitucional/edicao';
+import { candidatoDaAnotacao, versoesDaNorma, type DatasDaNorma, type VersaoNormativa } from '../versoes';
 import { extrairRemissoes } from './referencias';
 import { acrescentarVersoesAnteriores } from '../historico/anteriores';
 import type { CasoHistorico } from '../historico/historico';
@@ -99,7 +100,7 @@ function idsDosDispositivos(normaId: string, ds: DispositivoParseado[]): string[
 
 export function montarLinhas(m: EntradaManifesto, html: string, datas: DatasDaNorma, lidoEm: string): LinhasDaNorma {
   const normaId = m.id;
-  const parse = parsearDispositivos(paragrafosDoHtml(html));
+  const parse = parsearDispositivos(paragrafosDaNorma(normaId, html));
   const ds = parse.dispositivos;
   const ids = idsDosDispositivos(normaId, ds);
   const versoes: VersaoNormativa[] = versoesDaNorma(normaId, ds, datas);
@@ -144,7 +145,7 @@ export function montarLinhas(m: EntradaManifesto, html: string, datas: DatasDaNo
     fonte_da_data: v.ato?.fonteDaData ?? (v.origem === 'redacao_original' && v.vigenteDe ? 'norma' : null),
     vigente_de: v.vigenteDe,
     vigente_ate: null,
-    vigencia_confirmada: false,
+    vigencia_confirmada: v.vigenciaConfirmada,
     texto_anterior_disponivel: false,
     conhecido_em: lidoEm,
     hash: sha(v.texto),
@@ -157,6 +158,10 @@ export function montarLinhas(m: EntradaManifesto, html: string, datas: DatasDaNo
   // Alterações: o ato que deu a redação atual (anotação do Planalto)
   versoes.forEach((v, i) => {
     if (!v.ato || v.origem === 'redacao_original' || v.origem === 'vetado') return;
+    const chave = v.ato.chave;
+    const nota = normaId === 'CF-1988' && /^emenda-constitucional:14[123]:2026$/.test(chave)
+      ? v.anotacoes.find(a => candidatoDaAnotacao(a, datas)?.ato.chave === chave)
+      : v.anotacoes.find(a => a.tipo === 'redacao_dada' || a.tipo === 'incluido' || a.tipo === 'revogado');
     relacoes.push({
       origem_id: ids[i],
       tipo: v.origem === 'redacao_dada' ? 'alterado_por' : v.origem === 'incluido' ? 'incluido_por' : 'revogado_por',
@@ -165,7 +170,7 @@ export function montarLinhas(m: EntradaManifesto, html: string, datas: DatasDaNo
       destino_rotulo: null,
       destino_ato: v.ato.chave,
       destino_texto: v.ato.rotulo,
-      trecho: v.anotacoes.find(a => a.tipo === 'redacao_dada' || a.tipo === 'incluido' || a.tipo === 'revogado')?.texto ?? null,
+      trecho: nota?.texto ?? null,
       escopo: null,
       origem_dado: 'anotacao_do_planalto'
     });

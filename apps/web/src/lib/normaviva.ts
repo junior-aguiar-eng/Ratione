@@ -29,6 +29,18 @@ export interface Dispositivo {
   continuacao: string;
   revogado: boolean;
   estrutura: string[];
+  inicioRedacao?: string | null;
+}
+
+/** Uma redação posterior à data não pode reaparecer por meio do artigo pai. */
+export function filtrarTextoNaData<T extends { rotulo: string; inicioRedacao?: string | null }>(texto: T[], data: string) {
+  if (!data) return texto;
+  let oculto = '';
+  return texto.filter(t => {
+    if (oculto && t.rotulo.startsWith(oculto + ', ')) return false;
+    oculto = t.inicioRedacao && t.inicioRedacao > data ? t.rotulo : '';
+    return !oculto;
+  });
 }
 
 export interface Versao {
@@ -291,11 +303,18 @@ export async function carregarDetalhe(db: SupabaseClient, id: string, normas: No
   if (!norma) throw new Error(`norma ${dispositivo.norma_id} não encontrada`);
 
   const ids = texto.map(t => t.id);
-  const [versoes, relLotes, citado] = await Promise.all([
+  const [versoes, relLotes, citado, inicios] = await Promise.all([
     lerVersoes(db, id),
     emLotes<Relacao>(ids, lote => db.from('relacoes').select('id, origem_id, tipo, destino_id, destino_norma_id, destino_rotulo, destino_ato, destino_texto, trecho, escopo').in('origem_id', lote).order('id').limit(300)),
-    db.from('relacoes').select('origem_id').eq('tipo', 'remete').eq('destino_id', id).limit(40)
+    db.from('relacoes').select('origem_id').eq('tipo', 'remete').eq('destino_id', id).limit(40),
+    emLotes<{ dispositivo_id: string; vigente_de: string | null }>(
+      norma.id === 'CF-1988' ? ids.slice(1) : [],
+      lote => db.from('versoes_dispositivo').select('dispositivo_id, vigente_de').in('dispositivo_id', lote).is('vigente_ate', null)
+    )
   ]);
+  if (inicios.error) falhou(inicios.error, 'ler datas das redações constitucionais');
+  const datas = new Map(inicios.data.map(v => [v.dispositivo_id, v.vigente_de]));
+  for (const t of texto) if (datas.has(t.id)) t.inicioRedacao = datas.get(t.id);
   if (relLotes.error) falhou(relLotes.error, 'ler as relações');
   // Cada lote vem ordenado por id; juntos, reordenam e mantêm o teto de 300 da consulta única
   const rel = { data: relLotes.data.sort((a, b) => a.id - b.id).slice(0, 300) };
