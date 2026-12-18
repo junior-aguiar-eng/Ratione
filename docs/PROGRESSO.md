@@ -3,27 +3,27 @@
 _Atualizado em 2026-12-18._
 
 ## Etapa atual
-F7-01 — Espaço responsivo. Implementação, revisão e verificação local concluídas.
+F3-09 — Conferência de versões do NormaViva (parcial). F7-01 integrada na [PR #273](https://github.com/junior-aguiar-eng/Ratione/pull/273), [publicada](https://github.com/junior-aguiar-eng/Ratione/actions/runs/50231378799) e conferida nas rotas autenticadas.
 
 ## Branch
-`feat/f7-01-espaco-responsivo` sobre `ac4d2c2`, integração da [PR #272](https://github.com/junior-aguiar-eng/Ratione/pull/272).
+`feat/f3-09-conferencia-versoes` sobre `9f3c5a5`. A triagem anterior está na [PR #272](https://github.com/junior-aguiar-eng/Ratione/pull/272).
 
 ## O que foi feito
-- Margens fluidas, painéis ajustáveis nas quatro ferramentas e nos Autos, comparação ampliada, grades da conta e do Meu espaço e limites de leitura nos textos corridos.
-- Ensaio de 13 telas nas larguras de 360, 390, 768, 1.024, 1.280, 1.366, 1.920, 2.560 e 3.440 px. Sem estouro horizontal de página. Dados sintéticos no ambiente isolado. Modos claro e escuro e emulação de impressão em fluxos selecionados.
-- Passaram tipos, 1.628 testes locais, nova rodada dos 685 testes web, build e higiene do diff. Revisão corrigida e repetida.
+- Conferidas oito candidatas de 18/12. O ajuste das alíneas do ADCT retirou dois registros duplicados. Restaram 267 diferenças, 214 na Constituição.
+- Novo comparativo integral por norma, amostra com prioridade para ausências e revogações, conferência de hashes, decisão vinculada à versão e operação exclusiva por checkout. Testes de regressão, revisão, tipos e build passaram. O ensaio recusou uma decisão obsoleta sem modificar a fila.
+- A releitura do STJ ainda encontrou 32 registros sem tipo. As cópias de backup passaram na verificação depois de repetir uma execução interrompida.
 
 ## Decisões
-- Redimensionamento por arraste ou teclado sem persistir dados. Colunas empilhadas em espaços estreitos.
-- Manter o piloto dos Autos com o caso simulado e o backup local diário ativo. Sem cobrança ou novas contratações.
+- Não aprovar a Constituição enquanto a ausência dos dois parágrafos do art. 195 não estiver esclarecida. A base jurídica e o banco não foram substituídos.
+- Preservar o piloto de Autos, o backup local e os limites de operação já autorizados.
 
 ## Pendências
-- Conferir a revisão em produção pelo recibo do Cloud Run e pelas rotas autenticadas. Não confundir emulação de tela com teste em aparelho físico.
-- Permanecem os critérios de conteúdo das F3-09 e F4-07 e a revisão humana anterior ao uso de documentos reais.
+- Revisar cada versão e sua vigência. Não encerrar as issues #131 e #256 pela correção do parser.
+- Permanecem a integridade do conjunto do STJ, os calendários de F2 e a revisão humana dos Autos antes dos arquivos reais. Monitorar a próxima execução natural do backup.
 
 ## Próximo passo
-No ambiente publicado, conferir Autos, busca e contexto, recolhimento e redimensionamento nas ferramentas. Registrar a verificação no recibo da publicação.
+Em `packages/normaviva`, refazer a fila com `pnpm atualizar` e usar `pnpm atualizar comparar LEI-10406-2002` para a decisão de conteúdo do Código Civil. Conferir as fichas do ECA e da Lei 11.343 separadamente.
 
 ## Arquivos-chave
-- [Plano §10](PLANO.md), [design](produto/DESIGN_SYSTEM.md#largura-e-painéis-f7-01), `apps/web/src/components/Paineis.tsx` e `apps/web/src/app/globals.css`.
-- [Backup](deploy/BACKUP.md), [privacidade](juridico/PRIVACIDADE_AUTOS.md) e [triagem de fontes](produto/VERIFICACAO_FONTES.md#30-triagem-das-fontes-do-normaviva-em-18122026-f3-09).
+- [Plano §10](PLANO.md), [conferência das versões](produto/VERIFICACAO_FONTES.md#31-conferência-das-versões-f3-09) e `packages/normaviva/src/atualizacao/`.
+- [Backup](deploy/BACKUP.md), [privacidade](juridico/PRIVACIDADE_AUTOS.md) e [homologação do Autos](produto/ARGUMENTA.md#14-homologação-sintética-do-autos-f9-10).

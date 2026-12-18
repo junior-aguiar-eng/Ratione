@@ -13,6 +13,8 @@ export interface MudancaDeDispositivo {
   tipo: 'novo' | 'removido' | 'texto_alterado' | 'anotacao_alterada' | 'revogado';
   antes?: string;
   depois?: string;
+  revogadoAntes?: boolean;
+  revogadoDepois?: boolean;
 }
 
 export interface ResumoDaMudanca {
@@ -23,7 +25,7 @@ export interface ResumoDaMudanca {
   textoAlterado: number;
   anotacaoAlterada: number;
   revogados: number;
-  /** Primeiras mudanças, para o revisor; o total está nos contadores. */
+  /** Amostra para revisão, priorizando ausências e revogações. */
   amostra: MudancaDeDispositivo[];
 }
 
@@ -43,37 +45,57 @@ function indexar(ds: DispositivoParseado[]): Map<string, DispositivoParseado> {
 
 const textoDasAnotacoes = (d: DispositivoParseado) => d.anotacoes.map(a => a.texto).join(' | ');
 const textoCompleto = (d: DispositivoParseado) => [d.texto, ...d.continuacao].join('\n');
+const comAnotacoes = (d: DispositivoParseado) =>
+  [textoCompleto(d), ...d.anotacoes.map(a => `(${a.texto})`)].filter(Boolean).join('\n');
 
-export function compararHtml(htmlAntes: string, htmlDepois: string, limiteAmostra = 40): ResumoDaMudanca {
+export function diferencasDoHtml(htmlAntes: string, htmlDepois: string): MudancaDeDispositivo[] {
   const antes = indexar(parsearDispositivos(paragrafosDoHtml(htmlAntes)).dispositivos);
   const depois = indexar(parsearDispositivos(paragrafosDoHtml(htmlDepois)).dispositivos);
   const mudancas: MudancaDeDispositivo[] = [];
-  const r = { novos: 0, removidos: 0, textoAlterado: 0, anotacaoAlterada: 0, revogados: 0 };
 
   for (const [k, d] of depois) {
     const a = antes.get(k);
     if (!a) {
-      r.novos++;
-      mudancas.push({ rotulo: d.rotulo, escopo: d.escopo, tipo: 'novo', depois: d.texto.slice(0, 200) });
+      mudancas.push({ rotulo: d.rotulo, escopo: d.escopo, tipo: 'novo', depois: comAnotacoes(d), revogadoDepois: d.revogado });
       continue;
     }
-    if (!a.revogado && d.revogado) {
-      r.revogados++;
-      mudancas.push({ rotulo: d.rotulo, escopo: d.escopo, tipo: 'revogado', antes: a.texto.slice(0, 200), depois: textoDasAnotacoes(d).slice(0, 200) });
-    } else if (textoCompleto(a) !== textoCompleto(d)) {
-      r.textoAlterado++;
-      mudancas.push({ rotulo: d.rotulo, escopo: d.escopo, tipo: 'texto_alterado', antes: a.texto.slice(0, 200), depois: d.texto.slice(0, 200) });
-    } else if (textoDasAnotacoes(a) !== textoDasAnotacoes(d)) {
-      r.anotacaoAlterada++;
-      mudancas.push({ rotulo: d.rotulo, escopo: d.escopo, tipo: 'anotacao_alterada', antes: textoDasAnotacoes(a).slice(0, 200), depois: textoDasAnotacoes(d).slice(0, 200) });
-    }
+    let tipo: MudancaDeDispositivo['tipo'];
+    if (!a.revogado && d.revogado) tipo = 'revogado';
+    else if (textoCompleto(a) !== textoCompleto(d)) tipo = 'texto_alterado';
+    else if (a.revogado !== d.revogado || textoDasAnotacoes(a) !== textoDasAnotacoes(d)) tipo = 'anotacao_alterada';
+    else continue;
+    mudancas.push({
+      rotulo: d.rotulo, escopo: d.escopo, tipo, antes: comAnotacoes(a), depois: comAnotacoes(d),
+      revogadoAntes: a.revogado, revogadoDepois: d.revogado
+    });
   }
   for (const [k, a] of antes) {
     if (!depois.has(k)) {
-      r.removidos++;
-      mudancas.push({ rotulo: a.rotulo, escopo: a.escopo, tipo: 'removido', antes: a.texto.slice(0, 200) });
+      mudancas.push({ rotulo: a.rotulo, escopo: a.escopo, tipo: 'removido', antes: comAnotacoes(a), revogadoAntes: a.revogado });
     }
   }
-  const total = r.novos + r.removidos + r.textoAlterado + r.anotacaoAlterada + r.revogados;
-  return { natureza: total > 0 ? 'texto_de_lei' : 'so_pagina', ...r, amostra: mudancas.slice(0, limiteAmostra) };
+  return mudancas;
+}
+
+function previa(m: MudancaDeDispositivo): MudancaDeDispositivo {
+  const { antes = '', depois = '' } = m;
+  let i = 0;
+  while (i < antes.length && antes[i] === depois[i]) i++;
+  const inicio = Math.max(0, i - 50);
+  const trecho = (s: string) => inicio ? '…' + s.slice(inicio, inicio + 199) : s.slice(0, 200);
+  return { ...m, ...(antes && { antes: trecho(antes) }), ...(depois && { depois: trecho(depois) }) };
+}
+
+export function compararHtml(htmlAntes: string, htmlDepois: string, limiteAmostra = 40): ResumoDaMudanca {
+  const mudancas = diferencasDoHtml(htmlAntes, htmlDepois);
+  const grupo = (tipo: MudancaDeDispositivo['tipo']) => mudancas.filter(m => m.tipo === tipo);
+  const ausentes = grupo('removido');
+  const revogados = grupo('revogado');
+  const demais = mudancas.filter(m => m.tipo !== 'removido' && m.tipo !== 'revogado');
+  return {
+    natureza: mudancas.length ? 'texto_de_lei' : 'so_pagina',
+    novos: grupo('novo').length, removidos: ausentes.length, revogados: revogados.length,
+    textoAlterado: grupo('texto_alterado').length, anotacaoAlterada: grupo('anotacao_alterada').length,
+    amostra: [...ausentes, ...revogados, ...demais].slice(0, limiteAmostra).map(previa)
+  };
 }

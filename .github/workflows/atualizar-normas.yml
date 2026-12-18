@@ -3,7 +3,7 @@ name: Atualizar normas (NormaViva)
 # F3-06: todo dia relê as 28 normas do corpus no Planalto e compara o TEXTO DE LEI com o que está no repositório, e confere os feeds do Senado
 # (ato novo que altera ou cita uma das normas), que avisam antes de a página do Planalto mudar.
 # Se algum texto mudou, abre (ou atualiza) uma issue de alerta com o resumo. NÃO altera o corpus, NÃO faz commit e NÃO aprova
-# nada: a aprovação é do revisor, no computador dele (`pnpm atualizar aprovar ID`), porque a fila do runner não é guardada.
+# nada: a aprovação é do revisor, no computador dele (`pnpm atualizar aprovar ID VERSAO`), porque a fila do runner não é guardada.
 # Não usa segredo nenhum: lê páginas públicas do Planalto e escreve só issues, com o token do próprio repositório.
 on:
   schedule:
@@ -62,7 +62,7 @@ jobs:
             echo "|---|---|---|---|---|---|"
             jq -r '.[] | select(.status == "pendente") | "| \(.normaId) | \(.resumo.novos) | \(.resumo.removidos) | \(.resumo.textoAlterado) | \(.resumo.anotacaoAlterada) | \(.resumo.revogados) |"' corpus/fila-revisao.json
             echo
-            echo "**O que fazer (revisor):** no computador, a partir de \`packages/normaviva\`, rode \`pnpm atualizar\` (refaz a leitura e a fila), confira o diff e então \`pnpm atualizar aprovar ID\` ou \`pnpm atualizar rejeitar ID\`; depois \`pnpm conferir && pnpm parsear && pnpm versoes && pnpm relacoes\` e abra o PR do corpus. Execução: $EXECUCAO"
+            echo "Em \`packages/normaviva\`, rode \`pnpm atualizar\` e \`pnpm atualizar comparar ID\` para conferir as duas versões e todas as diferenças. Uma ausência no HTML não comprova revogação. Depois da revisão, substitua VERSAO pelo campo versao da comparação e use \`pnpm atualizar aprovar ID VERSAO\` ou \`pnpm atualizar rejeitar ID VERSAO\`. Rode \`pnpm conferir && pnpm parsear && pnpm versoes && pnpm relacoes\` e abra o PR do corpus. Execução: $EXECUCAO"
             echo
             echo "<details><summary>Amostra das mudanças (até 40 por norma)</summary>"
             echo
