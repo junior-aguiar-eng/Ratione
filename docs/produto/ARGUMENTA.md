@@ -207,3 +207,21 @@ pnpm --filter web exec tsx --test src/lib/privacidade/guarda.test.ts src/lib/aut
 ~~~
 
 Antes de publicar, conferir [pendências e registro de operações](../juridico/PRIVACIDADE_AUTOS.md) e [RIPD §7.5](../juridico/RIPD_ARGUMENTA.md#75-atualização-de-17122026-após-a-publicação-da-estrutura).
+
+## 14. Homologação sintética do Autos (F9-10)
+
+Na raiz do projeto, com as dependências instaladas, execute o teste curto ou o lote de PDFs. O teste curto também integra `pnpm test`. O lote completo exige o ambiente Python da extração descrito acima e Tesseract com `eng`. O executável é procurado em `scratch/f903/venv` e, se ausente, usa-se `python` do sistema.
+
+~~~powershell
+pnpm --filter web exec tsx --test src/lib/autos/homologacao.test.ts
+pnpm --filter web homologar:autos
+~~~
+
+O comando não recebe arquivos nem argumentos. `scripts/documentos/simulacao/processo.py` gera PDFs em memória. Cada escala usa o mesmo litígio fictício sobre a entrega de uma carta. São três páginas do volume inicial, uma do recurso e o restante de contestação, complementos e anexos. O cadastro auxiliar em texto não entra na contagem das páginas. Os recortes de defesa começam a cada 50 páginas, com índice e intervalos conhecidos. Não se mede a detecção automática de limites.
+
+1. O serviço guarda os originais em memória após confirmação específica. O teste extrai os bytes recuperados com a chave correta e confere o último item das folhas textuais. Uma página é só imagem e outra tem imagem e texto. Nesta última, o leitor preserva o texto e pede conferência visual. O OCR usa uma legenda simples, sem avaliar manuscritos ou a precisão em português.
+2. Uma execução separada sem OCR deve devolver o caso, sem chamada de leitura, e estornar a reserva simulada. Com OCR, a fila deduplica a repetição do volume, processa um documento e retoma da imagem cifrada. As respostas locais citam também a legenda reconhecida e o fim de cada bloco. A unidade é por caso e versão entregues. O reenvio e a reabertura não consomem outra unidade.
+3. A gravação da versão exige nova confirmação e respeita o vencimento mais próximo. O ensaio reinicia o PGlite, compara o conteúdo e as fontes com o gabarito, confere o inventário com as políticas de acesso de duas contas e encerra a fila. As chaves são aleatórias. Não há chamadas ao modelo, a pagamentos ou a banco remoto.
+4. Com 100 páginas, exclui-se uma fonte e a versão dependente desaparece. Com 500, antecipa-se o vencimento de uma fonte no banco de teste e simula-se uma falha de limpeza seguida de repetição. Com 1.000, excluem-se os autos ativos e verifica-se a permanência dos originais antes de encerrar o ensaio.
+
+**Interpretação.** O JSON separa entregas e devoluções sem OCR. O custo usa três caracteres por token e a tabela local da simulação F9-07, sem extração, infraestrutura ou revisão. Os tempos incluem a geração, os dois percursos de leitura e a restauração do banco. Os testes cobrem os serviços locais com sessão simulada. Não há rota de gravação do Autos, autorização para upload real, contratação de IA ou aprovação humana implícita.

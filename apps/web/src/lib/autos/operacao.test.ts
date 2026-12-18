@@ -148,3 +148,16 @@ test('conteúdo diferente na mesma versão falha antes de misturar documentos', 
   duplicado.extracao.paginas[0].texto = 'Outro';
   assert.throws(() => fila.enfileirar({ ...c, dono: 'novo', documentos: [c.documentos[0], duplicado] }), /documento/);
 });
+
+test('encerrar a simulação descarta a fila inteira e impede reabertura pelo vínculo', async () => {
+  const c = await casoConsorcio();
+  const fila = new FilaAutos(local);
+  const id = fila.enfileirar(c);
+  await fila.executar(responderConsorcio);
+  const vinculo = fila.consultar(c.dono, id)!.vinculo!;
+  assert.ok(fila.abrir(c.dono, vinculo));
+  fila.encerrarSimulacao();
+  assert.equal(fila.abrir(c.dono, vinculo), null);
+  assert.equal(fila.consultar(c.dono, id), null);
+  assert.throws(() => fila.enfileirar(c), /desligada/);
+});

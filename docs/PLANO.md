@@ -636,7 +636,7 @@ A auditoria cobriu a sequência local entre `727eec9` e `cff9def`, com 75 arquiv
 
 **Validação local.** Instalação congelada, geração dos tipos de rota, typecheck, 1.600 testes sem falhas ou saltos, higiene do diff e build aprovados. A navegação foi exercitada nos componentes reais com identidade e navegação simuladas em Chromium nas larguras 360, 768 e 1366 px. O teste abriu o atalho, trocou a conta, verificou o descarte de rascunhos e voltou por teclado à decisão de origem. As impressões com e sem filtro tiveram 29 páginas A4 paisagem.
 
-**F9-09 · Preparação de privacidade do Autos · parcial em 18/12/2026. Controles locais e minutas preparados, sem ativação para arquivos reais.**
+**F9-09 · Preparação de privacidade do Autos · feito em 18/12/2026 no escopo local. Arquivos reais bloqueados.**
 
 Pronto quando a preparação local cobrir avisos distintos de envio e gravação, gestão e exclusão dos dados, retenção e limpeza de versões, restrição de logs, identificação e canal do encarregado, minutas, resposta a incidentes e registro das evidências em aberto. O responsável escolheu de um a sete dias por versão, com exclusão antecipada e limite pela primeira fonte vencida. O uso de arquivos reais continua bloqueado até revisão. Não ativar o piloto, publicar documentos ou modificar infraestrutura em produção nesta etapa.
 
@@ -646,7 +646,21 @@ Pronto quando a preparação local cobrir avisos distintos de envio e gravação
 
 **Gestão individual.** O administrador atende pelo canal único, verifica os controles e segue o [roteiro de incidentes](juridico/RESPOSTA_INCIDENTES.md) com um registro por evento. A suplência assinada foi informada. Conferir os atos em privado, tratar conflitos e validar o canal. A revisão jurídica T-03 é uma decisão do projeto. O porte é plausível, mas faltam comprovação econômica e conclusão sobre os riscos de decisões reais identificáveis no uso restrito. Manter a indicação e os prazos ordinários. A eventual dispensa não revoga atos existentes.
 
-**Liberação pendente.** Revisar as finalidades, os contratos, as transferências e a comunicação da nova versão. Testar o procedimento de incidentes e homologar descarte, recuperação, limites e chaves com material sintético. Manter a revisão humana de F9-07 pendente e os arquivos reais bloqueados.
+**Preparação concluída.** Os avisos, o inventário da conta, as confirmações distintas, a proteção de logs e o descarte têm testes locais. O [exercício de incidente](juridico/RESPOSTA_INCIDENTES.md#exercício-local-de-18122026) usa a falha de limpeza e a recuperação da F9-10. Antes de qualquer liberação, rever finalidades, contratos, transferências, vigência e comunicação dos textos. Conferir o canal, os instrumentos e a recuperação com os prestadores. A revisão humana da F9-07 permanece pendente.
+
+**F9-10 · Homologação local de ponta a ponta · feito em 18/12/2026, na frente da F9-09.**
+
+Pronto quando processos sintéticos de 100, 500 e 1.000 páginas passarem pela extração local, OCR de anexos, leitura simulada de petição, contestação, julgamentos divergentes e recurso, retomada, gravação cifrada e descarte. Conferir as fontes após reabrir o banco, a separação de duas contas, limites, chaves, exclusão antecipada, vencimento, devolução de peça parcial e estimativa por caso sem consumo real. Documentar o exercício de incidente e manter a revisão humana pendente. Nenhum arquivo do usuário, serviço remoto, mudança de ambiente, cobrança ou ativação comercial.
+
+**Resultado sintético.** [Como reproduzir](produto/ARGUMENTA.md#14-homologação-sintética-do-autos-f9-10) com `pnpm --filter web homologar:autos`. Cada execução usa PDFs gerados em memória, Tesseract local, respostas fixas, objetos cifrados em memória e duas contas em PGlite. A fila retomada não repetiu o consumo. O resultado reaberto manteve a divergência dos julgamentos e as fontes, inclusive a transcrição de OCR e o último item dos blocos.
+
+| Páginas | Referências conferidas | Chamadas simuladas | Estimativa local em US$ | Descarte exercitado |
+|---:|---:|---:|---:|---|
+| 100 | 21/21 | 9 | 0,005003 | Exclusão antecipada da fonte e da versão dependente |
+| 500 | 61/61 | 17 | 0,022545 | Vencimento, falha parcial e repetição da limpeza |
+| 1.000 | 111/111 | 27 | 0,044475 | Exclusão dos autos sem apagar os originais |
+
+**Limites.** Três escalas do mesmo caso, três unidades de teste nas entregas e três estornos em execuções separadas sem OCR. Nenhum pedido omitido, inversão, fonte fabricada ou acesso cruzado nas verificações. Custo real zero. A estimativa cobre apenas mensagens e respostas simuladas. O ensaio não mede qualidade jurídica de um modelo, precisão de OCR em peças reais ou capacidade de produção. A página mista requer conferência visual. Nenhuma integração de upload ou pagamento foi ativada.
 
 #### Como executar e revisar a retomada
 

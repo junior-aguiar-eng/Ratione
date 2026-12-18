@@ -37,6 +37,8 @@
 
 ## Registro das operações propostas
 
+**Fechamento da preparação local.** O [exercício de incidente](RESPOSTA_INCIDENTES.md#exercício-local-de-18122026) e o ensaio F9-10 usam dados sintéticos. O risco de identificação no texto livre continua relevante. A decisão operacional é manter o prazo ordinário, o canal, a indicação e a suplência informada, sem invocar os benefícios de pequeno porte. Não houve revisão dos instrumentos privados, certificação dos contratos ou aprovação para tratar autos reais.
+
 | Operação | Dados, finalidade e acesso | Retenção e descarte |
 |---|---|---|
 | Conta e pedidos do titular | Identificação da conta e contatos para autenticação e atendimento. O responsável pelo Ratione decide sobre essas finalidades. | Conferir identidade de modo proporcional. Responder sem anexar peças ao e-mail. Registrar decisão e conclusão no ambiente restrito. |

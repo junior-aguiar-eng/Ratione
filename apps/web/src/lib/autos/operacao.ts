@@ -196,6 +196,13 @@ export class FilaAutos {
     while (await this.passo(responder)) { /* um trabalho por vez */ }
   }
 
+  /** Fim do ensaio descartável, depois de colher os indicadores. Não equivale a um estorno. */
+  encerrarSimulacao() {
+    if (this.ocupada) throw new Error('Aguarde o fim do passo.');
+    this.ligada = false;
+    this.trabalhos.clear();
+  }
+
   /** Imagem interna do ensaio entre documentos. Não aceitar arquivos do usuário. */
   exportar(chave: Buffer) {
     if (this.ocupada) throw new Error('Aguarde o fim do passo.');

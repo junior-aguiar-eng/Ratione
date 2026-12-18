@@ -191,7 +191,9 @@ A seção 7.4 e as tabelas datadas acima registram o corte dos ensaios anteriore
 
 **Gestão individual e porte.** A [avaliação do art. 4º da Resolução CD/ANPD 2/2022](PRIVACIDADE_AUTOS.md#avaliação-de-pequeno-porte) considera o uso restrito com possíveis decisões reais identificáveis. A nota de risco residual da seção 6 não decide o enquadramento. O limite econômico parece compatível, mas faltam comprovação e conclusão sobre alto risco. Manter o canal, a indicação e os prazos ordinários. Reavaliar antes de usar processos reais. O responsável pode executar o roteiro e documentar a decisão uma única vez. Manter a revisão T-03 como verificação pontual do projeto.
 
-Aprovação deste novo uso pendente. Não houve ativação, migração ou publicação na etapa F9-09.
+**Verificação complementar de 18/12/2026.** A F9-10 exercita a sequência de confirmações, a cifra de originais e versões, o isolamento por conta, o reinício de um banco descartável e a exclusão. O [exercício de incidente](RESPOSTA_INCIDENTES.md#exercício-local-de-18122026) cobre a resposta a falha parcial na limpeza. As evidências se limitam a PGlite, armazenamento em memória e sessões simuladas. O ensaio não comprova o prazo de backups dos prestadores, a entrega de mensagens ou a operação em produção.
+
+Aprovação deste novo uso pendente. Não houve ativação, migração remota ou publicação nas etapas F9-09 e F9-10.
 
 ## 8. Pendências do responsável
 

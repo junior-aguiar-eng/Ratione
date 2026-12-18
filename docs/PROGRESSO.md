@@ -3,28 +3,28 @@
 _Atualizado em 2026-12-18._
 
 ## Etapa atual
-F9-09 — Privacidade do Autos e gestão individual (parcial). A revisão local mantém o bloqueio de documentos reais.
+F9-09 e F9-10 concluídas no escopo local. O Autos segue bloqueado para arquivos reais. Sem ativação comercial.
 
 ## Branch
-`feat/f9-09-privacidade-autos` sobre `7b53126`, integração da [PR #265](https://github.com/junior-aguiar-eng/Ratione/pull/265). As duas migrações do Autos já foram aplicadas nessa entrega anterior. Não reaplicar. F9-09 não publicada.
+`feat/f9-09-privacidade-autos` sobre `7b53126`, integração da [PR #265](https://github.com/junior-aguiar-eng/Ratione/pull/265). As migrações anteriores já foram aplicadas. Não reaplicar. A frente local não foi publicada.
 
 ## O que foi feito
-- Minuta 1.3 dos textos, RIPD 0.5, avaliação de porte, registro de operações e procedimento individual de incidentes. A versão publicada 1.2 ainda não reflete a indicação do encarregado.
-- Mantidos avisos e confirmações separados, cifra, autorização, gestão e exclusão pela conta, limpeza e redução de logs. A lista resume versões vigentes e não mostra o contador residual isolado.
-- Passaram typecheck, 1.608 testes, build e ensaio local em Chromium a 360, 768 e 1366 px com inventário e exclusão simulados. A simulação de pseudonimização mostrou risco residual em texto livre.
+- Preparação de privacidade, textos 1.3 locais, RIPD 0.5, procedimento individual e exercício de falha parcial na limpeza. A versão publicada 1.2 ainda não reflete o encarregado informado.
+- Homologação local de 100, 500 e 1.000 páginas com 193/193 referências, duas contas, retomada, cifra, reabertura do PGlite, exclusão e vencimento. Três devoluções sem OCR com estorno. Nenhuma cobrança real.
+- Passaram typecheck, 1.612 testes, build, ensaio do lote F9-07 e Chromium em 360, 768 e 1366 px com inventário e exclusão simulados. A interface e os serviços foram testados separadamente.
 
 ## Decisões
-- O administrador atende pelo canal único. Ato de suplência assinado informado, sem exame dos documentos. Informações privadas fora do Git.
-- Enquadramento econômico plausível. Manter a indicação e os prazos ordinários enquanto houver dúvida sobre alto risco. A revisão de T-03 é pontual.
-- Guarda de um a sete dias por versão, limitada pelo primeiro vencimento das fontes, com exclusão antecipada. Termos comerciais da Anthropic aceitos sem acordo especial de retenção, conforme informado. Revisão humana da F9-07 pendente.
+- Manter a gestão individual, a indicação, a suplência informada e os prazos ordinários, sem presumir dispensa de pequeno porte. Atos privados não examinados.
+- Guarda de um a sete dias com limite pela primeira fonte vencida e exclusão antecipada. Termos comerciais da Anthropic informados sem acordo especial de retenção.
+- F9-06 e F9-07 continuam parciais para ativação. Revisão humana do lote pendente por decisão do responsável.
 
 ## Pendências
-- Conferir os atos em privado, autonomia e funcionamento do canal. Confirmar titularidade, receita efetiva, eventual grupo e impacto sobre terceiros no uso atual antes de invocar a dispensa.
-- Para o uso real, rever bases legais, contratos, transferências e avisos. Simular incidente e homologar descarte, recuperação, limites e chaves. A ampliação da limpeza permanece local.
+- Conferir atos, conflito de interesses e canal. Confirmar titularidade, receita efetiva, eventual grupo e impacto do uso de decisões identificáveis antes de invocar a dispensa.
+- Para uso real, concluir revisão das bases legais, contratos, transferências, avisos e restauração dos prestadores. Conferir desempenho e OCR em ambiente autorizado. A limpeza ampliada continua local.
 
 ## Próximo passo
-Registrar em privado a avaliação de conflito e a conclusão sobre o risco do texto colado. Rever a divulgação da identidade e do canal do encarregado sem condicionar essa correção à ativação do Autos.
+Revisar as referências e a devolução do lote de `pnpm --filter web aceite:autos` quando o responsável decidir retomar a avaliação humana. A publicação dos textos e a ativação de documentos reais são decisões separadas.
 
 ## Arquivos-chave
-- [Avaliação de porte e rotina](juridico/PRIVACIDADE_AUTOS.md), [incidentes](juridico/RESPOSTA_INCIDENTES.md) e [fontes §29](produto/VERIFICACAO_FONTES.md#29-privacidade-do-autos).
-- [RIPD §7.5](juridico/RIPD_ARGUMENTA.md#75-atualização-de-17122026-após-a-publicação-da-estrutura) e [contratos da F9-09](produto/ARGUMENTA.md#13-privacidade-e-gestão-de-dados-f9-09-proposta-de-17122026).
+- [Plano §10](PLANO.md), [homologação](produto/ARGUMENTA.md#14-homologação-sintética-do-autos-f9-10) e `apps/web/scripts/documentos/simulacao/homologar.ts`.
+- [Avaliação de porte](juridico/PRIVACIDADE_AUTOS.md), [incidentes](juridico/RESPOSTA_INCIDENTES.md) e [RIPD §7.5](juridico/RIPD_ARGUMENTA.md#75-atualização-de-17122026-após-a-publicação-da-estrutura).

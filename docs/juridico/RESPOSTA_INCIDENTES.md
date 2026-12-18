@@ -31,3 +31,16 @@ Se ambos os requisitos estiverem presentes, comunique à ANPD e aos titulares. C
 Verifique a recuperação, o isolamento das contas e o descarte dos dados temporários. Complete o registro com circunstâncias, data de ciência, natureza e categorias dos dados, número de titulares afetados, riscos e possíveis danos, medidas, teor e meios dos avisos e protocolos ou motivo para não comunicar. O controlador mantém esse registro restrito por **pelo menos cinco anos a partir do registro**, inclusive nos casos não comunicados, observadas obrigações adicionais. Esse prazo não se estende automaticamente às peças.
 
 **Base verificada** — LGPD, art. 48, e Resolução CD/ANPD nº 15/2024, arts. 4º a 10. Ver [fontes e limites](../produto/VERIFICACAO_FONTES.md#29-privacidade-do-autos).
+
+## Exercício local de 18/12/2026
+
+**Cenário fictício.** O original venceu e a primeira tentativa de limpar o armazenamento falhou. O registro operacional da simulação descreve a sequência observada. Nenhum dado pessoal ou destinatário real participou.
+
+| Etapa | Decisão e evidência |
+|---|---|
+| Descoberta e contenção | A limpeza devolveu erro. Mesmo antes da nova tentativa, a versão vencida já não abria nem aparecia no inventário da conta. O descarte da versão no banco ocorreu apesar da falha no armazenamento. |
+| Avaliação | O administrador verificou acesso e retenção com duas contas fictícias. Não houve exposição de dados pessoais. A falha simulada não gerou comunicação externa. Em evento real, verificar a exposição dos originais, o papel por finalidade e os critérios do passo 3. |
+| Recuperação | Repetir a limpeza removeu o original vencido. A tentativa seguinte encontrou zero originais vencidos. A versão continuou indisponível e as referências foram removidas. |
+| Contraprova de mesa | Se um terceiro obtivesse peças com dados de saúde e a exposição pudesse causar dano significativo, o controlador seguiria o passo 4. Como operador, o Ratione informaria o controlador sem demora. Não houve protocolo externo. |
+
+O exercício valida o fluxo local de resposta a falha parcial. Ainda faltam o teste do canal com o responsável, a verificação dos poderes de representação e a recuperação com os prestadores em ambiente autorizado.
