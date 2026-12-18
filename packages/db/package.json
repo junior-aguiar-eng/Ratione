@@ -4,6 +4,8 @@
   "private": true,
   "description": "Esquema do banco (Supabase) e testes de segurança por linha (RLS)",
   "scripts": {
+    "backup": "tsx src/backup/cli.ts",
+    "homologar:backup": "tsx src/backup/homologar.ts",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test \"src/**/*.test.ts\""
   },

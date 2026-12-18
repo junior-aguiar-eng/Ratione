@@ -37,6 +37,10 @@ coverage/
 *.lcov
 
 # Ratione artifacts
+*.rtn
+*.rtn.parcial
+*.rtn-chave
+*.dump
 uploads/
 temp/
 scratch/
