@@ -57,7 +57,7 @@ export function detectarCharset(bytes: Buffer, contentType: string | null): { ch
   }
 }
 
-async function baixar(url: string): Promise<{ bytes: Buffer; contentType: string | null; urlFinal: string }> {
+export async function baixar(url: string): Promise<{ bytes: Buffer; contentType: string | null; urlFinal: string }> {
   let ultimo = 'erro desconhecido';
   for (let tentativa = 1; tentativa <= 2; tentativa++) {
     try {
@@ -103,6 +103,10 @@ export async function baixarNorma(n: NormaPlanalto): Promise<{ entrada: EntradaM
 
 export async function coletarNorma(n: NormaPlanalto): Promise<EntradaManifesto> {
   const { entrada, bytes } = await baixarNorma(n);
+  if (n.id === 'CF-1988') {
+    const { exigirConferencia } = await import('../constitucional/verificar');
+    await exigirConferencia(detectarCharset(bytes, null).texto);
+  }
   writeFileSync(join(PASTA, entrada.arquivo), gzipSync(bytes, { level: 9 }));
   return entrada;
 }

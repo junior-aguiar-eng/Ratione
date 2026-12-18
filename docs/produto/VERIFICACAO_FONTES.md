@@ -471,3 +471,32 @@ Leitura em 18/12/2026. Os oito pares de arquivos da [triagem anterior](#30-triag
 ### Decisão sobre uma leitura
 
 Em `packages/normaviva`, rode `pnpm atualizar` e `pnpm atualizar comparar ID`. O segundo comando não altera o corpus ou a fila. Ele informa as URLs, as datas, os hashes, a redação com as continuações e as anotações e o identificador `versao`. A amostra do agendador continua limitada a 40 registros por norma. Para aceitar ou recusar, use o identificador completo em `pnpm atualizar aprovar ID VERSAO` ou `pnpm atualizar rejeitar ID VERSAO`. Uma nova coleta que altere os bytes exige outra conferência. O arquivo `.fila-revisao.lock` impede duas operações simultâneas na mesma cópia. Após encerramento abrupto, confira o PID, os arquivos e o manifesto antes de remover uma trava órfã.
+
+## 32. Conferência constitucional (F3-10)
+
+Leitura e comparação em **18/12/2026**. Este registro esclarece a lacuna do §31 para a edição de dezembro. A conferência é específica da Constituição e do ADCT. Não autoriza aceitar as outras sete normas da fila.
+
+### Fontes e decisão sobre o art. 195
+
+- **Planalto** — [Constituição com anotações](https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm) e [texto compilado](https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm). Nas duas leituras, o § 16 foi seguido pelo § 19. O arquivo original do manifesto foi conservado sem inserções, com SHA-256 `7825b25004b2c83030b57eb2e5f09b15842cb3e8a06f90dd9f09209f5d189b48`.
+- **Câmara dos Deputados** — [Constituição e ADCT atualizados](https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html). Conferido também o [ADCT em separado](https://www2.camara.leg.br/legin/fed/conadc/1988/constituicao.adct-1988-5-outubro-1988-322234-normaatualizada-pl.html).
+- **Senado Federal** — [Constituição](https://legis.senado.leg.br/norma/579494/publicacao/16434817) e [ADCT](https://legis.senado.leg.br/norma/604119/publicacao/16434816). A leitura contém os §§ 20 a 25 do art. 195. A falta de anotação idêntica à da Câmara não basta para datar a consolidação do Senado.
+- **Preservação** — a [EC 132/2023, art. 1º](https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm) incluiu os §§ 17 e 18. As duas Casas mantêm os dois textos entre os §§ 16 e 19, sem tachado. A EC 143 acrescentou os §§ 20 a 25 e a revogação expressa do art. 8º trata do ADCT. Por decisão do responsável, a edição para consulta preserva as transcrições do HTML de 19/10/2026 (SHA-256 `d47d0cfd5d1d077992f6eeecacebdd16fc2963bdc1f781e006a97f357a539637`), conferidas com as duas Casas. A tela informa a origem complementar ao exibir esses parágrafos.
+
+### Emendas, publicação e alcance
+
+Conferidos o [quadro do Planalto](https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/quadro_emc.htm) e o [catálogo do Senado](https://legis.senado.leg.br/norma/579494). O catálogo de atos foi atualizado somente para a CF, acrescentando as ECs 142 e 143 e preservando datas anteriores que a consulta atual deixou de retornar.
+
+| Ato | Publicação | Tratamento |
+|---|---|---|
+| [EC 141, de 16/10/2026](https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm) | 16/10/2026 | O art. 10, I, estabelece dois meses para a alteração do art. 7º, XV. Registrado o início em 16/12/2026, separado da data de publicação. |
+| [EC 142, de 03/12/2026](https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc142.htm) | 03/12/2026 | Arts. 5º e 6º. Revogação do inciso III e do § 3º do art. 144. Conferir os períodos de transição próprios, inclusive no ADCT. |
+| [EC 143, de 11/12/2026](https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc143.htm) | 13/12/2026 | Arts. 8º e 9º. Revogação das alíneas a e b do inciso I do art. 126 do ADCT. A data de publicação não antecipa efeitos financeiros ou prazos próprios. |
+
+Na amostra expandida, os 213 rótulos com anotações dessas três emendas coincidiram em texto normalizado e estado de revogação nas três leituras. Esse número inclui dispositivos já presentes. A edição tem 3.523 dispositivos, com 189 novos identificadores, entre eles o inciso II do art. 130-A, § 2º, antes incorporado à continuação. As seis redações históricas validadas são preservadas.
+
+### Rotina diária
+
+Em `packages/normaviva`, executar `pnpm conferir:cf` ou acrescentar `--json` para obter os rótulos divergentes. O workflow diário roda a conferência independentemente das demais etapas de coleta. Os índices comparam escopo, rótulo, redações e indicação de revogação. Normalizam espaços, pontuação tipográfica e notas editoriais para confronto. A impressão digital do Planalto inclui as anotações usadas nas versões.
+
+A leitura de referência apresentou 607 diferenças de representação, incluindo ausências, sequências partidas, notas e rótulos ambíguos. Isso não significa equivalência integral das três edições. A rotina interrompe a conferência em caso de indisponibilidade, fonte truncada, conflito nos parágrafos preservados ou desvio das assinaturas. A próxima edição exige conferir os atos e atualizar as assinaturas em `src/constitucional/conferencia.ts` e a proveniência em `fontes.ts`. Não há votação por maioria nem aprovação automática.

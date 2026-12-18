@@ -9,7 +9,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { join } from 'node:path';
 import { detectarCharset, type EntradaManifesto } from '../coleta/coletar';
-import { paragrafosDoHtml } from './html';
+import { paragrafosDaNorma } from '../constitucional/edicao';
 import { parsearDispositivos } from './dispositivos';
 
 const PASTA = join(__dirname, '..', '..', 'corpus');
@@ -66,7 +66,7 @@ function main() {
   const anomaliasPorNorma: Record<string, string[]> = {};
   for (const m of manifesto) {
     const html = detectarCharset(gunzipSync(readFileSync(join(PASTA, 'planalto', m.arquivo))), null).texto;
-    const paragrafos = paragrafosDoHtml(html);
+    const paragrafos = paragrafosDaNorma(m.id, html);
     const r = parsearDispositivos(paragrafos);
     const seq = conferirSequencia(r.dispositivos.filter(d => d.tipo === 'artigo' && d.escopo === 'corpo').map(d => numeroBase(d.numero)));
     const conta = (t: string) => r.dispositivos.filter(d => d.tipo === t).length;

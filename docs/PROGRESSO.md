@@ -3,27 +3,26 @@
 _Atualizado em 2026-12-18._
 
 ## Etapa atual
-F3-09 — Conferência de versões do NormaViva (parcial). F7-01 integrada na [PR #273](https://github.com/junior-aguiar-eng/Ratione/pull/273), [publicada](https://github.com/junior-aguiar-eng/Ratione/actions/runs/50231378799) e conferida nas rotas autenticadas.
+F3-10 — Constituição e ADCT. Conferência automática, edição do corpus e ensaio da atualização seletiva concluídos.
 
 ## Branch
-`feat/f3-09-conferencia-versoes` sobre `9f3c5a5`. A triagem anterior está na [PR #272](https://github.com/junior-aguiar-eng/Ratione/pull/272).
+`feat/f3-10-conferencia-constitucional` sobre `b74d704`, integração da [PR #274](https://github.com/junior-aguiar-eng/Ratione/pull/274).
 
 ## O que foi feito
-- Conferidas oito candidatas de 18/12. O ajuste das alíneas do ADCT retirou dois registros duplicados. Restaram 267 diferenças, 214 na Constituição.
-- Novo comparativo integral por norma, amostra com prioridade para ausências e revogações, conferência de hashes, decisão vinculada à versão e operação exclusiva por checkout. Testes de regressão, revisão, tipos e build passaram. O ensaio recusou uma decisão obsoleta sem modificar a fila.
-- A releitura do STJ ainda encontrou 32 registros sem tipo. As cópias de backup passaram na verificação depois de repetir uma execução interrompida.
+- Conferência ao vivo do Planalto, Câmara e Senado, incluindo os §§ 17 e 18 do art. 195. Os textos das duas Casas coincidem com a transcrição preservada de outubro. A tela identifica as fontes complementares nessa edição.
+- 3.523 dispositivos e 2.506 relações na CF. O teste com a base anterior manteve as seis redações históricas, repetiu a carga e recusou a substituição quando um vínculo foi alterado sem mudança de contagem.
+- A simulação das 28 normas, o build, a verificação de tipos, os testes direcionados e a revisão foram executados. Não usar a recarga integral para esta publicação.
 
 ## Decisões
-- Não aprovar a Constituição enquanto a ausência dos dois parágrafos do art. 195 não estiver esclarecida. A base jurídica e o banco não foram substituídos.
-- Preservar o piloto de Autos, o backup local e os limites de operação já autorizados.
+- Substituição autorizada somente para os 27 vínculos automáticos conferidos das origens afetadas. Preservar os demais dispositivos e a curadoria.
+- O comparador diário sinaliza divergências sem escolher redação por maioria. O comando `pnpm conferir:cf` também pode ser executado pelo workflow com `somente_cf`.
 
 ## Pendências
-- Revisar cada versão e sua vigência. Não encerrar as issues #131 e #256 pela correção do parser.
-- Permanecem a integridade do conjunto do STJ, os calendários de F2 e a revisão humana dos Autos antes dos arquivos reais. Monitorar a próxima execução natural do backup.
+- As sete outras normas da F3-09 ainda exigem revisão. A F4-07 depende de publicação íntegra do STJ. Permanecem os calendários de F2 e o aceite humano do Autos.
 
 ## Próximo passo
-Em `packages/normaviva`, refazer a fila com `pnpm atualizar` e usar `pnpm atualizar comparar LEI-10406-2002` para a decisão de conteúdo do Código Civil. Conferir as fichas do ECA e da Lei 11.343 separadamente.
+Conferir os recibos da publicação e da leitura oficial. No banco publicado, verificar a edição pelo hash, os dois parágrafos preservados, a sequência até o § 25 e as seis versões anteriores. Não repetir a carga se a assinatura já confere.
 
 ## Arquivos-chave
-- [Plano §10](PLANO.md), [conferência das versões](produto/VERIFICACAO_FONTES.md#31-conferência-das-versões-f3-09) e `packages/normaviva/src/atualizacao/`.
-- [Backup](deploy/BACKUP.md), [privacidade](juridico/PRIVACIDADE_AUTOS.md) e [homologação do Autos](produto/ARGUMENTA.md#14-homologação-sintética-do-autos-f9-10).
+- [Plano §10](PLANO.md), [fontes §32](produto/VERIFICACAO_FONTES.md#32-conferência-constitucional-f3-10) e `packages/normaviva/src/constitucional/`.
+- [Backup](deploy/BACKUP.md) e [privacidade](juridico/PRIVACIDADE_AUTOS.md).

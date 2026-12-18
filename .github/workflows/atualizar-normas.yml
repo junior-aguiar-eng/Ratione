@@ -9,6 +9,11 @@ on:
   schedule:
     - cron: '0 9 * * *' # 09:00 UTC = 06:00 em Brasília; o alerta sai em menos de 24 h da mudança
   workflow_dispatch:
+    inputs:
+      somente_cf:
+        description: Conferir apenas a Constituição e o ADCT, sem publicar alertas nas issues
+        type: boolean
+        default: false
 
 concurrency:
   group: atualizar-normas
@@ -38,6 +43,7 @@ jobs:
 
       # Código de saída do comando: 0 sem mudança de texto, 2 com mudança na fila, 1 erro de execução
       - name: Reler as normas e comparar com o corpus
+        if: ${{ !inputs.somente_cf }}
         id: atualizar
         working-directory: packages/normaviva
         run: |
@@ -83,6 +89,7 @@ jobs:
       # Feeds do Senado (F3-06): ato novo que o Senado já registra como alteração de uma das 28 normas, ou ato recente cuja ementa a cita.
       # Avisa antes de o Planalto atualizar a página. Código de saída: 0 sem alerta, 2 com alerta, 1 em erro de execução.
       - name: Conferir os feeds do Senado
+        if: ${{ !inputs.somente_cf }}
         id: feeds
         working-directory: packages/normaviva
         run: |
@@ -122,6 +129,7 @@ jobs:
       # Vigência futura (F3-06): lei já publicada que altera norma do corpus e só passa a valer depois (o Senado já a registra, então o feed não alerta).
       # Código de saída: 0 sem mudança nos avisos, 2 com aviso novo ou removido, 1 em erro de execução. Não faz commit: o revisor roda `pnpm vigencia` e abre o PR.
       - name: Conferir leis com vigência futura
+        if: ${{ !inputs.somente_cf }}
         id: vigencia
         working-directory: packages/normaviva
         run: |
@@ -157,19 +165,25 @@ jobs:
           fi
 
       - name: Falhar se a conferência de vigência deu erro
-        if: steps.vigencia.outputs.codigo != '0' && steps.vigencia.outputs.codigo != '2'
+        if: steps.vigencia.outcome != 'skipped' && steps.vigencia.outputs.codigo != '0' && steps.vigencia.outputs.codigo != '2'
         run: |
           echo "pnpm vigencia terminou com código ${{ steps.vigencia.outputs.codigo }}"
           exit 1
 
       - name: Falhar se os feeds deram erro
-        if: steps.feeds.outputs.codigo != '0' && steps.feeds.outputs.codigo != '2'
+        if: steps.feeds.outcome != 'skipped' && steps.feeds.outputs.codigo != '0' && steps.feeds.outputs.codigo != '2'
         run: |
           echo "pnpm feeds terminou com código ${{ steps.feeds.outputs.codigo }}"
           exit 1
 
       - name: Falhar se a execução deu erro
-        if: steps.atualizar.outputs.codigo != '0' && steps.atualizar.outputs.codigo != '2'
+        if: steps.atualizar.outcome != 'skipped' && steps.atualizar.outputs.codigo != '0' && steps.atualizar.outputs.codigo != '2'
         run: |
           echo "pnpm atualizar terminou com código ${{ steps.atualizar.outputs.codigo }}"
           exit 1
+
+      # Leitura independente da fila. Indisponibilidade ou mudança exigem revisão.
+      - name: Conferir Constituição e ADCT no Planalto, Câmara e Senado
+        if: ${{ !cancelled() }}
+        working-directory: packages/normaviva
+        run: pnpm conferir:cf

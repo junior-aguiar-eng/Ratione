@@ -164,7 +164,12 @@ function manterAnteriores(todos: CasoHistorico[], anteriores: CasoHistorico[]): 
   const mantidos: CasoHistorico[] = [];
   for (const a of anteriores) {
     const c = todos.find(x => mesmoCaso(a, x) && !mantidos.some(m => m.id === x.id));
-    if (c) mantidos.push({ ...c, validacao: a.validacao });
+    if (c) {
+      // Reler a mesma evidência não muda a data em que a redação anterior ficou conhecida.
+      const mesmaFonte = a.fonte.url === c.fonte.url && a.fonte.tipoPagina === c.fonte.tipoPagina &&
+        a.antes.texto === c.antes.texto && a.depois.texto === c.depois.texto;
+      mantidos.push({ ...c, fonte: mesmaFonte ? a.fonte : c.fonte, validacao: a.validacao });
+    }
   }
   const livres = todos.filter(x => !mantidos.some(m => m.id === x.id || m.depois.atoRotulo === x.depois.atoRotulo));
   return [...mantidos, ...escolher(livres, anteriores.length - mantidos.length)];

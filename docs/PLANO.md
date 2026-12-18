@@ -332,9 +332,11 @@ Prazos são hipóteses para **uma pessoa com assistência de IA** e devem ser re
 
 ### F3 — NormaViva (~8 a 10 semanas)
 
-**F3-10 · Conferência constitucional entre as três fontes oficiais · em curso em 18/12/2026.**
+**F3-10 · Conferência constitucional entre as três fontes oficiais · feito no código e no corpus em 18/12/2026.**
 
 Pronto quando a rotina diária confrontar o corpo da Constituição e o ADCT no Planalto, na Câmara e no Senado, identificar divergências e falhas de leitura sem aprovar novas versões automaticamente, e a edição conferida chegar ao NormaViva. Preservar os §§ 17 e 18 do art. 195 com proveniência explícita e sem fabricar texto no HTML original. Testar omissão, conflito, versões defasadas, escopo e repetição da carga. Conferir a atualização seletiva no banco e a busca publicada, sem alterar as outras normas nem o histórico validado.
+
+**Resultado.** [Conferência e fontes da edição](produto/VERIFICACAO_FONTES.md#32-conferência-constitucional-f3-10). Em `packages/normaviva`, `pnpm conferir:cf` compara as três leituras e acusa desvio da referência. Os 3.523 dispositivos da edição incluem os dois parágrafos preservados. O ensaio da carga seletiva com a base anterior conferiu os vínculos, a leitura com RLS, a repetição e a reversão em caso de divergência. Para a publicação, conferir a ação `somente_cf`, o recibo da revisão no Cloud Run e os dispositivos efetivamente consultáveis. O deploy do site não carrega o banco.
 
 | ID | Item | Estado |
 |---|---|---|
@@ -496,7 +498,7 @@ A chamada de leitura `baixarConjunto()`, sem gravar corpus, reproduziu a falha e
 
 **Resultado técnico.** A [triagem das oito normas](produto/VERIFICACAO_FONTES.md#30-triagem-das-fontes-do-normaviva-em-18122026-f3-09) separou divergências de conteúdo, referências e sinais de marcação. Nove ocorrências do Senado geraram seis alertas após reunir as três duplicidades de ficha e lista, sem perder as datas. Os comandos de conferência, parser, versões e relações foram exercitados em cópia isolada com a base anterior. Não há aprovação de redação, carga do corpus ou encerramento das issues por esta triagem.
 
-**Conferência das versões em 18/12/2026.** A leitura das oito candidatas produziu 267 diferenças após eliminar dois rótulos duplicados no ADCT. A comparação integral por norma verifica os dois arquivos e identifica o par de versões exigido na decisão. A amostra prioriza ausências e revogações. Ver [fontes e limites da conferência](produto/VERIFICACAO_FONTES.md#31-conferência-das-versões-f3-09). O corpus de produção continua inalterado. Antes de aprovar a Constituição, esclarecer a ausência dos §§ 17 e 18 do art. 195 nas duas páginas do Planalto.
+**Conferência das versões em 18/12/2026.** A leitura das oito candidatas produziu 267 diferenças após eliminar dois rótulos duplicados no ADCT. A comparação integral por norma verifica os dois arquivos e identifica o par de versões exigido na decisão. A amostra prioriza ausências e revogações. Ver [fontes e limites da conferência](produto/VERIFICACAO_FONTES.md#31-conferência-das-versões-f3-09). A F3-10 trata a Constituição separadamente. As sete demais normas continuam em revisão.
 
 | Frente existente | O que retomar | O que não duplicar |
 |---|---|---|
