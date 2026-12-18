@@ -104,6 +104,23 @@ describe('Execução dos feeds', () => {
     assert.deepEqual(r.erros, []);
   });
 
+  it('conta um ato por norma e mantém a publicação e a assinatura como evidências distintas', async () => {
+    const ato = 'Lei nº 15.000 de 10/10/2026';
+    const r = await executarFeeds(base({
+      videsDaNorma: async id => id === 'DL-2848-1940' ? [vide(ato, '13/10/2026')] : [],
+      listaDoAno: async () => [
+        doc('LEI-n', ato, '10/10/2026', 'Altera o Código Penal e o CPC.'),
+        doc('LEI-n', 'Lei nº 15.001 de 10/10/2026', '10/10/2026', 'Altera o Código Penal.')
+      ],
+    }));
+    assert.equal(r.alertas.length, 3);
+    const penal = r.alertas.find(a => a.normaId === 'DL-2848-1940' && a.ato === ato)!;
+    assert.equal(penal.fonte, 'alteracao_no_senado');
+    assert.equal(penal.data, '2026-10-13');
+    assert.equal(penal.outrasOcorrencias?.[0].data, '2026-10-10');
+    assert.ok(r.alertas.some(a => a.normaId === 'LEI-13105-2015' && !a.outrasOcorrencias));
+  });
+
   it('falha numa norma ou num ano não derruba o resto e aparece em `erros`', async () => {
     const r = await executarFeeds(
       base({
@@ -120,6 +137,22 @@ describe('Execução dos feeds', () => {
     assert.equal(r.alertas[0].normaId, 'DL-2848-1940');
     assert.ok(r.erros.some(e => /LEI-13105-2015: Senado respondeu HTTP 503/.test(e)));
     assert.ok(r.erros.some(e => /lista de 2026: timeout/.test(e)));
+  });
+
+  it('não repete um ato na lista nem perde evidências distintas, com ou sem ficha', async () => {
+    const ato = 'Lei nº 15.000 de 10/10/2026';
+    const primeira = doc('LEI-n', ato, '10/10/2026', 'Altera o Código Penal.');
+    const outra = doc('LEI-n', ato, '11/10/2026', 'Altera o Código Penal e dá outras providências.');
+    for (const ficha of [false, true]) {
+      const r = await executarFeeds(base({
+        videsDaNorma: async id => ficha && id === 'DL-2848-1940' ? [vide(ato, '13/10/2026')] : [],
+        listaDoAno: async () => [primeira, primeira, outra],
+      }));
+      assert.equal(r.alertas.length, 1);
+      assert.equal(r.alertas[0].data, ficha ? '2026-10-13' : '2026-10-10');
+      assert.deepEqual(r.alertas[0].outrasOcorrencias?.map(o => o.data),
+        ficha ? ['2026-10-10', '2026-10-11'] : ['2026-10-11']);
+    }
   });
 
   it('na virada do ano olha também a lista do ano anterior', async () => {

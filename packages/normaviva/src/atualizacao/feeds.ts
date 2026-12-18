@@ -45,6 +45,8 @@ export interface Alerta {
   /** AAAA-MM-DD (publicação ou assinatura), quando conhecida. */
   data: string | null;
   motivo: string;
+  /** Evidências adicionais na lista anual, sem sobrescrever a publicação na ficha do Senado. */
+  outrasOcorrencias?: { data: string | null; motivo: string }[];
 }
 
 /** Chave canônica do ato de cada norma monitorada (`LEI-13105-2015` → `lei:13105:2015`); a CF não tem número de lei. */
@@ -163,12 +165,31 @@ export async function executarFeeds(dep: DependenciasFeeds): Promise<ResultadoFe
     }
   }
 
+  // A ficha do Senado e a lista anual podem anunciar o mesmo ato em datas diferentes.
+  // Sem identificador canônico, preservar os sinais separados para conferência.
+  const registrados = new Map<string, Alerta>();
+  for (const a of alertas) {
+    const chave = chaveDoNomeSenado(a.ato);
+    if (chave) registrados.set(`${a.normaId}|${chave}`, a);
+  }
   const desde = somarDias(hoje, -DIAS_DE_JANELA);
   const anos = new Set([Number(desde.slice(0, 4)), Number(hoje.slice(0, 4))]); // virada de ano: olha o ano anterior também
   const chaves = chavesDasNormas(ids);
   for (const ano of anos) {
     try {
-      alertas.push(...alertasDaLista(await dep.listaDoAno(ano), chaves, desde, jaNoCorpus));
+      for (const a of alertasDaLista(await dep.listaDoAno(ano), chaves, desde, jaNoCorpus)) {
+        const chave = chaveDoNomeSenado(a.ato);
+        const id = chave && `${a.normaId}|${chave}`;
+        const anterior = id ? registrados.get(id) : undefined;
+        if (!anterior) {
+          if (id) registrados.set(id, a);
+          alertas.push(a);
+          continue;
+        }
+        const mesma = (o: Pick<Alerta, 'data' | 'motivo'>) => o.data === a.data && o.motivo === a.motivo;
+        if ((anterior.fonte === 'ato_recente' && mesma(anterior)) || anterior.outrasOcorrencias?.some(mesma)) continue;
+        (anterior.outrasOcorrencias ??= []).push({ data: a.data, motivo: a.motivo });
+      }
     } catch (e) {
       erros.push(`lista de ${ano}: ${(e as Error).message}`);
     }

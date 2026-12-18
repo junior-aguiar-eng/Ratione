@@ -478,11 +478,13 @@ A chamada de leitura `baixarConjunto()`, sem gravar corpus, reproduziu a falha e
 
 **Conferência de 18/12/2026.** O catálogo apresentou dois pares de mesmo nome. Para Temas e Processos, respectivamente, o manifesto aponta para os recursos iniciados em `df29da13` e `7ed21202`. Os outros, `764de222` e `aea4af55`, são de novembro. A rotina confere os IDs e URLs, sinaliza contradições no mesmo sequencial e recusa ausências sem sugerir exclusão. A leitura real saiu com código 1 e identificou 32 registros com tipo vazio em 30 sequenciais. O último conjunto íntegro do repositório continua sendo o de 22/10/2026. Sem carga ou alteração do corpus. Repetir a verificação quando o STJ publicar os tipos.
 
-**F3-09 · Conciliar alertas do NormaViva · não iniciado · prioridade alta.**
+**F3-09 · Conciliar alertas do NormaViva · parcial em 18/12/2026 · triagem feita, validação de conteúdo em curso.**
 
-- [ ] Na frente `feat/f3-09-triagem-fontes`, reunir os alertas por norma, ato e versão. Comparar primeiro os quatro códigos comuns às duas issues e depois os quatro restantes da 256. Não contar os nove registros do Senado como nove alterações confirmadas.
+- [x] Na frente `feat/f3-09-triagem-fontes`, reunir os alertas por norma, ato e versão. Comparar primeiro os quatro códigos comuns às duas issues e depois os quatro restantes da 256. Não contar os nove registros do Senado como nove alterações confirmadas.
 - [ ] A diferença da Constituição inclui 190 entradas novas segundo o robô. Verificar amostras no original compilado antes de decidir se são alterações normativas ou mudança de marcação. Separar ajuste do parser de revisão de conteúdo. Usar `packages/normaviva/src/atualizacao/{comparar,atualizar,feeds}.ts` e respectivos testes.
 - [ ] Em `packages/normaviva`, reproduzir `pnpm atualizar`, `pnpm feeds` e `pnpm vigencia` em cópia isolada. Revisar cada diferença com fonte, versão e data em `docs/produto/VERIFICACAO_FONTES.md`. Depois da revisão rodar `pnpm conferir`, `pnpm parsear`, `pnpm versoes` e `pnpm relacoes`. **Pronto quando** cada alerta tiver destino registrado, os testes estiverem verdes e a nova leitura não repetir diferenças já tratadas. Não fechar issues pelo sucesso do agendador.
+
+**Resultado técnico.** A [triagem das oito normas](produto/VERIFICACAO_FONTES.md#30-triagem-das-fontes-do-normaviva-em-18122026-f3-09) separou divergências de conteúdo, referências e sinais de marcação. Nove ocorrências do Senado geraram seis alertas após reunir as três duplicidades de ficha e lista, sem perder as datas. Os comandos de conferência, parser, versões e relações foram exercitados em cópia isolada com a base anterior. Não há aprovação de redação, carga do corpus ou encerramento das issues por esta triagem.
 
 | Frente existente | O que retomar | O que não duplicar |
 |---|---|---|

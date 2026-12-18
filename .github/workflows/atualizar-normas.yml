@@ -56,7 +56,7 @@ jobs:
         run: |
           hoje=$(date -u +%F)
           {
-            echo "O Planalto mudou o **texto de lei** de ao menos uma norma do corpus do NormaViva (leitura de $hoje). Nada foi alterado no repositório."
+            echo "A leitura do Planalto em $hoje encontrou diferenças no texto ou nas anotações. É preciso conferir o original antes de concluir que a norma mudou. Nada foi alterado no repositório."
             echo
             echo "| Norma | Novos | Removidos | Texto alterado | Anotação alterada | Revogados |"
             echo "|---|---|---|---|---|---|"
@@ -72,12 +72,12 @@ jobs:
             echo '```'
             echo "</details>"
           } > "$RUNNER_TEMP/alerta.md"
-          gh label create normaviva-atualizacao --color BFD4F2 --description "Mudança de texto de lei detectada no Planalto" --force
+          gh label create normaviva-atualizacao --color BFD4F2 --description "Diferenças de texto ou anotações do Planalto para conferir" --force
           existente=$(gh issue list --label normaviva-atualizacao --state open --json number --jq '.[0].number // empty')
           if [ -n "$existente" ]; then
             gh issue comment "$existente" --body-file "$RUNNER_TEMP/alerta.md"
           else
-            gh issue create --title "NormaViva: o Planalto mudou o texto de lei ($hoje)" --label normaviva-atualizacao --body-file "$RUNNER_TEMP/alerta.md"
+            gh issue create --title "NormaViva: conferir diferenças no Planalto ($hoje)" --label normaviva-atualizacao --body-file "$RUNNER_TEMP/alerta.md"
           fi
 
       # Feeds do Senado (F3-06): ato novo que o Senado já registra como alteração de uma das 28 normas, ou ato recente cuja ementa a cita.
@@ -105,7 +105,9 @@ jobs:
             echo
             echo "| Data | Norma | Ato | Origem | Motivo |"
             echo "|---|---|---|---|---|"
-            jq -r '.alertas[] | "| \(.data // "?") | \(.normaId) | \(.ato) | \(if .fonte == "ato_recente" then "ato recente" else "alteração registrada no Senado" end) | \(.motivo | gsub("[|]"; "/")) |"' corpus/feeds-alertas.json
+            jq -r '.alertas[] | (if .fonte == "ato_recente" then "ato recente" else "alteração registrada no Senado" end) as $fonte |
+              ([.motivo] + [.outrasOcorrencias[]? | "Lista (\(.data)): \(.motivo)"] | join(" • ") | gsub("[|]"; "/")) as $motivo |
+              "| \(.data // "?") | \(.normaId) | \(.ato) | \($fonte) | \($motivo) |"' corpus/feeds-alertas.json
             echo
             echo "**O que fazer (revisor):** conferir se o Planalto já consolidou o ato (a página da norma e \`pnpm atualizar\`); se sim, \`pnpm conferir\` atualiza a lista de atos conhecidos e o alerta some. Execução: $EXECUCAO"
           } > "$RUNNER_TEMP/alerta-feed.md"
