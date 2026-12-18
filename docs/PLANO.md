@@ -381,6 +381,10 @@ Argumenta: atacar, defender, contratese, recurso × decisão. NormaViva: versõe
 
 ### F7 — Refinamento e escala
 
+**F7-01 · Espaço de trabalho responsivo · em curso em 18/12/2026.**
+
+Pronto quando a navegação, o conteúdo e o rodapé compartilharem margens fluidas, as ferramentas aproveitarem 90 a 95% da largura em monitores grandes, a comparação dos Autos ocupar quase toda a janela e as colunas de trabalho puderem ser redimensionadas e recolhidas. Preservar tipografia, cores, foco, ordem de leitura, impressão e limites para textos corridos. Conferir em celular, tablet, notebook, Full HD e ultrawide, revisar e validar a publicação.
+
 Favoritos, histórico, compartilhamento, exportação, referências, atalhos, busca global, desempenho, mobile; depois multiusuário (escritório), API pública (Fastify), integração Comunica/DJEN, SEO e indicação. Estado: não iniciado.
 
 ### F8 — Planos, uso transparente e cobrança
