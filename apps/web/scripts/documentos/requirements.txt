@@ -1,5 +1,5 @@
 # F9-03. Ambiente local isolado, fora da imagem da aplicação.
-pypdf==6.19.0
+pypdf==6.21.4
 pypdfium2==5.12.1
 Pillow==13.0.0
 # Comparação, geração sintética e medição
