@@ -52,14 +52,27 @@ export function rotacionar(dir: string, chave: Buffer, nova: string) {
   abrir(nova, chave);
   const corte = identificar(nova).data - retencao;
   let removidas = 0;
+  let falhas = 0;
   for (const item of readdirSync(dir, { withFileTypes: true })) {
     if (!item.isFile() || !formato.test(item.name) || identificar(item.name).data > corte) continue;
     const caminho = join(dir, item.name);
-    abrir(caminho, chave); // Preserva inclusive arquivos renomeados, danificados ou de outra chave.
-    unlinkSync(caminho);
-    removidas++;
+    try {
+      abrir(caminho, chave);
+      unlinkSync(caminho);
+      removidas++;
+    } catch {
+      // Uma cópia ilegível fica para inspeção, sem impedir a expiração das outras.
+      falhas++;
+    }
   }
+  if (falhas) throw new FalhaRotacao(falhas);
   return removidas;
+}
+
+export class FalhaRotacao extends Error {
+  constructor(falhas: number) {
+    super(`Cópia nova verificada. Rotação incompleta em ${falhas} arquivo(s) vencido(s).`);
+  }
 }
 
 export function destinoLocal(env: NodeJS.ProcessEnv) {

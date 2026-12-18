@@ -72,6 +72,18 @@ it('recusa destino remoto, nome de banco de produção ou parâmetros de conexã
   }
 });
 
+it('uma cópia ilegível não interrompe a remoção das demais vencidas e a falha continua visível', t => {
+  const dir = pasta(t);
+  const vencidas = [10, 9, 8].map(d => copiar(dir, chave, () => dados, hoje - d * dia));
+  const nova = copiar(dir, chave, () => dados, hoje);
+  const primeira = join(dir, readdirSync(dir).find(n => vencidas.includes(join(dir, n)))!);
+  writeFileSync(primeira, 'danificada');
+  assert.throws(() => rotacionar(dir, chave, nova), /rotação/i);
+  assert.equal(readdirSync(dir).length, 2);
+  assert.equal(readFileSync(primeira, 'utf8'), 'danificada');
+  assert.deepEqual(abrir(nova, chave), dados);
+});
+
 it('mudar a data no nome não antecipa a rotação e cópia nova inválida não apaga nada', t => {
   const dir = pasta(t);
   const antiga = copiar(dir, chave, () => dados, hoje - 9 * dia);
