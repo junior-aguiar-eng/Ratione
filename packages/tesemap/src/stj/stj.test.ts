@@ -1,6 +1,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { lerCsv } from './csv';
+import { selecionarRecurso } from './coletar';
 import { ehSituacaoCancelada, lerPrecedentes, temTeseFirmada } from './precedentes';
 import { carregarPrecedentesStj, manifestoStj, paraPrecedenteDoNucleo } from './corpus';
 
@@ -43,13 +44,31 @@ describe('Precedentes qualificados do STJ (F4-01)', () => {
     assert.equal(p.dataPrimeiraAfetacao, null);
   });
 
+  it('resume todos os tipos rejeitados sem transformar sequenciais repetidos em exclusão', () => {
+    const vazia = tema({ ...base, tipoPrecedente: ' ' });
+    const outra = tema({ ...base, sequencialPrecedente: '10', tipoPrecedente: 'Desconhecido' });
+    const csv = [TEMAS_CAB, tema(base), vazia, vazia, outra].join('\n');
+    assert.throws(() => lerPrecedentes(csv, procs), /Temas.csv.*3 registros.*2 sequenciais.*vazio.*3020.*Desconhecido.*10/s);
+    const conflito = tema({ ...base, numeroPrecedente: '12' });
+    assert.throws(() => lerPrecedentes([TEMAS_CAB, tema(base), conflito].join('\n'), procs), /dois precedentes/);
+  });
+
   it('tipo desconhecido, número inválido, data inexistente ou coluna que sumiu: a leitura falha', () => {
-    assert.throws(() => lerPrecedentes(`${TEMAS_CAB}\n${tema({ ...base, tipoPrecedente: 'Súmula' })}\n`, procs), /Invalid option|Invalid/i);
+    assert.throws(() => lerPrecedentes(`${TEMAS_CAB}\n${tema({ ...base, tipoPrecedente: 'Súmula' })}\n`, procs), /tipoPrecedente.*Súmula/);
     assert.throws(() => lerPrecedentes(`${TEMAS_CAB}\n${tema({ ...base, numeroPrecedente: 'x' })}\n`, procs), /número inválido/);
     assert.throws(() => lerPrecedentes(`${TEMAS_CAB}\n${tema({ ...base, dataJulgamento: '2022-02-30' })}\n`, procs), /data inexistente/);
     const semTese = TEMAS_CAB.split(',').filter(c => c !== 'teseFirmada');
     const linha = semTese.map(() => '"1"').join(',');
     assert.throws(() => lerPrecedentes(`${semTese.join(',')}\n${linha}\n`, procs), /faltam colunas teseFirmada/);
+  });
+
+  it('não decide a tese ou a situação de um sequencial repetido pela ordem do CSV', () => {
+    for (const alteracao of [{ teseFirmada: '' }, { teseFirmada: 'Outra' }, { situacao: 'Cancelado' }]) {
+      const diferente = tema({ ...base, ...alteracao });
+      for (const registros of [[tema(base), diferente], [diferente, tema(base)]]) {
+        assert.throws(() => lerPrecedentes([TEMAS_CAB, ...registros].join('\n'), procs), /3020.*divergente/);
+      }
+    }
   });
 
   it('adaptador para o núcleo: só tema ou IAC com tese e não cancelado', () => {
@@ -88,6 +107,18 @@ describe('Precedentes qualificados do STJ (F4-01)', () => {
 describe('Corpus do STJ no repositório (F4-01)', () => {
   const todos = carregarPrecedentesStj();
   const m = manifestoStj();
+
+  it('seleciona os dois recursos pelo manifesto mesmo com nomes duplicados e ordem invertida', () => {
+    for (const a of m.arquivos) {
+      const id = a.url.split('/resource/')[1].split('/')[0];
+      const certo = { id, name: a.nome, url: a.url, last_modified: null };
+      const outro = { ...certo, id: 'outro', url: a.url.replace(id, 'outro') };
+      for (const lista of [[certo, outro], [outro, certo]]) assert.equal(selecionarRecurso(lista, a), certo);
+      for (const lista of [[outro], [certo, certo], [{ ...certo, url: outro.url }]]) {
+        assert.throws(() => selecionarRecurso(lista, a), e => String(e).includes(id) && String(e).includes(a.nome));
+      }
+    }
+  });
 
   it('os bytes conferem com o manifesto (SHA-256), que registra conjunto, licença, URLs e datas', () => {
     assert.match(m.licenca, /Creative Commons/);

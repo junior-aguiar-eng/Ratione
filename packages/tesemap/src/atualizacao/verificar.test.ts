@@ -1,6 +1,6 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { compararPrecedentes, fontesManuaisVencidas, montarRelatorio, PRAZO_FONTE_MANUAL_DIAS, relatorioEmMarkdown } from './verificar';
+import { compararPrecedentes, fontesManuaisVencidas, montarRelatorio, PRAZO_FONTE_MANUAL_DIAS, relatorioEmMarkdown, verificarAtualizacao } from './verificar';
 import { carregarPrecedentesStj, manifestoStj } from '../stj/corpus';
 import type { PrecedenteStj } from '../stj/precedentes';
 
@@ -10,26 +10,45 @@ const semTese = real.find(p => p.tipo === 'Tema' && !p.tese && !p.cancelado)!;
 const com = (p: PrecedenteStj, sobre: Partial<PrecedenteStj>): PrecedenteStj => ({ ...p, ...sobre });
 
 describe('Atualização periódica do TeseMap: o que mudou nos precedentes do STJ', () => {
+  it('distingue conjunto íntegro, diferença para revisão e falha HTTP sem fila de exclusões', async () => {
+    const atual = manifestoStj();
+    const hoje = atual.lidoEm;
+    const novo = { ...atual, arquivos: atual.arquivos.map(a => ({ ...a, sha256: '0'.repeat(64) })) };
+    assert.equal((await verificarAtualizacao(hoje, async () => ({ manifesto: atual, precedentes: real }))).codigo, 0);
+    assert.equal((await verificarAtualizacao(hoje, async () => ({ manifesto: novo, precedentes: real }))).codigo, 2);
+    const falha = await verificarAtualizacao(hoje, async () => { throw Error('Temas.csv: HTTP 503'); });
+    assert.equal(falha.codigo, 1);
+    assert.equal(falha.ultimoCorpus, hoje);
+    assert.match(falha.erro, /Temas.csv: HTTP 503/);
+    assert.ok(!('relatorio' in falha));
+  });
   it('mesmo arquivo: nada muda', () => {
     assert.deepEqual(compararPrecedentes(real, real), { entram: [], saem: [], teseAlterada: [], situacaoAlterada: [] });
   });
 
-  it('entra o tema que firmou tese; sai o cancelado e o que sumiu do arquivo; tese e situação alteradas', () => {
+  it('rejeita uma leitura incompleta em vez de indicar exclusão de precedente ausente', async () => {
+    const atual = manifestoStj();
+    const manifesto = { ...atual, arquivos: atual.arquivos.map(a => ({ ...a, sha256: '0'.repeat(64) })) };
+    const incompleto = real.filter(p => p !== tema1076);
+    assert.throws(() => compararPrecedentes(real, incompleto), /ausente.*STJ-TEMA-1076/);
+    const resultado = await verificarAtualizacao(atual.lidoEm, async () => ({ manifesto, precedentes: incompleto }));
+    assert.equal(resultado.codigo, 1);
+    assert.ok(!('relatorio' in resultado));
+  });
+
+  it('entra o tema que firmou tese; sai o cancelado; tese e situação alteradas', () => {
     const outro = real.find(p => p.id !== 'STJ-TEMA-1076' && p.tipo === 'Tema' && p.tese && !p.cancelado)!;
-    const terceiro = real.find(p => p.id !== tema1076.id && p.id !== outro.id && p.tipo === 'IAC' && p.tese && !p.cancelado)!;
-    const quarto = real.find(p => ![tema1076.id, outro.id, terceiro.id].includes(p.id) && p.tipo === 'Tema' && p.tese && !p.cancelado)!;
-    const depois = real
-      .filter(p => p.id !== terceiro.id)
-      .map(p => {
-        if (p.id === semTese.id) return com(p, { tese: 'Tese firmada agora.' });
-        if (p.id === tema1076.id) return com(p, { cancelado: true });
-        if (p.id === outro.id) return com(p, { tese: `${p.tese} (redação nova)` });
-        if (p.id === quarto.id) return com(p, { situacao: 'Situação nova' });
-        return p;
-      });
+    const quarto = real.find(p => ![tema1076.id, outro.id].includes(p.id) && p.tipo === 'Tema' && p.tese && !p.cancelado)!;
+    const depois = real.map(p => {
+      if (p.id === semTese.id) return com(p, { tese: 'Tese firmada agora.' });
+      if (p.id === tema1076.id) return com(p, { cancelado: true });
+      if (p.id === outro.id) return com(p, { tese: `${p.tese} (redação nova)` });
+      if (p.id === quarto.id) return com(p, { situacao: 'Situação nova' });
+      return p;
+    });
     const m = compararPrecedentes(real, depois);
     assert.deepEqual(m.entram, [semTese.id]);
-    assert.deepEqual(m.saem, [terceiro.id, tema1076.id].sort((a, b) => a.localeCompare(b, 'pt-BR', { numeric: true })));
+    assert.deepEqual(m.saem, [tema1076.id]);
     assert.deepEqual(m.teseAlterada, [outro.id]);
     assert.deepEqual(m.situacaoAlterada, [quarto.id]);
   });
