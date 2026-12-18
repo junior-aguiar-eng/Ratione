@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { LogOut, Menu, Search, X } from 'lucide-react';
@@ -15,20 +15,21 @@ import { sairDaConta } from '../lib/sairDaConta';
 export default function Navbar() {
   const pathname = usePathname();
   const [aberto, setAberto] = useState(false);
+  useEffect(() => setAberto(false), [pathname]);
   const meuEspacoAtivo = pathname.startsWith('/meu-espaco');
-  const lendoAutos = pathname === '/meu-espaco/autos';
+
   const { usuario, carregando, contaDisponivel } = useSessao();
   const nome = useNomeDoUsuario(usuario);
   const contaAtiva = pathname.startsWith('/conta') || pathname.startsWith('/entrar');
 
   return (
     <header className="sticky top-0 z-50 bg-canvas/70 backdrop-blur-md border-b border-line">
-      <div className="max-w-[1320px] mx-auto px-5 sm:px-8 h-[72px] flex items-center justify-between">
+      <div className="moldura h-[72px] flex items-center justify-between">
         <Link href="/" aria-label="Ratione, página inicial" onClick={() => setAberto(false)}>
           <Logo grande />
         </Link>
 
-        <nav className={`hidden ${lendoAutos ? 'lg:flex' : 'md:flex'} items-center gap-4 lg:gap-6 xl:gap-9 mx-3`} aria-label="Ferramentas">
+        <nav className="hidden lg:flex items-center gap-5 xl:gap-9 mx-3" aria-label="Ferramentas">
           {MODULOS.map(item => {
             const ativo = pathname.startsWith(item.href);
             return (
@@ -86,7 +87,7 @@ export default function Navbar() {
             ))}
           <button
             type="button"
-            className={`${lendoAutos ? 'lg:hidden' : 'md:hidden'} p-2 text-ink`}
+            className="lg:hidden p-2 text-ink"
             aria-label={aberto ? 'Fechar menu' : 'Abrir menu'}
             aria-expanded={aberto}
             onClick={() => setAberto(v => !v)}
@@ -97,7 +98,7 @@ export default function Navbar() {
       </div>
 
       {aberto && (
-        <nav className={`${lendoAutos ? 'lg:hidden' : 'md:hidden'} border-t border-line bg-canvas px-5 py-2`} aria-label="Menu">
+        <nav className="moldura lg:hidden border-t border-line bg-canvas py-2 max-h-[calc(100dvh-4.5rem)] overflow-auto" aria-label="Menu">
           {usuario && nome && <p className="pt-3 pb-1 text-sm text-ink-mute">Conectado como <span className="font-medium text-ink">{nome}</span></p>}
           {[
             ...MODULOS.map(m => ({ href: m.href, nome: m.nome })),

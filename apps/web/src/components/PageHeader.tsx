@@ -9,8 +9,8 @@ interface Props {
 
 export default function PageHeader({ eyebrow, title, description, actions }: Props) {
   return (
-    <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-5 pb-7 mb-8 border-b border-line">
-      <div className="flex flex-col gap-2 max-w-2xl">
+    <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5 pb-7 mb-8 border-b border-line">
+      <div className="flex flex-col gap-2 min-w-0 max-w-[82ch] [overflow-wrap:anywhere]">
         <p className="eyebrow leading-6">{eyebrow}</p>
         <h1 className="font-serif text-3xl sm:text-4xl font-semibold tracking-tight text-ink">{title}</h1>
         {description && <p className="text-base text-ink-soft leading-relaxed">{description}</p>}

@@ -69,7 +69,7 @@ function Apresentacao() {
           <p className="text-lg sm:text-xl text-ink-soft leading-relaxed max-w-xl">
             Ferramentas especializadas para analisar decisões, compreender normas, explorar jurisprudência e calcular prazos.
           </p>
-          <CampoDeBusca className="max-w-xl" />
+          <CampoDeBusca />
           <div className="flex flex-wrap gap-3 pt-2">
             <Link href="/prazozero" className={cn(buttonVariants(), 'h-11 px-5 text-base')}>
               <span>Calcular prazo</span>

@@ -71,7 +71,7 @@ export default function BuscarPage() {
     <div>
       <PageHeader eyebrow="Buscar" title="Uma pesquisa, três bases" description="Legislação, precedentes e prazos de uma vez. Cada resultado abre na ferramenta própria, com a fonte oficial." />
 
-      <div className="relative max-w-3xl">
+      <div className="relative campo-busca">
         <Search className="w-4 h-4 text-ink-mute absolute left-3.5 top-1/2 -translate-y-1/2" aria-hidden />
         <Input
           type="search"

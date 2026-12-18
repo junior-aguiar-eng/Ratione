@@ -241,8 +241,8 @@ export default function ContaPage() {
     <div>
       <PageHeader eyebrow="Conta" title="Minha conta" description={usuario.email ?? undefined} />
 
-      <div className="max-w-xl flex flex-col gap-12">
-        <div ref={avisoRef} aria-live="polite">
+      <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-2 xl:gap-10 [overflow-wrap:anywhere]">
+        <div ref={avisoRef} aria-live="polite" className="lg:col-span-2 empty:sr-only">
           {mensagem && (
             <Notice tom={mensagem.tom === 'danger' ? 'danger' : 'info'} titulo={mensagem.tom === 'danger' ? 'Atenção' : undefined}>
               {mensagem.texto}

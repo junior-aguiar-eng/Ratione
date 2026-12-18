@@ -32,7 +32,7 @@ export function Secoes({ secao, c, l, acoes, comparar, detalhado = true, volume 
   switch (secao) {
     case 'Panorama':
       return <>
-        <p className="text-base leading-relaxed text-ink-soft">
+        <p className="leitura-corrida text-base leading-relaxed text-ink-soft">
           A consorciada pede a entrega de uma carta de crédito de <strong>R$ 50 mil</strong> e a reparação de
           <strong> R$ 3 mil</strong>. Dois recursos tratam de formas diferentes de cumprir a obrigação.
         </p>

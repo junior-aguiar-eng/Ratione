@@ -17,7 +17,7 @@ function resumoCalendarioConferido(): string {
 
 export default function MetodologiaPage() {
   return (
-    <div className="max-w-3xl">
+    <div className="mx-auto w-full max-w-[84ch] [overflow-wrap:anywhere]">
       <PageHeader
         eyebrow="Transparência"
         title="Metodologia e limitações"

@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
+import Paineis from '@/components/Paineis';
 import { Bookmark, CalendarPlus, Check, ChevronDown, Copy, FileDown } from 'lucide-react';
 import {
   MotorPrazoZero,
@@ -260,10 +261,10 @@ export default function PrazoZeroPage() {
 
       <FaixaDaDecisao className="mb-8 print:hidden" />
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 xl:gap-12 items-start print:block">
+      <Paineis tipo="calculo" nome="dados do cálculo">
         {/* Fluxo guiado */}
         <form
-          className={cn(cardClasses, 'lg:col-span-5 xl:col-span-4 lg:sticky lg:top-24 lg:max-h-[calc(100vh-5rem)] lg:overflow-y-auto p-6 flex flex-col gap-7 print:hidden')}
+          className={cn(cardClasses, 'lg:sticky lg:top-24 lg:max-h-[calc(100dvh-7rem)] lg:overflow-y-auto p-4 sm:p-6 flex flex-col gap-7 print:hidden')}
           onSubmit={e => {
             e.preventDefault();
             if (atoId === 'outro') confirmarDiasOutro();
@@ -427,7 +428,7 @@ export default function PrazoZeroPage() {
         </form>
 
         {/* Resultado */}
-        <div className="lg:col-span-7 xl:col-span-8 min-w-0 flex flex-col gap-8 print:gap-6" aria-live="polite">
+        <div className="min-w-0 flex flex-col gap-8 print:gap-6 @container/resultado" aria-live="polite">
           {material ? (
             resultadoMaterial ? (
               <ResultadoMaterial
@@ -566,8 +567,8 @@ export default function PrazoZeroPage() {
                 </div>
               </CartaoDeLeitura>
 
-              <div className="grid grid-cols-1 xl:grid-cols-5 gap-6 items-start print:block">
-                <section aria-label="Como foi calculado" className="@container xl:col-span-3 min-w-0 bg-surface border border-line rounded-xl shadow-card p-5 sm:p-7 flex flex-col gap-5 print:shadow-none print:border-0 print:p-0">
+              <div className="grid grid-cols-1 @[56rem]/resultado:grid-cols-5 gap-6 items-start print:block">
+                <section aria-label="Como foi calculado" className="@container @[56rem]/resultado:col-span-3 min-w-0 bg-surface border border-line rounded-xl shadow-card p-5 sm:p-7 flex flex-col gap-5 print:shadow-none print:border-0 print:p-0">
                   <div className="flex items-end justify-between gap-4">
                     <div>
                       <h2 className="font-serif text-2xl font-semibold text-ink">Como foi calculado</h2>
@@ -649,7 +650,7 @@ export default function PrazoZeroPage() {
                     </div>
                   )}
                 </section>
-                <aside className="xl:col-span-2 flex flex-col gap-6 print:mt-6" aria-label="Aviso, calendário e ligações">
+                <aside className="@[56rem]/resultado:col-span-2 min-w-0 flex flex-col gap-6 print:mt-6" aria-label="Aviso, calendário e ligações">
                   <AvisoPorEmail tituloPadrao={`${nomeAto} · ${tribunalId}`} tribunal={tribunalId} vencimento={resultado.dataVencimentoFinal} />
                   <Notice tom="info" titulo="Confira o calendário do tribunal">
                     Feriados municipais e atos específicos de cada tribunal não são considerados. O feriado local deve ser
@@ -666,7 +667,7 @@ export default function PrazoZeroPage() {
             </>
           )}
         </div>
-      </div>
+      </Paineis>
     </div>
   );
 }

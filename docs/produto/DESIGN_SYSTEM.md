@@ -44,6 +44,14 @@ Tokens novos em `globals.css`: `--color-ia`, `--color-ia-text`, `--color-ia-tint
 
 **Página inicial (fase 5):** já funcionava como painel das quatro ferramentas (demonstração, cartões por ferramenta e recentes); só o número de cenários de prazo foi corrigido, de 121 para 415, o total hoje validado.
 
+## Largura e painéis (F7-01)
+
+O cabeçalho, o conteúdo e o rodapé usam a mesma `.moldura`. Em monitores grandes, a área útil fica entre 93% e 95%. Documentos corridos, campos curtos e telas de entrada mantêm limites próprios. Em grades com várias colunas, a largura disponível para o componente determina a distribuição do conteúdo.
+
+Usar `Paineis` para dividir o menu dos Autos, o formulário do PrazoZero, o texto do Argumenta, o histórico do NormaViva e os resultados e o contexto do TeseMap. O botão recolhe a lateral. Arrastar ou usar as setas ajusta a largura. Home e End vão aos limites. Enter ou duplo clique restaura a proporção inicial. O ajuste pertence à montagem da tela. Não grava preferências na conta.
+
+Em janelas menores ou quando o espaço interno for insuficiente, a divisória sai e os conteúdos seguem a ordem de leitura. O controle de texto do Argumenta continua disponível. A comparação dos Autos ocupa 94% da janela a partir de 640 px, com as decisões lado a lado a partir de 768 px. O painel de fontes pode ser ajustado no computador. A impressão não inclui os controles da divisória.
+
 ## Regra de texto: só fatos, sem dúvida exposta (05/11/2026)
 
 O texto da interface diz o que se sabe, com a data e a fonte, e nunca expõe dúvida ou detalhe interno ("provisória", "não foi lida", "vacatio legis", "provavelmente", "ainda não conferido", "em conferência", "a base não tem"). Na vigência do NormaViva, a tela mostra "Redação atual, publicada em D" (ou "Em vigor desde D", quando a cláusula foi lida), sempre em tom neutro. Os avisos jurídicos de substância que evitam perda de prazo (prazo em dobro, data alternativa, feriado local, "confira o texto na fonte oficial antes de citar") continuam, escritos como fato e com a base legal. As páginas de Metodologia e de Termos podem listar os limites do serviço.

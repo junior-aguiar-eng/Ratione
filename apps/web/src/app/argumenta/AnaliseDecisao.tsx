@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
+import Paineis from '@/components/Paineis';
 import { Check, ChevronDown, FileDown, Loader2, Sparkles } from 'lucide-react';
 import { LIMITE_CARACTERES_DECISAO, MAX_PARAGRAFOS, prepararDecisao, restaurar, type DecisaoPreparada } from '@ratione/argumenta';
 import Notice from '../../components/Notice';
@@ -340,16 +341,16 @@ export default function AnaliseDecisao() {
   if (!enviada) {
     const trocados = preparo.substituicoes.length;
     return (
-      <Card className="p-6 flex flex-col gap-5">
-        <div className="flex flex-col gap-1">
+      <Card className="p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-[minmax(0,1.9fr)_minmax(20rem,1fr)] gap-6 lg:gap-x-9">
+        <div className="flex flex-col gap-1 lg:col-span-2">
           <h2 className="font-serif text-2xl font-semibold text-ink">Analisar uma decisão</h2>
-          <p className="text-base text-ink-soft">
+          <p className="text-base text-ink-soft leitura-corrida">
             Cole o texto de uma sentença, acórdão ou decisão. O Argumenta identifica a estrutura, as questões resolvidas, as conclusões e os
             fundamentos de cada uma, com acesso aos trechos correspondentes da decisão.
           </p>
         </div>
 
-        <div>
+        <div className="min-w-0">
           <Label htmlFor="argumenta-texto">Texto da decisão</Label>
           <textarea
             id="argumenta-texto"
@@ -359,7 +360,7 @@ export default function AnaliseDecisao() {
             placeholder="Cole aqui o texto da decisão (copiado do PDF ou do editor de texto)."
             aria-describedby="argumenta-tamanho"
             aria-invalid={longo || undefined}
-            className={`${campoClasses} font-serif text-[15px] leading-relaxed resize-y`}
+            className={`${campoClasses} font-serif text-base leading-relaxed resize-y lg:min-h-[45dvh]`}
           />
           <p id="argumenta-tamanho" className={`mt-1.5 text-sm ${longo ? 'text-danger-text' : 'text-ink-mute'}`}>
             {vazio
@@ -370,89 +371,91 @@ export default function AnaliseDecisao() {
           </p>
         </div>
 
-        <div>
-          <Label htmlFor="argumenta-rotulo">Nome da análise (opcional)</Label>
-          <Input
-            id="argumenta-rotulo"
-            value={rotulo}
-            onChange={e => setRotulo(e.target.value)}
-            maxLength={80}
-            placeholder="Ex.: Cobrança de serviços, 1ª instância"
-            aria-describedby="argumenta-rotulo-ajuda"
-          />
-          <p id="argumenta-rotulo-ajuda" className="mt-1.5 text-sm text-ink-mute">
-            Aparece só no seu histórico de uso. Não coloque nomes das partes nem números de processo.
-          </p>
-        </div>
-
-        <details className="group text-sm">
-          <summary className="w-fit cursor-pointer text-brand-text hover:underline underline-offset-2">
-            {trocados === 0 ? 'Conferir o que será enviado e ocultar nomes' : `${trocados} ${trocados === 1 ? 'dado pessoal trocado' : 'dados pessoais trocados'} por marcadores · conferir e ocultar nomes`}
-          </summary>
-          <div className="mt-3 flex flex-col gap-4 border-l-2 border-line pl-4">
-            <p className="text-sm text-ink-soft">
-              Antes de sair do seu navegador, nomes das partes e dos advogados, CPF, CNPJ, RG, OAB, número do processo, endereço, CEP, telefone e
-              e-mail são trocados por marcadores como [PARTE_1]. Os dados reais voltam só nesta tela. A detecção usa padrões e rótulos (como
-              &ldquo;Autor:&rdquo;): confira abaixo e acrescente outros nomes, se faltar algum.
+        <div className="min-w-0 flex flex-col gap-5">
+          <div>
+            <Label htmlFor="argumenta-rotulo">Nome da análise (opcional)</Label>
+            <Input
+              id="argumenta-rotulo"
+              value={rotulo}
+              onChange={e => setRotulo(e.target.value)}
+              maxLength={80}
+              placeholder="Ex.: Cobrança de serviços, 1ª instância"
+              aria-describedby="argumenta-rotulo-ajuda"
+            />
+            <p id="argumenta-rotulo-ajuda" className="mt-1.5 text-sm text-ink-mute">
+              Aparece só no seu histórico de uso. Não coloque nomes das partes nem números de processo.
             </p>
-            {trocados > 0 && (
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1 text-sm">
-                {preparo.substituicoes.map(s => (
-                  <li key={s.marcador} className="flex gap-2 min-w-0">
-                    <span className="font-mono text-ink-soft shrink-0">{s.marcador}</span>
-                    <span className="text-ink truncate">{s.original}</span>
-                  </li>
-                ))}
-              </ul>
-            )}
-            <div>
-              <Label htmlFor="argumenta-extras">Outros nomes a ocultar (um por linha)</Label>
-              <textarea
-                id="argumenta-extras"
-                value={extras}
-                onChange={e => setExtras(e.target.value)}
-                rows={3}
-                className={`${campoClasses} resize-y`}
-              />
-            </div>
-            {!vazio && (
-              <details>
-                <summary className="cursor-pointer text-sm text-brand-text">Conferir o texto preparado para análise</summary>
-                <div className="mt-2 max-h-72 overflow-y-auto flex flex-col gap-3 text-sm text-ink-soft">
-                  {preparo.paragrafos.map((p, i) => (
-                    <p key={i}>{p}</p>
+          </div>
+
+          <details className="group text-sm">
+            <summary className="w-fit cursor-pointer text-brand-text hover:underline underline-offset-2">
+              {trocados === 0 ? 'Conferir o que será enviado e ocultar nomes' : `${trocados} ${trocados === 1 ? 'dado pessoal trocado' : 'dados pessoais trocados'} por marcadores · conferir e ocultar nomes`}
+            </summary>
+            <div className="mt-3 flex flex-col gap-4 border-l-2 border-line pl-4">
+              <p className="text-sm text-ink-soft">
+                Antes de sair do seu navegador, nomes das partes e dos advogados, CPF, CNPJ, RG, OAB, número do processo, endereço, CEP, telefone e
+                e-mail são trocados por marcadores como [PARTE_1]. Os dados reais voltam só nesta tela. A detecção usa padrões e rótulos (como
+                &ldquo;Autor:&rdquo;): confira abaixo e acrescente outros nomes, se faltar algum.
+              </p>
+              {trocados > 0 && (
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1 text-sm">
+                  {preparo.substituicoes.map(s => (
+                    <li key={s.marcador} className="flex gap-2 min-w-0">
+                      <span className="font-mono text-ink-soft shrink-0">{s.marcador}</span>
+                      <span className="text-ink truncate">{s.original}</span>
+                    </li>
                   ))}
-                </div>
-              </details>
+                </ul>
+              )}
+              <div>
+                <Label htmlFor="argumenta-extras">Outros nomes a ocultar (um por linha)</Label>
+                <textarea
+                  id="argumenta-extras"
+                  value={extras}
+                  onChange={e => setExtras(e.target.value)}
+                  rows={3}
+                  className={`${campoClasses} resize-y`}
+                />
+              </div>
+              {!vazio && (
+                <details>
+                  <summary className="cursor-pointer text-sm text-brand-text">Conferir o texto preparado para análise</summary>
+                  <div className="mt-2 max-h-72 overflow-y-auto flex flex-col gap-3 text-sm text-ink-soft">
+                    {preparo.paragrafos.map((p, i) => (
+                      <p key={i}>{p}</p>
+                    ))}
+                  </div>
+                </details>
+              )}
+            </div>
+          </details>
+
+          <div className="flex flex-wrap items-center gap-3">
+            <Button type="button" onClick={analisar} disabled={!usuario || vazio || longo || uso?.restantes === 0}>
+              <Sparkles className="w-4 h-4" />
+              Analisar decisão
+            </Button>
+            {!carregando && !usuario && (
+              <span className="text-sm text-ink-soft">
+                <Link href="/entrar" className="text-brand-text underline underline-offset-2">
+                  Entre na sua conta
+                </Link>{' '}
+                para analisar uma decisão.
+              </span>
             )}
           </div>
-        </details>
-
-        <div className="flex flex-wrap items-center gap-3">
-          <Button type="button" onClick={analisar} disabled={!usuario || vazio || longo || uso?.restantes === 0}>
-            <Sparkles className="w-4 h-4" />
-            Analisar decisão
-          </Button>
-          {!carregando && !usuario && (
-            <span className="text-sm text-ink-soft">
-              <Link href="/entrar" className="text-brand-text underline underline-offset-2">
-                Entre na sua conta
-              </Link>{' '}
-              para analisar uma decisão.
-            </span>
+          {uso && (
+            <p className={`text-sm ${uso.restantes === 0 ? 'text-danger-text' : 'text-ink-soft'}`} aria-live="polite">
+              {uso.restantes === 0
+                ? `Você usou todas as ${uso.quantidade} análises rápidas do plano ${uso.plano} neste período. A cota renova em ${dataCurta(uso.renovaEm)}.`
+                : `Esta análise usa 1 das suas ${uso.restantes} análises rápidas restantes (de ${uso.quantidade}, plano ${uso.plano}), até ${dataCurta(uso.renovaEm)}. Se a análise falhar, a cota não é gasta.`}{' '}
+              <Link href="/meu-espaco/uso" className="text-brand-text underline underline-offset-2">
+                Ver meu uso
+              </Link>
+            </p>
           )}
+          <p className="text-sm text-ink-mute">Nada do texto nem da resposta fica guardado no Ratione. A análise fica só nesta aba do navegador e se perde ao fechá-la ou recarregar a página. O histórico guarda só informações de uso e o tamanho da decisão.</p>
         </div>
-        {uso && (
-          <p className={`text-sm ${uso.restantes === 0 ? 'text-danger-text' : 'text-ink-soft'}`} aria-live="polite">
-            {uso.restantes === 0
-              ? `Você usou todas as ${uso.quantidade} análises rápidas do plano ${uso.plano} neste período. A cota renova em ${dataCurta(uso.renovaEm)}.`
-              : `Esta análise usa 1 das suas ${uso.restantes} análises rápidas restantes (de ${uso.quantidade}, plano ${uso.plano}), até ${dataCurta(uso.renovaEm)}. Se a análise falhar, a cota não é gasta.`}{' '}
-            <Link href="/meu-espaco/uso" className="text-brand-text underline underline-offset-2">
-              Ver meu uso
-            </Link>
-          </p>
-        )}
-        <p className="text-sm text-ink-mute">Nada do texto nem da resposta fica guardado no Ratione. A análise fica só nesta aba do navegador e se perde ao fechá-la ou recarregar a página. O histórico guarda só informações de uso e o tamanho da decisão.</p>
       </Card>
     );
   }
@@ -565,15 +568,15 @@ export default function AnaliseDecisao() {
         </Card>
       )}
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-        <CartaoDeLeitura className={`${textoAberto ? 'lg:col-span-5 lg:sticky lg:top-24' : 'hidden'} overflow-hidden p-0 gap-0`} id="texto-da-decisao" aria-label="Texto completo da decisão">
+      <Paineis tipo="decisao" nome="texto da decisão" aberto={textoAberto} aoAlternar={setTextoAberto}>
+        <CartaoDeLeitura className={`${textoAberto ? 'lg:sticky lg:top-24' : 'hidden'} overflow-hidden p-0 gap-0`} id="texto-da-decisao" aria-label="Texto completo da decisão">
           <h3 className="px-5 py-3 text-sm font-semibold text-ink border-b border-line bg-surface-2">Texto completo da decisão</h3>
-          <div ref={listaRef} className="relative max-h-[560px] overflow-y-auto px-5 py-4 space-y-3">
+          <div ref={listaRef} className="relative max-h-[60dvh] lg:max-h-[calc(100dvh-10rem)] overflow-y-auto px-5 py-4 space-y-3">
             <ParagrafosDaDecisao decisao={enviada} ativos={ativos}/>
           </div>
         </CartaoDeLeitura>
 
-        <div className={`${textoAberto ? 'lg:col-span-7' : 'lg:col-span-12'} flex flex-col gap-6 min-w-0`}>
+        <div className="flex flex-col gap-6 min-w-0">
           {!estrutura ? (
             <p className="text-base text-ink-soft">{erro ? 'A análise não foi concluída.' : 'Preparando a análise…'}</p>
           ) : (
@@ -706,7 +709,7 @@ export default function AnaliseDecisao() {
             </CartaoDeIA>
           )}
         </div>
-      </div>
+      </Paineis>
     </div>
     {documento && <DocumentoImpresso documento={documento} />}
     </>

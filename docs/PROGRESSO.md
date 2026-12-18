@@ -3,28 +3,27 @@
 _Atualizado em 2026-12-18._
 
 ## Etapa atual
-F3-09 — Triagem das fontes do NormaViva (parcial). A revisão do conteúdo é independente da conciliação dos alertas.
+F7-01 — Espaço responsivo. Implementação, revisão e verificação local concluídas.
 
 ## Branch
-`feat/f3-09-triagem-fontes` sobre `c100bce`, integração da [PR #271](https://github.com/junior-aguiar-eng/Ratione/pull/271).
+`feat/f7-01-espaco-responsivo` sobre `ac4d2c2`, integração da [PR #272](https://github.com/junior-aguiar-eng/Ratione/pull/272).
 
 ## O que foi feito
-- O Senado apresentou nove ocorrências para seis pares de norma e ato. A conferência agrupa ficha e lista por norma e chave canônica e mantém as duas datas. Passaram os testes do feed e a verificação de tipos do pacote.
-- Comparação de 28 páginas com oito diferenças em fila e nenhum erro de leitura. A triagem por versão está registrada no documento de fontes. Os arquivos de trabalho gerados não foram incluídos no corpus publicado.
-- A [rotina do STJ](https://github.com/junior-aguiar-eng/Ratione/actions/runs/50226637010) identificou 32 registros sem tipo em 30 sequenciais. Manteve a última versão íntegra e não gerou exclusões.
-- O backup da F9-11 foi ativado em máquina local com autorização posterior. A tarefa diária e a leitura das duas primeiras cópias foram verificadas.
+- Margens fluidas, painéis ajustáveis nas quatro ferramentas e nos Autos, comparação ampliada, grades da conta e do Meu espaço e limites de leitura nos textos corridos.
+- Ensaio de 13 telas nas larguras de 360, 390, 768, 1.024, 1.280, 1.366, 1.920, 2.560 e 3.440 px. Sem estouro horizontal de página. Dados sintéticos no ambiente isolado. Modos claro e escuro e emulação de impressão em fluxos selecionados.
+- Passaram tipos, 1.628 testes locais, nova rodada dos 685 testes web, build e higiene do diff. Revisão corrigida e repetida.
 
 ## Decisões
-- Manter o corpus anterior até a revisão de conteúdo. Não fechar os alertas por sucesso dos testes.
-- Publicar as frentes elegíveis após CI verde, sem novas contratações, cobrança de clientes ou sincronização do backup com o Drive.
+- Redimensionamento por arraste ou teclado sem persistir dados. Colunas empilhadas em espaços estreitos.
+- Manter o piloto dos Autos com o caso simulado e o backup local diário ativo. Sem cobrança ou novas contratações.
 
 ## Pendências
-- Concluir a comparação por dispositivo e vigência antes de substituir leituras. A F4-07 depende de um conjunto íntegro do STJ.
-- O tratamento de arquivos reais depende de integração, privacidade e revisão humana do lote de Autos. A recuperação do backup em outra máquina requer custódia independente.
+- Conferir a revisão em produção pelo recibo do Cloud Run e pelas rotas autenticadas. Não confundir emulação de tela com teste em aparelho físico.
+- Permanecem os critérios de conteúdo das F3-09 e F4-07 e a revisão humana anterior ao uso de documentos reais.
 
 ## Próximo passo
-Revisar os dispositivos da Constituição e do Código Civil na fila de F3-09, com atenção à vigência das alterações, e conferir a vinculação dos parágrafos nos arts. 1.041 e 1.042 do CPC.
+No ambiente publicado, conferir Autos, busca e contexto, recolhimento e redimensionamento nas ferramentas. Registrar a verificação no recibo da publicação.
 
 ## Arquivos-chave
-- [Plano §10](PLANO.md), [fontes §30](produto/VERIFICACAO_FONTES.md#30-triagem-das-fontes-do-normaviva-em-18122026-f3-09) e `packages/normaviva/src/atualizacao/`.
-- [Backup](deploy/BACKUP.md), [privacidade](juridico/PRIVACIDADE_AUTOS.md) e [homologação do Autos](produto/ARGUMENTA.md#14-homologação-sintética-do-autos-f9-10).
+- [Plano §10](PLANO.md), [design](produto/DESIGN_SYSTEM.md#largura-e-painéis-f7-01), `apps/web/src/components/Paineis.tsx` e `apps/web/src/app/globals.css`.
+- [Backup](deploy/BACKUP.md), [privacidade](juridico/PRIVACIDADE_AUTOS.md) e [triagem de fontes](produto/VERIFICACAO_FONTES.md#30-triagem-das-fontes-do-normaviva-em-18122026-f3-09).
