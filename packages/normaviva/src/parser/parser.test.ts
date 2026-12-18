@@ -13,6 +13,32 @@ const corpus = (id: string) =>
 
 const rotulos = (r: ReturnType<typeof corpus>) => r.dispositivos.map(d => d.rotulo);
 
+describe('Alíneas tachadas antes da republicação do inciso (F3-09)', () => {
+  const antigo = '<p>Art. 1º Exemplo.</p><p><strike>I - original:</strike></p>' +
+    '<p><strike>a) antiga A</strike> (Revogado pela Lei nº 2, de 2026)</p>' +
+    '<p><strike>b) antiga B</strike> (Revogado pela Lei nº 2, de 2026)</p>';
+  const atual = '<p>I – novo. (Redação dada pela Lei nº 2, de 2026)</p>' +
+    '<p>a) (revogada); (Redação dada pela Lei nº 2, de 2026)</p>' +
+    '<p>b) (revogada); (Redação dada pela Lei nº 2, de 2026)</p>';
+
+  it('mantém a revogação no inciso correto, sem criar alíneas soltas ou perder o histórico', () => {
+    const ps = paragrafosComTachado(antigo + atual);
+    const r = parsearDispositivos(ps.map(p => p.texto));
+    assert.deepEqual(rotulos(r), ['art. 1º', 'art. 1º, I', 'art. 1º, I, a)', 'art. 1º, I, b)']);
+    assert.ok(r.dispositivos.slice(2).every(d => d.revogado && !d.texto));
+    assert.deepEqual(ps.map(p => p.tachados), [[], ['I - original:'], ['a) antiga A'], ['b) antiga B']]);
+  });
+
+  it('não presume equivalência entre incisos, conjuntos de alíneas ou atos diferentes', () => {
+    assert.ok(rotulos(parsearDispositivos(paragrafosDoHtml(antigo.replace('I - original', 'I - A - original') + atual))).includes('art. 1º, a)'));
+    for (const variante of [atual.replace('I –', 'II –'), atual.replace('b)', 'c)'), atual.replaceAll('nº 2', 'nº 3'), '']) {
+      const r = parsearDispositivos(paragrafosDoHtml(antigo + variante));
+      assert.ok(rotulos(r).includes('art. 1º, a)'));
+      assert.ok(rotulos(r).includes('art. 1º, b)'));
+    }
+  });
+});
+
 describe('HTML do Planalto → parágrafos (F3-02)', () => {
   it('descarta o texto tachado, junta o "º" escrito como <sup>o</sup> e decodifica entidades', () => {
     const ps = paragrafosDoHtml('<p><strike>§ 1º texto antigo</strike></p><p>Art. 8<sup>o</sup> Texto&nbsp;novo <b>vigente</b>.</p><script>x()</script>');
