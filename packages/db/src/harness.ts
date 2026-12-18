@@ -8,10 +8,13 @@ import { join } from 'node:path';
  * os papéis `anon`, `authenticated` e `service_role`, a tabela `auth.users` e a função `auth.uid()`,
  * que lê o `sub` do JWT de `request.jwt.claim.sub`. As migrações de `supabase/migrations` são aplicadas em ordem.
  */
-const BASE_SUPABASE = `
+export const PAPEIS_SUPABASE = `
   create role anon nologin;
   create role authenticated nologin;
   create role service_role nologin bypassrls;
+`;
+
+export const BASE_SUPABASE = `
   create schema auth;
   -- No Supabase, as extensões ficam no schema "extensions"; a "unaccent" vem embutida no PGlite (ver criarBanco)
   create schema extensions;
@@ -40,7 +43,7 @@ export async function reabrirBanco(imagem: Blob): Promise<PGlite> {
 /** `ate`: aplica só as migrações cujo nome é menor ou igual a ele (para testar uma migração sobre dados que já existiam). */
 export async function criarBanco(ate?: string): Promise<PGlite> {
   const db = new PGlite({ extensions: { unaccent } });
-  await db.exec(BASE_SUPABASE);
+  await db.exec(PAPEIS_SUPABASE + BASE_SUPABASE);
   const arquivos = readdirSync(PASTA_MIGRACOES)
     .filter(f => f.endsWith('.sql') && (!ate || f.replace('.sql', '') <= ate))
     .sort();
