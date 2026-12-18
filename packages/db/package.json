@@ -10,9 +10,9 @@
     "test": "tsx --test \"src/**/*.test.ts\""
   },
   "devDependencies": {
-    "@electric-sql/pglite": "^0.6.0",
-    "@types/node": "^26.6.11",
-    "tsx": "^4.19.3",
+    "@electric-sql/pglite": "^0.6.3",
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
     "typescript": "^7.0.2"
   },
   "exports": {
