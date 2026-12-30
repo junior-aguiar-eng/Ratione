@@ -1,6 +1,6 @@
 # Calendários por tribunal: registro de leitura (F2-04)
 
-> Este é o registro tribunal a tribunal que estava na linha **F2-04** do [`PLANO.md`](../PLANO.md) até 04/11/2026; foi movido para cá, **sem mudar o conteúdo**, para o plano voltar a ser legível. O estado atual (o que falta para cada selo) fica no F2-18 do plano; as fontes, em [`VERIFICACAO_FONTES.md`](VERIFICACAO_FONTES.md) §11; o método, em [`METODO_CALENDARIO_FORENSE.md`](METODO_CALENDARIO_FORENSE.md). Os números de cenários citados abaixo são os da data de cada registro; o total atual está em [`REVISAO_CENARIOS.md`](REVISAO_CENARIOS.md) (29/12/2026: 523 cenários, 408 validados e 115 pendentes, estes por causa da carga de 2027).
+> Este é o registro tribunal a tribunal que estava na linha **F2-04** do [`PLANO.md`](../PLANO.md) até 04/11/2026; foi movido para cá, **sem mudar o conteúdo**, para o plano voltar a ser legível. O estado atual (o que falta para cada selo) fica no F2-18 do plano; as fontes, em [`VERIFICACAO_FONTES.md`](VERIFICACAO_FONTES.md) §11; o método, em [`METODO_CALENDARIO_FORENSE.md`](METODO_CALENDARIO_FORENSE.md). Os números de cenários citados abaixo são os da data de cada registro; o total atual está em [`REVISAO_CENARIOS.md`](REVISAO_CENARIOS.md) (29/12/2026: 524 cenários, 408 validados e 116 pendentes, estes por causa da carga de 2027).
 
 ## 2026
 
@@ -61,4 +61,4 @@ Regra desta carga (decisão do responsável, 29/12/2026): cada tribunal entra qu
 
 **Sem selo:** STJ, TRF1, TRF2, TRF3, TRF5, TRF6, TJMG, TJAL, TJRJ, TJSC, TJES, TJGO, TJPA, TJMT, TJAM, TJRO, TJPB, TJRN, TJAC, TJRR, TJPI, TJSE, TRT11, TRT14, TRT20, TRT21, TRT24 e TSE.
 
-**Em toda a Justiça do Trabalho:** prazos suspensos em 21 e 22/01/2027 (Ato Conjunto TST.CSJT.GP 82/2026), inclusive nos TRTs ainda sem calendário.
+**Em toda a Justiça do Trabalho:** prazos suspensos em 21 e 22/01/2027 (Ato Conjunto TST.CSJT.GP 82/2026), inclusive nos TRTs ainda sem calendário. Há expediente e publicações nesses dias: eles só não entram na contagem.

@@ -24,7 +24,7 @@ F4-07 - Conferência semanal do STJ no TeseMap. Quarentena, corpus de 29/12/2026
 - F4-07: perguntar ao STJ qual é o tipo dos registros com situação "Relevância reconhecida".
 - F3-10: conferir os recibos da publicação da Constituição e, no banco publicado, a edição pelo hash, os §§ 17 e 18 do art. 195 e as seis versões anteriores. Não repetir a carga se a assinatura já confere.
 - F2-02, F2-05 e F2-18 (frente `feat/f2-18-calendarios-2027`, 29/12/2026): 2027 carregado em lotes para 33 tribunais. Faltam:
-  - validar 115 cenários ([pendentes](produto/VALIDACAO_PENDENTES.md)) e responder às dúvidas 8 a 10 das [fontes §7](produto/VERIFICACAO_FONTES.md#7-dúvidas-jurídicas-para-o-revisor);
+  - validar 116 cenários ([pendentes](produto/VALIDACAO_PENDENTES.md)) e responder às dúvidas 8 a 11 das [fontes §7](produto/VERIFICACAO_FONTES.md#7-dúvidas-jurídicas-para-o-revisor);
   - decidir se a leitura pelo navegador do app vale para TRF3 e TJRO;
   - repetir em janeiro a busca dos atos que faltam ([fontes §11](produto/VERIFICACAO_FONTES.md#calendários-de-2027-carga-em-lotes-lidos-em-29122026)). Para incluir um tribunal: o ato em `eventos.ts` (ou em `trts-2027.json`), o mesmo dado em `oraculo.py`, e rodar o oráculo e a suíte.
 - Sete normas da F3-09 em revisão e aceite humano do Autos.
