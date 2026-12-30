@@ -1,6 +1,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { aplicacaoDoNo, buscarNos, citacoesDoNo, coberturaPorExtenso, ESPECIES, especieDoNo, especiesDoTribunal, idsLigadosPeloProprioNo, numerosDeRepercussaoGeral, posicoesRadiais, resumoDoNo, tabelaAusente, textoDaPesquisa, textoDoTotalDeAplicacao, type NoTese } from './tesemap';
+import manifestoStj from '@ratione/tesemap/manifesto-stj.json';
+import { aplicacaoDoNo, avisoDeQuarentena, buscarNos, citacoesDoNo, coberturaPorExtenso, ESPECIES, especieDoNo, especiesDoTribunal, idsLigadosPeloProprioNo, numerosDeRepercussaoGeral, numerosEmFaixas, posicoesRadiais, resumoDoNo, tabelaAusente, textoDaPesquisa, textoDoTotalDeAplicacao, type NoTese } from './tesemap';
 
 const dc = (iso: string) => iso.split('-').reverse().join('/');
 const no = (detalhes: Record<string, unknown>): NoTese => ({
@@ -55,6 +56,30 @@ describe('Cobertura e desenho do grafo (F4-04)', () => {
       ]),
       '4 dispositivos de lei, 1 conceito sem tribunal informado'
     );
+  });
+
+  it('registros do STJ sem tipo: a cobertura diz quantos esperam e o que acontece com eles; sem nenhum, não diz nada (F4-07)', () => {
+    const q = (novos: number, mantidos: number) => ({ novos: Array(novos).fill({ numero: '1475' }), mantidos: Array(mantidos).fill({ numero: '1270' }) });
+    const aviso = (novos: number, mantidos: number) => avisoDeQuarentena(q(novos, mantidos), '2026-12-29', dc);
+    assert.equal(
+      aviso(39, 4),
+      '43 registros do STJ aguardam identificação: o tribunal os publicou sem informar o tipo do precedente (leitura de 29/12/2026). Até lá, os 39 novos ficam fora da pesquisa e os 4 já conhecidos não são atualizados.'
+    );
+    assert.equal(aviso(1, 0), '1 registro do STJ aguarda identificação: o tribunal o publicou sem informar o tipo do precedente (leitura de 29/12/2026). Até lá, o novo fica fora da pesquisa.');
+    assert.match(aviso(0, 1)!, /Até lá, o já conhecido não é atualizado\.$/);
+    assert.equal(aviso(0, 0), null);
+  });
+
+  it('números em faixas, em ordem, sem repetir e sem aceitar o que não é número', () => {
+    assert.equal(numerosEmFaixas(['1476', '1475', '1270', '1477', '1477', '', 'x', '1500', '1501']), '1270, 1475 a 1477, 1500, 1501');
+    assert.equal(numerosEmFaixas([]), '');
+  });
+
+  it('o manifesto do corpus tem o que o aviso usa', () => {
+    const { novos, mantidos } = manifestoStj.quarentena;
+    const total = novos.length + mantidos.length;
+    const aviso = avisoDeQuarentena(manifestoStj.quarentena, manifestoStj.lidoEm, dc);
+    assert.ok(total === 0 ? aviso === null : aviso!.startsWith(`${total.toLocaleString('pt-BR')} registro`) && aviso!.includes(dc(manifestoStj.lidoEm)));
   });
 
   it('vizinhos numa circunferência: o primeiro no alto, igualmente espaçados, nenhum sobre o centro', () => {

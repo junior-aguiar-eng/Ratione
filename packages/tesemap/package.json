@@ -26,7 +26,8 @@
       "import": "./src/stf/index.ts",
       "default": "./src/stf/index.ts"
     },
-    "./grafo-minimo.json": "./corpus/grafo-minimo.json"
+    "./grafo-minimo.json": "./corpus/grafo-minimo.json",
+    "./manifesto-stj.json": "./corpus/stj/manifesto.json"
   },
   "scripts": {
     "build": "tsc",
