@@ -228,28 +228,32 @@
         "numero": "1270",
         "linhas": 1,
         "id": "STJ-TEMA-1270",
-        "versaoDe": "2026-10-22"
+        "versaoDe": "2026-10-22",
+        "noGrafo": false
       },
       {
         "sequencial": "4654",
         "numero": "1403",
         "linhas": 1,
         "id": "STJ-TEMA-1403",
-        "versaoDe": "2026-10-22"
+        "versaoDe": "2026-10-22",
+        "noGrafo": false
       },
       {
         "sequencial": "4772",
         "numero": "1469",
         "linhas": 1,
         "id": "STJ-TEMA-1469",
-        "versaoDe": "2026-10-22"
+        "versaoDe": "2026-10-22",
+        "noGrafo": false
       },
       {
         "sequencial": "4774",
         "numero": "1471",
         "linhas": 1,
         "id": "STJ-TEMA-1471",
-        "versaoDe": "2026-10-22"
+        "versaoDe": "2026-10-22",
+        "noGrafo": false
       }
     ]
   },

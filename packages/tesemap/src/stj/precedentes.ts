@@ -89,17 +89,20 @@ export interface LeituraStj {
   quarentena: RegistroSemTipo[];
 }
 
-/** A quarentena vista do corpus: o que é novo espera fora dele; o que já estava segue na versão lida em `versaoDe`. */
+/**
+ * A quarentena vista do corpus: o que é novo espera fora dele; o que já estava segue na versão lida em `versaoDe`. `noGrafo` diz se essa versão está
+ * no site: sem tese firmada, o conhecido também não aparece.
+ */
 export interface QuarentenaStj {
   linhas: number;
   novos: RegistroSemTipo[];
-  mantidos: Array<RegistroSemTipo & { id: string; versaoDe: string }>;
+  mantidos: Array<RegistroSemTipo & { id: string; versaoDe: string; noGrafo: boolean }>;
 }
 
 /**
  * Quanto pode esperar identificação antes de o arquivo ser dado por quebrado: 10% dos sequenciais lidos e, entre os que o corpus já conhece, 1%.
- * Em 29/12/2026 eram 1,8% e 0,2%; no ritmo de então (4 a 5 registros por semana), nenhum dos tetos chega antes de nove meses. A justificativa está
- * em `docs/produto/VERIFICACAO_FONTES.md` §33.
+ * Em 29/12/2026 eram 1,8% e 0,2%. No ritmo de outubro a dezembro (4 a 7 registros por semana), o primeiro teto chega em seis a onze meses. A
+ * justificativa está em `docs/produto/VERIFICACAO_FONTES.md` §33.
  */
 export const LIMITE_SEM_TIPO = { doArquivo: 0.1, doCorpus: 0.01 };
 
@@ -258,6 +261,9 @@ export function temTeseFirmada(p: Pick<PrecedenteStj, 'tese'>): boolean {
   return !!p.tese && !/^\*?\s*aguardando\s+a\s+publica/i.test(p.tese);
 }
 
+/** O que vira nó do grafo e `Precedente` do núcleo: tema repetitivo ou IAC com tese firmada, não cancelado. */
+export const entraNoGrafo = (p: PrecedenteStj) => temTeseFirmada(p) && !p.cancelado && (p.tipo === 'Tema' || p.tipo === 'IAC');
+
 /** O desaparecimento de uma linha não documenta cancelamento ou retirada de tese. */
 export function exigirCobertura(antes: PrecedenteStj[], depois: PrecedenteStj[]) {
   const ids = new Set(depois.map(p => p.id));
@@ -265,6 +271,12 @@ export function exigirCobertura(antes: PrecedenteStj[], depois: PrecedenteStj[])
   if (ausentes.length) {
     throw Error(`Temas.csv: ${ausentes.length} precedente(s) ausente(s). Conferir na fonte: ${emAmostra(ausentes.map(p => `${p.id} (sequencial ${p.sequencial})`))}`);
   }
+}
+
+/** Quem esperava identificação e não consta mais do arquivo, com tipo ou sem ele. Ninguém sai da quarentena em silêncio. */
+export function sumiramDaQuarentena(antes: RegistroSemTipo[], leitura: LeituraStj): RegistroSemTipo[] {
+  const lidos = new Set([...leitura.precedentes, ...leitura.quarentena].map(r => r.sequencial));
+  return antes.filter(q => !lidos.has(q.sequencial));
 }
 
 /**
@@ -281,7 +293,7 @@ export function conciliarLeitura(antes: PrecedenteStj[], leitura: LeituraStj, li
     // Com outro número já não é o mesmo registro: o do corpus fica ausente, e isso é erro
     if (conhecido && conhecido.numero === Number(registro.numero)) {
       versoesMantidas.push(conhecido);
-      quarentena.mantidos.push({ ...registro, id: conhecido.id, versaoDe: conhecido.mantidoDe?.lidoEm ?? lidoAntesEm });
+      quarentena.mantidos.push({ ...registro, id: conhecido.id, versaoDe: conhecido.mantidoDe?.lidoEm ?? lidoAntesEm, noGrafo: entraNoGrafo(conhecido) });
     } else quarentena.novos.push(registro);
   }
   const lidos = leitura.precedentes.length + leitura.quarentena.length;

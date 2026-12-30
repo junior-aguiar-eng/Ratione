@@ -1,14 +1,14 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { copyFileSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { gunzipSync } from 'node:zlib';
+import { gunzipSync, gzipSync } from 'node:zlib';
 import { nosDosPrecedentesStj } from '../banco/nos-stj';
 import { lerCsv } from './csv';
-import { gravarConjunto, selecionarRecurso } from './coletar';
-import { conciliarLeitura, ehSituacaoCancelada, lerPrecedentes, LIMITE_SEM_TIPO, temTeseFirmada, type PrecedenteStj, type RegistroSemTipo } from './precedentes';
+import { gravarConjunto, selecionarRecurso, type ConjuntoBaixado } from './coletar';
+import { conciliarLeitura, ehSituacaoCancelada, entraNoGrafo, lerPrecedentes, LIMITE_SEM_TIPO, temTeseFirmada, type LinhaCsv, type PrecedenteStj, type RegistroSemTipo } from './precedentes';
 import { carregarPrecedentesStj, manifestoStj, paraPrecedenteDoNucleo } from './corpus';
 
 const CORPUS_STJ = join(__dirname, '..', '..', 'corpus', 'stj');
@@ -153,12 +153,16 @@ describe('Conciliação da leitura com o corpus: última versão íntegra e limi
 
   it('quem já estava no corpus e perdeu o tipo mantém a última versão; o novo fica de fora, sem tipo presumido', () => {
     const novo = { sequencial: '999001', numero: '9901', linhas: 3 };
-    const r = conciliarLeitura(real, { precedentes: sem(tema1076), quarentena: [novo, semTipo(tema1076)] }, '2026-10-22');
+    const semTese = real.find(p => p.tipo === 'Tema' && !p.tese && !p.mantidoDe)!;
+    const r = conciliarLeitura(real, { precedentes: sem(tema1076, semTese), quarentena: [novo, semTipo(tema1076), semTipo(semTese)] }, '2026-10-22');
     assert.deepEqual(r.precedentes, real);
     assert.deepEqual(r.quarentena, {
-      linhas: 4,
+      linhas: 5,
       novos: [novo],
-      mantidos: [{ sequencial: '3020', numero: '1076', linhas: 1, id: 'STJ-TEMA-1076', versaoDe: '2026-10-22' }]
+      mantidos: [
+        { sequencial: '3020', numero: '1076', linhas: 1, id: 'STJ-TEMA-1076', versaoDe: '2026-10-22', noGrafo: true },
+        { ...semTipo(semTese), id: semTese.id, versaoDe: '2026-10-22', noGrafo: false }
+      ]
     });
     // Mantida duas leituras seguidas: a data continua a da versão íntegra, não a da leitura anterior
     const jaMantido = { ...tema1076, mantidoDe: { lidoEm: '2026-10-22', modificadoEm: '2026-10-09' } };
@@ -189,46 +193,84 @@ describe('Conciliação da leitura com o corpus: última versão íntegra e limi
 });
 
 describe('Coleta com registros sem tipo: o que fica gravado (F4-07)', () => {
-  it('guarda as linhas originais da última versão íntegra, relê com a data dela e a larga quando o STJ devolve o tipo', () => {
+  const real = carregarPrecedentesStj();
+  // Um precedente que está no site, com repercussão geral e mais de um processo: tudo o que a versão mantida tem de preservar
+  const alvo = real.find(p => entraNoGrafo(p) && !p.mantidoDe && p.repercussaoGeral.length > 0 && p.processos.length > 1)!;
+  // Corpus menor, tirado do real, para cada coleta custar pouco: 200 precedentes com tipo, um deles o alvo
+  const escolhidos = new Set([alvo, ...real.filter(p => p !== alvo && !p.mantidoDe).slice(0, 199)].map(p => p.sequencial));
+  const linhasDe = (nome: string) => lerCsv(gunzipSync(readFileSync(join(CORPUS_STJ, nome))).toString('utf-8')).filter(l => escolhidos.has(l.sequencialPrecedente));
+  const TEMAS = linhasDe('temas.csv.gz');
+  const PROCESSOS = linhasDe('processos.csv.gz');
+  const sha = (b: Buffer | string) => createHash('sha256').update(b).digest('hex');
+  const trocar = (linhas: LinhaCsv[], sobre: LinhaCsv) => linhas.map(l => (l.sequencialPrecedente === alvo.sequencial ? { ...l, ...sobre } : l));
+  const paraCsv = (linhas: LinhaCsv[]) =>
+    [Object.keys(linhas[0]), ...linhas.map(l => Object.values(l))].map(campos => campos.map(c => `"${c.replace(/"/g, '""')}"`).join(',')).join('\n');
+  const leituraDe = (lidoEm: string, temas: LinhaCsv[], processos: LinhaCsv[]): ConjuntoBaixado => {
+    const bytes = { 'Temas.csv': Buffer.from(paraCsv(temas)), 'Processos.csv': Buffer.from(paraCsv(processos)) };
+    const arquivos = manifestoStj().arquivos.map(a => ({ ...a, modificadoEm: lidoEm, sha256: sha(bytes[a.nome]) }));
+    return { manifesto: { ...manifestoStj(), lidoEm, arquivos }, bytes, ...lerPrecedentes(String(bytes['Temas.csv']), String(bytes['Processos.csv'])) };
+  };
+
+  /** Grava o corpus menor, como lido em 22/10/2026, numa pasta temporária e entrega ao ensaio a coleta sobre ela. */
+  function emPasta(ensaio: (coletar: (lidoEm: string, temas: LinhaCsv[], processos?: LinhaCsv[]) => ReturnType<typeof gravarConjunto>, pasta: string) => void) {
     const pasta = mkdtempSync(join(tmpdir(), 'ratione-stj-'));
     try {
-      for (const f of readdirSync(CORPUS_STJ)) copyFileSync(join(CORPUS_STJ, f), join(pasta, f));
-      const inicial = manifestoStj();
-      const antes = carregarPrecedentesStj().find(p => p.id === 'STJ-TEMA-1076')!;
-      const original = (nome: string) => gunzipSync(readFileSync(join(CORPUS_STJ, nome))).toString('utf-8');
-      const coletar = (lidoEm: string, temas: string) => {
-        const bytes = { 'Temas.csv': Buffer.from(temas), 'Processos.csv': Buffer.from(original('processos.csv.gz')) };
-        const arquivos = inicial.arquivos.map(a => ({ ...a, sha256: createHash('sha256').update(bytes[a.nome]).digest('hex') }));
-        gravarConjunto({ manifesto: { ...inicial, lidoEm, arquivos }, bytes, ...lerPrecedentes(temas, original('processos.csv.gz')) }, pasta);
-        return { gravado: carregarPrecedentesStj(pasta).find(p => p.id === 'STJ-TEMA-1076')!, manifesto: manifestoStj(pasta) };
-      };
-      const comTipo = original('temas.csv.gz');
-      // O registro perde o tipo e, na mesma linha, o STJ troca a tese: a troca não pode entrar sem o tipo
-      const semTipo = comTipo.replace(/^3020,Tema,/gm, '3020,,').replace(/^(3020,,.*?)i\) A fixação dos honorários/ms, '$1i) TESE TROCADA dos honorários');
-      assert.notEqual(semTipo, comTipo);
-
-      const primeira = coletar('2027-01-05', semTipo);
-      const { mantidoDe, ...versao } = primeira.gravado;
-      assert.deepEqual(versao, antes, 'tese, repercussão geral e processos como na última leitura íntegra');
-      assert.equal(mantidoDe?.lidoEm, inicial.lidoEm);
-      assert.equal(primeira.manifesto.lidoEm, '2027-01-05');
-      assert.ok(primeira.manifesto.quarentena.mantidos.some(q => q.id === 'STJ-TEMA-1076' && q.versaoDe === inicial.lidoEm));
-
-      const segunda = coletar('2027-01-12', semTipo);
-      assert.equal(segunda.gravado.mantidoDe?.lidoEm, inicial.lidoEm, 'a versão continua datada da leitura em que o tipo existia');
-
-      const mantidos = join(pasta, 'mantidos.json');
-      const intacto = readFileSync(mantidos, 'utf-8');
-      writeFileSync(mantidos, intacto.replace('apreciação equitativa', 'apreciação livre'));
-      assert.throws(() => carregarPrecedentesStj(pasta), /mantidos\.json: SHA-256 não confere/);
-      writeFileSync(mantidos, intacto);
-
-      const terceira = coletar('2027-01-19', comTipo);
-      assert.equal(terceira.gravado.mantidoDe, undefined);
-      assert.ok(!terceira.manifesto.quarentena.mantidos.some(q => q.id === 'STJ-TEMA-1076'));
+      const { manifesto, bytes } = leituraDe('2026-10-22', TEMAS, PROCESSOS);
+      for (const a of manifesto.arquivos) writeFileSync(join(pasta, a.arquivo), gzipSync(bytes[a.nome]));
+      writeFileSync(join(pasta, 'mantidos.json'), '[]\n');
+      writeFileSync(join(pasta, 'manifesto.json'), JSON.stringify({ ...manifesto, quarentena: { linhas: 0, novos: [], mantidos: [] }, versoesMantidas: { arquivo: 'mantidos.json', sha256: sha('[]\n') } }));
+      ensaio((lidoEm, temas, processos = PROCESSOS) => gravarConjunto(leituraDe(lidoEm, temas, processos), pasta), pasta);
     } finally {
       rmSync(pasta, { recursive: true });
     }
+  }
+
+  it('guarda as linhas originais da última versão íntegra, relê com a data dela e a larga quando o STJ devolve o tipo', () => {
+    emPasta((coletar, pasta) => {
+      const gravado = () => carregarPrecedentesStj(pasta).find(p => p.id === alvo.id)!;
+      // Sem o tipo, o STJ também troca a tese e os processos: nada disso entra enquanto não se sabe o que o registro é
+      const semTipo = trocar(TEMAS, { tipoPrecedente: '', teseFirmada: 'Tese trocada.' });
+      const outrosProcessos = trocar(PROCESSOS, { Processo: 'REsp trocado' });
+      const mantida = { ...alvo, mantidoDe: { lidoEm: '2026-10-22', modificadoEm: '2026-10-22' } };
+
+      const { manifesto } = coletar('2026-12-29', semTipo, outrosProcessos);
+      assert.deepEqual(gravado(), mantida);
+      assert.equal(manifestoStj(pasta).lidoEm, '2026-12-29');
+      const linhas = TEMAS.filter(l => l.sequencialPrecedente === alvo.sequencial).length;
+      assert.deepEqual(manifesto.quarentena.mantidos.find(q => q.id === alvo.id), { sequencial: alvo.sequencial, numero: String(alvo.numero), linhas, id: alvo.id, versaoDe: '2026-10-22', noGrafo: true });
+
+      coletar('2027-01-05', semTipo, outrosProcessos);
+      assert.deepEqual(gravado(), mantida, 'na segunda coleta seguida, a mesma versão com a mesma data');
+
+      const mantidos = join(pasta, 'mantidos.json');
+      const intacto = readFileSync(mantidos, 'utf-8');
+      writeFileSync(mantidos, intacto.replace('"teseFirmada": "', '"teseFirmada": "Mexida à mão. '));
+      assert.throws(() => carregarPrecedentesStj(pasta), /mantidos\.json: SHA-256 não confere/);
+      writeFileSync(mantidos, intacto);
+
+      const { manifesto: comTipo } = coletar('2027-01-12', TEMAS);
+      assert.deepEqual(gravado(), alvo);
+      assert.ok(!comTipo.quarentena.mantidos.some(q => q.id === alvo.id));
+    });
+  });
+
+  it('registro que esperava identificação e some do arquivo é devolvido pela coleta, para ela avisar', () => {
+    emPasta(coletar => {
+      const novo = { ...TEMAS[0], sequencialPrecedente: '999001', tipoPrecedente: '', numeroPrecedente: '9901' };
+      assert.deepEqual(coletar('2026-12-29', [...TEMAS, novo]).sumiram, []);
+      assert.deepEqual(coletar('2027-01-05', TEMAS).sumiram, [{ sequencial: '999001', numero: '9901', linhas: 1 }]);
+    });
+  });
+
+  it('leitura recusada não toca em nenhum arquivo do corpus', () => {
+    emPasta((coletar, pasta) => {
+      const retrato = () => readdirSync(pasta).map(f => [f, sha(readFileSync(join(pasta, f)))]);
+      const antes = retrato();
+      const muitos = Array.from({ length: 400 }, (_, i) => ({ ...TEMAS[0], sequencialPrecedente: String(990000 + i), tipoPrecedente: '', numeroPrecedente: String(9000 + i) }));
+      assert.throws(() => coletar('2026-12-29', [...TEMAS, ...muitos]), /acima do limite/);
+      assert.throws(() => coletar('2026-12-29', TEMAS.filter(l => l.sequencialPrecedente !== alvo.sequencial)), /ausente/);
+      assert.deepEqual(retrato(), antes);
+    });
   });
 
   it('a procedência de quem ficou na versão anterior traz a data dessa versão, não a da leitura nova', () => {

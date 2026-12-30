@@ -8,12 +8,12 @@ import { NoBancoSchema, type NoBanco } from './esquemas';
 import type { CitacaoNormativa } from './citacoes';
 import { fonteDoPrecedente, linkOficialDoTema } from '../stj/corpus';
 import type { ManifestoStj } from '../stj/coletar';
-import { temTeseFirmada, type PrecedenteStj } from '../stj/precedentes';
+import { entraNoGrafo, type PrecedenteStj } from '../stj/precedentes';
 
 /** `citacoes` extrai, de um texto, os dispositivos do NormaViva que ele cita (ver `citacoes.ts`); sem ela, o nó sai sem atalhos. */
 export function nosDosPrecedentesStj(precedentes: PrecedenteStj[], m: ManifestoStj, citacoes: (texto: string) => CitacaoNormativa[] = () => []): NoBanco[] {
   return precedentes
-    .filter(p => temTeseFirmada(p) && !p.cancelado && (p.tipo === 'Tema' || p.tipo === 'IAC'))
+    .filter(entraNoGrafo)
     .map(p => {
       const fonte = fonteDoPrecedente(p, m);
       return NoBancoSchema.parse({

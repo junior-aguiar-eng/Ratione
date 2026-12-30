@@ -58,16 +58,21 @@ describe('Cobertura e desenho do grafo (F4-04)', () => {
     );
   });
 
-  it('registros do STJ sem tipo: a cobertura diz quantos esperam e o que acontece com eles; sem nenhum, não diz nada (F4-07)', () => {
-    const q = (novos: number, mantidos: number) => ({ novos: Array(novos).fill({ numero: '1475' }), mantidos: Array(mantidos).fill({ numero: '1270' }) });
-    const aviso = (novos: number, mantidos: number) => avisoDeQuarentena(q(novos, mantidos), '2026-12-29', dc);
-    assert.equal(
-      aviso(39, 4),
-      '43 registros do STJ aguardam identificação: o tribunal os publicou sem informar o tipo do precedente (leitura de 29/12/2026). Até lá, os 39 novos ficam fora da pesquisa e os 4 já conhecidos não são atualizados.'
-    );
-    assert.equal(aviso(1, 0), '1 registro do STJ aguarda identificação: o tribunal o publicou sem informar o tipo do precedente (leitura de 29/12/2026). Até lá, o novo fica fora da pesquisa.');
-    assert.match(aviso(0, 1)!, /Até lá, o já conhecido não é atualizado\.$/);
-    assert.equal(aviso(0, 0), null);
+  it('registros do STJ sem tipo: a cobertura diz quantos esperam, quantos não aparecem e quantos podem estar desatualizados (F4-07)', () => {
+    const aviso = (novos: number, semNo: number, comNo: number) =>
+      avisoDeQuarentena(
+        { novos: Array(novos).fill({ numero: '1475' }), mantidos: [...Array(semNo).fill({ numero: '1270', noGrafo: false }), ...Array(comNo).fill({ numero: '1076', noGrafo: true })] },
+        '2026-12-29',
+        dc
+      );
+    const varios = 'registros do STJ aguardam identificação: o tribunal os publicou sem informar o tipo do precedente (leitura de 29/12/2026). Até lá,';
+    // O conhecido sem tese firmada também não aparece na pesquisa: conta com os novos
+    assert.equal(aviso(39, 4, 0), `43 ${varios} ficam fora da pesquisa.`);
+    assert.equal(aviso(39, 4, 2), `45 ${varios} 43 ficam fora da pesquisa e 2 aparecem em versão que pode estar desatualizada.`);
+    assert.equal(aviso(1, 0, 1), `2 ${varios} 1 fica fora da pesquisa e 1 aparece em versão que pode estar desatualizada.`);
+    assert.equal(aviso(1, 0, 0), '1 registro do STJ aguarda identificação: o tribunal o publicou sem informar o tipo do precedente (leitura de 29/12/2026). Até lá, fica fora da pesquisa.');
+    assert.match(aviso(0, 0, 1)!, /Até lá, 1 aparece em versão que pode estar desatualizada\.$/);
+    assert.equal(aviso(0, 0, 0), null);
   });
 
   it('números em faixas, em ordem, sem repetir e sem aceitar o que não é número', () => {

@@ -524,13 +524,13 @@ Mesma fonte do §25, lida em **29/12/2026** pelo portal de Dados Abertos (licen�
 | Só a situação (28) | Temas 66, 67, 1079, 1119, 1124, 1129, 1130, 1153, 1158, 1190, 1198, 1225, 1230, 1251, 1304, 1311, 1312, 1329, 1339, 1369, 1373, 1380, 1391, 1393, 1401, 1406, 1421 e 1429 |
 | Saem | nenhum |
 
-**Quarentena.** O manifesto (`corpus/stj/manifesto.json`) lista os 43 registros. Os 39 novos ficam fora do corpus. Os 4 conhecidos seguem na leitura de 22/10/2026, com as linhas originais em `corpus/stj/mantidos.json` e aquela data na procedência. Nenhum dos 4 tinha tese na versão mantida, então não aparecem no site, embora o STJ já publique texto no campo da tese para eles.
+**Quarentena.** O manifesto (`corpus/stj/manifesto.json`) lista os 43 registros. Os 39 novos ficam fora do corpus. Os 4 conhecidos seguem na leitura de 22/10/2026, com as linhas originais em `corpus/stj/mantidos.json` e aquela data na procedência. Nenhum dos 4 tinha tese na versão mantida, então os 43 ficam fora da pesquisa do site, embora o STJ já publique texto no campo da tese para os 4. Se um conhecido com tese perder o tipo, ele continua na pesquisa e o aviso da tela diz que a versão pode estar desatualizada.
 
 **Limite da quarentena: 10% dos sequenciais do arquivo e 1% dos precedentes do corpus.** Acima de qualquer um dos dois, a leitura é erro.
 
-- Hoje são 1,8% (43 de 2.403, teto 240) e 0,2% (4 de 2.364, teto 23). No ritmo observado, de 4 a 5 registros por semana e um conhecido a cada duas ou três, os dois tetos seriam atingidos em nove a onze meses.
+- Hoje são 1,8% (43 de 2.403, teto 240) e 0,2% (4 de 2.364, teto 23). O ritmo foi de 4 registros por semana desde 15/10 e de 7 em dezembro (22 dos 39 novos foram afetados de 1º a 22/12). Assim o teto do arquivo chega em seis a onze meses, e o do corpus, com um conhecido a cada duas ou três semanas, em nove a onze.
 - Falha de exportação é de outra ordem: a cópia de 13/11/2026 cortou o rótulo de 837 linhas, 35% do arquivo.
 - O teto do corpus existe porque 98% do arquivo já é conhecido: uma pane que apague tipos aparece primeiro ali, e cada conhecido em quarentena é um precedente que deixa de ser atualizado.
-- Um teto de 5% seria alcançado em abril ou maio de 2027 e pararia a conferência pelo mesmo motivo de agora.
+- Um teto de 5% seria alcançado entre março e maio de 2027 e pararia a conferência pelo mesmo motivo de agora.
 
 Chegar ao teto pede decisão, não ajuste automático: confirmar com o STJ o tipo desses registros ou rever `LIMITE_SEM_TIPO` em `packages/tesemap/src/stj/precedentes.ts`.

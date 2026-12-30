@@ -18,14 +18,11 @@ import { juntarEspacos } from '@ratione/core';
 import { join } from 'node:path';
 import { baixarConjunto, hojeEmBrasilia, origemDosTemas, type ManifestoDoPortal } from '../stj/coletar';
 import { carregarPrecedentesStj, manifestoStj } from '../stj/corpus';
-import { conciliarLeitura, emAmostra, exigirCobertura, temTeseFirmada, type LeituraStj, type PrecedenteStj, type QuarentenaStj, type RegistroSemTipo } from '../stj/precedentes';
+import { conciliarLeitura, emAmostra, entraNoGrafo, exigirCobertura, sumiramDaQuarentena, type LeituraStj, type PrecedenteStj, type QuarentenaStj, type RegistroSemTipo } from '../stj/precedentes';
 import { manifestoSumulasStj } from '../stj/sumulas-corpus';
 import { manifestoStf } from '../stf/corpus';
 
 export const PRAZO_FONTE_MANUAL_DIAS = 90;
-
-/** O que vira nó do grafo (mesmo critério de `nosDosPrecedentesStj`). */
-const noGrafo = (p: PrecedenteStj) => temTeseFirmada(p) && !p.cancelado && (p.tipo === 'Tema' || p.tipo === 'IAC');
 
 export interface MudancasNosPrecedentes {
   /** Passou a ter nó no grafo: precedente novo com tese, ou tese firmada agora. */
@@ -45,9 +42,9 @@ export function compararPrecedentes(antes: PrecedenteStj[], depois: PrecedenteSt
   const m: MudancasNosPrecedentes = { entram: [], saem: [], teseAlterada: [], situacaoAlterada: [] };
   for (const [id, novo] of d) {
     const velho = a.get(id);
-    const estava = !!velho && noGrafo(velho);
-    if (noGrafo(novo) && !estava) m.entram.push(id);
-    else if (!noGrafo(novo) && estava) m.saem.push(id);
+    const estava = !!velho && entraNoGrafo(velho);
+    if (entraNoGrafo(novo) && !estava) m.entram.push(id);
+    else if (!entraNoGrafo(novo) && estava) m.saem.push(id);
     else if (estava && velho) {
       if (juntarEspacos(velho.tese ?? '') !== juntarEspacos(novo.tese ?? '')) m.teseAlterada.push(id);
       else if (velho.situacao !== novo.situacao) m.situacaoAlterada.push(id);
@@ -97,12 +94,6 @@ function entradasManuais() {
   ];
 }
 
-/** Ninguém sai da quarentena em silêncio: ou o STJ informa o tipo, ou o sumiço vai ao relatório. */
-export function sumiramDaQuarentena(antes: RegistroSemTipo[], leitura: LeituraStj): RegistroSemTipo[] {
-  const lidos = new Set([...leitura.precedentes, ...leitura.quarentena].map(r => r.sequencial));
-  return antes.filter(q => !lidos.has(q.sequencial));
-}
-
 export function montarRelatorio(
   hoje: string,
   atual: ManifestoDoPortal,
@@ -124,7 +115,7 @@ function quarentenaEmMarkdown({ linhas, novos, mantidos, sumiram, origem }: Rela
   const L = ['### Registros do STJ em quarentena', ''];
   L.push(`Linhas com \`tipoPrecedente\` vazio: **${linhas}**. Sequenciais: **${novos.length + mantidos.length}**. Não foram comparados nem contam como exclusão, e o tipo não foi presumido.`, '');
   if (novos.length > 0) L.push(`- Novos, fora do corpus até o STJ informar o tipo (${novos.length}): ${comNumero(novos)}`);
-  if (mantidos.length > 0) L.push(`- Já no corpus, mantidos na última versão íntegra (${mantidos.length}): ${mantidos.map(q => `${q.id} (sequencial ${q.sequencial}, versão de ${q.versaoDe})`).join(', ')}`);
+  if (mantidos.length > 0) L.push(`- Já no corpus, mantidos na última versão íntegra (${mantidos.length}): ${mantidos.map(q => `${q.id} (sequencial ${q.sequencial}, versão de ${q.versaoDe}${q.noGrafo ? ', no site' : ''})`).join(', ')}`);
   if (sumiram.length > 0) L.push(`- Esperavam identificação e não constam mais do arquivo, conferir na fonte (${sumiram.length}): ${comNumero(sumiram)}`);
   L.push(`- Origem: ${origem}`, '');
   return L;

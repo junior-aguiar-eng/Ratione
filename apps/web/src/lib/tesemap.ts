@@ -220,7 +220,8 @@ export function coberturaPorExtenso(itens: Cobertura[]): string {
 /** O que a tela usa da quarentena do manifesto. O tipo é declarado porque o JSON com as listas vazias, quando o STJ identificar todos, vira `never[]`. */
 export interface QuarentenaDoStj {
   novos: Array<{ numero: string }>;
-  mantidos: Array<{ numero: string }>;
+  /** `noGrafo`: a versão anterior tem tese e aparece na pesquisa. */
+  mantidos: Array<{ numero: string; noGrafo: boolean }>;
 }
 
 /**
@@ -231,9 +232,11 @@ export function avisoDeQuarentena({ novos, mantidos }: QuarentenaDoStj, lidoEm: 
   const total = novos.length + mantidos.length;
   if (total === 0) return null;
   const n = (quantos: number, um: string, varios: string) => (quantos === 1 ? um : varios.replace('#', quantos.toLocaleString('pt-BR')));
+  const visiveis = mantidos.filter(q => q.noGrafo).length;
+  const fora = total - visiveis;
   const destinos = [
-    novos.length > 0 && n(novos.length, 'o novo fica fora da pesquisa', 'os # novos ficam fora da pesquisa'),
-    mantidos.length > 0 && n(mantidos.length, 'o já conhecido não é atualizado', 'os # já conhecidos não são atualizados')
+    fora > 0 && n(fora, visiveis ? '1 fica fora da pesquisa' : 'fica fora da pesquisa', visiveis ? '# ficam fora da pesquisa' : 'ficam fora da pesquisa'),
+    visiveis > 0 && n(visiveis, '1 aparece em versão que pode estar desatualizada', '# aparecem em versão que pode estar desatualizada')
   ].filter(Boolean);
   const abertura = n(total, '1 registro do STJ aguarda identificação: o tribunal o publicou', '# registros do STJ aguardam identificação: o tribunal os publicou');
   return `${abertura} sem informar o tipo do precedente (leitura de ${dataCurta(lidoEm)}). Até lá, ${destinos.join(' e ')}.`;

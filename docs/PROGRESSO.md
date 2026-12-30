@@ -11,7 +11,8 @@ F4-07 - Conferência semanal do STJ no TeseMap. Quarentena, corpus de 29/12/2026
 ## O que foi feito
 - Registro do STJ com `tipoPrecedente` vazio não derruba mais a leitura. Vai para quarentena, com quantidade, sequenciais e origem no relatório e na issue. As linhas válidas são comparadas.
 - Leitura real de 29/12/2026 terminou em 2: 24 teses entram no grafo, 4 têm outra redação, nenhum precedente sai. Em quarentena, 45 linhas de 43 sequenciais. Depois da coleta, a verificação terminou em 0.
-- `/tesemap` avisa que 43 registros aguardam identificação pelo STJ. Conferido no navegador com um banco local de teste, em desktop e a 390 px.
+- `/tesemap` avisa que 43 registros aguardam identificação pelo STJ e ficam fora da pesquisa. Conferido no navegador com um banco local de teste, em desktop e a 390 px.
+- Revisão pelo agente `revisor` sem bloqueante. Os dois pontos importantes foram corrigidos: a coleta também avisa quem some da quarentena, e a tela separa quem não aparece de quem pode estar desatualizado.
 
 ## Decisões
 - Limite da quarentena de 10% dos sequenciais do arquivo e 1% do corpus: acima disso é arquivo quebrado, e a leitura vira erro. Justificativa em fontes §33.
@@ -19,7 +20,7 @@ F4-07 - Conferência semanal do STJ no TeseMap. Quarentena, corpus de 29/12/2026
 - O tipo não é presumido como Tema: 39 dos 43 têm situação que nenhum precedente com tipo tem ("Relevância reconhecida" e variantes), indício de espécie nova.
 
 ## Pendências
-- F4-07, com autorização do responsável: merge (publica o site), `pnpm carregar:tesemap` e, depois da carga, os totais na Metodologia, no `README.md` e em `supabase/LEIA-ME.md` (de 7.734 para 7.758 nós; STJ de 1.150 para 1.174).
+- F4-07, com autorização do responsável: merge (publica o site), `pnpm carregar:tesemap` logo depois do deploy (até lá a tela mostra o acervo de 22/10 com o aviso de 29/12) e, depois da carga, os totais na Metodologia, no `README.md` e em `supabase/LEIA-ME.md` (de 7.734 para 7.758 nós; STJ de 1.150 para 1.174).
 - F4-07: perguntar ao STJ qual é o tipo dos registros com situação "Relevância reconhecida".
 - F3-10: conferir os recibos da publicação da Constituição e, no banco publicado, a edição pelo hash, os §§ 17 e 18 do art. 195 e as seis versões anteriores. Não repetir a carga se a assinatura já confere.
 - Sete normas da F3-09 em revisão, calendários de 2027 da F2 e aceite humano do Autos.

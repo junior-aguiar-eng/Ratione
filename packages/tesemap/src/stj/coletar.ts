@@ -15,7 +15,7 @@ import { writeFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { join } from 'node:path';
 import { USER_AGENT_NAVEGADOR as USER_AGENT } from '@ratione/core';
-import { conciliarLeitura, lerPrecedentes, type LeituraStj, type QuarentenaStj } from './precedentes';
+import { conciliarLeitura, lerPrecedentes, sumiramDaQuarentena, type LeituraStj, type QuarentenaStj, type RegistroSemTipo } from './precedentes';
 import { carregarPrecedentesStj, manifestoStj, sha256De, versoesParaManter } from './corpus';
 
 const PORTAL = 'https://dadosabertos.web.stj.jus.br';
@@ -132,24 +132,26 @@ export async function baixarConjunto(): Promise<ConjuntoBaixado> {
 }
 
 /** Troca o corpus de `pasta` pela leitura nova, sem perder quem ficou sem tipo. Recusa tudo antes de gravar se a leitura não fechar com o corpus. */
-export function gravarConjunto(baixado: ConjuntoBaixado, pasta = PASTA): ManifestoStj {
-  const { precedentes, quarentena } = baixado;
-  const conciliada = conciliarLeitura(carregarPrecedentesStj(pasta), { precedentes, quarentena }, manifestoStj(pasta).lidoEm, origemDosTemas(baixado.manifesto));
-  const mantidas = `${JSON.stringify(versoesParaManter(conciliada.quarentena.mantidos.map(q => q.sequencial), pasta), null, 2)}\n`;
-  const manifesto: ManifestoStj = { ...baixado.manifesto, quarentena: conciliada.quarentena, versoesMantidas: { arquivo: 'mantidos.json', sha256: sha256De(mantidas) } };
+export function gravarConjunto(baixado: ConjuntoBaixado, pasta = PASTA): { manifesto: ManifestoStj; sumiram: RegistroSemTipo[] } {
+  const anterior = manifestoStj(pasta);
+  const { quarentena } = conciliarLeitura(carregarPrecedentesStj(pasta), baixado, anterior.lidoEm, origemDosTemas(baixado.manifesto));
+  const mantidas = `${JSON.stringify(versoesParaManter(quarentena.mantidos.map(q => q.sequencial), pasta), null, 2)}\n`;
+  const manifesto: ManifestoStj = { ...baixado.manifesto, quarentena, versoesMantidas: { arquivo: 'mantidos.json', sha256: sha256De(mantidas) } };
   for (const a of manifesto.arquivos) writeFileSync(join(pasta, a.arquivo), gzipSync(baixado.bytes[a.nome], { level: 9 }));
   writeFileSync(join(pasta, manifesto.versoesMantidas.arquivo), mantidas, 'utf-8');
   writeFileSync(join(pasta, 'manifesto.json'), JSON.stringify(manifesto, null, 2) + '\n', 'utf-8');
-  return manifesto;
+  return { manifesto, sumiram: sumiramDaQuarentena(anterior.quarentena.novos, baixado) };
 }
 
 async function main() {
   const baixado = await baixarConjunto();
-  const { arquivos, licenca, quarentena } = gravarConjunto(baixado);
+  const { manifesto, sumiram } = gravarConjunto(baixado);
+  const { arquivos, licenca, quarentena } = manifesto;
   for (const a of arquivos) console.log(`ok   ${a.nome}  ${(a.bytes / 1024).toFixed(0)} KB  modificado em ${a.modificadoEm}  ${a.sha256.slice(0, 12)}`);
   console.log(`${baixado.precedentes.length} precedentes lidos (${licenca}).`);
   const { linhas, novos, mantidos } = quarentena;
   if (linhas > 0) console.log(`${linhas} linhas sem tipo em quarentena: ${novos.length} registros novos fora do corpus, ${mantidos.length} mantidos na última versão íntegra (${mantidos.map(q => q.id).join(', ') || 'nenhum'}).`);
+  if (sumiram.length > 0) console.log(`ATENÇÃO: ${sumiram.length} registros esperavam identificação e não constam mais do arquivo, conferir na fonte: ${sumiram.map(q => `${q.sequencial} (nº ${q.numero})`).join(', ')}`);
 }
 
 if (require.main === module) void main();

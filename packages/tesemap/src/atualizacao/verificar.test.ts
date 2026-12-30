@@ -3,10 +3,11 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
-import { compararPrecedentes, fontesManuaisVencidas, montarRelatorio, PRAZO_FONTE_MANUAL_DIAS, relatorioEmMarkdown, sumiramDaQuarentena, verificarAtualizacao } from './verificar';
+import { compararPrecedentes, fontesManuaisVencidas, montarRelatorio, PRAZO_FONTE_MANUAL_DIAS, relatorioEmMarkdown, verificarAtualizacao } from './verificar';
 import { hojeEmBrasilia, selecionarRecurso } from '../stj/coletar';
 import { carregarPrecedentesStj, manifestoStj } from '../stj/corpus';
-import { lerPrecedentes, type PrecedenteStj } from '../stj/precedentes';
+import { lerCsv } from '../stj/csv';
+import { entraNoGrafo, montarPrecedentes, sumiramDaQuarentena, type LinhaCsv, type PrecedenteStj } from '../stj/precedentes';
 import { manifestoSumulasStj } from '../stj/sumulas-corpus';
 import { manifestoStf } from '../stf/corpus';
 
@@ -69,18 +70,17 @@ describe('Atualização periódica do TeseMap: o que mudou nos precedentes do ST
 
 describe('Verificação semanal com registros do STJ sem tipo (F4-07)', () => {
   const atual = manifestoStj();
-  const bruto = (nome: string) => gunzipSync(readFileSync(join(__dirname, '..', '..', 'corpus', 'stj', nome))).toString('utf-8');
-  const TEMAS = bruto('temas.csv.gz').replace(/\r?\n?$/, '\n');
-  const PROCESSOS = bruto('processos.csv.gz');
-  const colunas = TEMAS.slice(0, TEMAS.indexOf('\n')).trim().split(',');
-  const linha = (sequencialPrecedente: string, tipoPrecedente: string, numeroPrecedente: string, teseFirmada = '') => {
-    const c: Record<string, string> = { sequencialPrecedente, tipoPrecedente, numeroPrecedente, teseFirmada, situacao: 'Acórdão Publicado' };
-    return `${colunas.map(k => c[k] ?? '').join(',')}\n`;
-  };
-  const verificar = (temas: string, sha256?: string) =>
+  const linhasDe = (nome: string) => lerCsv(gunzipSync(readFileSync(join(__dirname, '..', '..', 'corpus', 'stj', nome))).toString('utf-8'));
+  const TEMAS = linhasDe('temas.csv.gz');
+  const PROCESSOS = linhasDe('processos.csv.gz');
+  const alvo = real.find(p => entraNoGrafo(p) && !p.mantidoDe)!;
+  const linha = (sequencialPrecedente: string, tipoPrecedente: string, numeroPrecedente: string, teseFirmada = ''): LinhaCsv => ({
+    ...Object.fromEntries(Object.keys(TEMAS[0]).map(c => [c, ''])), sequencialPrecedente, tipoPrecedente, numeroPrecedente, teseFirmada, situacao: 'Acórdão Publicado'
+  });
+  const verificar = (temas: LinhaCsv[], sha256?: string) =>
     verificarAtualizacao(hoje, async () => ({
       manifesto: { ...atual, arquivos: atual.arquivos.map(a => ({ ...a, sha256: sha256 ?? a.sha256 })) },
-      ...lerPrecedentes(temas, PROCESSOS)
+      ...montarPrecedentes(temas, PROCESSOS, 'https://origem/temas.csv')
     }));
   const OUTRO = '0'.repeat(64);
 
@@ -94,7 +94,7 @@ describe('Verificação semanal com registros do STJ sem tipo (F4-07)', () => {
   });
 
   it('2: um registro sem tipo não esconde a tese nova, e quem perdeu o tipo não sai do grafo', async () => {
-    const r = await verificar(TEMAS.replace(/^3020,Tema,/gm, '3020,,') + linha('999001', '', '9901', 'Tese sem tipo') + linha('999002', 'Tema', '9902', 'Tese nova'), OUTRO);
+    const r = await verificar([...TEMAS.map(l => (l.sequencialPrecedente === alvo.sequencial ? { ...l, tipoPrecedente: '' } : l)), linha('999001', '', '9901', 'Tese sem tipo'), linha('999002', 'Tema', '9902', 'Tese nova')], OUTRO);
     assert.ok(r.codigo === 2);
     assert.deepEqual(r.relatorio.stj.mudancas, { entram: ['STJ-TEMA-9902'], saem: [], teseAlterada: [], situacaoAlterada: [] });
     const { quarentena } = r.relatorio.stj;
@@ -107,7 +107,7 @@ describe('Verificação semanal com registros do STJ sem tipo (F4-07)', () => {
     const sequenciais = quarentena.novos.length + quarentena.mantidos.length;
     assert.ok(md.includes(`vazio: **${quarentena.linhas}**. Sequenciais: **${sequenciais}**.`));
     for (const q of quarentena.novos) assert.ok(md.includes(`${q.sequencial} (nº ${q.numero})`), 'lista completa, sem amostra');
-    assert.ok(md.includes(`STJ-TEMA-1076 (sequencial 3020, versão de ${atual.lidoEm})`));
+    assert.ok(md.includes(`${alvo.id} (sequencial ${alvo.sequencial}, versão de ${atual.lidoEm}, no site)`));
     assert.ok(md.includes(quarentena.origem));
   });
 
@@ -120,12 +120,12 @@ describe('Verificação semanal com registros do STJ sem tipo (F4-07)', () => {
   });
 
   it('1: tipo desconhecido, quarentena acima do limite e recurso ambíguo no catálogo não geram comparação', async () => {
-    const muitos = Array.from({ length: 400 }, (_, i) => linha(String(990000 + i), '', String(9000 + i))).join('');
+    const muitos = Array.from({ length: 400 }, (_, i) => linha(String(990000 + i), '', String(9000 + i)));
     const [arquivo] = atual.arquivos;
     const recurso = { id: arquivo.url.split('/resource/')[1].split('/')[0], name: arquivo.nome, url: arquivo.url, last_modified: null };
     const casos: Array<[Promise<Awaited<ReturnType<typeof verificar>>>, RegExp]> = [
-      [verificarAtualizacao(hoje, async () => ({ manifesto: atual, ...lerPrecedentes(TEMAS + linha('999001', 'Controvérsi', '1'), PROCESSOS) })), /desconhecido.*Controvérsi.*999001/],
-      [verificar(TEMAS + muitos, OUTRO), /acima do limite/],
+      [verificar([...TEMAS, linha('999001', 'Controvérsi', '1')], OUTRO), /desconhecido.*Controvérsi.*999001.*https:\/\/origem\/temas\.csv/],
+      [verificar([...TEMAS, ...muitos], OUTRO), /acima do limite/],
       [verificarAtualizacao(hoje, async () => { selecionarRecurso([recurso, recurso], arquivo); throw Error('não deveria chegar aqui'); }), /ambígua/]
     ];
     for (const [resultado, mensagem] of casos) {
