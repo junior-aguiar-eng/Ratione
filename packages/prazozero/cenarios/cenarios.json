@@ -12384,7 +12384,7 @@
     "id": "tst-2027-suspensao-janeiro",
     "categoria": "verificado",
     "descricao": "TST: recesso até 20/01/2027 e prazos suspensos também em 21 e 22/01; a contagem volta em 25/01",
-    "fundamento": "Ato Conjunto TST.CSJT.GP 63/2026, Anexo, e Ato Conjunto TST.CSJT.GP 82/2026, art. 1º (lidos em 29/12/2026); CLT, arts. 775 e 775-A",
+    "fundamento": "Ato Conjunto TST.CSJT.GP 63/2026, Anexo, e Ato Conjunto TST.CSJT.GP 82/2026, arts. 1º e 3º (lidos em 29/12/2026); CLT, arts. 775 e 775-A",
     "entrada": {
       "dataEvento": "2026-12-17",
       "tipoEvento": "publicacao",
@@ -12425,8 +12425,8 @@
   {
     "id": "tst-2027-suspensao-janeiro-dje",
     "categoria": "verificado",
-    "descricao": "TST: disponibilização em 21/01/2027, dia com expediente e prazos suspensos. O sistema leva a publicação para 25/01 e conta a partir de 26/01. Confirmar se a publicação não seria 22/01, com contagem desde 25/01 (vencimento um dia antes)",
-    "fundamento": "Ato Conjunto TST.CSJT.GP 63/2026, Anexo, e Ato Conjunto TST.CSJT.GP 82/2026, art. 1º (lidos em 29/12/2026); CLT, arts. 775 e 775-A",
+    "descricao": "TST: disponibilização em 21/01/2027. Nos dias 21 e 22/01 só os prazos param e as publicações continuam (art. 3º): publicação em 22/01 e contagem desde 25/01. Confirmar: se nada se publicasse antes de 25/01, o vencimento seria um dia depois",
+    "fundamento": "Ato Conjunto TST.CSJT.GP 63/2026, Anexo, e Ato Conjunto TST.CSJT.GP 82/2026, arts. 1º e 3º (lidos em 29/12/2026); CLT, arts. 775 e 775-A",
     "entrada": {
       "dataEvento": "2027-01-21",
       "tipoEvento": "disponibilizacao_dje",
@@ -12435,9 +12435,9 @@
       "regime": "clt_dias_uteis"
     },
     "esperado": {
-      "dataPublicacao": "2027-01-25",
-      "dataTermoInicial": "2027-01-26",
-      "dataVencimentoFinal": "2027-02-01",
+      "dataPublicacao": "2027-01-22",
+      "dataTermoInicial": "2027-01-25",
+      "dataVencimentoFinal": "2027-01-29",
       "foiProrrogadoTermoFinal": false,
       "calendarioVerificado": true,
       "rastro": {
@@ -12459,7 +12459,7 @@
     "id": "tst-2027-dia-do-servidor",
     "categoria": "verificado",
     "descricao": "TST 2027: 29/10 (ponto facultativo, no vencimento), 01/11 (Todos os Santos) e 02/11 (Finados) prorrogam para 03/11",
-    "fundamento": "Ato Conjunto TST.CSJT.GP 63/2026, Anexo, e Ato Conjunto TST.CSJT.GP 82/2026, art. 1º (lidos em 29/12/2026); CLT, arts. 775 e 775-A",
+    "fundamento": "Ato Conjunto TST.CSJT.GP 63/2026, Anexo, e Ato Conjunto TST.CSJT.GP 82/2026, arts. 1º e 3º (lidos em 29/12/2026); CLT, arts. 775 e 775-A",
     "entrada": {
       "dataEvento": "2027-10-27",
       "tipoEvento": "publicacao",
@@ -14266,7 +14266,7 @@
     "id": "trt2-2027-suspensao-janeiro",
     "categoria": "verificado",
     "descricao": "TRT2: recesso até 20/01/2027 e prazos suspensos também em 21 e 22/01; a contagem volta em 25/01 (feriado municipal de São Paulo, que não entra)",
-    "fundamento": "Ato Conjunto TST.CSJT.GP 82/2026, art. 1º (lido em 29/12/2026); CLT, arts. 775 e 775-A",
+    "fundamento": "Ato Conjunto TST.CSJT.GP 82/2026, arts. 1º e 3º (lido em 29/12/2026); CLT, arts. 775 e 775-A",
     "entrada": {
       "dataEvento": "2026-12-17",
       "tipoEvento": "publicacao",
@@ -14305,10 +14305,48 @@
     "alternativaEsperada": null
   },
   {
+    "id": "trt2-2027-suspensao-janeiro-dje",
+    "categoria": "verificado",
+    "descricao": "TRT2: disponibilização em 08/01/2027, no recesso: publicação em 21/01, primeiro dia útil depois dele (há expediente), e contagem desde 25/01, quando os prazos voltam. Mesma dúvida do cenário do TST",
+    "fundamento": "Ato Conjunto TST.CSJT.GP 82/2026, arts. 1º e 3º (lido em 29/12/2026); CLT, arts. 775 e 775-A",
+    "entrada": {
+      "dataEvento": "2027-01-08",
+      "tipoEvento": "disponibilizacao_dje",
+      "diasPrazo": 8,
+      "tribunalId": "TRT2",
+      "regime": "clt_dias_uteis"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-01-21",
+      "dataTermoInicial": "2027-01-25",
+      "dataVencimentoFinal": "2027-02-03",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 4,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-01-22",
+            "motivo": "Suspensão dos prazos em toda a Justiça do Trabalho"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
     "id": "trt11-2027-suspensao-janeiro",
     "categoria": "verificado",
     "descricao": "TRT11 (sem calendário de 2027 lido): a suspensão de 21 e 22/01/2027 vale em toda a Justiça do Trabalho; sem selo",
-    "fundamento": "Ato Conjunto TST.CSJT.GP 82/2026, art. 1º (lido em 29/12/2026); CLT, arts. 775 e 775-A",
+    "fundamento": "Ato Conjunto TST.CSJT.GP 82/2026, arts. 1º e 3º (lido em 29/12/2026); CLT, arts. 775 e 775-A",
     "entrada": {
       "dataEvento": "2026-12-17",
       "tipoEvento": "publicacao",

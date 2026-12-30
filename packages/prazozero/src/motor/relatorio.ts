@@ -141,7 +141,7 @@ export function relatorioAlteracoes(p: ParametrosCalculoPrazo, r: ResultadoCalcu
     descricao:
       'Se o sistema ficar indisponível por motivo técnico, o prazo para petição eletrônica se prorroga para o primeiro dia útil seguinte à resolução do problema. A data supõe a indisponibilidade no último dia. Confira o ato do tribunal que a declara.',
     fundamentoLegal: 'Lei 11.419/2006, art. 10, §§ 1º e 2º; CPC, art. 224, § 1º',
-    dataSeAplicar: motor.obterProximoDiaUtil(venc, ctx)
+    dataSeAplicar: motor.obterProximoDiaDePrazo(venc, ctx)
   });
 
   // 6. Intimação eletrônica pelo portal

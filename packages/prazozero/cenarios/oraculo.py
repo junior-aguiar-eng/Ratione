@@ -24,6 +24,18 @@ UF_DO_TRIBUNAL = {"TRT1": "RJ", "TRT2": "SP", "TRT3": "MG", "TRT4": "RS", "TRT5"
 # Calendários dos Tribunais Regionais do Trabalho, por ano (dado compartilhado com o motor: ver gerar_trts.py). A entrada "TODOS" vale para os 24 TRTs.
 TRTS_DO_ANO = {a: {t["id"]: t for t in json.loads(Path(__file__).with_name(f"trts-{a}.json").read_text(encoding="utf-8"))} for a in (2026, 2027)}
 TRTS = TRTS_DO_ANO[2026]  # os 24 tribunais
+# Prazo suspenso com expediente e publicações normais, (tribunal, dia) -> motivo: o dia não conta, mas a publicação pode cair nele.
+# Ato Conjunto TST.CSJT.GP 82/2026, arts. 1º a 3º: no TST pela transcrição abaixo; nos 24 TRTs pela opção `suspensao` do JSON (entrada "TODOS").
+PRAZO_SUSPENSO = {("TST", date(2027, 1, dia_)): "Suspensão dos prazos em toda a Justiça do Trabalho (Ato Conjunto TST.CSJT.GP 82/2026)" for dia_ in (21, 22)}
+for _trts in TRTS_DO_ANO.values():
+    for _id, _dados in _trts.items():
+        for _spec, _nome, *_op in _dados["dias"]:
+            if _op and _op[0].get("suspensao"):
+                _ini, _, _fim = _spec.partition("/")
+                _d, _ate = date.fromisoformat(_ini), date.fromisoformat(_fim or _ini)
+                while _d <= _ate:
+                    PRAZO_SUSPENSO.update({(_t, _d): _nome for _t in (TRTS if _id == "TODOS" else [_id])})
+                    _d += timedelta(1)
 FIXOS_VERIFICADOS = [(1, 1), (4, 21), (5, 1), (9, 7), (10, 12), (11, 2), (11, 15), (12, 25)]
 # Pontos facultativos de 2026, idênticos nos atos de STF, STJ e TST: (mês, dia, parcial)
 PF_2026 = [(2, 18, True), (4, 20, False), (6, 4, False), (6, 5, False), (8, 10, False), (10, 30, False), (12, 7, False)]
@@ -311,6 +323,8 @@ def calendario(ano: int, trib: str, uf: str, completo: bool):
             for item in dados["dias"] if dados else []:
                 spec, nome, *resto = item
                 op = resto[0] if resto else {}
+                if op.get("suspensao"):
+                    continue  # há expediente: ver PRAZO_SUSPENSO
                 ini, _, fim = spec.partition("/")
                 for d in intervalo(date.fromisoformat(ini), date.fromisoformat(fim or ini)):
                     if op.get("parcial"):
@@ -319,9 +333,6 @@ def calendario(ano: int, trib: str, uf: str, completo: bool):
                     else:
                         ev(d, not (op.get("pf") or op.get("alerta")), nome)
     if ano == 2027:
-        if trib == "TST":  # Ato Conjunto TST.CSJT.GP 82/2026, art. 1º: prazos suspensos em toda a Justiça do Trabalho (nos TRTs, pelo JSON)
-            for d in dias_de("01-21 01-22"):
-                ev(d, True, "Suspensão dos prazos em toda a Justiça do Trabalho (Ato Conjunto TST.CSJT.GP 82/2026)")
         for d in dias_de(NU_2027.get(trib, "")):
             ev(d, True, f"{trib}: sem expediente ({FONTE_2027.get(trib)})")
         for d in dias_de(ALERTA_2027.get(trib, "")):
@@ -537,9 +548,14 @@ class Ctx:
         nu, pa, _, fac = self.cal(d.year)
         return d not in nu and d not in pa and d not in fac
 
-    def proximo_util(self, d):
+    def suspenso_por_ato(self, d):
+        """Só o prazo para: o dia tem expediente e publicações."""
+        return PRAZO_SUSPENSO.get((self.trib, d))
+
+    def proximo_util(self, d, com_prazo=False):
+        """Dia útil seguinte; com `com_prazo`, o primeiro em que o prazo também corre."""
         d += timedelta(1)
-        while not self.util(d):
+        while not self.util(d) or (com_prazo and self.suspenso_por_ato(d)):
             d += timedelta(1)
         return d
 
@@ -558,7 +574,7 @@ def calcular(e: dict, completo: bool) -> dict:
     evento = date.fromisoformat(e["dataEvento"])
     # DJe (CPC 224 §2º) e intimação eletrônica (CPC 231, V): o dia do começo é o dia útil seguinte
     pub = ctx.proximo_util(evento) if e["tipoEvento"] in ("disponibilizacao_dje", "intimacao_portal") else evento
-    termo_inicial = ctx.proximo_util(pub)
+    termo_inicial = ctx.proximo_util(pub, com_prazo=True)
     prorrogado = False
 
     rastro = {"fimsDeSemana": 0, "suspensaoDias": 0, "suspensaoDe": None, "suspensaoAte": None, "diasNaoUteis": []}
@@ -576,6 +592,9 @@ def calcular(e: dict, completo: bool) -> dict:
             if recesso and ctx.em_suspensao(fim):
                 marca_suspensao(fim)
                 continue
+            if ctx.suspenso_por_ato(fim):
+                rastro["diasNaoUteis"].append({"data": fim.isoformat(), "motivo": ctx.suspenso_por_ato(fim)})
+                continue
             contados += 1
             if contados == 1:
                 # No CPP a contagem é em dias corridos e o termo inicial é o primeiro dia contado (CPP, art. 798, § 1º), não o próximo dia útil
@@ -584,7 +603,7 @@ def calcular(e: dict, completo: bool) -> dict:
             prorrogado = True
             _, _, nomes_fim, _ = ctx.cal(fim.year)
             rastro["diasNaoUteis"].append({"data": fim.isoformat(), "motivo": "vencimento em dia não útil (" + ("fim de semana" if ctx.fim_de_semana(fim) else nomes_fim.get(fim, "sem expediente")) + "), prorrogado (CPP, art. 798, § 3º)"})
-            fim = ctx.proximo_util(fim)
+            fim = ctx.proximo_util(fim, com_prazo=True)
     else:
         contados, d = 0, pub
         while True:
@@ -594,6 +613,9 @@ def calcular(e: dict, completo: bool) -> dict:
                 continue
             if recesso and ctx.em_suspensao(d):
                 marca_suspensao(d)
+                continue
+            if ctx.suspenso_por_ato(d):
+                rastro["diasNaoUteis"].append({"data": d.isoformat(), "motivo": ctx.suspenso_por_ato(d)})
                 continue
             nu, pa, nomes_ano, fac = ctx.cal(d.year)
             if d in fac and (contados == 0 or contados + 1 == efetivo):
@@ -1368,10 +1390,10 @@ add("stf-2027-setembro", "verificado", "STF 2027: 06/09 (ponto facultativo, no v
     entrada("2027-09-03", "publicacao", 1, "STF"))
 add("stf-2027-depois-de-setembro", "verificado", "STF 2027: o ato lido vai só até setembro; prazo que vence em outubro sai sem o selo", STF27,
     entrada("2027-09-20", "publicacao", 15, "STF"))
-TST27 = "Ato Conjunto TST.CSJT.GP 63/2026, Anexo, e Ato Conjunto TST.CSJT.GP 82/2026, art. 1º (lidos em 29/12/2026); CLT, arts. 775 e 775-A"
+TST27 = "Ato Conjunto TST.CSJT.GP 63/2026, Anexo, e Ato Conjunto TST.CSJT.GP 82/2026, arts. 1º e 3º (lidos em 29/12/2026); CLT, arts. 775 e 775-A"
 add("tst-2027-suspensao-janeiro", "verificado", "TST: recesso até 20/01/2027 e prazos suspensos também em 21 e 22/01; a contagem volta em 25/01", TST27,
     entrada("2026-12-17", "publicacao", 8, "TST", regime="clt_dias_uteis"))
-add("tst-2027-suspensao-janeiro-dje", "verificado", "TST: disponibilização em 21/01/2027, dia com expediente e prazos suspensos. O sistema leva a publicação para 25/01 e conta a partir de 26/01. Confirmar se a publicação não seria 22/01, com contagem desde 25/01 (vencimento um dia antes)", TST27,
+add("tst-2027-suspensao-janeiro-dje", "verificado", "TST: disponibilização em 21/01/2027. Nos dias 21 e 22/01 só os prazos param e as publicações continuam (art. 3º): publicação em 22/01 e contagem desde 25/01. Confirmar: se nada se publicasse antes de 25/01, o vencimento seria um dia depois", TST27,
     entrada("2027-01-21", "disponibilizacao_dje", 5, "TST", regime="clt_dias_uteis"))
 add("tst-2027-dia-do-servidor", "verificado", "TST 2027: 29/10 (ponto facultativo, no vencimento), 01/11 (Todos os Santos) e 02/11 (Finados) prorrogam para 03/11", TST27,
     entrada("2027-10-27", "publicacao", 2, "TST", regime="clt_dias_uteis"))
@@ -1472,9 +1494,11 @@ add("tjap-2027-territorio-federal", "verificado", "TJAP 2027: 13/09 (aniversári
     entrada("2027-09-10", "publicacao", 1, "TJAP"))
 add("tjap-2027-dia-do-evangelico", "verificado", "TJAP 2027: 30/11 (Dia do Evangélico, ponto facultativo com prazos suspensos) não conta", TJAP27,
     entrada("2027-11-29", "publicacao", 1, "TJAP"))
-JT27 = "Ato Conjunto TST.CSJT.GP 82/2026, art. 1º (lido em 29/12/2026); CLT, arts. 775 e 775-A"
+JT27 = "Ato Conjunto TST.CSJT.GP 82/2026, arts. 1º e 3º (lido em 29/12/2026); CLT, arts. 775 e 775-A"
 add("trt2-2027-suspensao-janeiro", "verificado", "TRT2: recesso até 20/01/2027 e prazos suspensos também em 21 e 22/01; a contagem volta em 25/01 (feriado municipal de São Paulo, que não entra)", JT27,
     entrada("2026-12-17", "publicacao", 8, "TRT2", regime="clt_dias_uteis"))
+add("trt2-2027-suspensao-janeiro-dje", "verificado", "TRT2: disponibilização em 08/01/2027, no recesso: publicação em 21/01, primeiro dia útil depois dele (há expediente), e contagem desde 25/01, quando os prazos voltam. Mesma dúvida do cenário do TST", JT27,
+    entrada("2027-01-08", "disponibilizacao_dje", 8, "TRT2", regime="clt_dias_uteis"))
 add("trt11-2027-suspensao-janeiro", "verificado", "TRT11 (sem calendário de 2027 lido): a suspensão de 21 e 22/01/2027 vale em toda a Justiça do Trabalho; sem selo", JT27,
     entrada("2026-12-17", "publicacao", 8, "TRT11", regime="clt_dias_uteis"))
 
@@ -1497,10 +1521,10 @@ def cenarios_existentes(destino):
 
 
 def conteudo(c):
-    """O que o revisor validou: entrada, datas, selo, alternativa e dias que não contaram (sem o texto do motivo, que pode só mudar de redação)."""
+    """O que o revisor validou: fundamento, entrada, datas, selo, alternativa e dias que não contaram (sem o texto do motivo, que pode só mudar de redação)."""
     esperado = {k: v for k, v in c["esperado"].items() if k != "rastro"}
     rastro = {k: [d["data"] for d in v] if k == "diasNaoUteis" else v for k, v in c["esperado"].get("rastro", {}).items()}
-    return c["entrada"], esperado, rastro, c.get("alternativaEsperada")
+    return c["fundamento"], c["entrada"], esperado, rastro, c.get("alternativaEsperada")
 
 
 def gerar(preservar=None):
@@ -1737,6 +1761,22 @@ def gerar_aleatorios(n=600, semente=20261007):
     return saida
 
 
+def gerar_dias(ano):
+    """Calendário do ano, dia a dia (só de segunda a sexta), em todo tribunal. O teste compara com o do motor: um dia trocado ou esquecido de um
+    dos lados aparece mesmo que nenhum cenário passe por ele."""
+    def lista(dias):
+        return sorted(d.strftime("%m-%d") for d in dias if d.weekday() < 5)
+    saida = {}
+    for trib in ["STF", "STJ", "TST", "TSE"] + [f"TRF{n}" for n in range(1, 7)] + sorted(UF_DO_TRIBUNAL, key=lambda t: (t[:2], len(t), t)):
+        nu, pa, _, fac = calendario(ano, trib, UF_DO_TRIBUNAL.get(trib, ""), False)
+        nu_todos, pa_todos, _, _ = calendario(ano, trib, UF_DO_TRIBUNAL.get(trib, ""), True)
+        saida[trib] = {
+            "semExpediente": lista(nu), "parcial": lista(pa), "facultativo": lista(fac), "prazoSuspenso": lista(d for t, d in PRAZO_SUSPENSO if t == trib and d.year == ano),
+            "alerta": lista(nu_todos - nu - fac), "alertaParcial": lista(pa_todos - pa),
+        }
+    return "{\n" + ",\n".join(f'  "{t}": {json.dumps(v)}' for t, v in saida.items()) + "\n}\n"
+
+
 if __name__ == "__main__":
     # Checagem da Páscoa contra datas conhecidas antes de gerar qualquer gabarito
     conhecidas = {2023: (4, 9), 2024: (3, 31), 2025: (4, 20), 2026: (4, 5), 2027: (3, 28), 2028: (4, 16), 2029: (4, 1), 2030: (4, 21)}
@@ -1752,6 +1792,7 @@ if __name__ == "__main__":
     doc.write_text(gerar_revisao(cenarios), encoding="utf-8", newline="\n")
     aleatorios = Path(__file__).with_name("cenarios_aleatorios.json")
     aleatorios.write_text(json.dumps(gerar_aleatorios(), ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8", newline="\n")
+    Path(__file__).with_name("dias-2027.json").write_text(gerar_dias(2027), encoding="utf-8", newline="\n")
     pend = doc.with_name("VALIDACAO_PENDENTES.md")
     pend.write_text(gerar_pendentes(cenarios), encoding="utf-8", newline="\n")
     print(f"{len(cenarios)} cenários gravados em {destino.name} e {doc.name}; {aleatorios.name} atualizado")

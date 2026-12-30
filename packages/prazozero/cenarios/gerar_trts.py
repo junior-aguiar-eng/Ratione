@@ -8,7 +8,8 @@ O JSON é lido por este gerador (para o motor) e pelo oráculo (para o gabarito)
 for diferente. Quem confere se o DADO está certo é o revisor, pelos cenários. Cada item de `dias` é
 [intervalo "AAAA-MM-DD" ou "AAAA-MM-DD/AAAA-MM-DD", nome, opções], com as opções `pf` (ponto facultativo que só alerta), `alerta`
 (outro dia que só alerta: feriado municipal das sedes, feriado estadual de parte da região ou dia que o ato não menciona), `parcial`
-(expediente parcial), `fonte` e `fund` (para um dia que vem de outro ato).
+(expediente parcial), `suspensao` (há expediente e publicações, só o prazo não corre), `fonte` e `fund` (para um dia que vem de outro ato).
+As quatro primeiras não se combinam, e `pf` só vale para um dia de um tribunal.
 
 A entrada de id "TODOS" traz o que vale para os 24 TRTs de uma vez (ato conjunto do TST e do CSJT): o dia entra em todos, inclusive nos
 que ainda não têm o calendário do ano lido, e a fonte aparece no selo dos que têm.
@@ -46,13 +47,15 @@ def gerar() -> str:
                 opcoes = resto[0] if resto else {}
                 ini, fim = intervalo(spec)
                 assert ini[:4] == fim[:4] == str(ano), f"{trib}: {spec} fora de {ano}"
+                assert sum(bool(opcoes.get(o)) for o in ("pf", "alerta", "parcial", "suspensao")) <= 1, f"{trib}: {spec} combina opções de efeito"
+                assert not opcoes.get("pf") or (ini == fim and trib != TODOS), f"{trib}: {spec} com `pf` em intervalo ou em {TODOS}"
                 eventos.append(
                     {
                         "tribunais": TRTS if trib == TODOS else [trib],
                         "inicio": ini,
                         "fim": fim,
                         "nome": nome,
-                        "efeito": "expediente_parcial" if opcoes.get("parcial") else "nao_util",
+                        "efeito": "expediente_parcial" if opcoes.get("parcial") else "prazo_suspenso" if opcoes.get("suspensao") else "nao_util",
                         "verificacao": "pendente" if opcoes.get("alerta") else "ato_do_tribunal",
                         "fundamento": opcoes.get("fund", t["fund"]),
                         "fonte": opcoes.get("fonte", base),

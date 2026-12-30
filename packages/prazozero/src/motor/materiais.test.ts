@@ -89,6 +89,26 @@ describe('Prazos materiais: UF do tribunal', () => {
     assert.strictEqual(em2025.dataAlternativa, undefined);
   });
 
+  it('Justiça do Trabalho: a suspensão dos prazos em 21 e 22/01/2027 não prorroga a decadência, porque há expediente nesses dias', () => {
+    for (const tribunalId of ['TST', 'TRT2', 'TRT14']) {
+      const limite = (dataInicio: string) => {
+        const r = calcularPrazoMaterial({ tipo: 'acao_rescisoria', dataInicio, tribunalId });
+        return [r.dataLimite, r.prorrogado, r.dataAlternativa];
+      };
+      assert.deepStrictEqual(limite('2025-01-10'), ['2027-01-21', true, undefined], tribunalId); // vence no recesso
+      assert.deepStrictEqual(limite('2025-01-21'), ['2027-01-21', false, undefined], tribunalId);
+      assert.deepStrictEqual(limite('2025-01-22'), ['2027-01-22', false, undefined], tribunalId);
+      const ms = calcularPrazoMaterial({ tipo: 'mandado_seguranca', dataInicio: '2026-09-23', tribunalId });
+      assert.deepStrictEqual([ms.dataLimite, ms.dataAlternativa], ['2027-01-21', undefined], tribunalId);
+    }
+  });
+
+  it('TJCE depois do último dia lido (31/01/2027): o Carnaval de 2027 volta a ser só alternativa', () => {
+    const r = calcularPrazoMaterial({ tipo: 'acao_rescisoria', dataInicio: '2025-02-08', tribunalId: 'TJCE' });
+    assert.strictEqual(r.dataLimite, '2027-02-08');
+    assert.strictEqual(r.dataAlternativa, '2027-02-11');
+  });
+
   it('tribunalId minúsculo ("tjal") resolve UF normalmente nos prazos materiais', () => {
     const r = calcularPrazoMaterial({ tipo: 'acao_rescisoria', dataInicio: '2025-09-16', tribunalId: 'tjal' });
     assert.strictEqual(r.dataLimite, '2027-09-16');

@@ -10,9 +10,9 @@
         "lidoEm": "2026-12-29"
       }
     ],
-    "fund": "Ato Conjunto TST.CSJT.GP 82/2026, art. 1º",
+    "fund": "Ato Conjunto TST.CSJT.GP 82/2026, arts. 1º e 3º",
     "dias": [
-      ["2027-01-21/2027-01-22", "Suspensão dos prazos em toda a Justiça do Trabalho"]
+      ["2027-01-21/2027-01-22", "Suspensão dos prazos em toda a Justiça do Trabalho", {"suspensao": true}]
     ]
   },
   {
@@ -134,7 +134,7 @@
     "dias": [
       ["2027-01-02/2027-01-06", "Recesso forense (Lei 5.010, art. 62, I)"],
       ["2027-02-08/2027-02-09", "Carnaval (Lei 5.010, art. 62, III)"],
-      ["2027-02-10", "Quarta-feira de Cinzas (a portaria não a menciona; em 2026 houve resolução própria): só alerta", {"alerta": true}],
+      ["2027-02-10", "Quarta-feira de Cinzas (a portaria não a menciona; em 2026 houve resolução própria): só alerta", {"alerta": true, "fund": "Dia não previsto na Portaria TRT4 13/2026"}],
       ["2027-03-24/2027-03-26", "Semana Santa (Lei 5.010, art. 62, II)"],
       ["2027-08-11", "Dia do Magistrado e do Advogado (Lei 5.010, art. 62, IV)"],
       ["2027-09-20", "Revolução Farroupilha (Decreto estadual 36.180/1995)"],
@@ -321,7 +321,7 @@
       ["2027-02-08/2027-02-09", "Carnaval"],
       ["2027-02-10", "Quarta-feira de Cinzas"],
       ["2027-03-24/2027-03-28", "Semana Santa"],
-      ["2027-05-27", "Corpus Christi (nenhum ato de 2027 lido o prevê; em 2026 o tribunal não teve expediente): só alerta", {"alerta": true}],
+      ["2027-05-27", "Corpus Christi (nenhum ato de 2027 lido o prevê; em 2026 o tribunal não teve expediente): só alerta", {"alerta": true, "fund": "Dia não previsto no Regimento Interno do TRT9, art. 292"}],
       ["2027-08-13", "Dia do Advogado (transferido de 11/08)", {"fonte": "trt9-portaria-pres-correg-3-2026", "fund": "Portaria Presid-Correg TRT9 3/2026, art. 1º, I"}],
       ["2027-10-29", "Dia do Servidor Público (transferido de 28/10)", {"fonte": "trt9-portaria-pres-correg-3-2026", "fund": "Portaria Presid-Correg TRT9 3/2026, art. 1º, II"}],
       ["2027-11-01", "Dia de Todos os Santos"],
@@ -510,7 +510,7 @@
     "dias": [
       ["2027-01-02/2027-01-06", "Recesso forense (Lei 5.010, art. 62, I)"],
       ["2027-02-08/2027-02-09", "Carnaval (Lei 5.010, art. 62, III)"],
-      ["2027-02-10", "Quarta-feira de Cinzas (o ato não a menciona; em 2026 houve ato próprio): só alerta", {"alerta": true}],
+      ["2027-02-10", "Quarta-feira de Cinzas (o ato não a menciona; em 2026 houve ato próprio): só alerta", {"alerta": true, "fund": "Dia não previsto no Ato Presi Secor TRT17 59/2026"}],
       ["2027-03-24/2027-03-26", "Semana Santa (Lei 5.010, art. 62, II)"],
       ["2027-04-05", "Nossa Senhora da Penha (leis estaduais 3.599/1983 e 11.010/2019)"],
       ["2027-05-27", "Corpus Christi (feriado religioso)"],
@@ -574,7 +574,7 @@
         "chave": "trt19-ato-124-2026",
         "ato": "Ato nº 124/GP/TRT 19ª, de 28/09/2026 (Boletim Interno de 05/10/2026): feriados e pontos facultativos de 2027",
         "url": "https://asp1.trt19.jus.br/docspdf/rhdocs/BOLETIM_20261005111348786.PDF",
-        "lido": "inteiro teor (PDF digitalizado de 2 páginas, lido em imagem). Contam os dias da tabela do art. 1º: recesso, Carnaval, Cinzas, Semana Santa de 24 a 26/03, 27/05 (Corpus Christi), 24/06 e 29/06 (São João e São Pedro, leis estaduais 5.508 e 5.509/1993), 11/08, 16/09 (Emancipação Política de Alagoas), 29/10 (Dia do Servidor), 01 e 02/11 e 08/12. Fora: 27/08 (Padroeira de Maceió, municipal; CPC, art. 1.003, § 6º) e os feriados nacionais (já no motor). Atos posteriores não lidos",
+        "lido": "inteiro teor (PDF digitalizado de 2 páginas, lido em imagem). Contam os dias da tabela do art. 1º: recesso, Carnaval, Cinzas, Semana Santa de 24 a 26/03, 27/05 (Corpus Christi), 24/06 e 29/06 (São João e São Pedro, leis estaduais 5.508 e 5.509/1993), 11/08, 16/09 (Emancipação Política de Alagoas), 29/10 (Dia do Servidor), 01 e 02/11 e 08/12. A ementa fala em pontos facultativos, mas a tabela de 2027 tem uma só coluna, \"Feriados\", e nenhuma linha de ponto facultativo (a de 2026 tinha quatro). Fora: 27/08 (Padroeira de Maceió, municipal; CPC, art. 1.003, § 6º) e os feriados nacionais (já no motor). Atos posteriores não lidos",
         "lidoEm": "2026-12-29"
       }
     ],

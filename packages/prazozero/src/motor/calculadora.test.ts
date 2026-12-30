@@ -118,6 +118,40 @@ describe('MotorPrazoZero - Testes Processuais Reais (Sem Mocks)', () => {
     assert.strictEqual(motor.calcularPrazo({ dataEvento: '2026-12-18', tipoEvento: 'publicacao', diasPrazo: 1, tribunalId: 'TJSP' }).dataVencimentoFinal, '2027-01-21');
   });
 
+  it('Justiça do Trabalho: em 21 e 22/01/2027 só os prazos param; a publicação ocorre e a contagem começa em 25/01 (Ato Conjunto TST.CSJT.GP 82/2026, art. 3º)', () => {
+    const calc = (dataEvento: string, diasPrazo: number, tribunalId: string) =>
+      motor.calcularPrazo({ dataEvento, tipoEvento: 'disponibilizacao_dje', diasPrazo, tribunalId, regime: 'clt_dias_uteis' });
+    const tst = calc('2027-01-21', 5, 'TST');
+    assert.deepStrictEqual([tst.dataPublicacao, tst.dataTermoInicial, tst.dataVencimentoFinal], ['2027-01-22', '2027-01-25', '2027-01-29']);
+    // O que sai no recesso é publicado no primeiro dia útil depois dele, que tem expediente
+    for (const disponibilizado of ['2026-12-18', '2027-01-08', '2027-01-20']) {
+      const trt = calc(disponibilizado, 8, 'TRT2');
+      assert.deepStrictEqual([trt.dataPublicacao, trt.dataTermoInicial, trt.dataVencimentoFinal], ['2027-01-21', '2027-01-25', '2027-02-03'], disponibilizado);
+      const suspenso = trt.memoriaCalculo.find(m => m.data === '2027-01-22');
+      assert.strictEqual(suspenso?.status, 'recesso_forense');
+      assert.strictEqual(suspenso?.diaContadoNumero, null);
+    }
+    // Disponibilizado em 22/01: publicação em 25/01 e contagem desde 26/01, como em qualquer dia
+    assert.strictEqual(calc('2027-01-22', 1, 'TRT2').dataVencimentoFinal, '2027-01-26');
+  });
+
+  it('ato que cobre só parte do ano: o selo vale até o último dia lido, inclusive, e o aviso cita esse dia também na virada do ano', () => {
+    const stf = (dataEvento: string) => motor.calcularPrazo({ dataEvento, tipoEvento: 'publicacao', diasPrazo: 15, tribunalId: 'STF' });
+    assert.deepStrictEqual([stf('2027-09-09').dataVencimentoFinal, stf('2027-09-09').calendarioVerificado], ['2027-09-30', true]);
+    assert.deepStrictEqual([stf('2027-09-10').dataVencimentoFinal, stf('2027-09-10').calendarioVerificado], ['2027-10-01', false]);
+    const aviso = (dataEvento: string, tribunalId: string) =>
+      motor.calcularPrazo({ dataEvento, tipoEvento: 'publicacao', diasPrazo: 15, tribunalId }).avisos.find(a => a.includes('foi conferido')) ?? '';
+    assert.match(aviso('2027-12-10', 'STF'), /conferido só até 30\/09\/2027; este cálculo vai até \d\d\/02\/2028/);
+    assert.match(aviso('2027-12-10', 'TJCE'), /conferido só até 31\/01\/2027/);
+    assert.match(aviso('2025-12-10', 'TJCE'), /apenas para 2026, 2027 \(só até 31\/01\/2027\); este cálculo percorre 2025 a 2026/);
+  });
+
+  it('TRF4 em 2027: 20/09 (feriado só no RS) conta pelo calendário do tribunal, e o aviso manda conferir se vale na seção do processo', () => {
+    const r = motor.calcularPrazo({ dataEvento: '2027-09-17', tipoEvento: 'publicacao', diasPrazo: 1, tribunalId: 'TRF4' });
+    assert.strictEqual(r.dataVencimentoFinal, '2027-09-21');
+    assert.ok(r.avisos.some(a => a.includes('salvo os que o calendário do próprio tribunal traz para a sede')));
+  });
+
   it('9 de julho no TJSP em 2029: sem provimento publicado, o dia segue pendente (tabela estadual)', () => {
     const r = motor.calcularPrazo({ dataEvento: '2029-07-06', tipoEvento: 'publicacao', diasPrazo: 5, tribunalId: 'TJSP', modo: 'completo' });
     const item = r.memoriaCalculo.find(m => m.data === '2029-07-09');

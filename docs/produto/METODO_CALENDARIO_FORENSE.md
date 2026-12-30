@@ -84,6 +84,7 @@ Observações para o modelo de dados:
 7. **Ponto facultativo é alerta** (decisão do revisor, 10/10/2026): é facultativo ao tribunal e não há como prever se será concedido; nunca conta como dia sem expediente. Entra como dia pendente com o aviso "ponto facultativo neste tribunal", **salvo quando o calendário ou o ato prevê expressamente que não haverá expediente** (TJBA, TJCE, TJDFT, TJGO, por lei estadual, e TJRJ, por lei estadual): aí o dia conta como sem expediente (esclarecimento do revisor em 10/10/2026). **Exceção decidida pelo revisor:** em STF e STJ, cujos atos alteram os prazos nos pontos facultativos, o dia continua contado como sem expediente, mas o relatório mostra o alerta "Ponto facultativo contado como dia sem expediente".
 8. **Copa e outros eventos pontuais só com fonte constatada** (decisão do revisor, 10/10/2026): entra o que consta do calendário ou de ato lido com efeito sobre prazos; o que não consta é desconsiderado, sem inferir de outros tribunais.
 9. **Calendário do ano seguinte em lotes** (decisão do responsável, 29/12/2026): cada tribunal entra assim que o seu ato é publicado e lido por inteiro na fonte oficial, sem esperar os demais. Sem ato lido, o tribunal fica sem o selo daquele ano. Ato que cobre só parte do ano dá o selo só até o último dia que ele alcança.
+10. **Ato que suspende só os prazos** (há expediente e as publicações continuam, como o Ato Conjunto TST.CSJT.GP 82/2026): efeito `prazo_suspenso`, e não `nao_util`. O dia não entra na contagem, mas não adia a publicação nem prorroga a decadência.
 
 ---
 

@@ -1,7 +1,7 @@
 # RATIONE — REVISÃO DOS CENÁRIOS DO PRAZOZERO
 
 > **Gerado por `packages/prazozero/cenarios/oraculo.py`. Não edite este arquivo à mão:** a validação é registrada em `cenarios.json` (campo `validacao`) e este documento é regenerado.
-> Cenários: **523** · validados: **408** · pendentes: **115**
+> Cenários: **524** · validados: **408** · pendentes: **116**
 
 ## Como revisar
 
@@ -33,7 +33,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 | CPP (prazos criminais) | 15 |
 | Tribunais superiores | 1 |
 | Dias ainda pendentes de conferência | 65 |
-| Calendário verificado (tribunais com ato lido) | 392 |
+| Calendário verificado (tribunais com ato lido) | 393 |
 | Intimação eletrônica | 5 |
 | Juizados Especiais | 6 |
 
@@ -3932,19 +3932,19 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Publicação / dia do começo:** 17/12/2026 (quinta-feira) · **início da contagem:** 18/12/2026 (sexta-feira)
 - **Vencimento esperado:** **02/02/2027 (terça-feira)**
 - **Como foi contado (dias excluídos):** 14 sábados/domingos; suspensão de 23 dias (21/12/2026 a 20/01/2027); 21/01/2027 Suspensão dos prazos em toda a Justiça do Trabalho (Ato Conjunto TST.CSJT.GP 82/2026); 22/01/2027 Suspensão dos prazos em toda a Justiça do Trabalho (Ato Conjunto TST.CSJT.GP 82/2026)
-- **Fundamento:** Ato Conjunto TST.CSJT.GP 63/2026, Anexo, e Ato Conjunto TST.CSJT.GP 82/2026, art. 1º (lidos em 29/12/2026); CLT, arts. 775 e 775-A
+- **Fundamento:** Ato Conjunto TST.CSJT.GP 63/2026, Anexo, e Ato Conjunto TST.CSJT.GP 82/2026, arts. 1º e 3º (lidos em 29/12/2026); CLT, arts. 775 e 775-A
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☐ confere  ☐ diverge · Observações: ______________________ · Revisor: __________ · Data: ___/___/____
 
 ### 319. `tst-2027-suspensao-janeiro-dje`
 
-**TST: disponibilização em 21/01/2027, dia com expediente e prazos suspensos. O sistema leva a publicação para 25/01 e conta a partir de 26/01. Confirmar se a publicação não seria 22/01, com contagem desde 25/01 (vencimento um dia antes)**
+**TST: disponibilização em 21/01/2027. Nos dias 21 e 22/01 só os prazos param e as publicações continuam (art. 3º): publicação em 22/01 e contagem desde 25/01. Confirmar: se nada se publicasse antes de 25/01, o vencimento seria um dia depois**
 
 - **Entrada:** disponibilização no DJe em **21/01/2027 (quinta-feira)** · prazo de **5 dias** (CLT, dias úteis) · tribunal **TST** · modo conservador
-- **Publicação / dia do começo:** 25/01/2027 (segunda-feira) · **início da contagem:** 26/01/2027 (terça-feira)
-- **Vencimento esperado:** **01/02/2027 (segunda-feira)**
+- **Publicação / dia do começo:** 22/01/2027 (sexta-feira) · **início da contagem:** 25/01/2027 (segunda-feira)
+- **Vencimento esperado:** **29/01/2027 (sexta-feira)**
 - **Como foi contado (dias excluídos):** 2 sábados/domingos
-- **Fundamento:** Ato Conjunto TST.CSJT.GP 63/2026, Anexo, e Ato Conjunto TST.CSJT.GP 82/2026, art. 1º (lidos em 29/12/2026); CLT, arts. 775 e 775-A
+- **Fundamento:** Ato Conjunto TST.CSJT.GP 63/2026, Anexo, e Ato Conjunto TST.CSJT.GP 82/2026, arts. 1º e 3º (lidos em 29/12/2026); CLT, arts. 775 e 775-A
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☐ confere  ☐ diverge · Observações: ______________________ · Revisor: __________ · Data: ___/___/____
 
@@ -3956,7 +3956,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Publicação / dia do começo:** 27/10/2027 (quarta-feira) · **início da contagem:** 28/10/2027 (quinta-feira)
 - **Vencimento esperado:** **03/11/2027 (quarta-feira)**
 - **Como foi contado (dias excluídos):** 2 sábados/domingos; 29/10/2027 Ponto facultativo (ato do tribunal): prorroga o início ou o fim do prazo; 01/11/2027 Todos os Santos (Lei 5.010, art. 62, IV); 02/11/2027 Finados
-- **Fundamento:** Ato Conjunto TST.CSJT.GP 63/2026, Anexo, e Ato Conjunto TST.CSJT.GP 82/2026, art. 1º (lidos em 29/12/2026); CLT, arts. 775 e 775-A
+- **Fundamento:** Ato Conjunto TST.CSJT.GP 63/2026, Anexo, e Ato Conjunto TST.CSJT.GP 82/2026, arts. 1º e 3º (lidos em 29/12/2026); CLT, arts. 775 e 775-A
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☐ confere  ☐ diverge · Observações: ______________________ · Revisor: __________ · Data: ___/___/____
 
@@ -4412,11 +4412,23 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Publicação / dia do começo:** 17/12/2026 (quinta-feira) · **início da contagem:** 18/12/2026 (sexta-feira)
 - **Vencimento esperado:** **02/02/2027 (terça-feira)**
 - **Como foi contado (dias excluídos):** 14 sábados/domingos; suspensão de 23 dias (21/12/2026 a 20/01/2027); 21/01/2027 Suspensão dos prazos em toda a Justiça do Trabalho; 22/01/2027 Suspensão dos prazos em toda a Justiça do Trabalho
-- **Fundamento:** Ato Conjunto TST.CSJT.GP 82/2026, art. 1º (lido em 29/12/2026); CLT, arts. 775 e 775-A
+- **Fundamento:** Ato Conjunto TST.CSJT.GP 82/2026, arts. 1º e 3º (lido em 29/12/2026); CLT, arts. 775 e 775-A
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☐ confere  ☐ diverge · Observações: ______________________ · Revisor: __________ · Data: ___/___/____
 
-### 359. `trt11-2027-suspensao-janeiro`
+### 359. `trt2-2027-suspensao-janeiro-dje`
+
+**TRT2: disponibilização em 08/01/2027, no recesso: publicação em 21/01, primeiro dia útil depois dele (há expediente), e contagem desde 25/01, quando os prazos voltam. Mesma dúvida do cenário do TST**
+
+- **Entrada:** disponibilização no DJe em **08/01/2027 (sexta-feira)** · prazo de **8 dias** (CLT, dias úteis) · tribunal **TRT2** · modo conservador
+- **Publicação / dia do começo:** 21/01/2027 (quinta-feira) · **início da contagem:** 25/01/2027 (segunda-feira)
+- **Vencimento esperado:** **03/02/2027 (quarta-feira)**
+- **Como foi contado (dias excluídos):** 4 sábados/domingos; 22/01/2027 Suspensão dos prazos em toda a Justiça do Trabalho
+- **Fundamento:** Ato Conjunto TST.CSJT.GP 82/2026, arts. 1º e 3º (lido em 29/12/2026); CLT, arts. 775 e 775-A
+- **Calendário do tribunal verificado:** sim
+- **Validação jurídica:** ☐ confere  ☐ diverge · Observações: ______________________ · Revisor: __________ · Data: ___/___/____
+
+### 360. `trt11-2027-suspensao-janeiro`
 
 **TRT11 (sem calendário de 2027 lido): a suspensão de 21 e 22/01/2027 vale em toda a Justiça do Trabalho; sem selo**
 
@@ -4424,11 +4436,11 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Publicação / dia do começo:** 17/12/2026 (quinta-feira) · **início da contagem:** 18/12/2026 (sexta-feira)
 - **Vencimento esperado:** **02/02/2027 (terça-feira)**
 - **Como foi contado (dias excluídos):** 14 sábados/domingos; suspensão de 23 dias (21/12/2026 a 20/01/2027); 21/01/2027 Suspensão dos prazos em toda a Justiça do Trabalho; 22/01/2027 Suspensão dos prazos em toda a Justiça do Trabalho
-- **Fundamento:** Ato Conjunto TST.CSJT.GP 82/2026, art. 1º (lido em 29/12/2026); CLT, arts. 775 e 775-A
+- **Fundamento:** Ato Conjunto TST.CSJT.GP 82/2026, arts. 1º e 3º (lido em 29/12/2026); CLT, arts. 775 e 775-A
 - **Calendário do tribunal verificado:** não
 - **Validação jurídica:** ☐ confere  ☐ diverge · Observações: ______________________ · Revisor: __________ · Data: ___/___/____
 
-### 360. `trt7-carnaval-cinzas`
+### 361. `trt7-carnaval-cinzas`
 
 **TRT7 2026: Carnaval e Quarta-feira de Cinzas (16 a 18/02) não contam**
 
@@ -4440,7 +4452,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 361. `trt7-data-magna-ceara`
+### 362. `trt7-data-magna-ceara`
 
 **TRT7 2026: 25/03 (Data Magna do Ceará) não conta**
 
@@ -4452,7 +4464,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 362. `trt7-pontos-facultativos-agosto`
+### 363. `trt7-pontos-facultativos-agosto`
 
 **TRT7 2026: 10/08 (ponto facultativo, Portaria 64/2026) e 11/08 não contam**
 
@@ -4464,7 +4476,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 363. `trt7-dia-do-servidor`
+### 364. `trt7-dia-do-servidor`
 
 **TRT7 2026: 28/10 conta e 30/10 (transferência do Dia do Servidor) não conta**
 
@@ -4476,7 +4488,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 364. `trt4-carnaval-cinzas`
+### 365. `trt4-carnaval-cinzas`
 
 **TRT4 2026: Carnaval e Quarta-feira de Cinzas (ponto facultativo, RA 10/2026) não contam**
 
@@ -4488,7 +4500,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 365. `trt4-pontos-facultativos-abril`
+### 366. `trt4-pontos-facultativos-abril`
 
 **TRT4 2026: 20/04 (ponto facultativo, RA 10/2026) e 21/04 (Tiradentes) não contam**
 
@@ -4500,7 +4512,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 366. `trt4-pontos-facultativos-agosto`
+### 367. `trt4-pontos-facultativos-agosto`
 
 **TRT4 2026: 10/08 (ponto facultativo, RA 10/2026) e 11/08 não contam**
 
@@ -4512,7 +4524,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 367. `trt4-dia-do-servidor`
+### 368. `trt4-dia-do-servidor`
 
 **TRT4 2026: 28/10 conta e 30/10 (transferência do Dia do Servidor) não conta**
 
@@ -4524,7 +4536,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 368. `trt6-carnaval-cinzas`
+### 369. `trt6-carnaval-cinzas`
 
 **TRT6 2026: Carnaval e Quarta-feira de Cinzas (16 a 18/02) não contam**
 
@@ -4536,7 +4548,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 369. `trt6-data-magna-pernambuco`
+### 370. `trt6-data-magna-pernambuco`
 
 **TRT6 2026: 06/03 (Data Magna de Pernambuco) não conta**
 
@@ -4548,7 +4560,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 370. `trt6-corpus-christi-sao-joao`
+### 371. `trt6-corpus-christi-sao-joao`
 
 **TRT6 2026: Corpus Christi adiado para 23/06 e São João (24/06) não contam; 04/06 conta**
 
@@ -4560,7 +4572,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 371. `trt6-dia-do-servidor`
+### 372. `trt6-dia-do-servidor`
 
 **TRT6 2026: 28/10 conta e 30/10 (adiamento do Dia do Servidor) não conta**
 
@@ -4572,7 +4584,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 372. `trt15-carnaval-cinzas`
+### 373. `trt15-carnaval-cinzas`
 
 **TRT15 2026: Carnaval e Quarta-feira de Cinzas (suspensão de expediente) não contam**
 
@@ -4584,7 +4596,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 373. `trt15-suspensoes-abril`
+### 374. `trt15-suspensoes-abril`
 
 **TRT15 2026: 20/04 (suspensão de expediente) e 21/04 (Tiradentes) não contam**
 
@@ -4596,7 +4608,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 374. `trt15-data-magna-sao-paulo`
+### 375. `trt15-data-magna-sao-paulo`
 
 **TRT15 2026: 09/07 (Data Magna) e 10/07 (suspensão de expediente) não contam**
 
@@ -4608,7 +4620,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 375. `trt15-cursos-juridicos-agosto`
+### 376. `trt15-cursos-juridicos-agosto`
 
 **TRT15 2026: 10/08 (suspensão) não conta e 11/08 (transferido) conta**
 
@@ -4620,7 +4632,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 376. `trt12-carnaval-cinzas`
+### 377. `trt12-carnaval-cinzas`
 
 **TRT12 2026: Carnaval e Quarta-feira de Cinzas (16 a 18/02) não contam**
 
@@ -4632,7 +4644,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 377. `trt12-semana-santa`
+### 378. `trt12-semana-santa`
 
 **TRT12 2026: Semana Santa de quarta a domingo (01 a 05/04) não conta**
 
@@ -4644,7 +4656,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 378. `trt12-agosto-transferido`
+### 379. `trt12-agosto-transferido`
 
 **TRT12 2026: 10/08 (feriado transferido) não conta e 11/08 conta**
 
@@ -4656,7 +4668,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 379. `trt12-dezembro-transferido`
+### 380. `trt12-dezembro-transferido`
 
 **TRT12 2026: 07/12 (Dia da Justiça transferido) não conta e 08/12 conta**
 
@@ -4668,7 +4680,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 380. `trt1-carnaval-cinzas`
+### 381. `trt1-carnaval-cinzas`
 
 **TRT1 2026: Carnaval e Quarta-feira de Cinzas (16 a 18/02) não contam**
 
@@ -4680,7 +4692,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 381. `trt1-sao-jorge`
+### 382. `trt1-sao-jorge`
 
 **TRT1 2026: 23/04 (São Jorge, feriado estadual) não conta**
 
@@ -4692,7 +4704,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 382. `trt1-corpus-christi-suspensao`
+### 383. `trt1-corpus-christi-suspensao`
 
 **TRT1 2026: 04/06 (Corpus Christi) e 05/06 (suspensão pelo Ato 56/2026) não contam**
 
@@ -4704,7 +4716,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 383. `trt1-agosto-trabalho-a-distancia`
+### 384. `trt1-agosto-trabalho-a-distancia`
 
 **TRT1 2026: 10/08 (trabalho a distância) só alerta e 11/08 não conta**
 
@@ -4717,7 +4729,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 384. `trt2-carnaval-cinzas`
+### 385. `trt2-carnaval-cinzas`
 
 **TRT2 2026: Carnaval e Quarta-feira de Cinzas (suspensão) não contam**
 
@@ -4729,7 +4741,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 385. `trt2-suspensoes-abril`
+### 386. `trt2-suspensoes-abril`
 
 **TRT2 2026: 20/04 (suspensão de expediente) e 21/04 (Tiradentes) não contam**
 
@@ -4741,7 +4753,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 386. `trt2-data-magna-sao-paulo`
+### 387. `trt2-data-magna-sao-paulo`
 
 **TRT2 2026: 09/07 (Data Magna) e 10/07 (suspensão) não contam**
 
@@ -4753,7 +4765,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 387. `trt2-dia-da-justica-antecipado`
+### 388. `trt2-dia-da-justica-antecipado`
 
 **TRT2 2026: 07/12 (antecipação do Dia da Justiça) não conta e 08/12 conta**
 
@@ -4765,7 +4777,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 388. `trt3-carnaval-cinzas`
+### 389. `trt3-carnaval-cinzas`
 
 **TRT3 2026: Carnaval e Quarta-feira de Cinzas (suspensão) não contam**
 
@@ -4777,7 +4789,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 389. `trt3-tiradentes-suspensao`
+### 390. `trt3-tiradentes-suspensao`
 
 **TRT3 2026: 20/04 (suspensão de expediente) e 21/04 (Tiradentes) não contam**
 
@@ -4789,7 +4801,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 390. `trt3-cursos-juridicos-14-agosto`
+### 391. `trt3-cursos-juridicos-14-agosto`
 
 **TRT3 2026: 14/08 (feriado alterado) não conta e 11/08 conta**
 
@@ -4801,7 +4813,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 391. `trt3-dia-do-servidor`
+### 392. `trt3-dia-do-servidor`
 
 **TRT3 2026: 28/10 conta e 30/10 (alterado) não conta**
 
@@ -4813,7 +4825,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 392. `trt5-carnaval-cinzas`
+### 393. `trt5-carnaval-cinzas`
 
 **TRT5 2026: Carnaval e Quarta-feira de Cinzas (16 a 18/02) não contam**
 
@@ -4825,7 +4837,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 393. `trt5-sao-joao`
+### 394. `trt5-sao-joao`
 
 **TRT5 2026: 23/06 (Véspera de São João) e 24/06 (São João) não contam**
 
@@ -4837,7 +4849,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 394. `trt5-julho-2-e-3`
+### 395. `trt5-julho-2-e-3`
 
 **TRT5 2026: 02/07 (Independência da Bahia) e 03/07 (ponto facultativo com suspensão) não contam**
 
@@ -4849,7 +4861,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 395. `trt5-dia-do-servidor`
+### 396. `trt5-dia-do-servidor`
 
 **TRT5 2026: 28/10 conta e 30/10 (transferido pelo Ato GP 16/2026) não conta**
 
@@ -4861,7 +4873,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 396. `trt8-carnaval-cinzas`
+### 397. `trt8-carnaval-cinzas`
 
 **TRT8 2026: Carnaval (16 e 17/02) não conta e Cinzas (ponto facultativo) só alerta**
 
@@ -4874,7 +4886,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 397. `trt8-suspensao-abril`
+### 398. `trt8-suspensao-abril`
 
 **TRT8 2026: 20/04 (suspensão de expediente) e 21/04 (Tiradentes) não contam**
 
@@ -4886,7 +4898,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 398. `trt8-agosto-suspensao`
+### 399. `trt8-agosto-suspensao`
 
 **TRT8 2026: 10/08 (suspensão) e 11/08 não contam**
 
@@ -4898,7 +4910,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 399. `trt8-dia-do-servidor`
+### 400. `trt8-dia-do-servidor`
 
 **TRT8 2026: 28/10 conta e 30/10 (transferido) não conta**
 
@@ -4910,7 +4922,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 400. `trt10-carnaval`
+### 401. `trt10-carnaval`
 
 **TRT10 2026: Carnaval (16 e 17/02) não conta**
 
@@ -4922,7 +4934,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 401. `trt10-corpus-christi`
+### 402. `trt10-corpus-christi`
 
 **TRT10 2026: 04/06 (Corpus Christi) não conta**
 
@@ -4934,7 +4946,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 402. `trt10-cursos-juridicos`
+### 403. `trt10-cursos-juridicos`
 
 **TRT10 2026: 11/08 não conta**
 
@@ -4946,7 +4958,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 403. `trt10-dia-do-servidor`
+### 404. `trt10-dia-do-servidor`
 
 **TRT10 2026: 28/10 e 30/10 só alertam; 02/11 (Finados) não conta**
 
@@ -4959,7 +4971,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 404. `trt14-carnaval-cinzas`
+### 405. `trt14-carnaval-cinzas`
 
 **TRT14 2026: 16/02 (regimental), Carnaval e Cinzas (16 a 18/02) não contam**
 
@@ -4971,7 +4983,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 405. `trt14-semana-santa`
+### 406. `trt14-semana-santa`
 
 **TRT14 2026: Quarta, Quinta e Sexta-feira Santa (01 a 03/04) não contam**
 
@@ -4983,7 +4995,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 406. `trt14-corpus-christi-ponto-facultativo`
+### 407. `trt14-corpus-christi-ponto-facultativo`
 
 **TRT14 2026: 04/06 (Corpus Christi) e 05/06 (ponto facultativo, Portaria GP 550/2026) não contam**
 
@@ -4995,7 +5007,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 407. `trt14-dia-do-servidor`
+### 408. `trt14-dia-do-servidor`
 
 **TRT14 2026: 28/10 conta e 30/10 (transferido) não conta**
 
@@ -5007,7 +5019,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 408. `trt19-carnaval-cinzas`
+### 409. `trt19-carnaval-cinzas`
 
 **TRT19 2026: Carnaval e Cinzas (16 a 18/02) não contam**
 
@@ -5019,7 +5031,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 409. `trt19-sao-pedro`
+### 410. `trt19-sao-pedro`
 
 **TRT19 2026: 29/06 (São Pedro, feriado estadual) não conta**
 
@@ -5031,7 +5043,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 410. `trt19-emancipacao-alagoas`
+### 411. `trt19-emancipacao-alagoas`
 
 **TRT19 2026: 16/09 (Emancipação Política de Alagoas) não conta**
 
@@ -5043,7 +5055,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 411. `trt19-pontos-facultativos-abril`
+### 412. `trt19-pontos-facultativos-abril`
 
 **TRT19 2026: 20/04 (ponto facultativo) só alerta e 21/04 (Tiradentes) não conta**
 
@@ -5056,7 +5068,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 412. `trt20-carnaval-cinzas`
+### 413. `trt20-carnaval-cinzas`
 
 **TRT20 2026: Carnaval e Cinzas (16 a 18/02) não contam**
 
@@ -5068,7 +5080,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 413. `trt20-corpus-christi`
+### 414. `trt20-corpus-christi`
 
 **TRT20 2026: 04/06 (Corpus Christi) não conta e 05/06 (ponto facultativo) só alerta**
 
@@ -5081,7 +5093,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 414. `trt20-independencia-sergipe`
+### 415. `trt20-independencia-sergipe`
 
 **TRT20 2026: 08/07 (Independência de Sergipe) não conta**
 
@@ -5093,7 +5105,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 415. `trt20-dia-do-servidor`
+### 416. `trt20-dia-do-servidor`
 
 **TRT20 2026: 28/10 conta e 30/10 (remanejado) não conta**
 
@@ -5105,7 +5117,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 416. `trt23-carnaval-cinzas`
+### 417. `trt23-carnaval-cinzas`
 
 **TRT23 2026: Carnaval e Cinzas (16 a 18/02) não contam**
 
@@ -5117,7 +5129,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 417. `trt23-corpus-christi`
+### 418. `trt23-corpus-christi`
 
 **TRT23 2026: 04/06 (Corpus Christi regimental) não conta**
 
@@ -5129,7 +5141,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 418. `trt23-suspensao-28-outubro`
+### 419. `trt23-suspensao-28-outubro`
 
 **TRT23 2026: 28/10 (suspensão de prazo) e 30/10 (Dia do Servidor) não contam**
 
@@ -5141,7 +5153,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 419. `trt23-dia-da-justica`
+### 420. `trt23-dia-da-justica`
 
 **TRT23 2026: 08/12 (Dia da Justiça) não conta**
 
@@ -5153,7 +5165,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 420. `trt16-carnaval-cinzas`
+### 421. `trt16-carnaval-cinzas`
 
 **TRT16 2026: Carnaval e quarta-feira (16 a 18/02) não contam**
 
@@ -5165,7 +5177,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 421. `trt16-ponto-facultativo-abril`
+### 422. `trt16-ponto-facultativo-abril`
 
 **TRT16 2026: 20/04 (ponto facultativo com suspensão) e 21/04 (Tiradentes) não contam**
 
@@ -5177,7 +5189,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 422. `trt16-adesao-maranhao`
+### 423. `trt16-adesao-maranhao`
 
 **TRT16 2026: 27/07 (feriado de 28/07 transferido) não conta**
 
@@ -5189,7 +5201,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 423. `trt16-dia-do-servidor`
+### 424. `trt16-dia-do-servidor`
 
 **TRT16 2026: 28/10 conta e 30/10 (transferido) não conta**
 
@@ -5201,7 +5213,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 424. `trt24-carnaval-cinzas`
+### 425. `trt24-carnaval-cinzas`
 
 **TRT24 2026: Carnaval (16 e 17/02) não conta e a quarta-feira de Cinzas (até as 13h) protrai o começo**
 
@@ -5213,7 +5225,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 425. `trt24-suspensao-abril`
+### 426. `trt24-suspensao-abril`
 
 **TRT24 2026: 20/04 (suspensão) e 21/04 (Tiradentes) não contam**
 
@@ -5225,7 +5237,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 426. `trt24-corpus-christi-suspensao`
+### 427. `trt24-corpus-christi-suspensao`
 
 **TRT24 2026: 04/06 (Corpus Christi) e 05/06 (suspensão) não contam**
 
@@ -5237,7 +5249,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 427. `trt24-dia-do-servidor`
+### 428. `trt24-dia-do-servidor`
 
 **TRT24 2026: 28/10 conta e 30/10 (transferido) não conta**
 
@@ -5249,7 +5261,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 428. `trt22-carnaval-cinzas`
+### 429. `trt22-carnaval-cinzas`
 
 **TRT22 2026: Carnaval e Cinzas (suspensão), 16 a 18/02, não contam**
 
@@ -5261,7 +5273,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 429. `trt22-semana-institucional-maio`
+### 430. `trt22-semana-institucional-maio`
 
 **TRT22 2026: 11 a 15/05 (prazos suspensos na Semana Institucional) não contam**
 
@@ -5273,7 +5285,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 430. `trt22-dia-do-piaui`
+### 431. `trt22-dia-do-piaui`
 
 **TRT22 2026: 19/10 (Dia do Piauí) não conta**
 
@@ -5285,7 +5297,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 431. `trt22-dia-do-servidor`
+### 432. `trt22-dia-do-servidor`
 
 **TRT22 2026: 28/10 conta e 30/10 (transferido) não conta**
 
@@ -5297,7 +5309,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 432. `trt11-carnaval-cinzas`
+### 433. `trt11-carnaval-cinzas`
 
 **TRT11 2026: Carnaval e Cinzas (16 a 18/02) não contam**
 
@@ -5309,7 +5321,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 433. `trt11-suspensao-abril`
+### 434. `trt11-suspensao-abril`
 
 **TRT11 2026: 20/04 (suspensão do expediente) e 21/04 (Tiradentes) não contam**
 
@@ -5321,7 +5333,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 434. `trt11-instalacao-trt11`
+### 435. `trt11-instalacao-trt11`
 
 **TRT11 2026: 15/12 (Instalação do TRT11) não conta**
 
@@ -5333,7 +5345,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 435. `trt11-dia-do-servidor`
+### 436. `trt11-dia-do-servidor`
 
 **TRT11 2026: 28/10 (Dia do Servidor) não conta**
 
@@ -5345,7 +5357,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 436. `trt9-carnaval-cinzas`
+### 437. `trt9-carnaval-cinzas`
 
 **TRT9 2026: Carnaval e Cinzas (16 a 18/02) não contam**
 
@@ -5357,7 +5369,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 437. `trt9-suspensao-21-a-23-janeiro`
+### 438. `trt9-suspensao-21-a-23-janeiro`
 
 **TRT9 2026: 21 a 23/01 (suspensão de prazos) não contam**
 
@@ -5369,7 +5381,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 438. `trt9-suspensao-abril`
+### 439. `trt9-suspensao-abril`
 
 **TRT9 2026: 20/04 (suspensão da Portaria Conjunta 2/2026) e 21/04 (Tiradentes) não contam**
 
@@ -5381,7 +5393,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 439. `trt9-dia-da-justica-transferido`
+### 440. `trt9-dia-da-justica-transferido`
 
 **TRT9 2026: 08/12 conta (transferido para 18/12)**
 
@@ -5393,7 +5405,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 440. `trt21-carnaval-cinzas`
+### 441. `trt21-carnaval-cinzas`
 
 **TRT21 2026: Carnaval (16 e 17/02) não conta e Cinzas (ponto facultativo) só alerta**
 
@@ -5406,7 +5418,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 441. `trt21-semana-santa`
+### 442. `trt21-semana-santa`
 
 **TRT21 2026: Semana Santa (01 a 03/04) não conta**
 
@@ -5418,7 +5430,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 442. `trt21-pontos-facultativos-junho`
+### 443. `trt21-pontos-facultativos-junho`
 
 **TRT21 2026: 04/06 e 05/06 (pontos facultativos) só alertam**
 
@@ -5431,7 +5443,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 443. `trt21-dia-da-justica`
+### 444. `trt21-dia-da-justica`
 
 **TRT21 2026: 08/12 (Dia da Justiça) não conta e 07/12 (ponto facultativo) só alerta**
 
@@ -5444,7 +5456,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 444. `trt17-carnaval-cinzas`
+### 445. `trt17-carnaval-cinzas`
 
 **TRT17 2026: Carnaval e Cinzas (suspensão), 16 a 18/02, não contam**
 
@@ -5456,7 +5468,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 445. `trt17-nossa-senhora-da-penha`
+### 446. `trt17-nossa-senhora-da-penha`
 
 **TRT17 2026: 13/04 (Nossa Senhora da Penha, feriado estadual) não conta**
 
@@ -5468,7 +5480,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 446. `trt17-corpus-christi-suspensao`
+### 447. `trt17-corpus-christi-suspensao`
 
 **TRT17 2026: 04/06 (Corpus Christi) e 05/06 (suspensão, Ato 45/2025) não contam**
 
@@ -5480,7 +5492,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 447. `trt17-dia-do-servidor`
+### 448. `trt17-dia-do-servidor`
 
 **TRT17 2026: 28/10 e 30/10 só alertam (ponto facultativo)**
 
@@ -5493,7 +5505,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 448. `trt18-cinzas-suspensao`
+### 449. `trt18-cinzas-suspensao`
 
 **TRT18 2026: 18/02 (suspensão de atividades) não conta**
 
@@ -5505,7 +5517,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** não
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 449. `trt18-suspensao-abril`
+### 450. `trt18-suspensao-abril`
 
 **TRT18 2026: 20/04 (suspensão) e 21/04 (Tiradentes) não contam**
 
@@ -5517,7 +5529,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** não
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 450. `trt18-corpus-christi-suspensao`
+### 451. `trt18-corpus-christi-suspensao`
 
 **TRT18 2026: 04/06 (Corpus Christi) e 05/06 (suspensão) não contam**
 
@@ -5529,7 +5541,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** não
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 451. `trt18-dia-do-servidor`
+### 452. `trt18-dia-do-servidor`
 
 **TRT18 2026: 28/10 conta e 30/10 (transferido) não conta**
 
@@ -5541,7 +5553,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** não
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 452. `trt13-suspensao-abril`
+### 453. `trt13-suspensao-abril`
 
 **TRT13 2026: 20/04 (suspensão, Ato 39/2026) e 21/04 (Tiradentes) não contam**
 
@@ -5553,7 +5565,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** não
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 453. `trt13-corpus-christi-suspensao`
+### 454. `trt13-corpus-christi-suspensao`
 
 **TRT13 2026: 04/06 (ponto facultativo) só alerta e 05/06 (suspensão) não conta**
 
@@ -5566,7 +5578,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** não
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 454. `trt13-junho-22-e-23`
+### 455. `trt13-junho-22-e-23`
 
 **TRT13 2026: 22/06 (suspensão) e 23/06 (feriado transferido) não contam**
 
@@ -5578,7 +5590,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** não
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 455. `trt13-dezembro-7-conta`
+### 456. `trt13-dezembro-7-conta`
 
 **TRT13 2026: 07/12 conta: o Ato 75/2026 retirou a suspensão**
 
@@ -5590,7 +5602,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** não
 - **Validação jurídica:** ☑ validado por José Bonifácio de Aguiar Santos Júnior (analista validador jurídico) em 2026-10-28
 
-### 456. `trt1-2027-carnaval-cinzas`
+### 457. `trt1-2027-carnaval-cinzas`
 
 **TRT1 2027: Carnaval (08 e 09/02) e Quarta-feira de Cinzas (10/02) não contam**
 
@@ -5602,7 +5614,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☐ confere  ☐ diverge · Observações: ______________________ · Revisor: __________ · Data: ___/___/____
 
-### 457. `trt1-2027-sao-jorge`
+### 458. `trt1-2027-sao-jorge`
 
 **TRT1 2027: 21/04 (Tiradentes), 22/04 (suspensão) e 23/04 (São Jorge) não contam**
 
@@ -5614,7 +5626,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☐ confere  ☐ diverge · Observações: ______________________ · Revisor: __________ · Data: ___/___/____
 
-### 458. `trt1-2027-dia-do-servidor`
+### 459. `trt1-2027-dia-do-servidor`
 
 **TRT1 2027: 29/10 (Dia do Servidor transferido de 28/10), 01 e 02/11 não contam**
 
@@ -5626,7 +5638,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☐ confere  ☐ diverge · Observações: ______________________ · Revisor: __________ · Data: ___/___/____
 
-### 459. `trt2-2027-corpus-christi-municipal`
+### 460. `trt2-2027-corpus-christi-municipal`
 
 **TRT2 2027: 27/05 (Corpus Christi, só municipal) conta e 28/05 (suspensão do expediente) não conta**
 
@@ -5638,7 +5650,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☐ confere  ☐ diverge · Observações: ______________________ · Revisor: __________ · Data: ___/___/____
 
-### 460. `trt2-2027-data-magna-sao-paulo`
+### 461. `trt2-2027-data-magna-sao-paulo`
 
 **TRT2 2027: 09/07 (Data Magna do Estado) não conta**
 
@@ -5650,7 +5662,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☐ confere  ☐ diverge · Observações: ______________________ · Revisor: __________ · Data: ___/___/____
 
-### 461. `trt2-2027-suspensao-outubro`
+### 462. `trt2-2027-suspensao-outubro`
 
 **TRT2 2027: 11/10 (suspensão do expediente) e 12/10 (Nossa Senhora Aparecida) não contam**
 
@@ -5662,7 +5674,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☐ confere  ☐ diverge · Observações: ______________________ · Revisor: __________ · Data: ___/___/____
 
-### 462. `trt3-2027-carnaval-cinzas`
+### 463. `trt3-2027-carnaval-cinzas`
 
 **TRT3 2027: Carnaval (08 e 09/02) e Quarta-feira de Cinzas (10/02) não contam**
 
@@ -5674,7 +5686,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☐ confere  ☐ diverge · Observações: ______________________ · Revisor: __________ · Data: ___/___/____
 
-### 463. `trt3-2027-semana-santa`
+### 464. `trt3-2027-semana-santa`
 
 **TRT3 2027: Semana Santa de quarta a sexta-feira (24 a 26/03) não conta**
 
@@ -5686,7 +5698,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☐ confere  ☐ diverge · Observações: ______________________ · Revisor: __________ · Data: ___/___/____
 
-### 464. `trt3-2027-dia-do-servidor`
+### 465. `trt3-2027-dia-do-servidor`
 
 **TRT3 2027: 29/10 (Dia do Servidor transferido de 28/10), 01 e 02/11 não contam**
 
@@ -5698,7 +5710,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☐ confere  ☐ diverge · Observações: ______________________ · Revisor: __________ · Data: ___/___/____
 
-### 465. `trt4-2027-cinzas-alerta`
+### 466. `trt4-2027-cinzas-alerta`
 
 **TRT4 2027: Carnaval (08 e 09/02) não conta e Cinzas (10/02), que o ato não menciona, só alerta**
 
@@ -5711,7 +5723,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☐ confere  ☐ diverge · Observações: ______________________ · Revisor: __________ · Data: ___/___/____
 
-### 466. `trt4-2027-revolucao-farroupilha`
+### 467. `trt4-2027-revolucao-farroupilha`
 
 **TRT4 2027: 20/09 (Revolução Farroupilha) não conta**
 
@@ -5723,7 +5735,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☐ confere  ☐ diverge · Observações: ______________________ · Revisor: __________ · Data: ___/___/____
 
-### 467. `trt4-2027-dia-do-servidor`
+### 468. `trt4-2027-dia-do-servidor`
 
 **TRT4 2027: 28/10 (Dia do Servidor, sem transferência) não conta**
 
@@ -5735,7 +5747,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☐ confere  ☐ diverge · Observações: ______________________ · Revisor: __________ · Data: ___/___/____
 
-### 468. `trt5-2027-sao-joao`
+### 469. `trt5-2027-sao-joao`
 
 **TRT5 2027: 23/06 (véspera de São João) e 24/06 (São João) não contam**
 
@@ -5747,7 +5759,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☐ confere  ☐ diverge · Observações: ______________________ · Revisor: __________ · Data: ___/___/____
 
-### 469. `trt5-2027-independencia-da-bahia`
+### 470. `trt5-2027-independencia-da-bahia`
 
 **TRT5 2027: 02/07 (Independência da Bahia) não conta**
 
@@ -5759,7 +5771,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☐ confere  ☐ diverge · Observações: ______________________ · Revisor: __________ · Data: ___/___/____
 
-### 470. `trt5-2027-dia-do-servidor`
+### 471. `trt5-2027-dia-do-servidor`
 
 **TRT5 2027: 28/10 (Dia do Servidor, sem transferência) não conta**
 
@@ -5771,7 +5783,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☐ confere  ☐ diverge · Observações: ______________________ · Revisor: __________ · Data: ___/___/____
 
-### 471. `trt6-2027-corpus-christi-dia-normal`
+### 472. `trt6-2027-corpus-christi-dia-normal`
 
 **TRT6 2027: 27/05 conta: o tribunal adiou Corpus Christi para 23/06**
 
@@ -5783,7 +5795,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☐ confere  ☐ diverge · Observações: ______________________ · Revisor: __________ · Data: ___/___/____
 
-### 472. `trt6-2027-corpus-christi-sao-joao`
+### 473. `trt6-2027-corpus-christi-sao-joao`
 
 **TRT6 2027: 23/06 (Corpus Christi adiado) e 24/06 (São João) não contam**
 
@@ -5795,7 +5807,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☐ confere  ☐ diverge · Observações: ______________________ · Revisor: __________ · Data: ___/___/____
 
-### 473. `trt6-2027-dia-do-servidor`
+### 474. `trt6-2027-dia-do-servidor`
 
 **TRT6 2027: 29/10 (Dia do Servidor transferido de 28/10), 01 e 02/11 não contam**
 
@@ -5807,7 +5819,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☐ confere  ☐ diverge · Observações: ______________________ · Revisor: __________ · Data: ___/___/____
 
-### 474. `trt7-2027-semana-santa-data-magna`
+### 475. `trt7-2027-semana-santa-data-magna`
 
 **TRT7 2027: 24 a 26/03 (Semana Santa e Data Magna do Ceará) não contam**
 
@@ -5819,7 +5831,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☐ confere  ☐ diverge · Observações: ______________________ · Revisor: __________ · Data: ___/___/____
 
-### 475. `trt7-2027-corpus-christi-ponto-facultativo`
+### 476. `trt7-2027-corpus-christi-ponto-facultativo`
 
 **TRT7 2027: 27/05 (Corpus Christi) e 28/05 (ponto facultativo da Portaria 550/2026) não contam**
 
@@ -5831,7 +5843,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☐ confere  ☐ diverge · Observações: ______________________ · Revisor: __________ · Data: ___/___/____
 
-### 476. `trt7-2027-dia-do-servidor`
+### 477. `trt7-2027-dia-do-servidor`
 
 **TRT7 2027: 28/10 (Dia do Servidor, sem transferência) não conta**
 
@@ -5843,7 +5855,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☐ confere  ☐ diverge · Observações: ______________________ · Revisor: __________ · Data: ___/___/____
 
-### 477. `trt8-2027-corpus-christi-alerta`
+### 478. `trt8-2027-corpus-christi-alerta`
 
 **TRT8 2027: 27/05 (ponto facultativo) só alerta e 28/05 (suspensão do expediente) não conta**
 
@@ -5856,7 +5868,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☐ confere  ☐ diverge · Observações: ______________________ · Revisor: __________ · Data: ___/___/____
 
-### 478. `trt8-2027-suspensoes-julho`
+### 479. `trt8-2027-suspensoes-julho`
 
 **TRT8 2027: 16/07 e 23/07 (suspensão do expediente e dos prazos) não contam**
 
@@ -5868,7 +5880,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☐ confere  ☐ diverge · Observações: ______________________ · Revisor: __________ · Data: ___/___/____
 
-### 479. `trt8-2027-dia-do-servidor-alerta`
+### 480. `trt8-2027-dia-do-servidor-alerta`
 
 **TRT8 2027: 29/10 (ponto facultativo) só alerta; 01 e 02/11 não contam**
 
@@ -5881,7 +5893,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☐ confere  ☐ diverge · Observações: ______________________ · Revisor: __________ · Data: ___/___/____
 
-### 480. `trt9-2027-corpus-christi-alerta`
+### 481. `trt9-2027-corpus-christi-alerta`
 
 **TRT9 2027: 27/05 (Corpus Christi, sem ato de 2027) só alerta**
 
@@ -5894,7 +5906,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☐ confere  ☐ diverge · Observações: ______________________ · Revisor: __________ · Data: ___/___/____
 
-### 481. `trt9-2027-agosto-transferido`
+### 482. `trt9-2027-agosto-transferido`
 
 **TRT9 2027: 11/08 conta e 13/08 (feriado transferido) não conta**
 
@@ -5906,7 +5918,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☐ confere  ☐ diverge · Observações: ______________________ · Revisor: __________ · Data: ___/___/____
 
-### 482. `trt9-2027-dia-da-justica-transferido`
+### 483. `trt9-2027-dia-da-justica-transferido`
 
 **TRT9 2027: 08/12 conta (o Dia da Justiça foi transferido para 17/12)**
 
@@ -5918,7 +5930,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☐ confere  ☐ diverge · Observações: ______________________ · Revisor: __________ · Data: ___/___/____
 
-### 483. `trt10-2027-carnaval`
+### 484. `trt10-2027-carnaval`
 
 **TRT10 2027: Carnaval (08 e 09/02) não conta e Cinzas (10/02), que o calendário não traz, conta**
 
@@ -5930,7 +5942,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☐ confere  ☐ diverge · Observações: ______________________ · Revisor: __________ · Data: ___/___/____
 
-### 484. `trt10-2027-corpus-christi`
+### 485. `trt10-2027-corpus-christi`
 
 **TRT10 2027: 27/05 (Corpus Christi) não conta e 28/05 conta**
 
@@ -5942,7 +5954,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☐ confere  ☐ diverge · Observações: ______________________ · Revisor: __________ · Data: ___/___/____
 
-### 485. `trt10-2027-dia-do-servidor`
+### 486. `trt10-2027-dia-do-servidor`
 
 **TRT10 2027: 28/10 (Dia do Servidor, sem transferência) não conta**
 
@@ -5954,7 +5966,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☐ confere  ☐ diverge · Observações: ______________________ · Revisor: __________ · Data: ___/___/____
 
-### 486. `trt12-2027-corpus-christi-alerta`
+### 487. `trt12-2027-corpus-christi-alerta`
 
 **TRT12 2027: 27/05 (Corpus Christi, municipal nos municípios-sede) só alerta**
 
@@ -5967,7 +5979,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☐ confere  ☐ diverge · Observações: ______________________ · Revisor: __________ · Data: ___/___/____
 
-### 487. `trt12-2027-agosto-transferido`
+### 488. `trt12-2027-agosto-transferido`
 
 **TRT12 2027: 11/08 conta e 13/08 (feriado transferido) não conta**
 
@@ -5979,7 +5991,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☐ confere  ☐ diverge · Observações: ______________________ · Revisor: __________ · Data: ___/___/____
 
-### 488. `trt12-2027-dezembro-transferido`
+### 489. `trt12-2027-dezembro-transferido`
 
 **TRT12 2027: 06/12 (Dia da Justiça transferido) não conta e 08/12 conta**
 
@@ -5991,7 +6003,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☐ confere  ☐ diverge · Observações: ______________________ · Revisor: __________ · Data: ___/___/____
 
-### 489. `trt13-2027-corpus-christi-transferido`
+### 490. `trt13-2027-corpus-christi-transferido`
 
 **TRT13 2027: 27/05 conta e 28/05 (Corpus Christi transferido) não conta**
 
@@ -6003,7 +6015,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☐ confere  ☐ diverge · Observações: ______________________ · Revisor: __________ · Data: ___/___/____
 
-### 490. `trt13-2027-sao-joao`
+### 491. `trt13-2027-sao-joao`
 
 **TRT13 2027: 23 e 25/06 (pontos facultativos com prazos suspensos) não contam e 24/06 só alerta**
 
@@ -6016,7 +6028,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☐ confere  ☐ diverge · Observações: ______________________ · Revisor: __________ · Data: ___/___/____
 
-### 491. `trt13-2027-data-magna-paraiba`
+### 492. `trt13-2027-data-magna-paraiba`
 
 **TRT13 2027: 05/08 (Data Magna do Estado) e 06/08 (ponto facultativo) não contam**
 
@@ -6028,7 +6040,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☐ confere  ☐ diverge · Observações: ______________________ · Revisor: __________ · Data: ___/___/____
 
-### 492. `trt15-2027-corpus-christi-municipal`
+### 493. `trt15-2027-corpus-christi-municipal`
 
 **TRT15 2027: 27/05 (Corpus Christi, só municipal) conta e 28/05 (suspensão de expediente) não conta**
 
@@ -6040,7 +6052,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☐ confere  ☐ diverge · Observações: ______________________ · Revisor: __________ · Data: ___/___/____
 
-### 493. `trt15-2027-data-magna-sao-paulo`
+### 494. `trt15-2027-data-magna-sao-paulo`
 
 **TRT15 2027: 09/07 (Data Magna do Estado) não conta**
 
@@ -6052,7 +6064,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☐ confere  ☐ diverge · Observações: ______________________ · Revisor: __________ · Data: ___/___/____
 
-### 494. `trt15-2027-dia-do-servidor`
+### 495. `trt15-2027-dia-do-servidor`
 
 **TRT15 2027: 29/10 (Dia do Servidor transferido de 28/10), 01 e 02/11 não contam**
 
@@ -6064,7 +6076,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☐ confere  ☐ diverge · Observações: ______________________ · Revisor: __________ · Data: ___/___/____
 
-### 495. `trt16-2027-corpus-christi-ponto-facultativo`
+### 496. `trt16-2027-corpus-christi-ponto-facultativo`
 
 **TRT16 2027: 27/05 (Corpus Christi) e 28/05 (ponto facultativo com suspensão) não contam**
 
@@ -6076,7 +6088,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☐ confere  ☐ diverge · Observações: ______________________ · Revisor: __________ · Data: ___/___/____
 
-### 496. `trt16-2027-adesao-maranhao`
+### 497. `trt16-2027-adesao-maranhao`
 
 **TRT16 2027: 28/07 (Adesão do Maranhão) não conta**
 
@@ -6088,7 +6100,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☐ confere  ☐ diverge · Observações: ______________________ · Revisor: __________ · Data: ___/___/____
 
-### 497. `trt16-2027-dia-do-servidor`
+### 498. `trt16-2027-dia-do-servidor`
 
 **TRT16 2027: 29/10 (Dia do Servidor transferido de 28/10), 01 e 02/11 não contam**
 
@@ -6100,7 +6112,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☐ confere  ☐ diverge · Observações: ______________________ · Revisor: __________ · Data: ___/___/____
 
-### 498. `trt17-2027-cinzas-alerta`
+### 499. `trt17-2027-cinzas-alerta`
 
 **TRT17 2027: Carnaval (08 e 09/02) não conta e Cinzas (10/02), que o ato não menciona, só alerta**
 
@@ -6113,7 +6125,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☐ confere  ☐ diverge · Observações: ______________________ · Revisor: __________ · Data: ___/___/____
 
-### 499. `trt17-2027-nossa-senhora-da-penha`
+### 500. `trt17-2027-nossa-senhora-da-penha`
 
 **TRT17 2027: 05/04 (Nossa Senhora da Penha, feriado estadual) não conta**
 
@@ -6125,7 +6137,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☐ confere  ☐ diverge · Observações: ______________________ · Revisor: __________ · Data: ___/___/____
 
-### 500. `trt17-2027-dia-do-servidor`
+### 501. `trt17-2027-dia-do-servidor`
 
 **TRT17 2027: 29/10 (Dia do Servidor transferido de 28/10), 01 e 02/11 não contam**
 
@@ -6137,7 +6149,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☐ confere  ☐ diverge · Observações: ______________________ · Revisor: __________ · Data: ___/___/____
 
-### 501. `trt18-2027-carnaval-cinzas`
+### 502. `trt18-2027-carnaval-cinzas`
 
 **TRT18 2027: Carnaval (08 e 09/02) e Quarta-feira de Cinzas (10/02) não contam**
 
@@ -6149,7 +6161,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☐ confere  ☐ diverge · Observações: ______________________ · Revisor: __________ · Data: ___/___/____
 
-### 502. `trt18-2027-corpus-christi-suspensao`
+### 503. `trt18-2027-corpus-christi-suspensao`
 
 **TRT18 2027: 27/05 (Corpus Christi) e 28/05 (suspensão das atividades) não contam**
 
@@ -6161,7 +6173,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☐ confere  ☐ diverge · Observações: ______________________ · Revisor: __________ · Data: ___/___/____
 
-### 503. `trt18-2027-dia-do-servidor`
+### 504. `trt18-2027-dia-do-servidor`
 
 **TRT18 2027: 28/10 (Dia do Servidor), 29/10 (suspensão), 01 e 02/11 não contam**
 
@@ -6173,7 +6185,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☐ confere  ☐ diverge · Observações: ______________________ · Revisor: __________ · Data: ___/___/____
 
-### 504. `trt19-2027-sao-joao-sao-pedro`
+### 505. `trt19-2027-sao-joao-sao-pedro`
 
 **TRT19 2027: 24/06 (São João) e 29/06 (São Pedro) não contam**
 
@@ -6185,7 +6197,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☐ confere  ☐ diverge · Observações: ______________________ · Revisor: __________ · Data: ___/___/____
 
-### 505. `trt19-2027-emancipacao-alagoas`
+### 506. `trt19-2027-emancipacao-alagoas`
 
 **TRT19 2027: 16/09 (Emancipação Política de Alagoas) não conta**
 
@@ -6197,7 +6209,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☐ confere  ☐ diverge · Observações: ______________________ · Revisor: __________ · Data: ___/___/____
 
-### 506. `trt19-2027-dia-do-servidor`
+### 507. `trt19-2027-dia-do-servidor`
 
 **TRT19 2027: 29/10 (Dia do Servidor transferido de 28/10), 01 e 02/11 não contam**
 
@@ -6209,7 +6221,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☐ confere  ☐ diverge · Observações: ______________________ · Revisor: __________ · Data: ___/___/____
 
-### 507. `trt22-2027-corpus-christi-ponto-facultativo`
+### 508. `trt22-2027-corpus-christi-ponto-facultativo`
 
 **TRT22 2027: 27/05 (Corpus Christi) e 28/05 (ponto facultativo com prazos suspensos) não contam**
 
@@ -6221,7 +6233,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☐ confere  ☐ diverge · Observações: ______________________ · Revisor: __________ · Data: ___/___/____
 
-### 508. `trt22-2027-dia-do-piaui`
+### 509. `trt22-2027-dia-do-piaui`
 
 **TRT22 2027: 19/10 (Dia do Piauí) não conta**
 
@@ -6233,7 +6245,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☐ confere  ☐ diverge · Observações: ______________________ · Revisor: __________ · Data: ___/___/____
 
-### 509. `trt22-2027-dia-do-servidor`
+### 510. `trt22-2027-dia-do-servidor`
 
 **TRT22 2027: 28/10 (Dia do Servidor, sem transferência) não conta**
 
@@ -6245,7 +6257,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☐ confere  ☐ diverge · Observações: ______________________ · Revisor: __________ · Data: ___/___/____
 
-### 510. `trt23-2027-carnaval-cinzas`
+### 511. `trt23-2027-carnaval-cinzas`
 
 **TRT23 2027: Carnaval (08 e 09/02) e Quarta-feira de Cinzas (10/02) não contam**
 
@@ -6257,7 +6269,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☐ confere  ☐ diverge · Observações: ______________________ · Revisor: __________ · Data: ___/___/____
 
-### 511. `trt23-2027-corpus-christi`
+### 512. `trt23-2027-corpus-christi`
 
 **TRT23 2027: 27/05 (Corpus Christi) não conta e 28/05 conta**
 
@@ -6269,7 +6281,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☐ confere  ☐ diverge · Observações: ______________________ · Revisor: __________ · Data: ___/___/____
 
-### 512. `trt23-2027-dia-do-servidor`
+### 513. `trt23-2027-dia-do-servidor`
 
 **TRT23 2027: 28/10 (Dia do Servidor, sem transferência) não conta**
 
@@ -6283,7 +6295,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 
 ## Intimação eletrônica
 
-### 513. `portal-segunda`
+### 514. `portal-segunda`
 
 **Intimação eletrônica: consulta na segunda; dia do começo na terça; contagem a partir de quarta**
 
@@ -6295,7 +6307,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por Junior Aguiar (revisor jurídico) em 2026-10-07
 
-### 514. `portal-sexta`
+### 515. `portal-sexta`
 
 **Intimação eletrônica: consulta na sexta; dia do começo na segunda**
 
@@ -6307,7 +6319,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por Junior Aguiar (revisor jurídico) em 2026-10-07
 
-### 515. `portal-sabado`
+### 516. `portal-sabado`
 
 **Intimação eletrônica: consulta no sábado; a intimação se realiza na segunda (dia do começo) e a contagem começa na terça (leitura A, validada)**
 
@@ -6319,7 +6331,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por Junior Aguiar (revisor jurídico) em 2026-10-07
 
-### 516. `portal-feriado`
+### 517. `portal-feriado`
 
 **Intimação eletrônica: consulta na véspera de Tiradentes; dia do começo é o dia útil seguinte**
 
@@ -6331,7 +6343,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por Junior Aguiar (revisor jurídico) em 2026-10-07
 
-### 517. `portal-recesso`
+### 518. `portal-recesso`
 
 **Intimação eletrônica consultada em 19/12/2025: o dia do começo é 21/01/2026, depois do recesso**
 
@@ -6345,7 +6357,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 
 ## Juizados Especiais
 
-### 518. `jef-5d-embargos`
+### 519. `jef-5d-embargos`
 
 **JEF: embargos de declaração em 5 dias úteis (Lei 9.099, art. 49)**
 
@@ -6357,7 +6369,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por Junior Aguiar (revisor jurídico) em 2026-10-07
 
-### 519. `jef-10d-recurso`
+### 520. `jef-10d-recurso`
 
 **JEF: recurso inominado em 10 dias úteis (Lei 9.099, arts. 42 e 12-A)**
 
@@ -6369,7 +6381,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por Junior Aguiar (revisor jurídico) em 2026-10-07
 
-### 520. `jef-dobro-ignorado`
+### 521. `jef-dobro-ignorado`
 
 **JEF: o prazo em dobro não é aplicado a ente público (Lei 10.259, art. 9º; Lei 12.153, art. 7º)**
 
@@ -6381,7 +6393,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** sim
 - **Validação jurídica:** ☑ validado por Junior Aguiar (revisor jurídico) em 2026-10-07
 
-### 521. `jef-recesso`
+### 522. `jef-recesso`
 
 **JEF: a suspensão de 20/12 a 20/01 vale nos Juizados (Res. CNJ 244/2016, art. 3º)**
 
@@ -6393,7 +6405,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** não
 - **Validação jurídica:** ☑ validado por Junior Aguiar (revisor jurídico) em 2026-10-07
 
-### 522. `jef-recesso-desligado`
+### 523. `jef-recesso-desligado`
 
 **JEF: suspensão desligada pelo usuário conta o recesso (resultado de quem opta por não suspender)**
 
@@ -6405,7 +6417,7 @@ Para cada cenário: refaça a contagem com a lei na mão e confira (1) o **funda
 - **Calendário do tribunal verificado:** não
 - **Validação jurídica:** ☑ validado por Junior Aguiar (revisor jurídico) em 2026-10-07
 
-### 523. `jef-dje-sexta`
+### 524. `jef-dje-sexta`
 
 **JEF: disponibilização na sexta 13/03, publicação na segunda, recurso inominado de 10 dias úteis**
 

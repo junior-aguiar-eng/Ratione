@@ -294,7 +294,7 @@ export const FONTES_TRTS = {
   "trt19-ato-124-2026": {
     "ato": "Ato nº 124/GP/TRT 19ª, de 28/09/2026 (Boletim Interno de 05/10/2026): feriados e pontos facultativos de 2027",
     "url": "https://asp1.trt19.jus.br/docspdf/rhdocs/BOLETIM_20261005111348786.PDF",
-    "lido": "inteiro teor (PDF digitalizado de 2 páginas, lido em imagem). Contam os dias da tabela do art. 1º: recesso, Carnaval, Cinzas, Semana Santa de 24 a 26/03, 27/05 (Corpus Christi), 24/06 e 29/06 (São João e São Pedro, leis estaduais 5.508 e 5.509/1993), 11/08, 16/09 (Emancipação Política de Alagoas), 29/10 (Dia do Servidor), 01 e 02/11 e 08/12. Fora: 27/08 (Padroeira de Maceió, municipal; CPC, art. 1.003, § 6º) e os feriados nacionais (já no motor). Atos posteriores não lidos",
+    "lido": "inteiro teor (PDF digitalizado de 2 páginas, lido em imagem). Contam os dias da tabela do art. 1º: recesso, Carnaval, Cinzas, Semana Santa de 24 a 26/03, 27/05 (Corpus Christi), 24/06 e 29/06 (São João e São Pedro, leis estaduais 5.508 e 5.509/1993), 11/08, 16/09 (Emancipação Política de Alagoas), 29/10 (Dia do Servidor), 01 e 02/11 e 08/12. A ementa fala em pontos facultativos, mas a tabela de 2027 tem uma só coluna, \"Feriados\", e nenhuma linha de ponto facultativo (a de 2026 tinha quatro). Fora: 27/08 (Padroeira de Maceió, municipal; CPC, art. 1.003, § 6º) e os feriados nacionais (já no motor). Atos posteriores não lidos",
     "lidoEm": "2026-12-29"
   },
   "trt22-ato-gp-154-2026": {
@@ -4073,9 +4073,9 @@ export const EVENTOS_TRTS: EventoDeTRT[] = [
     "inicio": "2027-01-21",
     "fim": "2027-01-22",
     "nome": "Suspensão dos prazos em toda a Justiça do Trabalho",
-    "efeito": "nao_util",
+    "efeito": "prazo_suspenso",
     "verificacao": "ato_do_tribunal",
-    "fundamento": "Ato Conjunto TST.CSJT.GP 82/2026, art. 1º",
+    "fundamento": "Ato Conjunto TST.CSJT.GP 82/2026, arts. 1º e 3º",
     "fonte": "tst-ato-conjunto-82-2026"
   },
   {
@@ -4555,7 +4555,7 @@ export const EVENTOS_TRTS: EventoDeTRT[] = [
     "nome": "Quarta-feira de Cinzas (a portaria não a menciona; em 2026 houve resolução própria): só alerta",
     "efeito": "nao_util",
     "verificacao": "pendente",
-    "fundamento": "Portaria TRT4 13/2026, Anexo Único",
+    "fundamento": "Dia não previsto na Portaria TRT4 13/2026",
     "fonte": "trt4-portaria-13-2026"
   },
   {
@@ -5347,7 +5347,7 @@ export const EVENTOS_TRTS: EventoDeTRT[] = [
     "nome": "Corpus Christi (nenhum ato de 2027 lido o prevê; em 2026 o tribunal não teve expediente): só alerta",
     "efeito": "nao_util",
     "verificacao": "pendente",
-    "fundamento": "Regimento Interno do TRT9, art. 292",
+    "fundamento": "Dia não previsto no Regimento Interno do TRT9, art. 292",
     "fonte": "trt9-regimento-interno"
   },
   {
@@ -6175,7 +6175,7 @@ export const EVENTOS_TRTS: EventoDeTRT[] = [
     "nome": "Quarta-feira de Cinzas (o ato não a menciona; em 2026 houve ato próprio): só alerta",
     "efeito": "nao_util",
     "verificacao": "pendente",
-    "fundamento": "Ato Presi Secor TRT17 59/2026, art. 1º",
+    "fundamento": "Dia não previsto no Ato Presi Secor TRT17 59/2026",
     "fonte": "trt17-ato-presi-secor-59-2026"
   },
   {

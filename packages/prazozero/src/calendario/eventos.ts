@@ -6,7 +6,11 @@
  */
 import { COBERTURA_TRTS, EVENTOS_TRTS, FONTES_TRTS, PONTOS_FACULTATIVOS_TRTS } from './trts-dados';
 
-export type EfeitoEvento = 'nao_util' | 'expediente_parcial' | 'ponto_facultativo';
+/**
+ * `prazo_suspenso`: há expediente e as publicações continuam, só o prazo não corre. O dia não entra na contagem, mas não adia a publicação
+ * nem prorroga a decadência (ação rescisória).
+ */
+export type EfeitoEvento = 'nao_util' | 'expediente_parcial' | 'ponto_facultativo' | 'prazo_suspenso';
 export type VerificacaoEvento = 'ato_do_tribunal' | 'lei_estadual' | 'pendente';
 
 export interface FonteCalendario {
@@ -1555,7 +1559,7 @@ const EVENTOS_BASE: EventoCalendario[] = [
     fundamento: 'Ato Conjunto TST.CSJT.GP 63/2026, Anexo',
     fonte: 'tst-ato-conjunto-63-2026' as const
   })),
-  ...semExpediente('TST', 'tst-ato-conjunto-82-2026', 'Ato Conjunto TST.CSJT.GP 82/2026', [['2027-01-21/2027-01-22', 'Suspensão dos prazos em toda a Justiça do Trabalho', 'art. 1º']]),
+  { tribunais: ['TST'], inicio: '2027-01-21', fim: '2027-01-22', nome: 'Suspensão dos prazos em toda a Justiça do Trabalho', efeito: 'prazo_suspenso', verificacao: 'ato_do_tribunal', fundamento: 'Ato Conjunto TST.CSJT.GP 82/2026, arts. 1º e 3º', fonte: 'tst-ato-conjunto-82-2026' },
 
   // ---------- TJSP, 2027: Provimento CSM 2.850/2026 ----------
   ...semExpediente('TJSP', 'tjsp-csm-2850', 'Provimento CSM 2.850/2026', [
@@ -1744,8 +1748,8 @@ const EVENTOS_BASE: EventoCalendario[] = [
  * concedido. Nunca conta como dia sem expediente: vira alerta (dia pendente), que o modo conservador ignora e o modo completo mostra.
  * Exceção (esclarecida pelo revisor em 10/10/2026): quando o calendário ou o ato PREVÊ EXPRESSAMENTE que não haverá expediente no ponto facultativo,
  * o dia conta como sem expediente. É o caso de TJBA (art. 5º do Decreto 1050/2025, com prorrogação no art. 8º), TJCE (art. 1º da Portaria 2924/2025)
- * e TJDFT (arts. 4º e 5º da Portaria Conjunta 105/2025) e TJGO (art. 91, II, da Lei estadual 21.268/2022: não há expediente nos dias declarados
- * ponto facultativo pelo Chefe do Poder Judiciário): esses ficam fora desta lista. Fica como alerta só o TJES (o ato só manda compensar as horas). TJRJ também conta (art. 83, II,
+ * e TJDFT (arts. 4º e 5º da Portaria Conjunta 105/2025; só em 2026) e TJGO (art. 91, II, da Lei estadual 21.268/2022: não há expediente nos dias
+ * declarados ponto facultativo pelo Chefe do Poder Judiciário): esses ficam fora desta lista, salvo o TJDFT em 2027. Fica como alerta só o TJES (o ato só manda compensar as horas). TJRJ também conta (art. 83, II,
  * da Lei estadual 10.633/2024: não há expediente nos dias declarados ponto facultativo nas repartições estaduais; Atos Executivos 20, 79 e 91/2026). Também conta o dia que o ato trata como feriado ou suspensão decretada (Copa com prazos prorrogados).
  */
 const PONTOS_FACULTATIVOS: Record<string, string[]> = {

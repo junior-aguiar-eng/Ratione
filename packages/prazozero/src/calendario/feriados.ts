@@ -1,4 +1,4 @@
-import { COBERTURA_CALENDARIO, EVENTOS_CALENDARIO, FONTES_CALENDARIO, REGRAS_ANUAIS } from './eventos';
+import { COBERTURA_CALENDARIO, EVENTOS_CALENDARIO, FONTES_CALENDARIO, REGRAS_ANUAIS, type EfeitoEvento } from './eventos';
 import { anoDe, formatarCivil, pascoaIso, somarDiasIso } from '../datas/civil';
 
 export interface FeriadoLegal {
@@ -10,7 +10,7 @@ export interface FeriadoLegal {
   fundamentoLegal: string;
   /** `nao_util`: o dia não conta. `expediente_parcial`: só protrai o dia do começo ou do vencimento (CPC, art. 224, § 1º). */
   /** `ponto_facultativo`: STF e STJ (decisão do revisor, 19/10/2026): prorroga o início e o fim do prazo; no meio, o modo conservador conta o dia e mostra a data alternativa sem contá-lo. */
-  efeito: 'nao_util' | 'expediente_parcial' | 'ponto_facultativo';
+  efeito: EfeitoEvento;
   /**
    * `lei_federal`: texto de lei federal conferido no Planalto; entra em qualquer cálculo.
    * `ato_do_tribunal`: ato do próprio tribunal lido na fonte oficial (ver `fonte`); vale para o ano do ato.

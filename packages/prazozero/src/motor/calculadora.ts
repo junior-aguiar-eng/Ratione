@@ -140,9 +140,12 @@ export class MotorPrazoZero {
   /**
    * Avalia determinística e legalmente se uma data é dia útil forense.
    * Sem `incluirPendentes`, ignora os dias ainda não conferidos contra o ato oficial.
+   * `prazoSuspenso`: dia útil, com expediente e publicações, em que um ato suspendeu só os prazos. A publicação ocorre e a decadência
+   * não se prorroga, mas o dia não entra na contagem.
    */
   public verificarDiaUtil(dataIso: string, params: ContextoDia): {
     diaUtil: boolean;
+    prazoSuspenso?: boolean;
     motivoNaoUtil?: 'fim_de_semana' | 'feriado' | 'recesso_forense' | 'expediente_parcial' | 'ponto_facultativo';
     detalheFeriado?: FeriadoLegal;
     fundamentoLegal?: string;
@@ -176,6 +179,9 @@ export class MotorPrazoZero {
     const feriadosAno = this.obterFeriados(anoDe(dataIso), params.uf, params.tribunalId);
     const f = feriadosAno.get(dataIso);
     if (f && (params.incluirPendentes || f.verificacao !== 'pendente')) {
+      if (f.efeito === 'prazo_suspenso') {
+        return { diaUtil: true, prazoSuspenso: true, detalheFeriado: f, descricao: `${f.nome} (${f.fundamentoLegal})` };
+      }
       return {
         diaUtil: false,
         motivoNaoUtil: f.efeito === 'expediente_parcial' ? 'expediente_parcial' : f.efeito === 'ponto_facultativo' ? 'ponto_facultativo' : 'feriado',
@@ -195,7 +201,7 @@ export class MotorPrazoZero {
     parcialProtraido = false
   ): ItemMemoriaCalculo['status'] {
     if (analise.motivoNaoUtil === 'fim_de_semana') return 'fim_de_semana';
-    if (analise.motivoNaoUtil === 'recesso_forense') return 'recesso_forense';
+    if (analise.motivoNaoUtil === 'recesso_forense' || analise.prazoSuspenso) return 'recesso_forense';
     if (parcialProtraido || analise.motivoNaoUtil === 'expediente_parcial') return 'expediente_parcial';
     return 'feriado';
   }
@@ -223,7 +229,8 @@ export class MotorPrazoZero {
     params: ContextoDia,
     memoria?: ItemMemoriaCalculo[],
     anosConsultados?: Set<number>,
-    fundamentoPadrao = 'CPC, art. 219'
+    fundamentoPadrao = 'CPC, art. 219',
+    pularPrazoSuspenso = false
   ): string {
     let iso = somarDiasIso(dataIso, 1);
     while (true) {
@@ -231,7 +238,7 @@ export class MotorPrazoZero {
       if (anosConsultados) {
         this.registrarAnoConsultado(anosConsultados, iso, analise);
       }
-      if (analise.diaUtil) {
+      if (analise.diaUtil && !(pularPrazoSuspenso && analise.prazoSuspenso)) {
         return iso;
       }
       if (memoria) {
@@ -254,10 +261,17 @@ export class MotorPrazoZero {
   }
 
   /**
-   * Avança determinística até o próximo dia útil
+   * Avança determinística até o próximo dia útil (com expediente, ainda que os prazos estejam suspensos)
    */
   public obterProximoDiaUtil(dataIso: string, params: ContextoDia): string {
     return this.avancarAteProximoDiaUtil(dataIso, params);
+  }
+
+  /**
+   * Próximo dia útil em que o prazo corre: o primeiro dia da contagem ou o vencimento prorrogado de um prazo processual
+   */
+  public obterProximoDiaDePrazo(dataIso: string, params: ContextoDia): string {
+    return this.avancarAteProximoDiaUtil(dataIso, params, undefined, undefined, undefined, true);
   }
 
   /**
@@ -325,7 +339,8 @@ export class MotorPrazoZero {
       if (tribunalChave.startsWith('TRF')) {
         avisos.push(
           `${tribunalChave} abrange múltiplos estados (${ufsJurisdicao.join(', ')}). A Justiça Federal segue a Lei 5.010/1966, art. 62 ` +
-            '(sem aplicação automática de feriados estaduais); confira eventuais suspensões locais da seção ou subseção judiciária.'
+            '(sem aplicação automática de feriados estaduais, salvo os que o calendário do próprio tribunal traz para a sede); confira se eles valem ' +
+            'na seção ou subseção judiciária do processo e se há suspensões locais.'
         );
       } else {
         avisos.push(
@@ -408,17 +423,17 @@ export class MotorPrazoZero {
     const passaDoPeriodoLido = !!cobertura?.ate && principal.dataVencimentoFinal > cobertura.ate;
     const anosCobertos = !!cobertura && anosPercorridos.every(a => cobertura.anos.includes(a));
     const calendarioVerificado = anosCobertos && !passaDoPeriodoLido;
-    if (cobertura?.ate && anosCobertos && passaDoPeriodoLido) {
-      const br = (iso: string) => iso.split('-').reverse().join('/');
+    const br = (iso: string) => iso.split('-').reverse().join('/');
+    if (cobertura?.ate && passaDoPeriodoLido && cobertura.anos.includes(anosPercorridos[0])) {
       avisos.push(
         `O calendário de ${p.tribunalId} foi conferido só até ${br(cobertura.ate)}; este cálculo vai até ${br(principal.dataVencimentoFinal)}. ` +
-          'Pontos facultativos e portarias do restante do ano não estão carregados.'
+          'Pontos facultativos e portarias posteriores não estão carregados.'
       );
     } else if (cobertura && !calendarioVerificado) {
       const menorAno = anosPercorridos[0];
       const maiorAno = anosPercorridos[anosPercorridos.length - 1];
       avisos.push(
-        `O calendário de ${p.tribunalId} foi conferido apenas para ${cobertura.anos.join(', ')}; este cálculo percorre ${menorAno === maiorAno ? menorAno : `${menorAno} a ${maiorAno}`}. ` +
+        `O calendário de ${p.tribunalId} foi conferido apenas para ${cobertura.anos.join(', ')}${cobertura.ate ? ` (só até ${br(cobertura.ate)})` : ''}; este cálculo percorre ${menorAno === maiorAno ? menorAno : `${menorAno} a ${maiorAno}`}. ` +
           'Pontos facultativos e portarias dos demais anos não estão carregados.'
       );
     }
@@ -519,7 +534,7 @@ export class MotorPrazoZero {
     // "excluindo o dia do começo e incluindo o do vencimento"
     // No CPP a contagem é em dias corridos e começa no dia seguinte (art. 798, § 1º): o termo inicial sai da própria contagem, mais abaixo
     let dataTermoInicial =
-      regime === 'cpp_dias_corridos' ? dataPublicacao : this.obterProximoDiaUtil(dataPublicacao, contextConfig);
+      regime === 'cpp_dias_corridos' ? dataPublicacao : this.obterProximoDiaDePrazo(dataPublicacao, contextConfig);
 
     // Etapa 3: Iteração determinística dia a dia
     let cursor = somarDiasIso(dataPublicacao, 1);
@@ -544,7 +559,7 @@ export class MotorPrazoZero {
         const parcialProtraido = parcial && (ehDiaDoComeco || ehDiaDoVencimento);
         // Ponto facultativo (STF e STJ): prorroga o início e o fim; no meio, o modo conservador conta o dia (data mais cedo) e a alternativa não conta
         const pontoFacultativoMeio = analise.motivoNaoUtil === 'ponto_facultativo' && !incluirPendentes && !ehDiaDoComeco && !ehDiaDoVencimento;
-        const contaComoUtil = analise.diaUtil || (parcial && !parcialProtraido) || pontoFacultativoMeio;
+        const contaComoUtil = !analise.prazoSuspenso && (analise.diaUtil || (parcial && !parcialProtraido) || pontoFacultativoMeio);
 
         if (contaComoUtil) {
           diasContados++;
@@ -605,6 +620,20 @@ export class MotorPrazoZero {
           cursor = somarDiasIso(cursor, 1);
           continue;
         }
+        if (analise.prazoSuspenso) {
+          memoria.push({
+            data: dataIso,
+            diaSemana,
+            diaUtil: false,
+            status: this.statusDeAnalise(analise),
+            descricao: `${analise.descricao} (não computado)`,
+            fundamentoLegal: analise.detalheFeriado!.fundamentoLegal,
+            diaContadoNumero: null,
+            verificacao
+          });
+          cursor = somarDiasIso(cursor, 1);
+          continue;
+        }
         diasContados++;
         const ehUltimo = diasContados === diasPrazoEfetivo;
         const ehPFPenal = !analise.diaUtil && this.ehPontoFacultativoAnalise(analise);
@@ -627,7 +656,7 @@ export class MotorPrazoZero {
           if (!analise.diaUtil) {
             foiProrrogadoTermoFinal = true;
             motivoProrrogacao = `Vencimento em dia não útil (${analise.descricao}) prorrogado nos termos do CPP, art. 798, § 3º`;
-            const proxUtil = this.avancarAteProximoDiaUtil(dataIso, contextConfig, memoria, anosConsultados, 'CPP, art. 798, § 3º');
+            const proxUtil = this.avancarAteProximoDiaUtil(dataIso, contextConfig, memoria, anosConsultados, 'CPP, art. 798, § 3º', true);
             dataFinalVencimento = proxUtil;
             memoria.push({
               data: proxUtil,

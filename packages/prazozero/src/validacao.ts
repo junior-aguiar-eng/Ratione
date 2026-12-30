@@ -4,6 +4,6 @@
  * compara com `cenarios/cenarios.json` e falha se o arquivo mudar sem estas constantes acompanharem.
  */
 export const CENARIOS_VALIDADOS = 408;
-export const CENARIOS_PENDENTES = 115;
+export const CENARIOS_PENDENTES = 116;
 /** ISO: data da validação mais recente em `cenarios.json`. */
 export const CENARIOS_VALIDADOS_EM = '2026-10-28';
