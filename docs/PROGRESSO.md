@@ -1,28 +1,35 @@
 # Progresso
 
-_Atualizado em 2026-12-18._
+_Atualizado em 2026-12-29._
 
 ## Etapa atual
-F3-10 — Constituição e ADCT. Conferência automática, edição do corpus e ensaio da atualização seletiva concluídos.
+F4-07 - Conferência semanal do STJ no TeseMap. Quarentena, corpus de 29/12/2026 e aviso na tela concluídos no repositório. Faltam o merge, a carga em produção e a execução semanal de 04/01/2027.
 
 ## Branch
-`feat/f3-10-conferencia-constitucional` sobre `b74d704`, integração da [PR #274](https://github.com/junior-aguiar-eng/Ratione/pull/274).
+`feat/f4-07-quarentena-stj` sobre `e6ba4d7`, integração da [PR #275](https://github.com/junior-aguiar-eng/Ratione/pull/275).
 
 ## O que foi feito
-- Conferência ao vivo do Planalto, Câmara e Senado, incluindo os §§ 17 e 18 do art. 195. Os textos das duas Casas coincidem com a transcrição preservada de outubro. A tela identifica as fontes complementares nessa edição.
-- 3.523 dispositivos e 2.506 relações na CF. O teste com a base anterior manteve as seis redações históricas, repetiu a carga e recusou a substituição quando um vínculo foi alterado sem mudança de contagem.
-- A simulação das 28 normas, o build, a verificação de tipos, os testes direcionados e a revisão foram executados. Não usar a recarga integral para esta publicação.
+- Registro do STJ com `tipoPrecedente` vazio não derruba mais a leitura. Vai para quarentena, com quantidade, sequenciais e origem no relatório e na issue. As linhas válidas são comparadas.
+- Leitura real de 29/12/2026 terminou em 2: 24 teses entram no grafo, 4 têm outra redação, nenhum precedente sai. Em quarentena, 45 linhas de 43 sequenciais. Depois da coleta, a verificação terminou em 0.
+- `/tesemap` avisa que 43 registros aguardam identificação pelo STJ e ficam fora da pesquisa. Conferido no navegador com um banco local de teste, em desktop e a 390 px.
+- Revisão pelo agente `revisor` sem bloqueante. Os dois pontos importantes foram corrigidos: a coleta também avisa quem some da quarentena, e a tela separa quem não aparece de quem pode estar desatualizado.
 
 ## Decisões
-- Substituição autorizada somente para os 27 vínculos automáticos conferidos das origens afetadas. Preservar os demais dispositivos e a curadoria.
-- O comparador diário sinaliza divergências sem escolher redação por maioria. O comando `pnpm conferir:cf` também pode ser executado pelo workflow com `somente_cf`.
+- Limite da quarentena de 10% dos sequenciais do arquivo e 1% do corpus: acima disso é arquivo quebrado, e a leitura vira erro. Justificativa em fontes §33.
+- Quem perdeu o tipo segue na última versão íntegra, com a data dela na procedência: a tela não pode dizer que leu hoje um texto de outubro.
+- O tipo não é presumido como Tema: 39 dos 43 têm situação que nenhum precedente com tipo tem ("Relevância reconhecida" e variantes), indício de espécie nova.
 
 ## Pendências
-- As sete outras normas da F3-09 ainda exigem revisão. A F4-07 depende de publicação íntegra do STJ. Permanecem os calendários de F2 e o aceite humano do Autos.
+- F4-07, com autorização do responsável: merge (publica o site), `pnpm carregar:tesemap` logo depois do deploy (até lá a tela mostra o acervo de 22/10 com o aviso de 29/12) e, depois da carga, os totais na Metodologia, no `README.md` e em `supabase/LEIA-ME.md` (de 7.734 para 7.758 nós; STJ de 1.150 para 1.174).
+- F4-07: perguntar ao STJ qual é o tipo dos registros com situação "Relevância reconhecida".
+- F3-10: conferir os recibos da publicação da Constituição e, no banco publicado, a edição pelo hash, os §§ 17 e 18 do art. 195 e as seis versões anteriores. Não repetir a carga se a assinatura já confere.
+- Sete normas da F3-09 em revisão, calendários de 2027 da F2 e aceite humano do Autos.
 
 ## Próximo passo
-Conferir os recibos da publicação e da leitura oficial. No banco publicado, verificar a edição pelo hash, os dois parágrafos preservados, a sequência até o § 25 e as seis versões anteriores. Não repetir a carga se a assinatura já confere.
+Revisar e integrar a PR da F4-07. Depois, em `packages/tesemap`, rodar `pnpm carregar:tesemap --simular`, conferir 7.758 nós e só então a carga.
 
 ## Arquivos-chave
-- [Plano §10](PLANO.md), [fontes §32](produto/VERIFICACAO_FONTES.md#32-conferência-constitucional-f3-10) e `packages/normaviva/src/constitucional/`.
-- [Backup](deploy/BACKUP.md) e [privacidade](juridico/PRIVACIDADE_AUTOS.md).
+- [Plano §10, F4-07](PLANO.md) e [fontes §33](produto/VERIFICACAO_FONTES.md#33-registros-do-stj-sem-tipo-e-leitura-de-29122026-f4-07).
+- `packages/tesemap/src/stj/precedentes.ts`: leitura, quarentena, conciliação e `LIMITE_SEM_TIPO`.
+- `packages/tesemap/corpus/stj/manifesto.json` e `mantidos.json`: quem está em quarentena e a última versão íntegra de quem perdeu o tipo.
+- `.github/workflows/atualizar-tesemap.yml`: códigos 0, 2 e 1.
