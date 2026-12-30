@@ -1,15 +1,15 @@
 import PageHeader from '../../components/PageHeader';
 import Notice from '../../components/Notice';
-import { CALENDARIO_VERIFICADO, CENARIOS_VALIDADOS, CENARIOS_VALIDADOS_EM } from '@ratione/prazozero';
+import { CALENDARIO_VERIFICADO, CENARIOS_PENDENTES, CENARIOS_VALIDADOS, CENARIOS_VALIDADOS_EM } from '@ratione/prazozero';
 import { dataCurta } from '../../lib/datas';
 
 export const metadata = { title: 'Metodologia | Ratione' };
 
-/** "TJRS (2026 e 2027)": agrupa os tribunais pelos anos cobertos, a partir do que o código realmente carrega. */
+/** "TJRS (2026 e 2027)", "STF (2026 e 2027, só até 30/09/2027)": agrupa os tribunais pelo período coberto, a partir do que o código realmente carrega. */
 function resumoCalendarioConferido(): string {
   const porAnos = new Map<string, string[]>();
   for (const [tribunal, c] of Object.entries(CALENDARIO_VERIFICADO).sort(([a], [b]) => a.localeCompare(b, 'pt-BR'))) {
-    const anos = [...c.anos].sort().join(' e ');
+    const anos = [...c.anos].sort().join(' e ') + (c.ate ? `, só até ${dataCurta(c.ate)}` : '');
     porAnos.set(anos, [...(porAnos.get(anos) ?? []), tribunal]);
   }
   return [...porAnos.entries()].map(([anos, lista]) => `${lista.join(', ')} (${anos})`).join('; ');
@@ -41,7 +41,8 @@ export default function MetodologiaPage() {
           <p>
             Os resultados são conferidos por um segundo programa, escrito à parte e sem código em comum, em cenários
             fixos e em centenas de entradas aleatórias. Essa conferência mostra que o programa faz o que as regras
-            dizem. Um revisor jurídico validou os {CENARIOS_VALIDADOS} cenários (o último em {dataCurta(CENARIOS_VALIDADOS_EM)}) e os dois prazos materiais (mandado de segurança e ação rescisória).
+            dizem. Um revisor jurídico validou {CENARIOS_PENDENTES > 0 ? CENARIOS_VALIDADOS : `os ${CENARIOS_VALIDADOS}`} cenários (o último em {dataCurta(CENARIOS_VALIDADOS_EM)}) e os dois prazos materiais (mandado de segurança e ação rescisória).
+            {CENARIOS_PENDENTES > 0 ? ` Outros ${CENARIOS_PENDENTES}, criados ou alterados com os calendários carregados depois dessa data, ainda aguardam a validação dele. ` : ' '}
             A validação cobre a <strong className="text-ink">regra de contagem</strong>; o calendário de cada tribunal segue o que está descrito abaixo.
           </p>
         </section>
@@ -97,14 +98,14 @@ export default function MetodologiaPage() {
           <ul className="list-disc pl-5 flex flex-col gap-2">
             <li>
               <strong className="text-ink">Calendário conferido contra o ato do tribunal:</strong> {resumoCalendarioConferido()}.
-              O TJRJ (ocorrências até outubro de 2026 e regras da Lei estadual 10.633/2024), o TRT13 e o TRT18 têm carga
+              O TJRJ (ocorrências até outubro de 2026 e regras da Lei estadual 10.633/2024) e, em 2026, o TRT13 e o TRT18 têm carga
               parcial, sem selo. Nos demais casos (como o TSE e anos ainda não conferidos), entram os feriados nacionais, a
               Lei 5.010 na Justiça Federal e nos tribunais superiores e os feriados estaduais já conferidos por lei; o resto fica como dia pendente e aparece só como data
               alternativa.
             </li>
             <li>
               <strong className="text-ink">Anos futuros:</strong> os tribunais divulgam o calendário do ano seguinte perto
-              do fim do ano. Fora dos anos listados acima, o resultado não recebe o selo.
+              do fim do ano, e cada um entra aqui quando o ato é publicado e lido. Fora do período listado acima, o resultado não recebe o selo.
             </li>
             <li>
               <strong className="text-ink">Feriados municipais</strong> não são considerados. Feriado local deve ser
@@ -120,8 +121,8 @@ export default function MetodologiaPage() {
             </li>
             <li>
               <strong className="text-ink">TSE e férias no TST:</strong> a Lei 5.010 menciona os tribunais superiores; o
-              calendário de 2026 do TST está conferido pelo Ato Conjunto TST.CSJT.GP nº 5/2026 (sem modelar as férias
-              coletivas de julho dos ministros), e ainda falta ato próprio do TSE.
+              calendário do TST está conferido pelos Atos Conjuntos TST.CSJT.GP nº 5/2026 (ano de 2026) e nº 63/2026 (ano de 2027), sem modelar as férias
+              coletivas de julho dos ministros, e ainda falta ato próprio do TSE.
             </li>
             <li>
               <strong className="text-ink">Prazo em dobro:</strong> o sistema duplica o prazo quando você marca a opção;
