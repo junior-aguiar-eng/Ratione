@@ -500,3 +500,36 @@ Na amostra expandida, os 213 rótulos com anotações dessas três emendas coinc
 Em `packages/normaviva`, executar `pnpm conferir:cf` ou acrescentar `--json` para obter os rótulos divergentes. O workflow diário roda a conferência independentemente das demais etapas de coleta. Os índices comparam escopo, rótulo, redações e indicação de revogação. Normalizam espaços, pontuação tipográfica e notas editoriais para confronto. A impressão digital do Planalto inclui as anotações usadas nas versões.
 
 A leitura de referência apresentou 607 diferenças de representação, incluindo ausências, sequências partidas, notas e rótulos ambíguos. Isso não significa equivalência integral das três edições. A rotina interrompe a conferência em caso de indisponibilidade, fonte truncada, conflito nos parágrafos preservados ou desvio das assinaturas. A próxima edição exige conferir os atos e atualizar as assinaturas em `src/constitucional/conferencia.ts` e a proveniência em `fontes.ts`. Não há votação por maioria nem aprovação automática.
+
+## 33. Registros do STJ sem tipo e leitura de 29/12/2026 (F4-07)
+
+Mesma fonte do §25, lida em **29/12/2026** pelo portal de Dados Abertos (licença CC BY), com `pnpm verificar:tesemap` e `pnpm coletar:stj`.
+
+| Arquivo | Modificado pelo STJ | SHA-256 |
+|---|---|---|
+| [`Temas.csv`](https://dadosabertos.web.stj.jus.br/dataset/4238da2f-c07b-4c1a-b345-4402accacdcf/resource/df29da13-7d6b-41ba-ad96-cd1a5bbd191c/download/temas.csv) | 29/12/2026 | `742acb22474f956bfbc1d1d8765b3e3650683818f810a7219dff87ce8431ac25` |
+| [`Processos.csv`](https://dadosabertos.web.stj.jus.br/dataset/4238da2f-c07b-4c1a-b345-4402accacdcf/resource/7ed21202-0049-4fcb-aa7c-48d810d3c499/download/processos.csv) | 29/12/2026 | `338fa9a85d017dbcff7862793192a9ec89d546af6ade864b405ddb5c967cee68` |
+
+**O que o arquivo traz.** 2.447 linhas de 2.403 sequenciais. Com tipo: `Tema` (1.504 linhas), `Controvérsia` (837), `PUIL` (27), `IAC` (23) e `SIRDR` (11), ou 2.360 precedentes. Sem tipo: **45 linhas de 43 sequenciais**. Desses, 39 são todos os registros novos desde a leitura de outubro (afetados de 15/10 a 22/12/2026, números 1475 a 1513) e 4 já eram Temas do corpus (1270, 1403, 1469 e 1471). Na cópia de 13/11/2026 eram 12 sequenciais; em 17 e 18/12, 30.
+
+**Por que o tipo não é presumido.** Dos 43 sequenciais, 39 têm situação que nenhum dos 2.360 precedentes com tipo tem: "Relevância reconhecida" (30), "Relevância reconhecida com reafirmação de jurisprudência" (8) e "Não cabimento do recurso especial, com fixação de tese negativa" (1). É indício de uma espécie nova, ligada à relevância da questão federal, e não de Tema repetitivo com o campo esquecido. Fica como indício: nenhum ato do STJ foi lido sobre isso.
+
+**O que muda no grafo** (critério: tema ou IAC com tese firmada, não cancelado)
+
+| Mudança | Precedentes |
+|---|---|
+| Entram (24) | Temas 50, 51, 929, 1180, 1211, 1228, 1285, 1322, 1324, 1334, 1352, 1362, 1364, 1370, 1379, 1384, 1386, 1400, 1412, 1423, 1426, 1427, 1431 e 1432 |
+| Campo preenchido só com o aviso "*Aguardando a publicação do acórdão" (5), não entram | Temas 1243, 1341, 1351, 1359 e 1415 |
+| Tese com outra redação (4) | Temas 1154 e 1241, texto novo; Tema 1080, a tese de 2025 continua e o fim passou de "a definir" para o aviso de que a tese revista aguarda publicação; Tema 1291, só um espaço |
+| Só a situação (28) e nenhuma saída | lista em `atualizacao-relatorio.json`, gerado por `pnpm verificar:tesemap` |
+
+**Quarentena.** O manifesto (`corpus/stj/manifesto.json`) lista os 43 registros. Os 39 novos ficam fora do corpus. Os 4 conhecidos seguem na leitura de 22/10/2026, com as linhas originais em `corpus/stj/mantidos.json` e aquela data na procedência. Nenhum dos 4 tinha tese na versão mantida, então não aparecem no site, embora o STJ já publique texto no campo da tese para eles.
+
+**Limite da quarentena: 10% dos sequenciais do arquivo e 1% dos precedentes do corpus.** Acima de qualquer um dos dois, a leitura é erro.
+
+- Hoje são 1,8% (43 de 2.403, teto 240) e 0,2% (4 de 2.364, teto 23). No ritmo observado, de 4 a 5 registros por semana e um conhecido a cada duas ou três, os dois tetos seriam atingidos em nove a onze meses.
+- Falha de exportação é de outra ordem: a cópia de 13/11/2026 cortou o rótulo de 837 linhas, 35% do arquivo.
+- O teto do corpus existe porque 98% do arquivo já é conhecido: uma pane que apague tipos aparece primeiro ali, e cada conhecido em quarentena é um precedente que deixa de ser atualizado.
+- Um teto de 5% seria alcançado em abril ou maio de 2027 e pararia a conferência pelo mesmo motivo de agora.
+
+Chegar ao teto pede decisão, não ajuste automático: confirmar com o STJ o tipo desses registros ou rever `LIMITE_SEM_TIPO` em `packages/tesemap/src/stj/precedentes.ts`.

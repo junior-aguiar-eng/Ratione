@@ -10,21 +10,21 @@ Para validar, em `corpus/grafo-minimo.json`, troque na relação `"validacao": {
 
 - **Rótulo na tela:** Equidade só quando o proveito econômico for inestimável ou irrisório ou o valor da causa for muito baixo
 - **Trecho (de Tema 1076 do STJ):** "Apenas se admite arbitramento de honorários por equidade quando, havendo ou não condenação: (a) o proveito econômico obtido pelo vencedor for inestimável ou irrisório; ou (b) o valor da causa for muito baixo."
-- **Fonte:** Dados Abertos do STJ, conjunto "Precedentes qualificados" (Creative Commons Atribuição) (Tema 1076 do STJ), https://dadosabertos.web.stj.jus.br/dataset/precedentes-qualificados (lido em 22/10/2026)
+- **Fonte:** Dados Abertos do STJ, conjunto "Precedentes qualificados" (Creative Commons Atribuição) (Tema 1076 do STJ), https://dadosabertos.web.stj.jus.br/dataset/precedentes-qualificados (lido em 29/12/2026)
 - **Validação:** validado por José Bonifácio de Aguiar Santos Júnior em 22/10/2026
 
 ## 2. Tema 1076 do STJ → **interpreta** → Art. 85, § 2º, do CPC
 
 - **Rótulo na tela:** Valores elevados: os percentuais do § 2º são obrigatórios
 - **Trecho (de Tema 1076 do STJ):** "É obrigatória nesses casos a observância dos percentuais previstos nos §§ 2º ou 3º do artigo 85 do CPC - a depender da presença da Fazenda Pública na lide -"
-- **Fonte:** Dados Abertos do STJ, conjunto "Precedentes qualificados" (Creative Commons Atribuição) (Tema 1076 do STJ), https://dadosabertos.web.stj.jus.br/dataset/precedentes-qualificados (lido em 22/10/2026)
+- **Fonte:** Dados Abertos do STJ, conjunto "Precedentes qualificados" (Creative Commons Atribuição) (Tema 1076 do STJ), https://dadosabertos.web.stj.jus.br/dataset/precedentes-qualificados (lido em 29/12/2026)
 - **Validação:** validado por José Bonifácio de Aguiar Santos Júnior em 22/10/2026
 
 ## 3. Tema 1076 do STJ → **interpreta** → Art. 85, § 3º, do CPC
 
 - **Rótulo na tela:** Valores elevados com a Fazenda Pública na lide: os percentuais do § 3º são obrigatórios
 - **Trecho (de Tema 1076 do STJ):** "É obrigatória nesses casos a observância dos percentuais previstos nos §§ 2º ou 3º do artigo 85 do CPC - a depender da presença da Fazenda Pública na lide -"
-- **Fonte:** Dados Abertos do STJ, conjunto "Precedentes qualificados" (Creative Commons Atribuição) (Tema 1076 do STJ), https://dadosabertos.web.stj.jus.br/dataset/precedentes-qualificados (lido em 22/10/2026)
+- **Fonte:** Dados Abertos do STJ, conjunto "Precedentes qualificados" (Creative Commons Atribuição) (Tema 1076 do STJ), https://dadosabertos.web.stj.jus.br/dataset/precedentes-qualificados (lido em 29/12/2026)
 - **Validação:** validado por José Bonifácio de Aguiar Santos Júnior em 22/10/2026
 
 ## 4. Art. 85, § 6º-A, do CPC → **confirma** → Tema 1076 do STJ
