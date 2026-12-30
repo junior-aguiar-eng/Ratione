@@ -56,7 +56,7 @@ Regra desta carga (decisão do responsável, 29/12/2026): cada tribunal entra qu
 - **TJMA** (Resolução-GP 113/2026) e **TJMS** (Portaria 3512/2026): os atos de 2027 dizem que não há expediente também nos pontos facultativos, que passam a contar (em 2026 alertavam).
 - **TJTO** (Portaria 3474/2026): 28/05 e 11/10 só alertam; feriados transferidos para 06/09, 01/11 e 17/12.
 - **TJAP** (Portarias 80821 e 80846/2026-GP): atos lidos pela primeira vez; os pontos facultativos contam porque o art. 3º suspende os prazos.
-- **TRF4** (calendário oficial do órgão TRF4): 20/09 e 28/10, além da Lei 5.010.
+- **TRF4** (calendário do órgão TRF4 no portal, que é o próprio ato: a Portaria TRF4 1064/2022, art. 1º, o torna oficial): 20/09 e 28/10, além da Lei 5.010.
 - **19 TRTs:** todos menos TRT11, TRT14, TRT20, TRT21 e TRT24. TRT13 e TRT18, sem selo em 2026, têm selo em 2027.
 
 **Sem selo:** STJ, TRF1, TRF2, TRF3, TRF5, TRF6, TJMG, TJAL, TJRJ, TJSC, TJES, TJGO, TJPA, TJMT, TJAM, TJRO, TJPB, TJRN, TJAC, TJRR, TJPI, TJSE, TRT11, TRT14, TRT20, TRT21, TRT24 e TSE.
