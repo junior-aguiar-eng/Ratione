@@ -460,7 +460,7 @@ Validação local: navegação em Chromium com sessão e respostas fictícias, r
 
 **Decisão de produto de 17/12/2026.** Manter um único produto e um único acesso. O Autos organiza a história de vários feitos. O Argumenta continua responsável pela leitura de uma peça. O piloto fica dentro de “Meu espaço”, em rota própria e protegida, com um caso inteiramente sintético. A página inicial mantém as quatro ferramentas. Cobrança, tratamento de autos reais e publicação ficam fora do piloto.
 
-**Ordem de retomada.** Na manutenção, começar por F4-07, pois há uma falha reproduzível na verificação de precedentes. Em frentes distintas, triar F3-09 e a virada do calendário de F2. F9-01 e F9-02 usam dados simulados. O uso de fundamentos atuais, arquivos reais e IA paga depende de verificações próprias, descritas abaixo.
+**Ordem de retomada.** Na manutenção, concluir a F4-07: faltam a carga em produção e a confirmação na execução semanal. Em frentes distintas, triar F3-09 e a virada do calendário de F2. F9-01 e F9-02 usam dados simulados. O uso de fundamentos atuais, arquivos reais e IA paga depende de verificações próprias, descritas abaixo.
 
 #### Situação do repositório e do GitHub Actions
 
@@ -478,7 +478,7 @@ Validação local: navegação em Chromium com sessão e respostas fictícias, r
 
 #### Pendências e sequência de correção
 
-**F4-07 · Restabelecer a conferência semanal do STJ · parcial em 18/12/2026 · conferência corrigida, fonte incompleta.**
+**F4-07 · Restabelecer a conferência semanal do STJ · feito no código e no corpus em 29/12/2026 · faltam a carga em produção e a próxima execução semanal.**
 
 A chamada de leitura `baixarConjunto()`, sem gravar corpus, reproduziu a falha em `packages/tesemap/src/stj/precedentes.ts:129`. O [catálogo de precedentes qualificados](https://dadosabertos.web.stj.jus.br/dataset/precedentes-qualificados) ofereceu dois recursos chamados `Temas.csv`. O coletor usa a primeira ocorrência pelo nome. Em 17/12, o [primeiro arquivo](https://dadosabertos.web.stj.jus.br/dataset/4238da2f-c07b-4c1a-b345-4402accacdcf/resource/df29da13-7d6b-41ba-ad96-cd1a5bbd191c/download/temas.csv) tinha 32 registros com `tipoPrecedente` vazio, distribuídos por 30 sequenciais, inclusive o primeiro registro. SHA-256 `d7d0326aa0ba05d3eec6e2662185c135adb0db9b73bd1ef28bc130ee20a62223`. A segunda cópia, de 13/11, também tinha campos vazios e rótulo truncado. Trocar a ordem não resolve. O manifesto local do STJ registra leitura em 22/10. Os logs antigos não permitem presumir a mesma linha em todas as datas.
 
@@ -486,9 +486,16 @@ A chamada de leitura `baixarConjunto()`, sem gravar corpus, reproduziu a falha e
 - [x] Em `src/stj/coletar.ts`, conferir os IDs dos dois recursos contra o manifesto e o catálogo. Não escolher por posição. Se a origem for ambígua, registrar erro explícito com nome e ID. Não passar para gravação.
 - [x] Em `src/stj/precedentes.ts` e `src/atualizacao/verificar.ts`, informar quantidade, tipo, sequência e origem dos rejeitados. Não preencher tipo por aproximação, descartar linhas silenciosamente nem converter ausência em exclusão de precedente. Preservar a última versão íntegra. Conferir o significado na fonte antes de admitir novo tipo.
 - [x] Em `.github/workflows/atualizar-tesemap.yml`, distinguir falha de leitura de alteração a revisar. Manter 0 para leitura íntegra sem diferença, 2 para diferença válida, 1 para erro. Emitir diagnóstico útil também em 1, sem colocar o corpus incompleto na fila de publicação.
-- [ ] **Pronto quando** os testes distinguirem os três resultados, a leitura real aceitar um conjunto comprovadamente íntegro e a próxima execução autorizada confirmar o fluxo. Enquanto houver ambiguidade, manter a pendência aberta e indicar a data do último corpus. Atualização e carga no banco são entregas separadas.
+- [x] Em 29/12/2026, com o STJ ainda publicando sem tipo todos os registros novos, trocar a recusa da leitura inteira por quarentena. As linhas válidas são comparadas; as de tipo vazio vão ao relatório e à issue com quantidade, sequenciais e origem. Quem já estava no corpus segue na última versão íntegra (`corpus/stj/mantidos.json`). Tipo desconhecido, recurso ambíguo, falha HTTP, precedente ausente e quarentena acima do limite continuam sendo erro.
+- [x] Coletar o corpus de 29/12/2026 e avisar na cobertura de `/tesemap` que há registros aguardando identificação pelo STJ.
+- [ ] Depois do merge, com autorização do responsável: `pnpm carregar:tesemap` (7.758 nós na simulação, 1.174 precedentes do STJ), atualizar os totais na Metodologia, no `README.md` e em `supabase/LEIA-ME.md`, e conferir que a execução semanal de 04/01/2027 terminou em 0 ou 2.
+- [ ] Perguntar ao STJ (Dados Abertos) qual é o tipo dos registros com situação "Relevância reconhecida". Admitir tipo novo só com o rótulo publicado por ele.
+
+**Pronto quando (revisto em 29/12/2026)** os testes distinguirem os três códigos de saída e a quarentena, a leitura real terminar em 2 com as teses novas listadas, o corpus novo estiver no repositório com a leitura registrada e a execução semanal seguinte confirmar o fluxo. A carga no banco é entrega separada.
 
 **Conferência de 18/12/2026.** O catálogo apresentou dois pares de mesmo nome. Para Temas e Processos, respectivamente, o manifesto aponta para os recursos iniciados em `df29da13` e `7ed21202`. Os outros, `764de222` e `aea4af55`, são de novembro. A rotina confere os IDs e URLs, sinaliza contradições no mesmo sequencial e recusa ausências sem sugerir exclusão. A leitura real saiu com código 1 e identificou 32 registros com tipo vazio em 30 sequenciais. O último conjunto íntegro do repositório continua sendo o de 22/10/2026. Sem carga ou alteração do corpus. Repetir a verificação quando o STJ publicar os tipos.
+
+**Conferência de 29/12/2026.** A leitura real terminou em 2: 24 teses entram no grafo, 4 têm outra redação, 28 precedentes mudam só de situação e nenhum sai. Ficaram em quarentena 45 linhas de 43 sequenciais, 39 novos e 4 mantidos na versão de 22/10 (Temas 1270, 1403, 1469 e 1471). O limite proposto é de 10% dos sequenciais do arquivo e 1% do corpus. Depois da coleta, a verificação terminou em 0. Números, justificativa do limite e o indício de espécie nova em [fontes §33](produto/VERIFICACAO_FONTES.md#33-registros-do-stj-sem-tipo-e-leitura-de-29122026-f4-07).
 
 **F3-09 · Conciliar alertas do NormaViva · parcial em 18/12/2026 · triagem feita, validação de conteúdo em curso.**
 
