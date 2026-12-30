@@ -404,8 +404,17 @@ export class MotorPrazoZero {
     }
     const anosPercorridos = [...anosConsultados].sort((a, b) => a - b);
     const cobertura = tribunalChave ? CALENDARIO_VERIFICADO[tribunalChave] : undefined;
-    const calendarioVerificado = !!cobertura && anosPercorridos.every(a => cobertura.anos.includes(a));
-    if (cobertura && !calendarioVerificado) {
+    // Ato que só alcança parte do ano (ex.: STF, até setembro de 2027): o selo vale enquanto o vencimento estiver dentro do período lido.
+    const passaDoPeriodoLido = !!cobertura?.ate && principal.dataVencimentoFinal > cobertura.ate;
+    const anosCobertos = !!cobertura && anosPercorridos.every(a => cobertura.anos.includes(a));
+    const calendarioVerificado = anosCobertos && !passaDoPeriodoLido;
+    if (cobertura?.ate && anosCobertos && passaDoPeriodoLido) {
+      const br = (iso: string) => iso.split('-').reverse().join('/');
+      avisos.push(
+        `O calendário de ${p.tribunalId} foi conferido só até ${br(cobertura.ate)}; este cálculo vai até ${br(principal.dataVencimentoFinal)}. ` +
+          'Pontos facultativos e portarias do restante do ano não estão carregados.'
+      );
+    } else if (cobertura && !calendarioVerificado) {
       const menorAno = anosPercorridos[0];
       const maiorAno = anosPercorridos[anosPercorridos.length - 1];
       avisos.push(

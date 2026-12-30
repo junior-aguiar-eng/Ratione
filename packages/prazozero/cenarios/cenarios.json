@@ -652,7 +652,7 @@
       "dataTermoInicial": "2027-01-21",
       "dataVencimentoFinal": "2027-01-27",
       "foiProrrogadoTermoFinal": false,
-      "calendarioVerificado": false,
+      "calendarioVerificado": true,
       "rastro": {
         "fimsDeSemana": 12,
         "suspensaoDias": 23,
@@ -662,9 +662,9 @@
       }
     },
     "validacao": {
-      "status": "validado",
-      "por": "Junior Aguiar (revisor jurídico)",
-      "em": "2026-10-07"
+      "status": "pendente",
+      "por": null,
+      "em": null
     },
     "alternativaEsperada": null
   },
@@ -1643,18 +1643,18 @@
   {
     "id": "sp-9-julho-conservador",
     "categoria": "pendente",
-    "descricao": "TJSP 2027 (sem provimento publicado): 9 de julho ignorado no modo conservador",
+    "descricao": "TJSP 2029 (sem provimento publicado): 9 de julho ignorado no modo conservador",
     "fundamento": "Dia pendente de conferência (METODO_CALENDARIO_FORENSE.md); ato do tribunal a confirmar; lei estadual a conferir",
     "entrada": {
-      "dataEvento": "2027-07-08",
+      "dataEvento": "2029-07-06",
       "tipoEvento": "publicacao",
       "diasPrazo": 5,
       "tribunalId": "TJSP"
     },
     "esperado": {
-      "dataPublicacao": "2027-07-08",
-      "dataTermoInicial": "2027-07-09",
-      "dataVencimentoFinal": "2027-07-15",
+      "dataPublicacao": "2029-07-06",
+      "dataTermoInicial": "2029-07-09",
+      "dataVencimentoFinal": "2029-07-13",
       "foiProrrogadoTermoFinal": false,
       "calendarioVerificado": false,
       "rastro": {
@@ -1666,47 +1666,47 @@
       }
     },
     "validacao": {
-      "status": "validado",
-      "por": "Junior Aguiar (revisor jurídico)",
-      "em": "2026-10-07"
+      "status": "pendente",
+      "por": null,
+      "em": null
     },
-    "alternativaEsperada": "2027-07-16"
+    "alternativaEsperada": "2029-07-16"
   },
   {
     "id": "sp-9-julho-completo",
     "categoria": "pendente",
-    "descricao": "TJSP 2027 (sem provimento publicado): 9 de julho considerado no modo completo",
+    "descricao": "TJSP 2029 (sem provimento publicado): 9 de julho considerado no modo completo",
     "fundamento": "Dia pendente de conferência (METODO_CALENDARIO_FORENSE.md); ato do tribunal a confirmar; lei estadual a conferir",
     "entrada": {
-      "dataEvento": "2027-07-08",
+      "dataEvento": "2029-07-06",
       "tipoEvento": "publicacao",
       "diasPrazo": 5,
       "tribunalId": "TJSP",
       "modo": "completo"
     },
     "esperado": {
-      "dataPublicacao": "2027-07-08",
-      "dataTermoInicial": "2027-07-12",
-      "dataVencimentoFinal": "2027-07-16",
+      "dataPublicacao": "2029-07-06",
+      "dataTermoInicial": "2029-07-10",
+      "dataVencimentoFinal": "2029-07-16",
       "foiProrrogadoTermoFinal": false,
       "calendarioVerificado": false,
       "rastro": {
-        "fimsDeSemana": 2,
+        "fimsDeSemana": 4,
         "suspensaoDias": 0,
         "suspensaoDe": null,
         "suspensaoAte": null,
         "diasNaoUteis": [
           {
-            "data": "2027-07-09",
+            "data": "2029-07-09",
             "motivo": "Revolução Constitucionalista de 1932 (estadual, pendente)"
           }
         ]
       }
     },
     "validacao": {
-      "status": "validado",
-      "por": "Junior Aguiar (revisor jurídico)",
-      "em": "2026-10-07"
+      "status": "pendente",
+      "por": null,
+      "em": null
     }
   },
   {
@@ -2579,7 +2579,7 @@
   {
     "id": "cpp-tjsp-reu-preso",
     "categoria": "cpp",
-    "descricao": "CPP, réu preso no TJSP: sem suspensão; vence no domingo 20/12 e, com 21 a 31/12 em recesso sem expediente, vai a 04/01/2027 (o recesso de 1º a 6/01/2027 ainda não está carregado: sem selo)",
+    "descricao": "CPP, réu preso no TJSP: sem suspensão; vence no domingo 20/12 e, com 21/12/2026 a 06/01/2027 em recesso sem expediente, vai a 07/01/2027",
     "fundamento": "CPP, arts. 798, § 3º, e 798-A, I",
     "entrada": {
       "dataEvento": "2026-12-15",
@@ -2592,9 +2592,9 @@
     "esperado": {
       "dataPublicacao": "2026-12-15",
       "dataTermoInicial": "2026-12-16",
-      "dataVencimentoFinal": "2027-01-04",
+      "dataVencimentoFinal": "2027-01-07",
       "foiProrrogadoTermoFinal": true,
-      "calendarioVerificado": false,
+      "calendarioVerificado": true,
       "rastro": {
         "fimsDeSemana": 0,
         "suspensaoDias": 0,
@@ -2609,9 +2609,9 @@
       }
     },
     "validacao": {
-      "status": "validado",
-      "por": "Junior Aguiar (revisor jurídico)",
-      "em": "2026-10-07"
+      "status": "pendente",
+      "por": null,
+      "em": null
     },
     "alternativaEsperada": null
   },
@@ -2632,7 +2632,7 @@
       "dataTermoInicial": "2026-12-16",
       "dataVencimentoFinal": "2027-01-21",
       "foiProrrogadoTermoFinal": false,
-      "calendarioVerificado": false,
+      "calendarioVerificado": true,
       "rastro": {
         "fimsDeSemana": 0,
         "suspensaoDias": 32,
@@ -2642,9 +2642,9 @@
       }
     },
     "validacao": {
-      "status": "validado",
-      "por": "Junior Aguiar (revisor jurídico)",
-      "em": "2026-10-07"
+      "status": "pendente",
+      "por": null,
+      "em": null
     },
     "alternativaEsperada": null
   },
@@ -3930,7 +3930,7 @@
   {
     "id": "tjsp-dje-recesso-2026",
     "categoria": "verificado",
-    "descricao": "TJSP: disponibilização em 18/12/2026; recesso até 20/01/2027; 2027 ainda sem provimento (sem selo)",
+    "descricao": "TJSP: disponibilização em 18/12/2026; recesso até 20/01/2027",
     "fundamento": "Provimento CSM 2.813/2025 (TJSP), art. 1º, § 1º; CPC, art. 220",
     "entrada": {
       "dataEvento": "2026-12-18",
@@ -3943,7 +3943,7 @@
       "dataTermoInicial": "2027-01-22",
       "dataVencimentoFinal": "2027-01-28",
       "foiProrrogadoTermoFinal": false,
-      "calendarioVerificado": false,
+      "calendarioVerificado": true,
       "rastro": {
         "fimsDeSemana": 2,
         "suspensaoDias": 0,
@@ -3953,9 +3953,9 @@
       }
     },
     "validacao": {
-      "status": "validado",
-      "por": "Junior Aguiar (revisor jurídico)",
-      "em": "2026-10-07"
+      "status": "pendente",
+      "por": null,
+      "em": null
     },
     "alternativaEsperada": null
   },
@@ -11524,7 +11524,7 @@
       "dataTermoInicial": "2026-12-16",
       "dataVencimentoFinal": "2027-01-21",
       "foiProrrogadoTermoFinal": false,
-      "calendarioVerificado": false,
+      "calendarioVerificado": true,
       "rastro": {
         "fimsDeSemana": 10,
         "suspensaoDias": 23,
@@ -11539,9 +11539,9 @@
       }
     },
     "validacao": {
-      "status": "validado",
-      "por": "Junior Aguiar (revisor jurídico)",
-      "em": "2026-10-14"
+      "status": "pendente",
+      "por": null,
+      "em": null
     },
     "alternativaEsperada": null
   },
@@ -12269,6 +12269,2082 @@
       "em": "2026-10-14"
     },
     "alternativaEsperada": "2026-12-17"
+  },
+  {
+    "id": "stf-2027-corpus-christi",
+    "categoria": "verificado",
+    "descricao": "STF 2027: 27/05 (Corpus Christi) e 28/05 são pontos facultativos; o 27/05, no meio do prazo, conta no modo conservador e o 28/05, no vencimento, prorroga",
+    "fundamento": "Portaria GDG/STF 189/2025, art. 1º (janeiro de 2026 a setembro de 2027; lida em 29/12/2026); CPC, arts. 219 e 224, § 1º",
+    "entrada": {
+      "dataEvento": "2027-05-25",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 3,
+      "tribunalId": "STF"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-05-25",
+      "dataTermoInicial": "2027-05-26",
+      "dataVencimentoFinal": "2027-05-31",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-05-28",
+            "motivo": "Ponto facultativo (ato do tribunal): prorroga o início ou o fim do prazo"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": "2027-06-01"
+  },
+  {
+    "id": "stf-2027-setembro",
+    "categoria": "verificado",
+    "descricao": "STF 2027: 06/09 (ponto facultativo, no vencimento) e 07/09 (Independência) prorrogam para 08/09",
+    "fundamento": "Portaria GDG/STF 189/2025, art. 1º (janeiro de 2026 a setembro de 2027; lida em 29/12/2026); CPC, arts. 219 e 224, § 1º",
+    "entrada": {
+      "dataEvento": "2027-09-03",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "STF"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-09-03",
+      "dataTermoInicial": "2027-09-08",
+      "dataVencimentoFinal": "2027-09-08",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-09-06",
+            "motivo": "Ponto facultativo (ato do tribunal): prorroga o início ou o fim do prazo"
+          },
+          {
+            "data": "2027-09-07",
+            "motivo": "Independência"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "stf-2027-depois-de-setembro",
+    "categoria": "verificado",
+    "descricao": "STF 2027: o ato lido vai só até setembro; prazo que vence em outubro sai sem o selo",
+    "fundamento": "Portaria GDG/STF 189/2025, art. 1º (janeiro de 2026 a setembro de 2027; lida em 29/12/2026); CPC, arts. 219 e 224, § 1º",
+    "entrada": {
+      "dataEvento": "2027-09-20",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 15,
+      "tribunalId": "STF"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-09-20",
+      "dataTermoInicial": "2027-09-21",
+      "dataVencimentoFinal": "2027-10-11",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": false,
+      "rastro": {
+        "fimsDeSemana": 6,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": []
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "tst-2027-suspensao-janeiro",
+    "categoria": "verificado",
+    "descricao": "TST: recesso até 20/01/2027 e prazos suspensos também em 21 e 22/01; a contagem volta em 25/01",
+    "fundamento": "Ato Conjunto TST.CSJT.GP 63/2026, Anexo, e Ato Conjunto TST.CSJT.GP 82/2026, art. 1º (lidos em 29/12/2026); CLT, arts. 775 e 775-A",
+    "entrada": {
+      "dataEvento": "2026-12-17",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 8,
+      "tribunalId": "TST",
+      "regime": "clt_dias_uteis"
+    },
+    "esperado": {
+      "dataPublicacao": "2026-12-17",
+      "dataTermoInicial": "2026-12-18",
+      "dataVencimentoFinal": "2027-02-02",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 14,
+        "suspensaoDias": 23,
+        "suspensaoDe": "2026-12-21",
+        "suspensaoAte": "2027-01-20",
+        "diasNaoUteis": [
+          {
+            "data": "2027-01-21",
+            "motivo": "Suspensão dos prazos em toda a Justiça do Trabalho (Ato Conjunto TST.CSJT.GP 82/2026)"
+          },
+          {
+            "data": "2027-01-22",
+            "motivo": "Suspensão dos prazos em toda a Justiça do Trabalho (Ato Conjunto TST.CSJT.GP 82/2026)"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "tst-2027-suspensao-janeiro-dje",
+    "categoria": "verificado",
+    "descricao": "TST: disponibilização em 21/01/2027, dia com expediente e prazos suspensos. O sistema leva a publicação para 25/01 e conta a partir de 26/01. Confirmar se a publicação não seria 22/01, com contagem desde 25/01 (vencimento um dia antes)",
+    "fundamento": "Ato Conjunto TST.CSJT.GP 63/2026, Anexo, e Ato Conjunto TST.CSJT.GP 82/2026, art. 1º (lidos em 29/12/2026); CLT, arts. 775 e 775-A",
+    "entrada": {
+      "dataEvento": "2027-01-21",
+      "tipoEvento": "disponibilizacao_dje",
+      "diasPrazo": 5,
+      "tribunalId": "TST",
+      "regime": "clt_dias_uteis"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-01-25",
+      "dataTermoInicial": "2027-01-26",
+      "dataVencimentoFinal": "2027-02-01",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": []
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "tst-2027-dia-do-servidor",
+    "categoria": "verificado",
+    "descricao": "TST 2027: 29/10 (ponto facultativo, no vencimento), 01/11 (Todos os Santos) e 02/11 (Finados) prorrogam para 03/11",
+    "fundamento": "Ato Conjunto TST.CSJT.GP 63/2026, Anexo, e Ato Conjunto TST.CSJT.GP 82/2026, art. 1º (lidos em 29/12/2026); CLT, arts. 775 e 775-A",
+    "entrada": {
+      "dataEvento": "2027-10-27",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 2,
+      "tribunalId": "TST",
+      "regime": "clt_dias_uteis"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-10-27",
+      "dataTermoInicial": "2027-10-28",
+      "dataVencimentoFinal": "2027-11-03",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-10-29",
+            "motivo": "Ponto facultativo (ato do tribunal): prorroga o início ou o fim do prazo"
+          },
+          {
+            "data": "2027-11-01",
+            "motivo": "Todos os Santos (Lei 5.010, art. 62, IV)"
+          },
+          {
+            "data": "2027-11-02",
+            "motivo": "Finados"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "tjsp-2027-virada-15-dias",
+    "categoria": "verificado",
+    "descricao": "TJSP: 15 dias úteis publicados em 18/12/2026; recesso até 20/01, Carnaval em 08 e 09/02; Cinzas (10/02), no meio do prazo, conta",
+    "fundamento": "Provimento CSM 2.850/2026 (lido em 29/12/2026), arts. 1º e 2º; CPC, arts. 219 e 220",
+    "entrada": {
+      "dataEvento": "2026-12-18",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 15,
+      "tribunalId": "TJSP"
+    },
+    "esperado": {
+      "dataPublicacao": "2026-12-18",
+      "dataTermoInicial": "2027-01-21",
+      "dataVencimentoFinal": "2027-02-12",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 16,
+        "suspensaoDias": 23,
+        "suspensaoDe": "2026-12-21",
+        "suspensaoAte": "2027-01-20",
+        "diasNaoUteis": [
+          {
+            "data": "2027-02-08",
+            "motivo": "TJSP: sem expediente (Provimento CSM 2.850/2026)"
+          },
+          {
+            "data": "2027-02-09",
+            "motivo": "TJSP: sem expediente (Provimento CSM 2.850/2026)"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "tjsp-2027-cinzas-vencimento",
+    "categoria": "verificado",
+    "descricao": "TJSP 2027: vencimento na Quarta-feira de Cinzas (10/02, expediente começa 3 horas depois) vai para 11/02",
+    "fundamento": "Provimento CSM 2.850/2026 (lido em 29/12/2026), art. 2º; CPC, art. 224, § 1º",
+    "entrada": {
+      "dataEvento": "2027-02-05",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TJSP"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-02-05",
+      "dataTermoInicial": "2027-02-11",
+      "dataVencimentoFinal": "2027-02-11",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-02-08",
+            "motivo": "TJSP: sem expediente (Provimento CSM 2.850/2026)"
+          },
+          {
+            "data": "2027-02-09",
+            "motivo": "TJSP: sem expediente (Provimento CSM 2.850/2026)"
+          },
+          {
+            "data": "2027-02-10",
+            "motivo": "TJSP: expediente parcial (Provimento CSM 2.850/2026): protrai o dia do começo"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "tjsp-2027-semana-santa",
+    "categoria": "verificado",
+    "descricao": "TJSP 2027: 24/03 (quarta-feira) conta; 25/03 (Endoenças) e 26/03 (Paixão) não contam",
+    "fundamento": "Provimento CSM 2.850/2026 (lido em 29/12/2026), art. 1º; CPC, art. 219",
+    "entrada": {
+      "dataEvento": "2027-03-23",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 2,
+      "tribunalId": "TJSP"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-03-23",
+      "dataTermoInicial": "2027-03-24",
+      "dataVencimentoFinal": "2027-03-29",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-03-25",
+            "motivo": "TJSP: sem expediente (Provimento CSM 2.850/2026)"
+          },
+          {
+            "data": "2027-03-26",
+            "motivo": "TJSP: sem expediente (Provimento CSM 2.850/2026)"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "tjsp-2027-corpus-christi",
+    "categoria": "verificado",
+    "descricao": "TJSP 2027: 27/05 (Corpus Christi) e 28/05 (suspensão do expediente) não contam",
+    "fundamento": "Provimento CSM 2.850/2026 (lido em 29/12/2026), art. 1º; CPC, art. 219",
+    "entrada": {
+      "dataEvento": "2027-05-26",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TJSP"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-05-26",
+      "dataTermoInicial": "2027-05-31",
+      "dataVencimentoFinal": "2027-05-31",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-05-27",
+            "motivo": "TJSP: sem expediente (Provimento CSM 2.850/2026)"
+          },
+          {
+            "data": "2027-05-28",
+            "motivo": "TJSP: sem expediente (Provimento CSM 2.850/2026)"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "tjsp-2027-data-magna",
+    "categoria": "verificado",
+    "descricao": "TJSP 2027: 09/07 (Data Magna do Estado) não conta",
+    "fundamento": "Provimento CSM 2.850/2026 (lido em 29/12/2026), art. 1º; CPC, art. 219",
+    "entrada": {
+      "dataEvento": "2027-07-08",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TJSP"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-07-08",
+      "dataTermoInicial": "2027-07-12",
+      "dataVencimentoFinal": "2027-07-12",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-07-09",
+            "motivo": "TJSP: sem expediente (Provimento CSM 2.850/2026)"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "tjsp-2027-dia-do-servidor",
+    "categoria": "verificado",
+    "descricao": "TJSP 2027: 28/10 (Dia do Servidor, sem transferência) não conta, 29/10 conta e 01/11 (suspensão do expediente) não conta",
+    "fundamento": "Provimento CSM 2.850/2026 (lido em 29/12/2026), art. 1º; CPC, art. 219",
+    "entrada": {
+      "dataEvento": "2027-10-27",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 2,
+      "tribunalId": "TJSP"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-10-27",
+      "dataTermoInicial": "2027-10-29",
+      "dataVencimentoFinal": "2027-11-03",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-10-28",
+            "motivo": "TJSP: sem expediente (Provimento CSM 2.850/2026)"
+          },
+          {
+            "data": "2027-11-01",
+            "motivo": "TJSP: sem expediente (Provimento CSM 2.850/2026)"
+          },
+          {
+            "data": "2027-11-02",
+            "motivo": "Finados"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "tjpr-2027-carnaval",
+    "categoria": "verificado",
+    "descricao": "TJPR 2027: 08/02 (suspensão do expediente) e 09/02 (Carnaval) não contam; 10/02 (Cinzas), que o decreto não traz, conta",
+    "fundamento": "Decreto Judiciário TJPR 693/2026, arts. 1º a 3º (lido em 29/12/2026); CPC, arts. 219 e 224",
+    "entrada": {
+      "dataEvento": "2027-02-05",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TJPR"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-02-05",
+      "dataTermoInicial": "2027-02-10",
+      "dataVencimentoFinal": "2027-02-10",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-02-08",
+            "motivo": "TJPR: sem expediente (Decreto Judiciário 693/2026)"
+          },
+          {
+            "data": "2027-02-09",
+            "motivo": "TJPR: sem expediente (Decreto Judiciário 693/2026)"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "tjpr-2027-semana-santa",
+    "categoria": "verificado",
+    "descricao": "TJPR 2027: 24/03 conta; 25/03 (suspensão do expediente) e 26/03 (Paixão) não contam",
+    "fundamento": "Decreto Judiciário TJPR 693/2026, arts. 1º a 3º (lido em 29/12/2026); CPC, arts. 219 e 224",
+    "entrada": {
+      "dataEvento": "2027-03-23",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 2,
+      "tribunalId": "TJPR"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-03-23",
+      "dataTermoInicial": "2027-03-24",
+      "dataVencimentoFinal": "2027-03-29",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-03-25",
+            "motivo": "TJPR: sem expediente (Decreto Judiciário 693/2026)"
+          },
+          {
+            "data": "2027-03-26",
+            "motivo": "TJPR: sem expediente (Decreto Judiciário 693/2026)"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "tjpr-2027-dia-do-servidor",
+    "categoria": "verificado",
+    "descricao": "TJPR 2027: 28/10 conta; 29/10 (feriado transferido) e 01/11 (suspensão do expediente) não contam",
+    "fundamento": "Decreto Judiciário TJPR 693/2026, arts. 1º a 3º (lido em 29/12/2026); CPC, arts. 219 e 224",
+    "entrada": {
+      "dataEvento": "2027-10-27",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 2,
+      "tribunalId": "TJPR"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-10-27",
+      "dataTermoInicial": "2027-10-28",
+      "dataVencimentoFinal": "2027-11-03",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-10-29",
+            "motivo": "TJPR: sem expediente (Decreto Judiciário 693/2026)"
+          },
+          {
+            "data": "2027-11-01",
+            "motivo": "TJPR: sem expediente (Decreto Judiciário 693/2026)"
+          },
+          {
+            "data": "2027-11-02",
+            "motivo": "Finados"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "tjpr-2027-dia-da-justica",
+    "categoria": "verificado",
+    "descricao": "TJPR 2027: 08/12 conta (o Dia da Justiça foi transferido para 17/12)",
+    "fundamento": "Decreto Judiciário TJPR 693/2026, arts. 1º a 3º (lido em 29/12/2026); CPC, arts. 219 e 224",
+    "entrada": {
+      "dataEvento": "2027-12-07",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TJPR"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-12-07",
+      "dataTermoInicial": "2027-12-08",
+      "dataVencimentoFinal": "2027-12-08",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 0,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": []
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "tjpr-2027-recesso-alerta",
+    "categoria": "pendente",
+    "descricao": "TJPR, réu preso: vence em 04/01/2027; o recesso até 06/01 (Resolução 575/2026, só pelo comunicado oficial) apenas alerta",
+    "fundamento": "Resolução TJPR 575/2026 (comunicado oficial); CPP, arts. 798, § 3º, e 798-A, I",
+    "entrada": {
+      "dataEvento": "2026-12-30",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 5,
+      "tribunalId": "TJPR",
+      "regime": "cpp_dias_corridos",
+      "excecaoSuspensaoCriminal": true
+    },
+    "esperado": {
+      "dataPublicacao": "2026-12-30",
+      "dataTermoInicial": "2026-12-31",
+      "dataVencimentoFinal": "2027-01-04",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 0,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": []
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": "2027-01-07"
+  },
+  {
+    "id": "tjba-2027-carnaval",
+    "categoria": "verificado",
+    "descricao": "TJBA 2027: 04, 05, 08, 09 e 10/02 (Carnaval e Cinzas) não contam",
+    "fundamento": "Decreto Judiciário TJBA 1.846/2026, arts. 5º e 8º, III (lido em 29/12/2026); CPC, arts. 219 e 224",
+    "entrada": {
+      "dataEvento": "2027-02-03",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TJBA"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-02-03",
+      "dataTermoInicial": "2027-02-11",
+      "dataVencimentoFinal": "2027-02-11",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-02-04",
+            "motivo": "TJBA: sem expediente (Decreto Judiciário 1.846/2026)"
+          },
+          {
+            "data": "2027-02-05",
+            "motivo": "TJBA: sem expediente (Decreto Judiciário 1.846/2026)"
+          },
+          {
+            "data": "2027-02-08",
+            "motivo": "TJBA: sem expediente (Decreto Judiciário 1.846/2026)"
+          },
+          {
+            "data": "2027-02-09",
+            "motivo": "TJBA: sem expediente (Decreto Judiciário 1.846/2026)"
+          },
+          {
+            "data": "2027-02-10",
+            "motivo": "TJBA: sem expediente (Decreto Judiciário 1.846/2026)"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "tjba-2027-sao-joao-dois-de-julho",
+    "categoria": "verificado",
+    "descricao": "TJBA 2027: 24 e 25/06 (São João) e 02/07 (Independência da Bahia) não contam",
+    "fundamento": "Decreto Judiciário TJBA 1.846/2026, arts. 5º e 8º, III (lido em 29/12/2026); CPC, arts. 219 e 224",
+    "entrada": {
+      "dataEvento": "2027-06-23",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 5,
+      "tribunalId": "TJBA"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-06-23",
+      "dataTermoInicial": "2027-06-28",
+      "dataVencimentoFinal": "2027-07-05",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 4,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-06-24",
+            "motivo": "TJBA: sem expediente (Decreto Judiciário 1.846/2026)"
+          },
+          {
+            "data": "2027-06-25",
+            "motivo": "TJBA: sem expediente (Decreto Judiciário 1.846/2026)"
+          },
+          {
+            "data": "2027-07-02",
+            "motivo": "TJBA: sem expediente (Decreto Judiciário 1.846/2026)"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "tjba-2027-outubro",
+    "categoria": "verificado",
+    "descricao": "TJBA 2027: 11/10 (sem expediente) e 12/10 (Nossa Senhora Aparecida) não contam",
+    "fundamento": "Decreto Judiciário TJBA 1.846/2026, arts. 5º e 8º, III (lido em 29/12/2026); CPC, arts. 219 e 224",
+    "entrada": {
+      "dataEvento": "2027-10-08",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TJBA"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-10-08",
+      "dataTermoInicial": "2027-10-13",
+      "dataVencimentoFinal": "2027-10-13",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-10-11",
+            "motivo": "TJBA: sem expediente (Decreto Judiciário 1.846/2026)"
+          },
+          {
+            "data": "2027-10-12",
+            "motivo": "Nossa Senhora Aparecida"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "tjba-2027-novembro",
+    "categoria": "verificado",
+    "descricao": "TJBA 2027: 29/10 (Dia do Servidor), 01/11 e 02/11 (Finados) não contam",
+    "fundamento": "Decreto Judiciário TJBA 1.846/2026, arts. 5º e 8º, III (lido em 29/12/2026); CPC, arts. 219 e 224",
+    "entrada": {
+      "dataEvento": "2027-10-28",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TJBA"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-10-28",
+      "dataTermoInicial": "2027-11-03",
+      "dataVencimentoFinal": "2027-11-03",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-10-29",
+            "motivo": "TJBA: sem expediente (Decreto Judiciário 1.846/2026)"
+          },
+          {
+            "data": "2027-11-01",
+            "motivo": "TJBA: sem expediente (Decreto Judiciário 1.846/2026)"
+          },
+          {
+            "data": "2027-11-02",
+            "motivo": "Finados"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "tjdf-2027-semana-santa",
+    "categoria": "verificado",
+    "descricao": "TJDFT 2027: Semana Santa de quarta a sexta-feira (24 a 26/03) não conta",
+    "fundamento": "Portaria Conjunta TJDFT 85/2026, arts. 2º, 4º e 5º (lida em 29/12/2026); CPC, arts. 219 e 224",
+    "entrada": {
+      "dataEvento": "2027-03-23",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TJDF"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-03-23",
+      "dataTermoInicial": "2027-03-29",
+      "dataVencimentoFinal": "2027-03-29",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-03-24",
+            "motivo": "TJDF: sem expediente (Portaria Conjunta 85/2026)"
+          },
+          {
+            "data": "2027-03-25",
+            "motivo": "TJDF: sem expediente (Portaria Conjunta 85/2026)"
+          },
+          {
+            "data": "2027-03-26",
+            "motivo": "TJDF: sem expediente (Portaria Conjunta 85/2026)"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "tjdf-2027-corpus-christi",
+    "categoria": "pendente",
+    "descricao": "TJDFT 2027: 27/05 (Corpus Christi, feriado) não conta e 28/05 (ponto facultativo) só alerta. Confirmar: em 2026 os pontos facultativos contavam; a portaria de 2027 suspende o expediente só no feriado",
+    "fundamento": "Portaria Conjunta TJDFT 85/2026, arts. 2º, 4º e 5º (lida em 29/12/2026); CPC, arts. 219 e 224",
+    "entrada": {
+      "dataEvento": "2027-05-26",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TJDF"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-05-26",
+      "dataTermoInicial": "2027-05-28",
+      "dataVencimentoFinal": "2027-05-28",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 0,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-05-27",
+            "motivo": "TJDF: sem expediente (Portaria Conjunta 85/2026)"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": "2027-05-31"
+  },
+  {
+    "id": "tjdf-2027-dia-do-servidor",
+    "categoria": "pendente",
+    "descricao": "TJDFT 2027: 29/10 (ponto facultativo) só alerta; 01/11 (feriado forense) e 02/11 não contam",
+    "fundamento": "Portaria Conjunta TJDFT 85/2026, arts. 2º, 4º e 5º (lida em 29/12/2026); CPC, arts. 219 e 224",
+    "entrada": {
+      "dataEvento": "2027-10-28",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 2,
+      "tribunalId": "TJDF"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-10-28",
+      "dataTermoInicial": "2027-10-29",
+      "dataVencimentoFinal": "2027-11-03",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-11-01",
+            "motivo": "TJDF: sem expediente (Portaria Conjunta 85/2026)"
+          },
+          {
+            "data": "2027-11-02",
+            "motivo": "Finados"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": "2027-11-04"
+  },
+  {
+    "id": "tjpe-2027-corpus-christi-transferido",
+    "categoria": "verificado",
+    "descricao": "TJPE 2027: 27/05 conta e 28/05 (Corpus Christi transferido) não conta",
+    "fundamento": "Ato TJPE 1502/2026, arts. 1º e 4º (lido em 29/12/2026); CPC, arts. 219 e 224",
+    "entrada": {
+      "dataEvento": "2027-05-26",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 2,
+      "tribunalId": "TJPE"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-05-26",
+      "dataTermoInicial": "2027-05-27",
+      "dataVencimentoFinal": "2027-05-31",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-05-28",
+            "motivo": "TJPE: sem expediente (Ato 1502/2026)"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "tjpe-2027-sao-joao",
+    "categoria": "verificado",
+    "descricao": "TJPE 2027: 23 a 30/06 (São João e feriados forenses) não contam",
+    "fundamento": "Ato TJPE 1502/2026, arts. 1º e 4º (lido em 29/12/2026); CPC, arts. 219 e 224",
+    "entrada": {
+      "dataEvento": "2027-06-22",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TJPE"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-06-22",
+      "dataTermoInicial": "2027-07-01",
+      "dataVencimentoFinal": "2027-07-01",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-06-23",
+            "motivo": "TJPE: sem expediente (Ato 1502/2026)"
+          },
+          {
+            "data": "2027-06-24",
+            "motivo": "TJPE: sem expediente (Ato 1502/2026)"
+          },
+          {
+            "data": "2027-06-25",
+            "motivo": "TJPE: sem expediente (Ato 1502/2026)"
+          },
+          {
+            "data": "2027-06-28",
+            "motivo": "TJPE: sem expediente (Ato 1502/2026)"
+          },
+          {
+            "data": "2027-06-29",
+            "motivo": "TJPE: sem expediente (Ato 1502/2026)"
+          },
+          {
+            "data": "2027-06-30",
+            "motivo": "TJPE: sem expediente (Ato 1502/2026)"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "tjpe-2027-cursos-juridicos-antecipado",
+    "categoria": "verificado",
+    "descricao": "TJPE 2027: 09/08 (feriado antecipado) não conta e 11/08 conta",
+    "fundamento": "Ato TJPE 1502/2026, arts. 1º e 4º (lido em 29/12/2026); CPC, arts. 219 e 224",
+    "entrada": {
+      "dataEvento": "2027-08-06",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 2,
+      "tribunalId": "TJPE"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-08-06",
+      "dataTermoInicial": "2027-08-10",
+      "dataVencimentoFinal": "2027-08-11",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-08-09",
+            "motivo": "TJPE: sem expediente (Ato 1502/2026)"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "tjpe-2027-novembro",
+    "categoria": "verificado",
+    "descricao": "TJPE 2027: 28/10 conta; 29/10 (Dia do Servidor), 01/11 (art. 4º) e 02/11 não contam",
+    "fundamento": "Ato TJPE 1502/2026, arts. 1º e 4º (lido em 29/12/2026); CPC, arts. 219 e 224",
+    "entrada": {
+      "dataEvento": "2027-10-27",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 2,
+      "tribunalId": "TJPE"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-10-27",
+      "dataTermoInicial": "2027-10-28",
+      "dataVencimentoFinal": "2027-11-03",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-10-29",
+            "motivo": "TJPE: sem expediente (Ato 1502/2026)"
+          },
+          {
+            "data": "2027-11-01",
+            "motivo": "TJPE: sem expediente (Ato 1502/2026)"
+          },
+          {
+            "data": "2027-11-02",
+            "motivo": "Finados"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "tjce-2027-janeiro",
+    "categoria": "verificado",
+    "descricao": "TJCE: prazo que vence em janeiro de 2027, último mês que a portaria alcança: com selo",
+    "fundamento": "Portaria TJCE 2924/2025, art. 1º e Anexo Único (janeiro de 2026 a janeiro de 2027); CPC, arts. 219 e 220",
+    "entrada": {
+      "dataEvento": "2026-12-10",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 10,
+      "tribunalId": "TJCE"
+    },
+    "esperado": {
+      "dataPublicacao": "2026-12-10",
+      "dataTermoInicial": "2026-12-11",
+      "dataVencimentoFinal": "2027-01-26",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 14,
+        "suspensaoDias": 23,
+        "suspensaoDe": "2026-12-21",
+        "suspensaoAte": "2027-01-20",
+        "diasNaoUteis": []
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "tjce-2027-fevereiro",
+    "categoria": "pendente",
+    "descricao": "TJCE: prazo que passa de 31/01/2027, fim da portaria: sem selo; Carnaval e Cinzas de 2027 só alertam",
+    "fundamento": "Portaria TJCE 2924/2025, art. 1º e Anexo Único (janeiro de 2026 a janeiro de 2027); CPC, arts. 219 e 220",
+    "entrada": {
+      "dataEvento": "2026-12-18",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 15,
+      "tribunalId": "TJCE"
+    },
+    "esperado": {
+      "dataPublicacao": "2026-12-18",
+      "dataTermoInicial": "2027-01-21",
+      "dataVencimentoFinal": "2027-02-10",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": false,
+      "rastro": {
+        "fimsDeSemana": 16,
+        "suspensaoDias": 23,
+        "suspensaoDe": "2026-12-21",
+        "suspensaoAte": "2027-01-20",
+        "diasNaoUteis": []
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": "2027-02-12"
+  },
+  {
+    "id": "trf2-2027-cinzas-alerta",
+    "categoria": "pendente",
+    "descricao": "TRF2 2027 (ato do Tribunal não localizado): 08 e 09/02 não contam pela Lei 5.010; 10/02 (Cinzas), sem expediente nas Seções do RJ e do ES, só alerta; sem selo",
+    "fundamento": "Portarias PRES/TRF2 603 e 604/2026, art. 1º (lidas em 29/12/2026); Lei 5.010/1966, art. 62, III",
+    "entrada": {
+      "dataEvento": "2027-02-05",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TRF2"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-02-05",
+      "dataTermoInicial": "2027-02-10",
+      "dataVencimentoFinal": "2027-02-10",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": false,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-02-08",
+            "motivo": "Carnaval (segunda)"
+          },
+          {
+            "data": "2027-02-09",
+            "motivo": "Carnaval (terça)"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": "2027-02-11"
+  },
+  {
+    "id": "trf4-2027-data-magna",
+    "categoria": "verificado",
+    "descricao": "TRF4 2027: 20/09 (Data Magna do Rio Grande do Sul, sede do Tribunal) não conta. Confirmar se vale também para processos de Santa Catarina e do Paraná",
+    "fundamento": "Calendário de Feriados 2027 do TRF4 (lido em 29/12/2026; Portaria TRF4 1064/2022, art. 1º); CPC, arts. 219 e 224",
+    "entrada": {
+      "dataEvento": "2027-09-17",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TRF4"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-09-17",
+      "dataTermoInicial": "2027-09-21",
+      "dataVencimentoFinal": "2027-09-21",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-09-20",
+            "motivo": "TRF4: sem expediente (calendário oficial de 2027)"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "trf4-2027-dia-do-servidor",
+    "categoria": "verificado",
+    "descricao": "TRF4 2027: 28/10 (Dia do Servidor, sem transferência) não conta e 29/10 conta",
+    "fundamento": "Calendário de Feriados 2027 do TRF4 (lido em 29/12/2026; Portaria TRF4 1064/2022, art. 1º); CPC, arts. 219 e 224",
+    "entrada": {
+      "dataEvento": "2027-10-27",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TRF4"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-10-27",
+      "dataTermoInicial": "2027-10-29",
+      "dataVencimentoFinal": "2027-10-29",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 0,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-10-28",
+            "motivo": "TRF4: sem expediente (calendário oficial de 2027)"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "tjma-2027-carnaval-cinzas",
+    "categoria": "verificado",
+    "descricao": "TJMA 2027: 08 e 09/02 (Carnaval) e 10/02 (Cinzas, ponto facultativo sem expediente) não contam",
+    "fundamento": "Resolução-GP TJMA 113/2026, art. 1º (lida em 29/12/2026); CPC, arts. 219 e 224",
+    "entrada": {
+      "dataEvento": "2027-02-05",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TJMA"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-02-05",
+      "dataTermoInicial": "2027-02-11",
+      "dataVencimentoFinal": "2027-02-11",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-02-08",
+            "motivo": "TJMA: sem expediente (Resolução-GP 113/2026)"
+          },
+          {
+            "data": "2027-02-09",
+            "motivo": "TJMA: sem expediente (Resolução-GP 113/2026)"
+          },
+          {
+            "data": "2027-02-10",
+            "motivo": "TJMA: sem expediente (Resolução-GP 113/2026)"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "tjma-2027-semana-santa",
+    "categoria": "verificado",
+    "descricao": "TJMA 2027: 24/03 (ponto facultativo sem expediente), 25 e 26/03 não contam",
+    "fundamento": "Resolução-GP TJMA 113/2026, art. 1º (lida em 29/12/2026); CPC, arts. 219 e 224",
+    "entrada": {
+      "dataEvento": "2027-03-23",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TJMA"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-03-23",
+      "dataTermoInicial": "2027-03-29",
+      "dataVencimentoFinal": "2027-03-29",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-03-24",
+            "motivo": "TJMA: sem expediente (Resolução-GP 113/2026)"
+          },
+          {
+            "data": "2027-03-25",
+            "motivo": "TJMA: sem expediente (Resolução-GP 113/2026)"
+          },
+          {
+            "data": "2027-03-26",
+            "motivo": "TJMA: sem expediente (Resolução-GP 113/2026)"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "tjma-2027-corpus-christi",
+    "categoria": "verificado",
+    "descricao": "TJMA 2027: 27/05 (Corpus Christi) e 28/05 (ponto facultativo sem expediente) não contam",
+    "fundamento": "Resolução-GP TJMA 113/2026, art. 1º (lida em 29/12/2026); CPC, arts. 219 e 224",
+    "entrada": {
+      "dataEvento": "2027-05-26",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TJMA"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-05-26",
+      "dataTermoInicial": "2027-05-31",
+      "dataVencimentoFinal": "2027-05-31",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-05-27",
+            "motivo": "TJMA: sem expediente (Resolução-GP 113/2026)"
+          },
+          {
+            "data": "2027-05-28",
+            "motivo": "TJMA: sem expediente (Resolução-GP 113/2026)"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "tjma-2027-dia-do-servidor",
+    "categoria": "verificado",
+    "descricao": "TJMA 2027: 28/10 (feriado) e 29/10 (ponto facultativo sem expediente) não contam; 01/11 conta",
+    "fundamento": "Resolução-GP TJMA 113/2026, art. 1º (lida em 29/12/2026); CPC, arts. 219 e 224",
+    "entrada": {
+      "dataEvento": "2027-10-27",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TJMA"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-10-27",
+      "dataTermoInicial": "2027-11-01",
+      "dataVencimentoFinal": "2027-11-01",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-10-28",
+            "motivo": "TJMA: sem expediente (Resolução-GP 113/2026)"
+          },
+          {
+            "data": "2027-10-29",
+            "motivo": "TJMA: sem expediente (Resolução-GP 113/2026)"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "tjms-2027-carnaval-cinzas",
+    "categoria": "verificado",
+    "descricao": "TJMS 2027: 08 e 09/02 (Carnaval) e 10/02 (Cinzas) não contam",
+    "fundamento": "Portaria TJMS 3512/2026, art. 1º e parágrafo único (lida em 29/12/2026); CPC, arts. 219 e 224",
+    "entrada": {
+      "dataEvento": "2027-02-05",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TJMS"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-02-05",
+      "dataTermoInicial": "2027-02-11",
+      "dataVencimentoFinal": "2027-02-11",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-02-08",
+            "motivo": "TJMS: sem expediente (Portaria 3512/2026)"
+          },
+          {
+            "data": "2027-02-09",
+            "motivo": "TJMS: sem expediente (Portaria 3512/2026)"
+          },
+          {
+            "data": "2027-02-10",
+            "motivo": "TJMS: sem expediente (Portaria 3512/2026)"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "tjms-2027-corpus-christi",
+    "categoria": "verificado",
+    "descricao": "TJMS 2027: 27/05 (Corpus Christi) e 28/05 (ponto facultativo sem expediente) não contam",
+    "fundamento": "Portaria TJMS 3512/2026, art. 1º e parágrafo único (lida em 29/12/2026); CPC, arts. 219 e 224",
+    "entrada": {
+      "dataEvento": "2027-05-26",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TJMS"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-05-26",
+      "dataTermoInicial": "2027-05-31",
+      "dataVencimentoFinal": "2027-05-31",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-05-27",
+            "motivo": "TJMS: sem expediente (Portaria 3512/2026)"
+          },
+          {
+            "data": "2027-05-28",
+            "motivo": "TJMS: sem expediente (Portaria 3512/2026)"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "tjms-2027-divisao-do-estado",
+    "categoria": "verificado",
+    "descricao": "TJMS 2027: 11/10 (Divisão do Estado) e 12/10 (Nossa Senhora Aparecida) não contam",
+    "fundamento": "Portaria TJMS 3512/2026, art. 1º e parágrafo único (lida em 29/12/2026); CPC, arts. 219 e 224",
+    "entrada": {
+      "dataEvento": "2027-10-08",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TJMS"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-10-08",
+      "dataTermoInicial": "2027-10-13",
+      "dataVencimentoFinal": "2027-10-13",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-10-11",
+            "motivo": "TJMS: sem expediente (Portaria 3512/2026)"
+          },
+          {
+            "data": "2027-10-12",
+            "motivo": "Nossa Senhora Aparecida"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "tjms-2027-dia-do-servidor",
+    "categoria": "verificado",
+    "descricao": "TJMS 2027: 29/10 (Dia do Servidor), 01/11 (ponto facultativo sem expediente) e 02/11 não contam",
+    "fundamento": "Portaria TJMS 3512/2026, art. 1º e parágrafo único (lida em 29/12/2026); CPC, arts. 219 e 224",
+    "entrada": {
+      "dataEvento": "2027-10-28",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TJMS"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-10-28",
+      "dataTermoInicial": "2027-11-03",
+      "dataVencimentoFinal": "2027-11-03",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-10-29",
+            "motivo": "TJMS: sem expediente (Portaria 3512/2026)"
+          },
+          {
+            "data": "2027-11-01",
+            "motivo": "TJMS: sem expediente (Portaria 3512/2026)"
+          },
+          {
+            "data": "2027-11-02",
+            "motivo": "Finados"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "tjto-2027-corpus-christi",
+    "categoria": "pendente",
+    "descricao": "TJTO 2027: 27/05 (Corpus Christi) não conta e 28/05 (ponto facultativo) só alerta",
+    "fundamento": "Portaria TJTO 3474/2026, arts. 1º a 3º (lida em 29/12/2026); CPC, arts. 219 e 224",
+    "entrada": {
+      "dataEvento": "2027-05-26",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TJTO"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-05-26",
+      "dataTermoInicial": "2027-05-28",
+      "dataVencimentoFinal": "2027-05-28",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 0,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-05-27",
+            "motivo": "TJTO: sem expediente (Portaria 3474/2026)"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": "2027-05-31"
+  },
+  {
+    "id": "tjto-2027-setembro",
+    "categoria": "verificado",
+    "descricao": "TJTO 2027: 06/09 (feriado transferido de 11/08), 07/09 (Independência) e 08/09 (Padroeira do Tocantins) não contam",
+    "fundamento": "Portaria TJTO 3474/2026, arts. 1º a 3º (lida em 29/12/2026); CPC, arts. 219 e 224",
+    "entrada": {
+      "dataEvento": "2027-09-03",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TJTO"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-09-03",
+      "dataTermoInicial": "2027-09-09",
+      "dataVencimentoFinal": "2027-09-09",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-09-06",
+            "motivo": "TJTO: sem expediente (Portaria 3474/2026)"
+          },
+          {
+            "data": "2027-09-07",
+            "motivo": "Independência"
+          },
+          {
+            "data": "2027-09-08",
+            "motivo": "TJTO: sem expediente (Portaria 3474/2026)"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "tjto-2027-criacao-do-estado",
+    "categoria": "verificado",
+    "descricao": "TJTO 2027: 05/10 (Criação do Estado do Tocantins) não conta",
+    "fundamento": "Portaria TJTO 3474/2026, arts. 1º a 3º (lida em 29/12/2026); CPC, arts. 219 e 224",
+    "entrada": {
+      "dataEvento": "2027-10-04",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TJTO"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-10-04",
+      "dataTermoInicial": "2027-10-06",
+      "dataVencimentoFinal": "2027-10-06",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 0,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-10-05",
+            "motivo": "TJTO: sem expediente (Portaria 3474/2026)"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "tjto-2027-dia-do-servidor",
+    "categoria": "verificado",
+    "descricao": "TJTO 2027: 28 e 29/10 contam; 01/11 (Dia do Servidor transferido) e 02/11 não contam",
+    "fundamento": "Portaria TJTO 3474/2026, arts. 1º a 3º (lida em 29/12/2026); CPC, arts. 219 e 224",
+    "entrada": {
+      "dataEvento": "2027-10-27",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 3,
+      "tribunalId": "TJTO"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-10-27",
+      "dataTermoInicial": "2027-10-28",
+      "dataVencimentoFinal": "2027-11-03",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-11-01",
+            "motivo": "TJTO: sem expediente (Portaria 3474/2026)"
+          },
+          {
+            "data": "2027-11-02",
+            "motivo": "Finados"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "tjap-2027-padroeiro",
+    "categoria": "verificado",
+    "descricao": "TJAP 2027: 19/03 (Padroeiro do Estado) não conta",
+    "fundamento": "Portarias TJAP 80821/2026-GP, arts. 1º e 3º, e 80846/2026-GP, arts. 1º e 4º (lidas em 29/12/2026); CPC, arts. 219 e 224",
+    "entrada": {
+      "dataEvento": "2027-03-18",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TJAP"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-03-18",
+      "dataTermoInicial": "2027-03-22",
+      "dataVencimentoFinal": "2027-03-22",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-03-19",
+            "motivo": "TJAP: sem expediente (Portarias 80821 e 80846/2026-GP)"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "tjap-2027-corpus-christi",
+    "categoria": "verificado",
+    "descricao": "TJAP 2027: 27/05 (ponto facultativo com prazos suspensos) e 28/05 (expediente suspenso) não contam",
+    "fundamento": "Portarias TJAP 80821/2026-GP, arts. 1º e 3º, e 80846/2026-GP, arts. 1º e 4º (lidas em 29/12/2026); CPC, arts. 219 e 224",
+    "entrada": {
+      "dataEvento": "2027-05-26",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TJAP"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-05-26",
+      "dataTermoInicial": "2027-05-31",
+      "dataVencimentoFinal": "2027-05-31",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-05-27",
+            "motivo": "TJAP: sem expediente (Portarias 80821 e 80846/2026-GP)"
+          },
+          {
+            "data": "2027-05-28",
+            "motivo": "TJAP: sem expediente (Portarias 80821 e 80846/2026-GP)"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "tjap-2027-territorio-federal",
+    "categoria": "verificado",
+    "descricao": "TJAP 2027: 13/09 (aniversário do ex-Território Federal do Amapá) não conta",
+    "fundamento": "Portarias TJAP 80821/2026-GP, arts. 1º e 3º, e 80846/2026-GP, arts. 1º e 4º (lidas em 29/12/2026); CPC, arts. 219 e 224",
+    "entrada": {
+      "dataEvento": "2027-09-10",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TJAP"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-09-10",
+      "dataTermoInicial": "2027-09-14",
+      "dataVencimentoFinal": "2027-09-14",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-09-13",
+            "motivo": "TJAP: sem expediente (Portarias 80821 e 80846/2026-GP)"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "tjap-2027-dia-do-evangelico",
+    "categoria": "verificado",
+    "descricao": "TJAP 2027: 30/11 (Dia do Evangélico, ponto facultativo com prazos suspensos) não conta",
+    "fundamento": "Portarias TJAP 80821/2026-GP, arts. 1º e 3º, e 80846/2026-GP, arts. 1º e 4º (lidas em 29/12/2026); CPC, arts. 219 e 224",
+    "entrada": {
+      "dataEvento": "2027-11-29",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TJAP"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-11-29",
+      "dataTermoInicial": "2027-12-01",
+      "dataVencimentoFinal": "2027-12-01",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 0,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-11-30",
+            "motivo": "TJAP: sem expediente (Portarias 80821 e 80846/2026-GP)"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "trt2-2027-suspensao-janeiro",
+    "categoria": "verificado",
+    "descricao": "TRT2: recesso até 20/01/2027 e prazos suspensos também em 21 e 22/01; a contagem volta em 25/01 (feriado municipal de São Paulo, que não entra)",
+    "fundamento": "Ato Conjunto TST.CSJT.GP 82/2026, art. 1º (lido em 29/12/2026); CLT, arts. 775 e 775-A",
+    "entrada": {
+      "dataEvento": "2026-12-17",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 8,
+      "tribunalId": "TRT2",
+      "regime": "clt_dias_uteis"
+    },
+    "esperado": {
+      "dataPublicacao": "2026-12-17",
+      "dataTermoInicial": "2026-12-18",
+      "dataVencimentoFinal": "2027-02-02",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 14,
+        "suspensaoDias": 23,
+        "suspensaoDe": "2026-12-21",
+        "suspensaoAte": "2027-01-20",
+        "diasNaoUteis": [
+          {
+            "data": "2027-01-21",
+            "motivo": "Suspensão dos prazos em toda a Justiça do Trabalho"
+          },
+          {
+            "data": "2027-01-22",
+            "motivo": "Suspensão dos prazos em toda a Justiça do Trabalho"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "trt11-2027-suspensao-janeiro",
+    "categoria": "verificado",
+    "descricao": "TRT11 (sem calendário de 2027 lido): a suspensão de 21 e 22/01/2027 vale em toda a Justiça do Trabalho; sem selo",
+    "fundamento": "Ato Conjunto TST.CSJT.GP 82/2026, art. 1º (lido em 29/12/2026); CLT, arts. 775 e 775-A",
+    "entrada": {
+      "dataEvento": "2026-12-17",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 8,
+      "tribunalId": "TRT11",
+      "regime": "clt_dias_uteis"
+    },
+    "esperado": {
+      "dataPublicacao": "2026-12-17",
+      "dataTermoInicial": "2026-12-18",
+      "dataVencimentoFinal": "2027-02-02",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": false,
+      "rastro": {
+        "fimsDeSemana": 14,
+        "suspensaoDias": 23,
+        "suspensaoDe": "2026-12-21",
+        "suspensaoAte": "2027-01-20",
+        "diasNaoUteis": [
+          {
+            "data": "2027-01-21",
+            "motivo": "Suspensão dos prazos em toda a Justiça do Trabalho"
+          },
+          {
+            "data": "2027-01-22",
+            "motivo": "Suspensão dos prazos em toda a Justiça do Trabalho"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
   },
   {
     "id": "trt7-carnaval-cinzas",
@@ -16253,6 +18329,2336 @@
       "status": "validado",
       "por": "José Bonifácio de Aguiar Santos Júnior (analista validador jurídico)",
       "em": "2026-10-28"
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "trt1-2027-carnaval-cinzas",
+    "categoria": "verificado",
+    "descricao": "TRT1 2027: Carnaval (08 e 09/02) e Quarta-feira de Cinzas (10/02) não contam",
+    "fundamento": "Ato TRT1 147/2026, art. 1º; CLT, art. 775",
+    "entrada": {
+      "dataEvento": "2027-02-05",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TRT1",
+      "regime": "clt_dias_uteis"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-02-05",
+      "dataTermoInicial": "2027-02-11",
+      "dataVencimentoFinal": "2027-02-11",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-02-08",
+            "motivo": "Carnaval (Lei 5.010, art. 62, III)"
+          },
+          {
+            "data": "2027-02-09",
+            "motivo": "Carnaval (Lei 5.010, art. 62, III)"
+          },
+          {
+            "data": "2027-02-10",
+            "motivo": "Quarta-feira de Cinzas (suspensão do expediente)"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "trt1-2027-sao-jorge",
+    "categoria": "verificado",
+    "descricao": "TRT1 2027: 21/04 (Tiradentes), 22/04 (suspensão) e 23/04 (São Jorge) não contam",
+    "fundamento": "Ato TRT1 147/2026, art. 1º; CLT, art. 775",
+    "entrada": {
+      "dataEvento": "2027-04-20",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TRT1",
+      "regime": "clt_dias_uteis"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-04-20",
+      "dataTermoInicial": "2027-04-26",
+      "dataVencimentoFinal": "2027-04-26",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-04-21",
+            "motivo": "Tiradentes"
+          },
+          {
+            "data": "2027-04-22",
+            "motivo": "Suspensão do expediente e dos prazos (entre Tiradentes e São Jorge)"
+          },
+          {
+            "data": "2027-04-23",
+            "motivo": "Dia de São Jorge (Lei estadual 5.198/2008)"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "trt1-2027-dia-do-servidor",
+    "categoria": "verificado",
+    "descricao": "TRT1 2027: 29/10 (Dia do Servidor transferido de 28/10), 01 e 02/11 não contam",
+    "fundamento": "Ato TRT1 147/2026, art. 1º; CLT, art. 775",
+    "entrada": {
+      "dataEvento": "2027-10-28",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TRT1",
+      "regime": "clt_dias_uteis"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-10-28",
+      "dataTermoInicial": "2027-11-03",
+      "dataVencimentoFinal": "2027-11-03",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-10-29",
+            "motivo": "Dia do Servidor Público (transferido de 28/10)"
+          },
+          {
+            "data": "2027-11-01",
+            "motivo": "Todos os Santos e Finados (Lei 5.010, art. 62, IV)"
+          },
+          {
+            "data": "2027-11-02",
+            "motivo": "Todos os Santos e Finados (Lei 5.010, art. 62, IV)"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "trt2-2027-corpus-christi-municipal",
+    "categoria": "verificado",
+    "descricao": "TRT2 2027: 27/05 (Corpus Christi, só municipal) conta e 28/05 (suspensão do expediente) não conta",
+    "fundamento": "Portaria GP TRT2 19/2026, Anexo; CLT, art. 775",
+    "entrada": {
+      "dataEvento": "2027-05-26",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 2,
+      "tribunalId": "TRT2",
+      "regime": "clt_dias_uteis"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-05-26",
+      "dataTermoInicial": "2027-05-27",
+      "dataVencimentoFinal": "2027-05-31",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-05-28",
+            "motivo": "Suspensão do expediente"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "trt2-2027-data-magna-sao-paulo",
+    "categoria": "verificado",
+    "descricao": "TRT2 2027: 09/07 (Data Magna do Estado) não conta",
+    "fundamento": "Portaria GP TRT2 19/2026, Anexo; CLT, art. 775",
+    "entrada": {
+      "dataEvento": "2027-07-08",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TRT2",
+      "regime": "clt_dias_uteis"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-07-08",
+      "dataTermoInicial": "2027-07-12",
+      "dataVencimentoFinal": "2027-07-12",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-07-09",
+            "motivo": "Data Magna do Estado de São Paulo (Lei estadual 9.497/1997)"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "trt2-2027-suspensao-outubro",
+    "categoria": "verificado",
+    "descricao": "TRT2 2027: 11/10 (suspensão do expediente) e 12/10 (Nossa Senhora Aparecida) não contam",
+    "fundamento": "Portaria GP TRT2 19/2026, Anexo; CLT, art. 775",
+    "entrada": {
+      "dataEvento": "2027-10-08",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TRT2",
+      "regime": "clt_dias_uteis"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-10-08",
+      "dataTermoInicial": "2027-10-13",
+      "dataVencimentoFinal": "2027-10-13",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-10-11",
+            "motivo": "Suspensão do expediente"
+          },
+          {
+            "data": "2027-10-12",
+            "motivo": "Nossa Senhora Aparecida"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "trt3-2027-carnaval-cinzas",
+    "categoria": "verificado",
+    "descricao": "TRT3 2027: Carnaval (08 e 09/02) e Quarta-feira de Cinzas (10/02) não contam",
+    "fundamento": "Resolução Administrativa TRT3 193/2026, item I; CLT, art. 775",
+    "entrada": {
+      "dataEvento": "2027-02-05",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TRT3",
+      "regime": "clt_dias_uteis"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-02-05",
+      "dataTermoInicial": "2027-02-11",
+      "dataVencimentoFinal": "2027-02-11",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-02-08",
+            "motivo": "Carnaval (Lei 5.010, art. 62, III)"
+          },
+          {
+            "data": "2027-02-09",
+            "motivo": "Carnaval (Lei 5.010, art. 62, III)"
+          },
+          {
+            "data": "2027-02-10",
+            "motivo": "Quarta-feira de Cinzas (suspensão de expediente)"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "trt3-2027-semana-santa",
+    "categoria": "verificado",
+    "descricao": "TRT3 2027: Semana Santa de quarta a sexta-feira (24 a 26/03) não conta",
+    "fundamento": "Resolução Administrativa TRT3 193/2026, item I; CLT, art. 775",
+    "entrada": {
+      "dataEvento": "2027-03-23",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TRT3",
+      "regime": "clt_dias_uteis"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-03-23",
+      "dataTermoInicial": "2027-03-29",
+      "dataVencimentoFinal": "2027-03-29",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-03-24",
+            "motivo": "Semana Santa (Lei 5.010, art. 62, II)"
+          },
+          {
+            "data": "2027-03-25",
+            "motivo": "Semana Santa (Lei 5.010, art. 62, II)"
+          },
+          {
+            "data": "2027-03-26",
+            "motivo": "Semana Santa (Lei 5.010, art. 62, II)"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "trt3-2027-dia-do-servidor",
+    "categoria": "verificado",
+    "descricao": "TRT3 2027: 29/10 (Dia do Servidor transferido de 28/10), 01 e 02/11 não contam",
+    "fundamento": "Resolução Administrativa TRT3 193/2026, item I; CLT, art. 775",
+    "entrada": {
+      "dataEvento": "2027-10-28",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TRT3",
+      "regime": "clt_dias_uteis"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-10-28",
+      "dataTermoInicial": "2027-11-03",
+      "dataVencimentoFinal": "2027-11-03",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-10-29",
+            "motivo": "Dia do Servidor Público (alterado de 28/10)"
+          },
+          {
+            "data": "2027-11-01",
+            "motivo": "Todos os Santos e Finados (Lei 5.010, art. 62, IV)"
+          },
+          {
+            "data": "2027-11-02",
+            "motivo": "Todos os Santos e Finados (Lei 5.010, art. 62, IV)"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "trt4-2027-cinzas-alerta",
+    "categoria": "verificado",
+    "descricao": "TRT4 2027: Carnaval (08 e 09/02) não conta e Cinzas (10/02), que o ato não menciona, só alerta",
+    "fundamento": "Portaria TRT4 13/2026, Anexo Único; CLT, art. 775",
+    "entrada": {
+      "dataEvento": "2027-02-05",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TRT4",
+      "regime": "clt_dias_uteis"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-02-05",
+      "dataTermoInicial": "2027-02-10",
+      "dataVencimentoFinal": "2027-02-10",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-02-08",
+            "motivo": "Carnaval (Lei 5.010, art. 62, III)"
+          },
+          {
+            "data": "2027-02-09",
+            "motivo": "Carnaval (Lei 5.010, art. 62, III)"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": "2027-02-11"
+  },
+  {
+    "id": "trt4-2027-revolucao-farroupilha",
+    "categoria": "verificado",
+    "descricao": "TRT4 2027: 20/09 (Revolução Farroupilha) não conta",
+    "fundamento": "Portaria TRT4 13/2026, Anexo Único; CLT, art. 775",
+    "entrada": {
+      "dataEvento": "2027-09-17",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TRT4",
+      "regime": "clt_dias_uteis"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-09-17",
+      "dataTermoInicial": "2027-09-21",
+      "dataVencimentoFinal": "2027-09-21",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-09-20",
+            "motivo": "Revolução Farroupilha (Decreto estadual 36.180/1995)"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "trt4-2027-dia-do-servidor",
+    "categoria": "verificado",
+    "descricao": "TRT4 2027: 28/10 (Dia do Servidor, sem transferência) não conta",
+    "fundamento": "Portaria TRT4 13/2026, Anexo Único; CLT, art. 775",
+    "entrada": {
+      "dataEvento": "2027-10-27",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TRT4",
+      "regime": "clt_dias_uteis"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-10-27",
+      "dataTermoInicial": "2027-10-29",
+      "dataVencimentoFinal": "2027-10-29",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 0,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-10-28",
+            "motivo": "Dia do Servidor Público"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "trt5-2027-sao-joao",
+    "categoria": "verificado",
+    "descricao": "TRT5 2027: 23/06 (véspera de São João) e 24/06 (São João) não contam",
+    "fundamento": "Resolução Administrativa TRT5 23/2026, Anexo (feriados comuns a toda a região); CLT, art. 775",
+    "entrada": {
+      "dataEvento": "2027-06-22",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TRT5",
+      "regime": "clt_dias_uteis"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-06-22",
+      "dataTermoInicial": "2027-06-25",
+      "dataVencimentoFinal": "2027-06-25",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 0,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-06-23",
+            "motivo": "Véspera de São João"
+          },
+          {
+            "data": "2027-06-24",
+            "motivo": "São João"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "trt5-2027-independencia-da-bahia",
+    "categoria": "verificado",
+    "descricao": "TRT5 2027: 02/07 (Independência da Bahia) não conta",
+    "fundamento": "Resolução Administrativa TRT5 23/2026, Anexo (feriados comuns a toda a região); CLT, art. 775",
+    "entrada": {
+      "dataEvento": "2027-07-01",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TRT5",
+      "regime": "clt_dias_uteis"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-07-01",
+      "dataTermoInicial": "2027-07-05",
+      "dataVencimentoFinal": "2027-07-05",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-07-02",
+            "motivo": "Independência da Bahia"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "trt5-2027-dia-do-servidor",
+    "categoria": "verificado",
+    "descricao": "TRT5 2027: 28/10 (Dia do Servidor, sem transferência) não conta",
+    "fundamento": "Resolução Administrativa TRT5 23/2026, Anexo (feriados comuns a toda a região); CLT, art. 775",
+    "entrada": {
+      "dataEvento": "2027-10-27",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TRT5",
+      "regime": "clt_dias_uteis"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-10-27",
+      "dataTermoInicial": "2027-10-29",
+      "dataVencimentoFinal": "2027-10-29",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 0,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-10-28",
+            "motivo": "Dia dos Servidores Públicos"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "trt6-2027-corpus-christi-dia-normal",
+    "categoria": "verificado",
+    "descricao": "TRT6 2027: 27/05 conta: o tribunal adiou Corpus Christi para 23/06",
+    "fundamento": "Portaria TRT6-GP 391/2026, art. 1º; CLT, art. 775",
+    "entrada": {
+      "dataEvento": "2027-05-26",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TRT6",
+      "regime": "clt_dias_uteis"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-05-26",
+      "dataTermoInicial": "2027-05-27",
+      "dataVencimentoFinal": "2027-05-27",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 0,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": []
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "trt6-2027-corpus-christi-sao-joao",
+    "categoria": "verificado",
+    "descricao": "TRT6 2027: 23/06 (Corpus Christi adiado) e 24/06 (São João) não contam",
+    "fundamento": "Portaria TRT6-GP 391/2026, art. 1º; CLT, art. 775",
+    "entrada": {
+      "dataEvento": "2027-06-22",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TRT6",
+      "regime": "clt_dias_uteis"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-06-22",
+      "dataTermoInicial": "2027-06-25",
+      "dataVencimentoFinal": "2027-06-25",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 0,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-06-23",
+            "motivo": "Corpus Christi (adiamento do feriado religioso)"
+          },
+          {
+            "data": "2027-06-24",
+            "motivo": "São João (feriado estadual e regimental)"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "trt6-2027-dia-do-servidor",
+    "categoria": "verificado",
+    "descricao": "TRT6 2027: 29/10 (Dia do Servidor transferido de 28/10), 01 e 02/11 não contam",
+    "fundamento": "Portaria TRT6-GP 391/2026, art. 1º; CLT, art. 775",
+    "entrada": {
+      "dataEvento": "2027-10-28",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TRT6",
+      "regime": "clt_dias_uteis"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-10-28",
+      "dataTermoInicial": "2027-11-03",
+      "dataVencimentoFinal": "2027-11-03",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-10-29",
+            "motivo": "Dia do Servidor Público (adiamento do feriado)"
+          },
+          {
+            "data": "2027-11-01",
+            "motivo": "Todos os Santos e Finados (Lei 5.010, art. 62, IV)"
+          },
+          {
+            "data": "2027-11-02",
+            "motivo": "Todos os Santos e Finados (Lei 5.010, art. 62, IV)"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "trt7-2027-semana-santa-data-magna",
+    "categoria": "verificado",
+    "descricao": "TRT7 2027: 24 a 26/03 (Semana Santa e Data Magna do Ceará) não contam",
+    "fundamento": "Portaria TRT7.GP 516/2026, art. 1º; CLT, art. 775",
+    "entrada": {
+      "dataEvento": "2027-03-23",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TRT7",
+      "regime": "clt_dias_uteis"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-03-23",
+      "dataTermoInicial": "2027-03-29",
+      "dataVencimentoFinal": "2027-03-29",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-03-24",
+            "motivo": "Semana Santa e, em 25/03, Data Magna do Ceará"
+          },
+          {
+            "data": "2027-03-25",
+            "motivo": "Semana Santa e, em 25/03, Data Magna do Ceará"
+          },
+          {
+            "data": "2027-03-26",
+            "motivo": "Semana Santa e, em 25/03, Data Magna do Ceará"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "trt7-2027-corpus-christi-ponto-facultativo",
+    "categoria": "verificado",
+    "descricao": "TRT7 2027: 27/05 (Corpus Christi) e 28/05 (ponto facultativo da Portaria 550/2026) não contam",
+    "fundamento": "Portaria TRT7.GP 516/2026, art. 1º; CLT, art. 775",
+    "entrada": {
+      "dataEvento": "2027-05-26",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TRT7",
+      "regime": "clt_dias_uteis"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-05-26",
+      "dataTermoInicial": "2027-05-31",
+      "dataVencimentoFinal": "2027-05-31",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-05-27",
+            "motivo": "Corpus Christi (sem expediente)"
+          },
+          {
+            "data": "2027-05-28",
+            "motivo": "Ponto facultativo (sem expediente)"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "trt7-2027-dia-do-servidor",
+    "categoria": "verificado",
+    "descricao": "TRT7 2027: 28/10 (Dia do Servidor, sem transferência) não conta",
+    "fundamento": "Portaria TRT7.GP 516/2026, art. 1º; CLT, art. 775",
+    "entrada": {
+      "dataEvento": "2027-10-27",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TRT7",
+      "regime": "clt_dias_uteis"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-10-27",
+      "dataTermoInicial": "2027-10-29",
+      "dataVencimentoFinal": "2027-10-29",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 0,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-10-28",
+            "motivo": "Dia do Servidor Público"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "trt8-2027-corpus-christi-alerta",
+    "categoria": "verificado",
+    "descricao": "TRT8 2027: 27/05 (ponto facultativo) só alerta e 28/05 (suspensão do expediente) não conta",
+    "fundamento": "Portaria PRESI TRT8 844/2026, Anexo; CLT, art. 775",
+    "entrada": {
+      "dataEvento": "2027-05-26",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 2,
+      "tribunalId": "TRT8",
+      "regime": "clt_dias_uteis"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-05-26",
+      "dataTermoInicial": "2027-05-27",
+      "dataVencimentoFinal": "2027-05-31",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-05-28",
+            "motivo": "Suspensão do expediente e dos prazos"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": "2027-06-01"
+  },
+  {
+    "id": "trt8-2027-suspensoes-julho",
+    "categoria": "verificado",
+    "descricao": "TRT8 2027: 16/07 e 23/07 (suspensão do expediente e dos prazos) não contam",
+    "fundamento": "Portaria PRESI TRT8 844/2026, Anexo; CLT, art. 775",
+    "entrada": {
+      "dataEvento": "2027-07-15",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 6,
+      "tribunalId": "TRT8",
+      "regime": "clt_dias_uteis"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-07-15",
+      "dataTermoInicial": "2027-07-19",
+      "dataVencimentoFinal": "2027-07-27",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 4,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-07-16",
+            "motivo": "Suspensão do expediente e dos prazos"
+          },
+          {
+            "data": "2027-07-23",
+            "motivo": "Suspensão do expediente e dos prazos"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "trt8-2027-dia-do-servidor-alerta",
+    "categoria": "verificado",
+    "descricao": "TRT8 2027: 29/10 (ponto facultativo) só alerta; 01 e 02/11 não contam",
+    "fundamento": "Portaria PRESI TRT8 844/2026, Anexo; CLT, art. 775",
+    "entrada": {
+      "dataEvento": "2027-10-28",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 2,
+      "tribunalId": "TRT8",
+      "regime": "clt_dias_uteis"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-10-28",
+      "dataTermoInicial": "2027-10-29",
+      "dataVencimentoFinal": "2027-11-03",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-11-01",
+            "motivo": "Todos os Santos e Finados (Lei 5.010, art. 62, IV)"
+          },
+          {
+            "data": "2027-11-02",
+            "motivo": "Todos os Santos e Finados (Lei 5.010, art. 62, IV)"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": "2027-11-04"
+  },
+  {
+    "id": "trt9-2027-corpus-christi-alerta",
+    "categoria": "verificado",
+    "descricao": "TRT9 2027: 27/05 (Corpus Christi, sem ato de 2027) só alerta",
+    "fundamento": "Regimento Interno do TRT9, art. 292; CLT, art. 775",
+    "entrada": {
+      "dataEvento": "2027-05-26",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TRT9",
+      "regime": "clt_dias_uteis"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-05-26",
+      "dataTermoInicial": "2027-05-27",
+      "dataVencimentoFinal": "2027-05-27",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 0,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": []
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": "2027-05-28"
+  },
+  {
+    "id": "trt9-2027-agosto-transferido",
+    "categoria": "verificado",
+    "descricao": "TRT9 2027: 11/08 conta e 13/08 (feriado transferido) não conta",
+    "fundamento": "Regimento Interno do TRT9, art. 292; CLT, art. 775",
+    "entrada": {
+      "dataEvento": "2027-08-10",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 3,
+      "tribunalId": "TRT9",
+      "regime": "clt_dias_uteis"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-08-10",
+      "dataTermoInicial": "2027-08-11",
+      "dataVencimentoFinal": "2027-08-16",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-08-13",
+            "motivo": "Dia do Advogado (transferido de 11/08)"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "trt9-2027-dia-da-justica-transferido",
+    "categoria": "verificado",
+    "descricao": "TRT9 2027: 08/12 conta (o Dia da Justiça foi transferido para 17/12)",
+    "fundamento": "Regimento Interno do TRT9, art. 292; CLT, art. 775",
+    "entrada": {
+      "dataEvento": "2027-12-07",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TRT9",
+      "regime": "clt_dias_uteis"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-12-07",
+      "dataTermoInicial": "2027-12-08",
+      "dataVencimentoFinal": "2027-12-08",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 0,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": []
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "trt10-2027-carnaval",
+    "categoria": "verificado",
+    "descricao": "TRT10 2027: Carnaval (08 e 09/02) não conta e Cinzas (10/02), que o calendário não traz, conta",
+    "fundamento": "Resolução Administrativa TRT10 61/2026, item I e Anexo; CLT, art. 775",
+    "entrada": {
+      "dataEvento": "2027-02-05",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TRT10",
+      "regime": "clt_dias_uteis"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-02-05",
+      "dataTermoInicial": "2027-02-10",
+      "dataVencimentoFinal": "2027-02-10",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-02-08",
+            "motivo": "Carnaval"
+          },
+          {
+            "data": "2027-02-09",
+            "motivo": "Carnaval"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "trt10-2027-corpus-christi",
+    "categoria": "verificado",
+    "descricao": "TRT10 2027: 27/05 (Corpus Christi) não conta e 28/05 conta",
+    "fundamento": "Resolução Administrativa TRT10 61/2026, item I e Anexo; CLT, art. 775",
+    "entrada": {
+      "dataEvento": "2027-05-26",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TRT10",
+      "regime": "clt_dias_uteis"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-05-26",
+      "dataTermoInicial": "2027-05-28",
+      "dataVencimentoFinal": "2027-05-28",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 0,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-05-27",
+            "motivo": "Corpus Christi"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "trt10-2027-dia-do-servidor",
+    "categoria": "verificado",
+    "descricao": "TRT10 2027: 28/10 (Dia do Servidor, sem transferência) não conta",
+    "fundamento": "Resolução Administrativa TRT10 61/2026, item I e Anexo; CLT, art. 775",
+    "entrada": {
+      "dataEvento": "2027-10-27",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TRT10",
+      "regime": "clt_dias_uteis"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-10-27",
+      "dataTermoInicial": "2027-10-29",
+      "dataVencimentoFinal": "2027-10-29",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 0,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-10-28",
+            "motivo": "Dia do Servidor Público"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "trt12-2027-corpus-christi-alerta",
+    "categoria": "verificado",
+    "descricao": "TRT12 2027: 27/05 (Corpus Christi, municipal nos municípios-sede) só alerta",
+    "fundamento": "Portaria SEAP TRT12 165/2025, Anexo I; CLT, art. 775",
+    "entrada": {
+      "dataEvento": "2027-05-26",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TRT12",
+      "regime": "clt_dias_uteis"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-05-26",
+      "dataTermoInicial": "2027-05-27",
+      "dataVencimentoFinal": "2027-05-27",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 0,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": []
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": "2027-05-28"
+  },
+  {
+    "id": "trt12-2027-agosto-transferido",
+    "categoria": "verificado",
+    "descricao": "TRT12 2027: 11/08 conta e 13/08 (feriado transferido) não conta",
+    "fundamento": "Portaria SEAP TRT12 165/2025, Anexo I; CLT, art. 775",
+    "entrada": {
+      "dataEvento": "2027-08-10",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 3,
+      "tribunalId": "TRT12",
+      "regime": "clt_dias_uteis"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-08-10",
+      "dataTermoInicial": "2027-08-11",
+      "dataVencimentoFinal": "2027-08-16",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-08-13",
+            "motivo": "Dia do Magistrado e do Advogado (transferido de 11/08)"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "trt12-2027-dezembro-transferido",
+    "categoria": "verificado",
+    "descricao": "TRT12 2027: 06/12 (Dia da Justiça transferido) não conta e 08/12 conta",
+    "fundamento": "Portaria SEAP TRT12 165/2025, Anexo I; CLT, art. 775",
+    "entrada": {
+      "dataEvento": "2027-12-03",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 2,
+      "tribunalId": "TRT12",
+      "regime": "clt_dias_uteis"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-12-03",
+      "dataTermoInicial": "2027-12-07",
+      "dataVencimentoFinal": "2027-12-08",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-12-06",
+            "motivo": "Dia da Justiça (transferido de 08/12)"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "trt13-2027-corpus-christi-transferido",
+    "categoria": "verificado",
+    "descricao": "TRT13 2027: 27/05 conta e 28/05 (Corpus Christi transferido) não conta",
+    "fundamento": "Ato TRT13.SGP 156/2026, art. 4º e Anexo; CLT, art. 775",
+    "entrada": {
+      "dataEvento": "2027-05-26",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 2,
+      "tribunalId": "TRT13",
+      "regime": "clt_dias_uteis"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-05-26",
+      "dataTermoInicial": "2027-05-27",
+      "dataVencimentoFinal": "2027-05-31",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-05-28",
+            "motivo": "Corpus Christi (transferido de 27/05)"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "trt13-2027-sao-joao",
+    "categoria": "verificado",
+    "descricao": "TRT13 2027: 23 e 25/06 (pontos facultativos com prazos suspensos) não contam e 24/06 só alerta",
+    "fundamento": "Ato TRT13.SGP 156/2026, art. 4º e Anexo; CLT, art. 775",
+    "entrada": {
+      "dataEvento": "2027-06-22",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 2,
+      "tribunalId": "TRT13",
+      "regime": "clt_dias_uteis"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-06-22",
+      "dataTermoInicial": "2027-06-24",
+      "dataVencimentoFinal": "2027-06-28",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-06-23",
+            "motivo": "São João (ponto facultativo, prazos suspensos)"
+          },
+          {
+            "data": "2027-06-25",
+            "motivo": "São João (ponto facultativo, prazos suspensos)"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": "2027-06-29"
+  },
+  {
+    "id": "trt13-2027-data-magna-paraiba",
+    "categoria": "verificado",
+    "descricao": "TRT13 2027: 05/08 (Data Magna do Estado) e 06/08 (ponto facultativo) não contam",
+    "fundamento": "Ato TRT13.SGP 156/2026, art. 4º e Anexo; CLT, art. 775",
+    "entrada": {
+      "dataEvento": "2027-08-04",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TRT13",
+      "regime": "clt_dias_uteis"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-08-04",
+      "dataTermoInicial": "2027-08-09",
+      "dataVencimentoFinal": "2027-08-09",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-08-05",
+            "motivo": "Data Magna do Estado da Paraíba (Lei estadual 10.601/2015)"
+          },
+          {
+            "data": "2027-08-06",
+            "motivo": "Ponto facultativo (prazos suspensos)"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "trt15-2027-corpus-christi-municipal",
+    "categoria": "verificado",
+    "descricao": "TRT15 2027: 27/05 (Corpus Christi, só municipal) conta e 28/05 (suspensão de expediente) não conta",
+    "fundamento": "Portaria GP-CR TRT15 10/2026, tabela; CLT, art. 775",
+    "entrada": {
+      "dataEvento": "2027-05-26",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 2,
+      "tribunalId": "TRT15",
+      "regime": "clt_dias_uteis"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-05-26",
+      "dataTermoInicial": "2027-05-27",
+      "dataVencimentoFinal": "2027-05-31",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-05-28",
+            "motivo": "Suspensão de expediente"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "trt15-2027-data-magna-sao-paulo",
+    "categoria": "verificado",
+    "descricao": "TRT15 2027: 09/07 (Data Magna do Estado) não conta",
+    "fundamento": "Portaria GP-CR TRT15 10/2026, tabela; CLT, art. 775",
+    "entrada": {
+      "dataEvento": "2027-07-08",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TRT15",
+      "regime": "clt_dias_uteis"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-07-08",
+      "dataTermoInicial": "2027-07-12",
+      "dataVencimentoFinal": "2027-07-12",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-07-09",
+            "motivo": "Data Magna do Estado de São Paulo (Lei estadual 9.497/1997)"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "trt15-2027-dia-do-servidor",
+    "categoria": "verificado",
+    "descricao": "TRT15 2027: 29/10 (Dia do Servidor transferido de 28/10), 01 e 02/11 não contam",
+    "fundamento": "Portaria GP-CR TRT15 10/2026, tabela; CLT, art. 775",
+    "entrada": {
+      "dataEvento": "2027-10-28",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TRT15",
+      "regime": "clt_dias_uteis"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-10-28",
+      "dataTermoInicial": "2027-11-03",
+      "dataVencimentoFinal": "2027-11-03",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-10-29",
+            "motivo": "Dia do Servidor Público (transferido de 28/10)"
+          },
+          {
+            "data": "2027-11-01",
+            "motivo": "Todos os Santos e Finados (Lei 5.010, art. 62, IV)"
+          },
+          {
+            "data": "2027-11-02",
+            "motivo": "Todos os Santos e Finados (Lei 5.010, art. 62, IV)"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "trt16-2027-corpus-christi-ponto-facultativo",
+    "categoria": "verificado",
+    "descricao": "TRT16 2027: 27/05 (Corpus Christi) e 28/05 (ponto facultativo com suspensão) não contam",
+    "fundamento": "Portaria GP/TRT16 762/2026, art. 1º e calendário anexo; CLT, art. 775",
+    "entrada": {
+      "dataEvento": "2027-05-26",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TRT16",
+      "regime": "clt_dias_uteis"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-05-26",
+      "dataTermoInicial": "2027-05-31",
+      "dataVencimentoFinal": "2027-05-31",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-05-27",
+            "motivo": "Corpus Christi"
+          },
+          {
+            "data": "2027-05-28",
+            "motivo": "Ponto facultativo com suspensão do expediente e dos prazos"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "trt16-2027-adesao-maranhao",
+    "categoria": "verificado",
+    "descricao": "TRT16 2027: 28/07 (Adesão do Maranhão) não conta",
+    "fundamento": "Portaria GP/TRT16 762/2026, art. 1º e calendário anexo; CLT, art. 775",
+    "entrada": {
+      "dataEvento": "2027-07-27",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TRT16",
+      "regime": "clt_dias_uteis"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-07-27",
+      "dataTermoInicial": "2027-07-29",
+      "dataVencimentoFinal": "2027-07-29",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 0,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-07-28",
+            "motivo": "Adesão do Maranhão à Independência do Brasil"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "trt16-2027-dia-do-servidor",
+    "categoria": "verificado",
+    "descricao": "TRT16 2027: 29/10 (Dia do Servidor transferido de 28/10), 01 e 02/11 não contam",
+    "fundamento": "Portaria GP/TRT16 762/2026, art. 1º e calendário anexo; CLT, art. 775",
+    "entrada": {
+      "dataEvento": "2027-10-28",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TRT16",
+      "regime": "clt_dias_uteis"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-10-28",
+      "dataTermoInicial": "2027-11-03",
+      "dataVencimentoFinal": "2027-11-03",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-10-29",
+            "motivo": "Dia do Servidor Público (feriado transferido de 28/10)"
+          },
+          {
+            "data": "2027-11-01",
+            "motivo": "Todos os Santos e Finados"
+          },
+          {
+            "data": "2027-11-02",
+            "motivo": "Todos os Santos e Finados"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "trt17-2027-cinzas-alerta",
+    "categoria": "verificado",
+    "descricao": "TRT17 2027: Carnaval (08 e 09/02) não conta e Cinzas (10/02), que o ato não menciona, só alerta",
+    "fundamento": "Ato Presi Secor TRT17 59/2026, art. 1º; CLT, art. 775",
+    "entrada": {
+      "dataEvento": "2027-02-05",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TRT17",
+      "regime": "clt_dias_uteis"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-02-05",
+      "dataTermoInicial": "2027-02-10",
+      "dataVencimentoFinal": "2027-02-10",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-02-08",
+            "motivo": "Carnaval (Lei 5.010, art. 62, III)"
+          },
+          {
+            "data": "2027-02-09",
+            "motivo": "Carnaval (Lei 5.010, art. 62, III)"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": "2027-02-11"
+  },
+  {
+    "id": "trt17-2027-nossa-senhora-da-penha",
+    "categoria": "verificado",
+    "descricao": "TRT17 2027: 05/04 (Nossa Senhora da Penha, feriado estadual) não conta",
+    "fundamento": "Ato Presi Secor TRT17 59/2026, art. 1º; CLT, art. 775",
+    "entrada": {
+      "dataEvento": "2027-04-02",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TRT17",
+      "regime": "clt_dias_uteis"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-04-02",
+      "dataTermoInicial": "2027-04-06",
+      "dataVencimentoFinal": "2027-04-06",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-04-05",
+            "motivo": "Nossa Senhora da Penha (leis estaduais 3.599/1983 e 11.010/2019)"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "trt17-2027-dia-do-servidor",
+    "categoria": "verificado",
+    "descricao": "TRT17 2027: 29/10 (Dia do Servidor transferido de 28/10), 01 e 02/11 não contam",
+    "fundamento": "Ato Presi Secor TRT17 59/2026, art. 1º; CLT, art. 775",
+    "entrada": {
+      "dataEvento": "2027-10-28",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TRT17",
+      "regime": "clt_dias_uteis"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-10-28",
+      "dataTermoInicial": "2027-11-03",
+      "dataVencimentoFinal": "2027-11-03",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-10-29",
+            "motivo": "Dia do Servidor Público (ponto facultativo transferido de 28/10, com prazos prorrogados)"
+          },
+          {
+            "data": "2027-11-01",
+            "motivo": "Todos os Santos e Finados (Lei 5.010, art. 62, IV)"
+          },
+          {
+            "data": "2027-11-02",
+            "motivo": "Todos os Santos e Finados (Lei 5.010, art. 62, IV)"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "trt18-2027-carnaval-cinzas",
+    "categoria": "verificado",
+    "descricao": "TRT18 2027: Carnaval (08 e 09/02) e Quarta-feira de Cinzas (10/02) não contam",
+    "fundamento": "Regimento Interno do TRT18, art. 255; CLT, art. 775",
+    "entrada": {
+      "dataEvento": "2027-02-05",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TRT18",
+      "regime": "clt_dias_uteis"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-02-05",
+      "dataTermoInicial": "2027-02-11",
+      "dataVencimentoFinal": "2027-02-11",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-02-08",
+            "motivo": "Carnaval (Lei 5.010, art. 62, III)"
+          },
+          {
+            "data": "2027-02-09",
+            "motivo": "Carnaval (Lei 5.010, art. 62, III)"
+          },
+          {
+            "data": "2027-02-10",
+            "motivo": "Quarta-feira de Cinzas (suspensão das atividades)"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "trt18-2027-corpus-christi-suspensao",
+    "categoria": "verificado",
+    "descricao": "TRT18 2027: 27/05 (Corpus Christi) e 28/05 (suspensão das atividades) não contam",
+    "fundamento": "Regimento Interno do TRT18, art. 255; CLT, art. 775",
+    "entrada": {
+      "dataEvento": "2027-05-26",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TRT18",
+      "regime": "clt_dias_uteis"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-05-26",
+      "dataTermoInicial": "2027-05-31",
+      "dataVencimentoFinal": "2027-05-31",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-05-27",
+            "motivo": "Corpus Christi"
+          },
+          {
+            "data": "2027-05-28",
+            "motivo": "Suspensão das atividades"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "trt18-2027-dia-do-servidor",
+    "categoria": "verificado",
+    "descricao": "TRT18 2027: 28/10 (Dia do Servidor), 29/10 (suspensão), 01 e 02/11 não contam",
+    "fundamento": "Regimento Interno do TRT18, art. 255; CLT, art. 775",
+    "entrada": {
+      "dataEvento": "2027-10-27",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TRT18",
+      "regime": "clt_dias_uteis"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-10-27",
+      "dataTermoInicial": "2027-11-03",
+      "dataVencimentoFinal": "2027-11-03",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-10-28",
+            "motivo": "Dia do Servidor Público"
+          },
+          {
+            "data": "2027-10-29",
+            "motivo": "Suspensão das atividades"
+          },
+          {
+            "data": "2027-11-01",
+            "motivo": "Todos os Santos e Finados (Lei 5.010, art. 62, IV)"
+          },
+          {
+            "data": "2027-11-02",
+            "motivo": "Todos os Santos e Finados (Lei 5.010, art. 62, IV)"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "trt19-2027-sao-joao-sao-pedro",
+    "categoria": "verificado",
+    "descricao": "TRT19 2027: 24/06 (São João) e 29/06 (São Pedro) não contam",
+    "fundamento": "Ato 124/GP/TRT 19ª/2026, art. 1º; CLT, art. 775",
+    "entrada": {
+      "dataEvento": "2027-06-23",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 3,
+      "tribunalId": "TRT19",
+      "regime": "clt_dias_uteis"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-06-23",
+      "dataTermoInicial": "2027-06-25",
+      "dataVencimentoFinal": "2027-06-30",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-06-24",
+            "motivo": "São João (Lei estadual 5.508/1993)"
+          },
+          {
+            "data": "2027-06-29",
+            "motivo": "São Pedro (Lei estadual 5.509/1993)"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "trt19-2027-emancipacao-alagoas",
+    "categoria": "verificado",
+    "descricao": "TRT19 2027: 16/09 (Emancipação Política de Alagoas) não conta",
+    "fundamento": "Ato 124/GP/TRT 19ª/2026, art. 1º; CLT, art. 775",
+    "entrada": {
+      "dataEvento": "2027-09-15",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TRT19",
+      "regime": "clt_dias_uteis"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-09-15",
+      "dataTermoInicial": "2027-09-17",
+      "dataVencimentoFinal": "2027-09-17",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 0,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-09-16",
+            "motivo": "Emancipação Política de Alagoas"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "trt19-2027-dia-do-servidor",
+    "categoria": "verificado",
+    "descricao": "TRT19 2027: 29/10 (Dia do Servidor transferido de 28/10), 01 e 02/11 não contam",
+    "fundamento": "Ato 124/GP/TRT 19ª/2026, art. 1º; CLT, art. 775",
+    "entrada": {
+      "dataEvento": "2027-10-28",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TRT19",
+      "regime": "clt_dias_uteis"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-10-28",
+      "dataTermoInicial": "2027-11-03",
+      "dataVencimentoFinal": "2027-11-03",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-10-29",
+            "motivo": "Dia do Servidor Público"
+          },
+          {
+            "data": "2027-11-01",
+            "motivo": "Todos os Santos e Finados"
+          },
+          {
+            "data": "2027-11-02",
+            "motivo": "Todos os Santos e Finados"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "trt22-2027-corpus-christi-ponto-facultativo",
+    "categoria": "verificado",
+    "descricao": "TRT22 2027: 27/05 (Corpus Christi) e 28/05 (ponto facultativo com prazos suspensos) não contam",
+    "fundamento": "Ato GP TRT22 154/2026, art. 1º; CLT, art. 775",
+    "entrada": {
+      "dataEvento": "2027-05-26",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TRT22",
+      "regime": "clt_dias_uteis"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-05-26",
+      "dataTermoInicial": "2027-05-31",
+      "dataVencimentoFinal": "2027-05-31",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-05-27",
+            "motivo": "Corpus Christi"
+          },
+          {
+            "data": "2027-05-28",
+            "motivo": "Ponto facultativo (dia não computado nos prazos)"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "trt22-2027-dia-do-piaui",
+    "categoria": "verificado",
+    "descricao": "TRT22 2027: 19/10 (Dia do Piauí) não conta",
+    "fundamento": "Ato GP TRT22 154/2026, art. 1º; CLT, art. 775",
+    "entrada": {
+      "dataEvento": "2027-10-18",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TRT22",
+      "regime": "clt_dias_uteis"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-10-18",
+      "dataTermoInicial": "2027-10-20",
+      "dataVencimentoFinal": "2027-10-20",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 0,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-10-19",
+            "motivo": "Dia do Piauí (Lei estadual 176/1937)"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "trt22-2027-dia-do-servidor",
+    "categoria": "verificado",
+    "descricao": "TRT22 2027: 28/10 (Dia do Servidor, sem transferência) não conta",
+    "fundamento": "Ato GP TRT22 154/2026, art. 1º; CLT, art. 775",
+    "entrada": {
+      "dataEvento": "2027-10-27",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TRT22",
+      "regime": "clt_dias_uteis"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-10-27",
+      "dataTermoInicial": "2027-10-29",
+      "dataVencimentoFinal": "2027-10-29",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 0,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-10-28",
+            "motivo": "Dia do Servidor Público"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "trt23-2027-carnaval-cinzas",
+    "categoria": "verificado",
+    "descricao": "TRT23 2027: Carnaval (08 e 09/02) e Quarta-feira de Cinzas (10/02) não contam",
+    "fundamento": "Portaria Conjunta TRT CORREG GP TRT23 13/2026, Anexo; CLT, art. 775",
+    "entrada": {
+      "dataEvento": "2027-02-05",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TRT23",
+      "regime": "clt_dias_uteis"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-02-05",
+      "dataTermoInicial": "2027-02-11",
+      "dataVencimentoFinal": "2027-02-11",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 2,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-02-08",
+            "motivo": "Carnaval (feriado regimental, segunda a quarta-feira)"
+          },
+          {
+            "data": "2027-02-09",
+            "motivo": "Carnaval (feriado regimental, segunda a quarta-feira)"
+          },
+          {
+            "data": "2027-02-10",
+            "motivo": "Carnaval (feriado regimental, segunda a quarta-feira)"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "trt23-2027-corpus-christi",
+    "categoria": "verificado",
+    "descricao": "TRT23 2027: 27/05 (Corpus Christi) não conta e 28/05 conta",
+    "fundamento": "Portaria Conjunta TRT CORREG GP TRT23 13/2026, Anexo; CLT, art. 775",
+    "entrada": {
+      "dataEvento": "2027-05-26",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TRT23",
+      "regime": "clt_dias_uteis"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-05-26",
+      "dataTermoInicial": "2027-05-28",
+      "dataVencimentoFinal": "2027-05-28",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 0,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-05-27",
+            "motivo": "Corpus Christi (feriado regimental)"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
+    },
+    "alternativaEsperada": null
+  },
+  {
+    "id": "trt23-2027-dia-do-servidor",
+    "categoria": "verificado",
+    "descricao": "TRT23 2027: 28/10 (Dia do Servidor, sem transferência) não conta",
+    "fundamento": "Portaria Conjunta TRT CORREG GP TRT23 13/2026, Anexo; CLT, art. 775",
+    "entrada": {
+      "dataEvento": "2027-10-27",
+      "tipoEvento": "publicacao",
+      "diasPrazo": 1,
+      "tribunalId": "TRT23",
+      "regime": "clt_dias_uteis"
+    },
+    "esperado": {
+      "dataPublicacao": "2027-10-27",
+      "dataTermoInicial": "2027-10-29",
+      "dataVencimentoFinal": "2027-10-29",
+      "foiProrrogadoTermoFinal": false,
+      "calendarioVerificado": true,
+      "rastro": {
+        "fimsDeSemana": 0,
+        "suspensaoDias": 0,
+        "suspensaoDe": null,
+        "suspensaoAte": null,
+        "diasNaoUteis": [
+          {
+            "data": "2027-10-28",
+            "motivo": "Dia do Servidor Público (feriado regimental)"
+          }
+        ]
+      }
+    },
+    "validacao": {
+      "status": "pendente",
+      "por": null,
+      "em": null
     },
     "alternativaEsperada": null
   }

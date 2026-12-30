@@ -82,7 +82,7 @@ describe('Prazos materiais: UF do tribunal', () => {
   it('mandado de segurança no recesso de 2026 em TJ com ato lido (TJPE) mantém data-limite e sugere alternativa pós-recesso, sem inventar 2025', () => {
     const em2026 = calcularPrazoMaterial({ tipo: 'mandado_seguranca', dataInicio: '2026-08-24', tribunalId: 'TJPE' });
     assert.strictEqual(em2026.dataLimite, '2026-12-22');
-    assert.strictEqual(em2026.dataAlternativa, '2027-01-04');
+    assert.strictEqual(em2026.dataAlternativa, '2027-01-07');
 
     const em2025 = calcularPrazoMaterial({ tipo: 'mandado_seguranca', dataInicio: '2025-08-24', tribunalId: 'TJPE' });
     assert.strictEqual(em2025.dataLimite, '2025-12-22');

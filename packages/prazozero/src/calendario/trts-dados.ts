@@ -1,4 +1,4 @@
-// GERADO por `cenarios/gerar_trts.py` a partir de `cenarios/trts-2026.json`. Não edite à mão: altere o JSON e rode o gerador.
+// GERADO por `cenarios/gerar_trts.py` a partir de `cenarios/trts-AAAA.json`. Não edite à mão: altere o JSON do ano e rode o gerador.
 import type { EfeitoEvento, FonteCalendario, VerificacaoEvento } from './eventos';
 
 /** Fontes dos calendários dos Tribunais Regionais do Trabalho (um ato por entrada). */
@@ -158,6 +158,156 @@ export const FONTES_TRTS = {
     "url": "https://normasinternas.trt13.jus.br/xmlui/bitstream/handle/bdtrt7/129941/ATO%20TRT13%20SGP%20N.%C2%BA%20039-2026.pdf?sequence=2&isAllowed=y",
     "lido": "inteiro teor do Ato 39/2026 (PDF) e do Ato 75/2026 consolidado (página HTML), lidos em 28/10/2026 por download direto. O Ato 39/2026 suspendeu o expediente e os prazos em 20/04, 05/06 e 07/12 (art. 2º: prazos suspensos nas datas sem expediente, CPC, arts. 216 e 219); o Ato 75/2026 trocou 07/12 por 22/06 e transferiu um feriado para 23/06 (o texto consolidado diz 11/08 e o Ato 76/2026 o corrigiu para 05/08, data magna da Paraíba). 04/06 (Corpus Christi) só alerta: o Ato 39/2026 o cita como ponto facultativo do Ato 181/2025. SEM SELO DE CALENDÁRIO CONFERIDO: a lista de feriados do TRT13 está no Ato 181/2025, não encontrado; só os dias dos Atos 39, 75 e 76 foram carregados. Atos posteriores não lidos",
     "lidoEm": "2026-10-28"
+  },
+  "tst-ato-conjunto-82-2026": {
+    "ato": "Ato Conjunto TST.CSJT.GP nº 82, de 14/12/2026 (DEJT nº 4607, de 15/12/2026, p. 1-2): suspensão dos prazos processuais em toda a Justiça do Trabalho em 21 e 22/01/2027",
+    "url": "https://juslaboris.tst.jus.br/bitstream/handle/20.500.12178/274300/2026_atc0082_tst_csjt.pdf?sequence=1&isAllowed=y",
+    "lido": "inteiro teor (PDF de 2 páginas na JusLaboris). O art. 1º suspende o curso dos prazos em 21 e 22/01/2027 no TST e nos órgãos de primeiro e segundo graus, em todo o território nacional, com retomada da contagem em 25/01/2027. A suspensão é só dos prazos: há expediente, audiências e sessões (art. 2º) e as publicações continuam (art. 3º). Vale para o TST e para os 24 TRTs, inclusive os que ainda não têm o calendário de 2027 lido",
+    "lidoEm": "2026-12-29"
+  },
+  "trt1-ato-147-2026": {
+    "ato": "Ato TRT1 nº 147, de 08/10/2026 (DEJT, caderno administrativo, disponibilizado em 08/10/2026): dias sem expediente na Justiça do Trabalho da 1ª Região em 2027",
+    "url": "https://bibliotecadigital.trt1.jus.br/jspui/html/1001/4560770/Ato2026-0147-C.htm",
+    "lido": "inteiro teor. O art. 1º lista os feriados, \"dias em que não haverá expediente\"; o § 1º transfere 28/10 para 29/10; o art. 2º suspende o expediente e os prazos em 22/04, 28/05, 06/09 e 11/10. São Jorge (23/04, Lei estadual 5.198/2008) e Corpus Christi (27/05) estão na lista e contam. Fora: feriados nacionais (já no motor) e municipais (CPC, art. 1.003, § 6º). Os Atos 148 e 174/2026 só tratam de feriados municipais. Atos posteriores não lidos",
+    "lidoEm": "2026-12-29"
+  },
+  "trt1-ato-149-2026": {
+    "ato": "Ato TRT1 nº 149, de 08/10/2026 (DEJT, caderno administrativo, disponibilizado em 08/10/2026): suspensão do expediente na Quarta-feira de Cinzas de 2027",
+    "url": "https://bibliotecadigital.trt1.jus.br/jspui/html/1001/4560768/Ato2026-0149-C.htm",
+    "lido": "inteiro teor. O art. 1º suspende o expediente interno e externo em 10/02/2027 e o art. 2º prorroga os prazos que começam ou terminam nesse dia",
+    "lidoEm": "2026-12-29"
+  },
+  "trt2-portaria-gp-19-2026": {
+    "ato": "Portaria GP nº 19, de 12/08/2026 (DEJT nº 4537, de 14/08/2026), do TRT2: calendário de feriados de 2027",
+    "url": "https://basis.trt2.jus.br/bitstream/handle/123456789/18580/2026_port0019_gp.pdf?sequence=3&isAllowed=y",
+    "lido": "inteiro teor, com o Anexo. Contam só as linhas de abrangência \"Segunda Região\": recesso, Carnaval, Cinzas (suspensão do expediente), Semana Santa de 24 a 28/03, 28/05, 06/09 e 11/10 (suspensão do expediente), 09/07 (Data Magna do Estado de São Paulo), 11/08, 29/10 (Dia do Servidor), 01 e 02/11 e 08/12. Corpus Christi (27/05) está no Anexo só como feriado municipal e não entra. O art. 1º, parágrafo único, manda observar os arts. 219 e 224, § 1º, do CPC. Fora: feriados nacionais (já no motor) e municipais (CPC, art. 1.003, § 6º). A suspensão de 21 e 22/01/2027 vem do Ato Conjunto TST.CSJT.GP 82/2026. Atos posteriores não lidos",
+    "lidoEm": "2026-12-29"
+  },
+  "trt3-ra-193-2026": {
+    "ato": "Resolução Administrativa TRT3 nº 193, de 16/10/2026 (DEJT, caderno administrativo, de 16/10/2026): feriados de 2027",
+    "url": "https://portal.trt3.jus.br/internet/institucional/calendario/downloads/ra-193-2026.pdf",
+    "lido": "inteiro teor (4 páginas). Contam os feriados de todo o Estado: recesso de 1º a 06/01 e de 20 a 31/12, Carnaval, Cinzas (suspensão de expediente em todos os órgãos), Semana Santa de 24 a 28/03, 11/08, 29/10 (Dia do Servidor, alterado de 28/10), 01 e 02/11 e 08/12. Corpus Christi (27/05) é feriado municipal de Belo Horizonte e não entra. Fora: feriados nacionais (já no motor) e municipais (CPC, art. 1.003, § 6º). Atos posteriores não lidos",
+    "lidoEm": "2026-12-29"
+  },
+  "trt4-portaria-13-2026": {
+    "ato": "Portaria TRT4 nº 13, de 03/08/2026, da Corregedoria Regional (republicada por erro material): calendário oficial de feriados nacionais e estaduais de 2027",
+    "url": "https://www.trt4.jus.br/portais/documento-ato/1066534/Portaria%2013%20-%20Calend%C3%A1rio%20Oficial%20de%202027.pdf",
+    "lido": "inteiro teor, com o Anexo Único (2 páginas). Contam recesso, Carnaval, Semana Santa de 24 a 26/03, 11/08, 20/09 (Revolução Farroupilha), 28/10 (Dia do Servidor, sem transferência), 01 e 02/11 e 08/12. A portaria não menciona a Quarta-feira de Cinzas nem pontos facultativos: em 2026 eles vieram depois, por resolução do Órgão Especial (RA 10/2026), então 10/02 só alerta até haver o ato de 2027. Fora: feriados nacionais (já no motor) e municipais (CPC, art. 1.003, § 6º), inclusive Corpus Christi. Atos posteriores não lidos",
+    "lidoEm": "2026-12-29"
+  },
+  "trt5-ra-23-2026": {
+    "ato": "Resolução Administrativa TRT5 nº 23, de 11/05/2026 (DEJT, caderno administrativo, de 12/05/2026, p. 3): calendário de 2027",
+    "url": "https://www.trt5.jus.br/sites/default/files/sistema/normas/2026-05/0023-2026_aprova_calendario_exercicio_de_2027.pdf",
+    "lido": "inteiro teor, com o Anexo (4 páginas). Contam as linhas \"feriados comuns a toda região\": recesso, Carnaval, Cinzas, Semana Santa de 24 a 28/03, 27/05 (Corpus Christi), 23 e 24/06 (véspera e dia de São João), 02/07 (Independência da Bahia), 11/08, 28/10 (Dia dos Servidores), 01 e 02/11 e 08/12. Em 2026 um ato posterior transferiu o Dia do Servidor e criou pontos facultativos; o de 2027 ainda não foi localizado. Fora: feriados nacionais (já no motor) e municipais (CPC, art. 1.003, § 6º). Atos posteriores não lidos",
+    "lidoEm": "2026-12-29"
+  },
+  "trt6-portaria-391-2026": {
+    "ato": "Portaria TRT6-GP nº 391, de 20/07/2026 (decisão do Pleno Administrativo de 20/07/2026): feriados e pontos facultativos de 2027",
+    "url": "https://www.trt6.jus.br/portal/sites/default/files/documents/portaria_gp_391-2026_-_feriados_de_2027_assinada.pdf",
+    "lido": "inteiro teor (3 páginas). Contam os dias do art. 1º: recesso, Carnaval, Cinzas (feriado regimental), Semana Santa de 24 a 26/03, 23/06 (Corpus Christi, adiado de 27/05), 24/06 (São João), 11/08, 29/10 (Dia do Servidor, adiado de 28/10), 01 e 02/11 e 08/12. 27/05 é dia normal. 06/03 (Data Magna) cai no sábado. O art. 6º remete aos feriados locais. Fora: feriados nacionais (já no motor) e municipais (CPC, art. 1.003, § 6º). Atos posteriores não lidos",
+    "lidoEm": "2026-12-29"
+  },
+  "trt7-portaria-516-2026": {
+    "ato": "Portaria TRT7.GP nº 516, de 13/11/2026 (DEJT nº 4594, de 26/11/2026): dias sem expediente na Justiça do Trabalho da 7ª Região em 2027",
+    "url": "https://www.trt7.jus.br/files/atos_normativos/portarias_presidencia/2026/PORTARIA%20PRESI%20516-2026.pdf",
+    "lido": "inteiro teor (6 páginas). O art. 1º determina que \"não haverá expediente\" nos dias da tabela: recesso, Carnaval, Cinzas, Semana Santa de 24 a 26/03 (25/03 é também a Data Magna do Ceará), 27/05 (Corpus Christi, com ponto facultativo onde não há lei municipal), 11/08, 28/10, 01 e 02/11 e 08/12. Fora: os feriados municipais do art. 2º (CPC, art. 1.003, § 6º)",
+    "lidoEm": "2026-12-29"
+  },
+  "trt7-portaria-550-2026": {
+    "ato": "Portaria TRT7.GP nº 550, de 21/12/2026 (DEJT nº 4613, de 23/12/2026): inclui pontos facultativos na tabela do art. 1º da Portaria TRT7.GP nº 516/2026",
+    "url": "https://bibliotecadigital.trt7.jus.br/xmlui/bitstream/handle/bdtrt7/2177983/dejt_trt7_adm_2026_12_23.PDF?sequence=1&isAllowed=y",
+    "lido": "inteiro teor (4 páginas, anexo embutido no PDF do diário). O art. 1º acrescenta 28/05, 06/09 e 11/10 à tabela de dias em que não haverá expediente, por isso contam. Atos posteriores não lidos",
+    "lidoEm": "2026-12-29"
+  },
+  "trt8-portaria-presi-844-2026": {
+    "ato": "Portaria PRESI TRT8 nº 844, de 09/10/2026 (DEJT nº 4566, de 15/10/2026): calendário oficial de feriados e pontos facultativos de 2027",
+    "url": "https://portal.trt8.jus.br/sites/portal/files/roles/institucional/portaria_-_presi_844-2026_feriados_e_pontos_facultativos.pdf",
+    "lido": "inteiro teor, com o Anexo conferido em imagem (3 páginas). Os arts. 2º e 3º suspendem o expediente e os prazos em 28/05, 16/07, 23/07, 30/07, 06/09 e 11/10, que contam, junto com recesso, Carnaval, Semana Santa, 11/08, 01 e 02/11 e 08/12. Só alertam os pontos facultativos do Anexo que os arts. 2º e 3º não mencionam: 10/02 (Cinzas), 27/05 (Corpus Christi, feriado municipal em Belém e ponto facultativo no resto da região) e 29/10 (Dia do Servidor, transferido de 28/10). 13/09 (Criação do Território Federal do Amapá) é feriado estadual só no Amapá e também só alerta. 15/08 (Adesão do Pará) cai no domingo. Fora: feriados nacionais (já no motor) e municipais, inclusive o Recírio em 25/10 (CPC, art. 1.003, § 6º). Atos posteriores não lidos",
+    "lidoEm": "2026-12-29"
+  },
+  "trt9-regimento-interno": {
+    "ato": "Regimento Interno do TRT9 (compilação publicada pelo tribunal), arts. 291 e 292: recesso e feriados permanentes",
+    "url": "https://www.trt9.jus.br/portal/arquivos/364102",
+    "lido": "arts. 291 e 292, por inteiro (PDF de 77 páginas). O art. 291 suspende as atividades de 20/12 a 06/01; o art. 292 manda observar segunda e terça-feira de Carnaval, a Quarta-feira de Cinzas, a Semana Santa de quarta-feira a domingo, 11/08, 28/10, 01/11 e 08/12, além dos feriados nacionais. Corpus Christi não está na lista",
+    "lidoEm": "2026-12-29"
+  },
+  "trt9-portaria-pres-correg-3-2026": {
+    "ato": "Portaria Presidência-Corregedoria TRT9 nº 3, de 27/04/2026 (DEJT de 28/04/2026): transfere feriados de 2027",
+    "url": "https://www.trt9.jus.br/institucional/atoPortaria.xhtml?id=9024308",
+    "lido": "inteiro teor. O art. 1º transfere o Dia do Advogado de 11/08 para 13/08, o Dia do Servidor de 28/10 para 29/10 e o Dia da Justiça de 08/12 para 17/12; os §§ 3º e 4º prorrogam os prazos e mandam não computar esses dias. 11/08, 28/10 e 08/12 são dias normais",
+    "lidoEm": "2026-12-29"
+  },
+  "trt9-portaria-pres-correg-14-2026": {
+    "ato": "Portaria Presidência-Corregedoria TRT9 nº 14, de 23/10/2026 (DEJT de 27/10/2026), alterada pela nº 18, de 29/10/2026: suspensão dos prazos em 21 e 22/01/2027",
+    "url": "https://www.trt9.jus.br/institucional/atoPortaria.xhtml?id=9069982",
+    "lido": "inteiro teor das Portarias 14 e 18/2026: mesmos dias do Ato Conjunto TST.CSJT.GP 82/2026. A página do calendário do tribunal só mostra 2027 com JavaScript e não foi lida pelo script. Atos posteriores não lidos",
+    "lidoEm": "2026-12-29"
+  },
+  "trt10-ra-61-2026": {
+    "ato": "Resolução Administrativa TRT10 nº 61, de 27/10/2026: aprova o Calendário Anual Oficial de 2027, na forma do Anexo",
+    "url": "https://www.trt10.jus.br/docsweb/institucional/calendario/pdf/ra_61_2026.pdf",
+    "lido": "inteiro teor da resolução (2 páginas) e o Calendário 2027 que ela aprova (https://www.trt10.jus.br/docsweb/institucional/calendario/pdf/calendario_2027.pdf, 1 página). Contam os feriados da lista geral: recesso de 02 a 06/01 e de 20 a 31/12, Carnaval, Semana Santa de 24 a 28/03, 27/05 (Corpus Christi), 11/08, 28/10 (Dia do Servidor, sem transferência), 01 e 02/11 e 08/12. Cinzas e pontos facultativos não constam. Fora: 08/09 e 05/10 (feriados estaduais só no Tocantins) e os municipais (CPC, art. 1.003, § 6º). Atos posteriores não lidos",
+    "lidoEm": "2026-12-29"
+  },
+  "trt12-portaria-seap-165-2025": {
+    "ato": "Portaria SEAP TRT12 nº 165, de 17/12/2025 (DEJT de 18/12/2025): feriados de 2027 na 12ª Região da Justiça do Trabalho",
+    "url": "https://dspace.trt12.jus.br/server/api/core/bitstreams/1435889a-41dc-40d5-af76-86524ec39972/content",
+    "lido": "inteiro teor, com os Anexos I e II (7 páginas), e o calendário do portal atualizado em 20/01/2026. Contam os feriados regimentais: recesso (Regimento Interno, art. 153), Carnaval e Cinzas de 08 a 10/02, Semana Santa de 24 a 28/03, 01 e 02/11 e os três que o art. 2º transfere: 13/08 (de 11/08), 29/10 (de 28/10) e 06/12 (de 08/12). Corpus Christi (27/05) é feriado municipal em todos os municípios-sede e só alerta. Os feriados estaduais de SC caem em domingo. Fora: os demais municipais (CPC, art. 1.003, § 6º). Atos posteriores não lidos",
+    "lidoEm": "2026-12-29"
+  },
+  "trt13-ato-sgp-156-2026": {
+    "ato": "Ato TRT13.SGP nº 156, de 07/12/2026 (DEJT de 11/12/2026): feriados e pontos facultativos de 2027",
+    "url": "https://normasinternas.trt13.jus.br/xmlui/bitstream/handle/bdtrt7/131640/ATO%20TRT13%20SGP%20N.%c2%ba%20156-2026.pdf?sequence=2&isAllowed=y",
+    "lido": "inteiro teor, com o Anexo. O art. 4º, parágrafo único, suspende os prazos nas datas do ato e o art. 5º trata feriado e ponto facultativo como dia sem expediente, por isso os pontos facultativos contam: 10/02, 28/05 (Corpus Christi, transferido de 27/05, que é dia normal), 23 e 25/06, 06/08, 06/09 e 11/10. Contam também recesso, Carnaval, Semana Santa de 24 a 26/03, 05/08 (Data Magna do Estado, Lei estadual 10.601/2015), 11/08, 29/10 (transferido de 28/10), 01 e 02/11 e 08/12. 24/06 (São João) vem no Anexo como feriado municipal das sedes e ponto facultativo só em Catolé do Rocha: só alerta. Fora: os demais municipais (CPC, art. 1.003, § 6º). Atos posteriores não lidos",
+    "lidoEm": "2026-12-29"
+  },
+  "trt15-portaria-gp-cr-10-2026": {
+    "ato": "Portaria GP-CR TRT15 nº 10, de 13/10/2026: calendário de feriados e suspensões de expediente de 2027",
+    "url": "https://trt15.jus.br/legislacao/normas-institucionais/portarias/portaria-gp-cr-no-0102026",
+    "lido": "inteiro teor (página do tribunal). Contam os dias da tabela marcados como feriado, recesso ou suspensão de expediente: recesso, Carnaval e Cinzas de 08 a 10/02, Semana Santa de 24 a 26/03, 28/05, 09/07 (Data Magna do Estado de São Paulo), 11/08, 06/09, 11/10, 29/10 (\"o feriado do dia 28 foi transferido\"), 01 e 02/11 e 08/12 (Dia da Justiça). Fora: Corpus Christi (27/05) e o Dia do Evangélico (12/08), que são de lei municipal de Campinas (CPC, art. 1.003, § 6º), e os feriados nacionais (já no motor). Atos posteriores não lidos",
+    "lidoEm": "2026-12-29"
+  },
+  "trt16-portaria-gp-762-2026": {
+    "ato": "Portaria GPRE/TRT16 nº 762, de 29/09/2026: aprova o Calendário Institucional de 2027",
+    "url": "https://bibliotecadigital.trt16.jus.br/server/api/core/bitstreams/da7743e3-0e4c-4dfe-a8eb-ebcbeaeea668/content",
+    "lido": "inteiro teor, com o Calendário 2027 anexo (8 páginas). O art. 2º decreta ponto facultativo com suspensão do expediente e dos prazos em 28/05, 06/09 e 11/10; o art. 3º transfere o Dia do Servidor de 28/10 para 29/10, com a mesma suspensão; o art. 4º prorroga os prazos. Contam também, pelo calendário anexo, recesso, Carnaval de 08 a 10/02, Semana Santa de 24 a 26/03, 27/05 (Corpus Christi), 28/07 (Adesão do Maranhão), 11/08, 01 e 02/11 e 08/12. Fora: feriados nacionais (já no motor) e municipais (CPC, art. 1.003, § 6º). Atos posteriores não lidos",
+    "lidoEm": "2026-12-29"
+  },
+  "trt17-ato-presi-secor-59-2026": {
+    "ato": "Ato PRESI SECOR TRT17 nº 59, de 14/08/2026: calendário de 2027",
+    "url": "https://www.trt17.jus.br/documents/652773/4937223/ATO+PRESI+SECOR+n%C2%BA+59-2026+-+CALEND%C3%81RIO+2027.pdf/6f4ba285-d527-000d-1129-928e38b875d7?version=1.0&t=1789059880528",
+    "lido": "inteiro teor (4 páginas). Contam os feriados forenses (recesso, Carnaval, Semana Santa de 24 a 26/03, 11/08, 01 e 02/11 e 08/12), os religiosos (05/04, Nossa Senhora da Penha, leis estaduais 3.599/1983 e 11.010/2019, e 27/05, Corpus Christi) e 29/10, ponto facultativo do Dia do Servidor transferido de 28/10 (art. 3º), com prazos prorrogados (art. 4º). O ato não menciona a Quarta-feira de Cinzas: em 2026 ela foi suspensa por ato próprio (Ato 45/2025), então 10/02 só alerta até haver o de 2027. Fora: feriados nacionais (já no motor) e municipais (CPC, art. 1.003, § 6º). Atos posteriores não lidos",
+    "lidoEm": "2026-12-29"
+  },
+  "trt18-regimento-interno": {
+    "ato": "Regimento Interno do TRT18 (versão consolidada com as Emendas 26 e 31/2026), art. 255: feriados permanentes",
+    "url": "https://www.trt18.jus.br/portal/arquivos/2026/11/2-Versao-COM-as-alteracoes-da-ER-26_2026-do-Regimento-Interno-com-a-ultima-ER-31_2026.docx.pdf",
+    "lido": "art. 255, por inteiro. Lista os feriados do tribunal: os nacionais, segunda e terça-feira de Carnaval, Semana Santa de quarta-feira a domingo, 11/08, 01 e 02/11, 08/12, o recesso de 20/12 a 06/01, Corpus Christi, 28/10 e 20/11",
+    "lidoEm": "2026-12-29"
+  },
+  "trt18-portaria-3205-2026": {
+    "ato": "Portaria TRT 18ª nº 3205/2026, de 03/11/2026: suspensão das atividades na Quarta-feira de Cinzas e em dias entre feriados e fim de semana de 2027",
+    "url": "https://www.trt18.jus.br/portal/arquivos/2026/11/portaria-3205-2026.pdf",
+    "lido": "inteiro teor (2 páginas). O art. 1º suspende as atividades em 10/02, 28/05, 06/09, 11/10 e 29/10 e o parágrafo único prorroga os prazos que começam, correm ou terminam nesses dias. O art. 2º mantém o expediente entre feriado estadual ou municipal e o fim de semana. 24/10 (feriado estadual) cai no domingo. Fora: municipais (CPC, art. 1.003, § 6º). Atos posteriores não lidos",
+    "lidoEm": "2026-12-29"
+  },
+  "trt19-ato-124-2026": {
+    "ato": "Ato nº 124/GP/TRT 19ª, de 28/09/2026 (Boletim Interno de 05/10/2026): feriados e pontos facultativos de 2027",
+    "url": "https://asp1.trt19.jus.br/docspdf/rhdocs/BOLETIM_20261005111348786.PDF",
+    "lido": "inteiro teor (PDF digitalizado de 2 páginas, lido em imagem). Contam os dias da tabela do art. 1º: recesso, Carnaval, Cinzas, Semana Santa de 24 a 26/03, 27/05 (Corpus Christi), 24/06 e 29/06 (São João e São Pedro, leis estaduais 5.508 e 5.509/1993), 11/08, 16/09 (Emancipação Política de Alagoas), 29/10 (Dia do Servidor), 01 e 02/11 e 08/12. Fora: 27/08 (Padroeira de Maceió, municipal; CPC, art. 1.003, § 6º) e os feriados nacionais (já no motor). Atos posteriores não lidos",
+    "lidoEm": "2026-12-29"
+  },
+  "trt22-ato-gp-154-2026": {
+    "ato": "Ato GP TRT22 nº 154, de 15/12/2026: calendário de feriados e pontos facultativos de 2027",
+    "url": "https://sgi.trt22.jus.br/transparencia/documentoportal/sgi/76063?fileName=Ato%20GP-154/2026",
+    "lido": "inteiro teor (5 páginas). Contam os feriados do art. 1º: recesso, Carnaval, Semana Santa de 24 a 28/03, 27/05 (Corpus Christi), 11/08, 19/10 (Dia do Piauí), 28/10 (Dia do Servidor), 01 e 02/11 e 08/12; 10/02 (Cinzas, art. 2º) e os pontos facultativos de 28/05, 06/09 e 11/10 (art. 3º), em que os prazos são prorrogados e o dia não é computado. Fora: os feriados só de uma cidade (CPC, art. 1.003, § 6º) e os nacionais (já no motor). Atos posteriores não lidos",
+    "lidoEm": "2026-12-29"
+  },
+  "trt23-portaria-conjunta-13-2026": {
+    "ato": "Portaria Conjunta TRT CORREG GP TRT23 nº 13, de 09/10/2026: calendário forense de 2027",
+    "url": "https://portal.trt23.jus.br/portal/sites/portal/files/groups/stp/0013_2026_estabelece_o_calendario_forense_para_2027_e_anexo_atualizado.pdf",
+    "lido": "inteiro teor, com o Anexo conferido em imagem (4 páginas). Contam os feriados regimentais e os de alcance regional: recesso, Carnaval de 08 a 10/02, Semana Santa de 24 a 26/03, 27/05 (Corpus Christi), 11/08, 28/10 (Dia do Servidor), 01 e 02/11 e 08/12. A cor \"suspensão de prazo\" só marca 07 a 20/01 (CPC, art. 220, já no motor). As Semanas Jurídicas (26 a 30/04 e 18 a 22/10) não têm suspensão de prazo no ato e ficam fora, como em 2026. Fora: feriados nacionais (já no motor) e municipais (CPC, art. 1.003, § 6º). Atos posteriores não lidos",
+    "lidoEm": "2026-12-29"
   }
 } satisfies Record<string, FonteCalendario>;
 
@@ -3892,6 +4042,2837 @@ export const EVENTOS_TRTS: EventoDeTRT[] = [
     "verificacao": "ato_do_tribunal",
     "fundamento": "Atos TRT13.SGP 75 e 76/2026",
     "fonte": "trt13-ato-sgp-39-2026"
+  },
+  {
+    "tribunais": [
+      "TRT1",
+      "TRT2",
+      "TRT3",
+      "TRT4",
+      "TRT5",
+      "TRT6",
+      "TRT7",
+      "TRT8",
+      "TRT9",
+      "TRT10",
+      "TRT11",
+      "TRT12",
+      "TRT13",
+      "TRT14",
+      "TRT15",
+      "TRT16",
+      "TRT17",
+      "TRT18",
+      "TRT19",
+      "TRT20",
+      "TRT21",
+      "TRT22",
+      "TRT23",
+      "TRT24"
+    ],
+    "inicio": "2027-01-21",
+    "fim": "2027-01-22",
+    "nome": "Suspensão dos prazos em toda a Justiça do Trabalho",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Ato Conjunto TST.CSJT.GP 82/2026, art. 1º",
+    "fonte": "tst-ato-conjunto-82-2026"
+  },
+  {
+    "tribunais": [
+      "TRT1"
+    ],
+    "inicio": "2027-01-02",
+    "fim": "2027-01-06",
+    "nome": "Recesso forense (Lei 5.010, art. 62, I)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Ato TRT1 147/2026, art. 1º",
+    "fonte": "trt1-ato-147-2026"
+  },
+  {
+    "tribunais": [
+      "TRT1"
+    ],
+    "inicio": "2027-02-08",
+    "fim": "2027-02-09",
+    "nome": "Carnaval (Lei 5.010, art. 62, III)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Ato TRT1 147/2026, art. 1º",
+    "fonte": "trt1-ato-147-2026"
+  },
+  {
+    "tribunais": [
+      "TRT1"
+    ],
+    "inicio": "2027-02-10",
+    "fim": "2027-02-10",
+    "nome": "Quarta-feira de Cinzas (suspensão do expediente)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Ato TRT1 149/2026, arts. 1º e 2º",
+    "fonte": "trt1-ato-149-2026"
+  },
+  {
+    "tribunais": [
+      "TRT1"
+    ],
+    "inicio": "2027-03-24",
+    "fim": "2027-03-26",
+    "nome": "Semana Santa (Lei 5.010, art. 62, II)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Ato TRT1 147/2026, art. 1º",
+    "fonte": "trt1-ato-147-2026"
+  },
+  {
+    "tribunais": [
+      "TRT1"
+    ],
+    "inicio": "2027-04-22",
+    "fim": "2027-04-22",
+    "nome": "Suspensão do expediente e dos prazos (entre Tiradentes e São Jorge)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Ato TRT1 147/2026, art. 2º",
+    "fonte": "trt1-ato-147-2026"
+  },
+  {
+    "tribunais": [
+      "TRT1"
+    ],
+    "inicio": "2027-04-23",
+    "fim": "2027-04-23",
+    "nome": "Dia de São Jorge (Lei estadual 5.198/2008)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Ato TRT1 147/2026, art. 1º",
+    "fonte": "trt1-ato-147-2026"
+  },
+  {
+    "tribunais": [
+      "TRT1"
+    ],
+    "inicio": "2027-05-27",
+    "fim": "2027-05-27",
+    "nome": "Corpus Christi",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Ato TRT1 147/2026, art. 1º",
+    "fonte": "trt1-ato-147-2026"
+  },
+  {
+    "tribunais": [
+      "TRT1"
+    ],
+    "inicio": "2027-05-28",
+    "fim": "2027-05-28",
+    "nome": "Suspensão do expediente e dos prazos",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Ato TRT1 147/2026, art. 2º",
+    "fonte": "trt1-ato-147-2026"
+  },
+  {
+    "tribunais": [
+      "TRT1"
+    ],
+    "inicio": "2027-08-11",
+    "fim": "2027-08-11",
+    "nome": "Criação dos Cursos Jurídicos (Lei 5.010, art. 62, IV)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Ato TRT1 147/2026, art. 1º",
+    "fonte": "trt1-ato-147-2026"
+  },
+  {
+    "tribunais": [
+      "TRT1"
+    ],
+    "inicio": "2027-09-06",
+    "fim": "2027-09-06",
+    "nome": "Suspensão do expediente e dos prazos",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Ato TRT1 147/2026, art. 2º",
+    "fonte": "trt1-ato-147-2026"
+  },
+  {
+    "tribunais": [
+      "TRT1"
+    ],
+    "inicio": "2027-10-11",
+    "fim": "2027-10-11",
+    "nome": "Suspensão do expediente e dos prazos",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Ato TRT1 147/2026, art. 2º",
+    "fonte": "trt1-ato-147-2026"
+  },
+  {
+    "tribunais": [
+      "TRT1"
+    ],
+    "inicio": "2027-10-29",
+    "fim": "2027-10-29",
+    "nome": "Dia do Servidor Público (transferido de 28/10)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Ato TRT1 147/2026, art. 1º, § 1º",
+    "fonte": "trt1-ato-147-2026"
+  },
+  {
+    "tribunais": [
+      "TRT1"
+    ],
+    "inicio": "2027-11-01",
+    "fim": "2027-11-02",
+    "nome": "Todos os Santos e Finados (Lei 5.010, art. 62, IV)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Ato TRT1 147/2026, art. 1º",
+    "fonte": "trt1-ato-147-2026"
+  },
+  {
+    "tribunais": [
+      "TRT1"
+    ],
+    "inicio": "2027-12-08",
+    "fim": "2027-12-08",
+    "nome": "Dia da Justiça (Lei 5.010, art. 62, IV)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Ato TRT1 147/2026, art. 1º",
+    "fonte": "trt1-ato-147-2026"
+  },
+  {
+    "tribunais": [
+      "TRT1"
+    ],
+    "inicio": "2027-12-20",
+    "fim": "2027-12-31",
+    "nome": "Recesso forense (Lei 5.010, art. 62, I)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Ato TRT1 147/2026, art. 1º",
+    "fonte": "trt1-ato-147-2026"
+  },
+  {
+    "tribunais": [
+      "TRT2"
+    ],
+    "inicio": "2027-01-02",
+    "fim": "2027-01-06",
+    "nome": "Recesso forense (Lei 5.010, art. 62, I)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria GP TRT2 19/2026, Anexo",
+    "fonte": "trt2-portaria-gp-19-2026"
+  },
+  {
+    "tribunais": [
+      "TRT2"
+    ],
+    "inicio": "2027-02-08",
+    "fim": "2027-02-09",
+    "nome": "Carnaval (Lei 5.010, art. 62, III)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria GP TRT2 19/2026, Anexo",
+    "fonte": "trt2-portaria-gp-19-2026"
+  },
+  {
+    "tribunais": [
+      "TRT2"
+    ],
+    "inicio": "2027-02-10",
+    "fim": "2027-02-10",
+    "nome": "Quarta-feira de Cinzas (suspensão do expediente)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria GP TRT2 19/2026, Anexo",
+    "fonte": "trt2-portaria-gp-19-2026"
+  },
+  {
+    "tribunais": [
+      "TRT2"
+    ],
+    "inicio": "2027-03-24",
+    "fim": "2027-03-28",
+    "nome": "Semana Santa (Lei 5.010, art. 62, II)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria GP TRT2 19/2026, Anexo",
+    "fonte": "trt2-portaria-gp-19-2026"
+  },
+  {
+    "tribunais": [
+      "TRT2"
+    ],
+    "inicio": "2027-05-28",
+    "fim": "2027-05-28",
+    "nome": "Suspensão do expediente",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria GP TRT2 19/2026, Anexo",
+    "fonte": "trt2-portaria-gp-19-2026"
+  },
+  {
+    "tribunais": [
+      "TRT2"
+    ],
+    "inicio": "2027-07-09",
+    "fim": "2027-07-09",
+    "nome": "Data Magna do Estado de São Paulo (Lei estadual 9.497/1997)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria GP TRT2 19/2026, Anexo",
+    "fonte": "trt2-portaria-gp-19-2026"
+  },
+  {
+    "tribunais": [
+      "TRT2"
+    ],
+    "inicio": "2027-08-11",
+    "fim": "2027-08-11",
+    "nome": "Criação dos Cursos Jurídicos (Lei 5.010, art. 62, IV)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria GP TRT2 19/2026, Anexo",
+    "fonte": "trt2-portaria-gp-19-2026"
+  },
+  {
+    "tribunais": [
+      "TRT2"
+    ],
+    "inicio": "2027-09-06",
+    "fim": "2027-09-06",
+    "nome": "Suspensão do expediente",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria GP TRT2 19/2026, Anexo",
+    "fonte": "trt2-portaria-gp-19-2026"
+  },
+  {
+    "tribunais": [
+      "TRT2"
+    ],
+    "inicio": "2027-10-11",
+    "fim": "2027-10-11",
+    "nome": "Suspensão do expediente",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria GP TRT2 19/2026, Anexo",
+    "fonte": "trt2-portaria-gp-19-2026"
+  },
+  {
+    "tribunais": [
+      "TRT2"
+    ],
+    "inicio": "2027-10-29",
+    "fim": "2027-10-29",
+    "nome": "Dia do Servidor Público (comemoração em 29/10)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria GP TRT2 19/2026, Anexo",
+    "fonte": "trt2-portaria-gp-19-2026"
+  },
+  {
+    "tribunais": [
+      "TRT2"
+    ],
+    "inicio": "2027-11-01",
+    "fim": "2027-11-02",
+    "nome": "Todos os Santos e Finados (Lei 5.010, art. 62, IV)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria GP TRT2 19/2026, Anexo",
+    "fonte": "trt2-portaria-gp-19-2026"
+  },
+  {
+    "tribunais": [
+      "TRT2"
+    ],
+    "inicio": "2027-12-08",
+    "fim": "2027-12-08",
+    "nome": "Dia da Justiça (Lei 5.010, art. 62, IV)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria GP TRT2 19/2026, Anexo",
+    "fonte": "trt2-portaria-gp-19-2026"
+  },
+  {
+    "tribunais": [
+      "TRT2"
+    ],
+    "inicio": "2027-12-20",
+    "fim": "2027-12-31",
+    "nome": "Recesso forense (Lei 5.010, art. 62, I)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria GP TRT2 19/2026, Anexo",
+    "fonte": "trt2-portaria-gp-19-2026"
+  },
+  {
+    "tribunais": [
+      "TRT3"
+    ],
+    "inicio": "2027-01-02",
+    "fim": "2027-01-06",
+    "nome": "Recesso forense (Lei 5.010, art. 62, I)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Resolução Administrativa TRT3 193/2026, item I",
+    "fonte": "trt3-ra-193-2026"
+  },
+  {
+    "tribunais": [
+      "TRT3"
+    ],
+    "inicio": "2027-02-08",
+    "fim": "2027-02-09",
+    "nome": "Carnaval (Lei 5.010, art. 62, III)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Resolução Administrativa TRT3 193/2026, item I",
+    "fonte": "trt3-ra-193-2026"
+  },
+  {
+    "tribunais": [
+      "TRT3"
+    ],
+    "inicio": "2027-02-10",
+    "fim": "2027-02-10",
+    "nome": "Quarta-feira de Cinzas (suspensão de expediente)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Resolução Administrativa TRT3 193/2026, item I",
+    "fonte": "trt3-ra-193-2026"
+  },
+  {
+    "tribunais": [
+      "TRT3"
+    ],
+    "inicio": "2027-03-24",
+    "fim": "2027-03-28",
+    "nome": "Semana Santa (Lei 5.010, art. 62, II)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Resolução Administrativa TRT3 193/2026, item I",
+    "fonte": "trt3-ra-193-2026"
+  },
+  {
+    "tribunais": [
+      "TRT3"
+    ],
+    "inicio": "2027-08-11",
+    "fim": "2027-08-11",
+    "nome": "Criação dos Cursos Jurídicos (Lei 5.010, art. 62, IV)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Resolução Administrativa TRT3 193/2026, item I",
+    "fonte": "trt3-ra-193-2026"
+  },
+  {
+    "tribunais": [
+      "TRT3"
+    ],
+    "inicio": "2027-10-29",
+    "fim": "2027-10-29",
+    "nome": "Dia do Servidor Público (alterado de 28/10)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Resolução Administrativa TRT3 193/2026, item I",
+    "fonte": "trt3-ra-193-2026"
+  },
+  {
+    "tribunais": [
+      "TRT3"
+    ],
+    "inicio": "2027-11-01",
+    "fim": "2027-11-02",
+    "nome": "Todos os Santos e Finados (Lei 5.010, art. 62, IV)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Resolução Administrativa TRT3 193/2026, item I",
+    "fonte": "trt3-ra-193-2026"
+  },
+  {
+    "tribunais": [
+      "TRT3"
+    ],
+    "inicio": "2027-12-08",
+    "fim": "2027-12-08",
+    "nome": "Dia da Justiça (Lei 5.010, art. 62, IV)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Resolução Administrativa TRT3 193/2026, item I",
+    "fonte": "trt3-ra-193-2026"
+  },
+  {
+    "tribunais": [
+      "TRT3"
+    ],
+    "inicio": "2027-12-20",
+    "fim": "2027-12-31",
+    "nome": "Recesso forense (Lei 5.010, art. 62, I)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Resolução Administrativa TRT3 193/2026, item I",
+    "fonte": "trt3-ra-193-2026"
+  },
+  {
+    "tribunais": [
+      "TRT4"
+    ],
+    "inicio": "2027-01-02",
+    "fim": "2027-01-06",
+    "nome": "Recesso forense (Lei 5.010, art. 62, I)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria TRT4 13/2026, Anexo Único",
+    "fonte": "trt4-portaria-13-2026"
+  },
+  {
+    "tribunais": [
+      "TRT4"
+    ],
+    "inicio": "2027-02-08",
+    "fim": "2027-02-09",
+    "nome": "Carnaval (Lei 5.010, art. 62, III)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria TRT4 13/2026, Anexo Único",
+    "fonte": "trt4-portaria-13-2026"
+  },
+  {
+    "tribunais": [
+      "TRT4"
+    ],
+    "inicio": "2027-02-10",
+    "fim": "2027-02-10",
+    "nome": "Quarta-feira de Cinzas (a portaria não a menciona; em 2026 houve resolução própria): só alerta",
+    "efeito": "nao_util",
+    "verificacao": "pendente",
+    "fundamento": "Portaria TRT4 13/2026, Anexo Único",
+    "fonte": "trt4-portaria-13-2026"
+  },
+  {
+    "tribunais": [
+      "TRT4"
+    ],
+    "inicio": "2027-03-24",
+    "fim": "2027-03-26",
+    "nome": "Semana Santa (Lei 5.010, art. 62, II)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria TRT4 13/2026, Anexo Único",
+    "fonte": "trt4-portaria-13-2026"
+  },
+  {
+    "tribunais": [
+      "TRT4"
+    ],
+    "inicio": "2027-08-11",
+    "fim": "2027-08-11",
+    "nome": "Dia do Magistrado e do Advogado (Lei 5.010, art. 62, IV)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria TRT4 13/2026, Anexo Único",
+    "fonte": "trt4-portaria-13-2026"
+  },
+  {
+    "tribunais": [
+      "TRT4"
+    ],
+    "inicio": "2027-09-20",
+    "fim": "2027-09-20",
+    "nome": "Revolução Farroupilha (Decreto estadual 36.180/1995)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria TRT4 13/2026, Anexo Único",
+    "fonte": "trt4-portaria-13-2026"
+  },
+  {
+    "tribunais": [
+      "TRT4"
+    ],
+    "inicio": "2027-10-28",
+    "fim": "2027-10-28",
+    "nome": "Dia do Servidor Público",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria TRT4 13/2026, Anexo Único",
+    "fonte": "trt4-portaria-13-2026"
+  },
+  {
+    "tribunais": [
+      "TRT4"
+    ],
+    "inicio": "2027-11-01",
+    "fim": "2027-11-02",
+    "nome": "Todos os Santos e Finados (Lei 5.010, art. 62, IV)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria TRT4 13/2026, Anexo Único",
+    "fonte": "trt4-portaria-13-2026"
+  },
+  {
+    "tribunais": [
+      "TRT4"
+    ],
+    "inicio": "2027-12-08",
+    "fim": "2027-12-08",
+    "nome": "Dia da Justiça (Lei 5.010, art. 62, IV)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria TRT4 13/2026, Anexo Único",
+    "fonte": "trt4-portaria-13-2026"
+  },
+  {
+    "tribunais": [
+      "TRT4"
+    ],
+    "inicio": "2027-12-20",
+    "fim": "2027-12-31",
+    "nome": "Recesso forense (Lei 5.010, art. 62, I)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria TRT4 13/2026, Anexo Único",
+    "fonte": "trt4-portaria-13-2026"
+  },
+  {
+    "tribunais": [
+      "TRT5"
+    ],
+    "inicio": "2027-01-02",
+    "fim": "2027-01-06",
+    "nome": "Recesso forense (Lei 5.010, art. 62, I)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Resolução Administrativa TRT5 23/2026, Anexo (feriados comuns a toda a região)",
+    "fonte": "trt5-ra-23-2026"
+  },
+  {
+    "tribunais": [
+      "TRT5"
+    ],
+    "inicio": "2027-02-08",
+    "fim": "2027-02-09",
+    "nome": "Carnaval",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Resolução Administrativa TRT5 23/2026, Anexo (feriados comuns a toda a região)",
+    "fonte": "trt5-ra-23-2026"
+  },
+  {
+    "tribunais": [
+      "TRT5"
+    ],
+    "inicio": "2027-02-10",
+    "fim": "2027-02-10",
+    "nome": "Quarta-feira de Cinzas",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Resolução Administrativa TRT5 23/2026, Anexo (feriados comuns a toda a região)",
+    "fonte": "trt5-ra-23-2026"
+  },
+  {
+    "tribunais": [
+      "TRT5"
+    ],
+    "inicio": "2027-03-24",
+    "fim": "2027-03-28",
+    "nome": "Semana Santa",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Resolução Administrativa TRT5 23/2026, Anexo (feriados comuns a toda a região)",
+    "fonte": "trt5-ra-23-2026"
+  },
+  {
+    "tribunais": [
+      "TRT5"
+    ],
+    "inicio": "2027-05-27",
+    "fim": "2027-05-27",
+    "nome": "Corpus Christi",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Resolução Administrativa TRT5 23/2026, Anexo (feriados comuns a toda a região)",
+    "fonte": "trt5-ra-23-2026"
+  },
+  {
+    "tribunais": [
+      "TRT5"
+    ],
+    "inicio": "2027-06-23",
+    "fim": "2027-06-23",
+    "nome": "Véspera de São João",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Resolução Administrativa TRT5 23/2026, Anexo (feriados comuns a toda a região)",
+    "fonte": "trt5-ra-23-2026"
+  },
+  {
+    "tribunais": [
+      "TRT5"
+    ],
+    "inicio": "2027-06-24",
+    "fim": "2027-06-24",
+    "nome": "São João",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Resolução Administrativa TRT5 23/2026, Anexo (feriados comuns a toda a região)",
+    "fonte": "trt5-ra-23-2026"
+  },
+  {
+    "tribunais": [
+      "TRT5"
+    ],
+    "inicio": "2027-07-02",
+    "fim": "2027-07-02",
+    "nome": "Independência da Bahia",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Resolução Administrativa TRT5 23/2026, Anexo (feriados comuns a toda a região)",
+    "fonte": "trt5-ra-23-2026"
+  },
+  {
+    "tribunais": [
+      "TRT5"
+    ],
+    "inicio": "2027-08-11",
+    "fim": "2027-08-11",
+    "nome": "Dia do Magistrado",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Resolução Administrativa TRT5 23/2026, Anexo (feriados comuns a toda a região)",
+    "fonte": "trt5-ra-23-2026"
+  },
+  {
+    "tribunais": [
+      "TRT5"
+    ],
+    "inicio": "2027-10-28",
+    "fim": "2027-10-28",
+    "nome": "Dia dos Servidores Públicos",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Resolução Administrativa TRT5 23/2026, Anexo (feriados comuns a toda a região)",
+    "fonte": "trt5-ra-23-2026"
+  },
+  {
+    "tribunais": [
+      "TRT5"
+    ],
+    "inicio": "2027-11-01",
+    "fim": "2027-11-02",
+    "nome": "Todos os Santos e Finados",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Resolução Administrativa TRT5 23/2026, Anexo (feriados comuns a toda a região)",
+    "fonte": "trt5-ra-23-2026"
+  },
+  {
+    "tribunais": [
+      "TRT5"
+    ],
+    "inicio": "2027-12-08",
+    "fim": "2027-12-08",
+    "nome": "Padroeira do Estado da Bahia e feriado forense",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Resolução Administrativa TRT5 23/2026, Anexo (feriados comuns a toda a região)",
+    "fonte": "trt5-ra-23-2026"
+  },
+  {
+    "tribunais": [
+      "TRT5"
+    ],
+    "inicio": "2027-12-20",
+    "fim": "2027-12-31",
+    "nome": "Recesso forense (Lei 5.010, art. 62, I)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Resolução Administrativa TRT5 23/2026, Anexo (feriados comuns a toda a região)",
+    "fonte": "trt5-ra-23-2026"
+  },
+  {
+    "tribunais": [
+      "TRT6"
+    ],
+    "inicio": "2027-01-02",
+    "fim": "2027-01-06",
+    "nome": "Recesso forense (Lei 5.010, art. 62, I)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria TRT6-GP 391/2026, art. 1º",
+    "fonte": "trt6-portaria-391-2026"
+  },
+  {
+    "tribunais": [
+      "TRT6"
+    ],
+    "inicio": "2027-02-08",
+    "fim": "2027-02-09",
+    "nome": "Carnaval (Lei 5.010, art. 62, III)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria TRT6-GP 391/2026, art. 1º",
+    "fonte": "trt6-portaria-391-2026"
+  },
+  {
+    "tribunais": [
+      "TRT6"
+    ],
+    "inicio": "2027-02-10",
+    "fim": "2027-02-10",
+    "nome": "Quarta-feira de Cinzas (feriado regimental)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria TRT6-GP 391/2026, art. 1º",
+    "fonte": "trt6-portaria-391-2026"
+  },
+  {
+    "tribunais": [
+      "TRT6"
+    ],
+    "inicio": "2027-03-24",
+    "fim": "2027-03-26",
+    "nome": "Semana Santa (Lei 5.010, art. 62, II)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria TRT6-GP 391/2026, art. 1º",
+    "fonte": "trt6-portaria-391-2026"
+  },
+  {
+    "tribunais": [
+      "TRT6"
+    ],
+    "inicio": "2027-06-23",
+    "fim": "2027-06-23",
+    "nome": "Corpus Christi (adiamento do feriado religioso)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria TRT6-GP 391/2026, art. 1º",
+    "fonte": "trt6-portaria-391-2026"
+  },
+  {
+    "tribunais": [
+      "TRT6"
+    ],
+    "inicio": "2027-06-24",
+    "fim": "2027-06-24",
+    "nome": "São João (feriado estadual e regimental)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria TRT6-GP 391/2026, art. 1º",
+    "fonte": "trt6-portaria-391-2026"
+  },
+  {
+    "tribunais": [
+      "TRT6"
+    ],
+    "inicio": "2027-08-11",
+    "fim": "2027-08-11",
+    "nome": "Criação dos Cursos Jurídicos (Lei 5.010, art. 62, IV)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria TRT6-GP 391/2026, art. 1º",
+    "fonte": "trt6-portaria-391-2026"
+  },
+  {
+    "tribunais": [
+      "TRT6"
+    ],
+    "inicio": "2027-10-29",
+    "fim": "2027-10-29",
+    "nome": "Dia do Servidor Público (adiamento do feriado)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria TRT6-GP 391/2026, art. 1º",
+    "fonte": "trt6-portaria-391-2026"
+  },
+  {
+    "tribunais": [
+      "TRT6"
+    ],
+    "inicio": "2027-11-01",
+    "fim": "2027-11-02",
+    "nome": "Todos os Santos e Finados (Lei 5.010, art. 62, IV)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria TRT6-GP 391/2026, art. 1º",
+    "fonte": "trt6-portaria-391-2026"
+  },
+  {
+    "tribunais": [
+      "TRT6"
+    ],
+    "inicio": "2027-12-08",
+    "fim": "2027-12-08",
+    "nome": "Dia da Justiça (Lei 5.010, art. 62, IV)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria TRT6-GP 391/2026, art. 1º",
+    "fonte": "trt6-portaria-391-2026"
+  },
+  {
+    "tribunais": [
+      "TRT6"
+    ],
+    "inicio": "2027-12-20",
+    "fim": "2027-12-31",
+    "nome": "Recesso forense (Lei 5.010, art. 62, I)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria TRT6-GP 391/2026, art. 1º",
+    "fonte": "trt6-portaria-391-2026"
+  },
+  {
+    "tribunais": [
+      "TRT7"
+    ],
+    "inicio": "2027-01-02",
+    "fim": "2027-01-06",
+    "nome": "Recesso forense (Lei 5.010, art. 62, I)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria TRT7.GP 516/2026, art. 1º",
+    "fonte": "trt7-portaria-516-2026"
+  },
+  {
+    "tribunais": [
+      "TRT7"
+    ],
+    "inicio": "2027-02-08",
+    "fim": "2027-02-09",
+    "nome": "Carnaval (Lei 5.010, art. 62, III)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria TRT7.GP 516/2026, art. 1º",
+    "fonte": "trt7-portaria-516-2026"
+  },
+  {
+    "tribunais": [
+      "TRT7"
+    ],
+    "inicio": "2027-02-10",
+    "fim": "2027-02-10",
+    "nome": "Quarta-feira de Cinzas (Regimento Interno, art. 297, § 1º)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria TRT7.GP 516/2026, art. 1º",
+    "fonte": "trt7-portaria-516-2026"
+  },
+  {
+    "tribunais": [
+      "TRT7"
+    ],
+    "inicio": "2027-03-24",
+    "fim": "2027-03-26",
+    "nome": "Semana Santa e, em 25/03, Data Magna do Ceará",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria TRT7.GP 516/2026, art. 1º",
+    "fonte": "trt7-portaria-516-2026"
+  },
+  {
+    "tribunais": [
+      "TRT7"
+    ],
+    "inicio": "2027-05-27",
+    "fim": "2027-05-27",
+    "nome": "Corpus Christi (sem expediente)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria TRT7.GP 516/2026, art. 1º",
+    "fonte": "trt7-portaria-516-2026"
+  },
+  {
+    "tribunais": [
+      "TRT7"
+    ],
+    "inicio": "2027-05-28",
+    "fim": "2027-05-28",
+    "nome": "Ponto facultativo (sem expediente)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria TRT7.GP 550/2026, art. 1º",
+    "fonte": "trt7-portaria-550-2026"
+  },
+  {
+    "tribunais": [
+      "TRT7"
+    ],
+    "inicio": "2027-08-11",
+    "fim": "2027-08-11",
+    "nome": "Criação dos Cursos Jurídicos (Lei 5.010, art. 62, IV)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria TRT7.GP 516/2026, art. 1º",
+    "fonte": "trt7-portaria-516-2026"
+  },
+  {
+    "tribunais": [
+      "TRT7"
+    ],
+    "inicio": "2027-09-06",
+    "fim": "2027-09-06",
+    "nome": "Ponto facultativo (sem expediente)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria TRT7.GP 550/2026, art. 1º",
+    "fonte": "trt7-portaria-550-2026"
+  },
+  {
+    "tribunais": [
+      "TRT7"
+    ],
+    "inicio": "2027-10-11",
+    "fim": "2027-10-11",
+    "nome": "Ponto facultativo (sem expediente)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria TRT7.GP 550/2026, art. 1º",
+    "fonte": "trt7-portaria-550-2026"
+  },
+  {
+    "tribunais": [
+      "TRT7"
+    ],
+    "inicio": "2027-10-28",
+    "fim": "2027-10-28",
+    "nome": "Dia do Servidor Público",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria TRT7.GP 516/2026, art. 1º",
+    "fonte": "trt7-portaria-516-2026"
+  },
+  {
+    "tribunais": [
+      "TRT7"
+    ],
+    "inicio": "2027-11-01",
+    "fim": "2027-11-02",
+    "nome": "Todos os Santos e Finados (Lei 5.010, art. 62, IV)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria TRT7.GP 516/2026, art. 1º",
+    "fonte": "trt7-portaria-516-2026"
+  },
+  {
+    "tribunais": [
+      "TRT7"
+    ],
+    "inicio": "2027-12-08",
+    "fim": "2027-12-08",
+    "nome": "Dia da Justiça (Lei 5.010, art. 62, IV)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria TRT7.GP 516/2026, art. 1º",
+    "fonte": "trt7-portaria-516-2026"
+  },
+  {
+    "tribunais": [
+      "TRT7"
+    ],
+    "inicio": "2027-12-20",
+    "fim": "2027-12-31",
+    "nome": "Recesso forense (Lei 5.010, art. 62, I)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria TRT7.GP 516/2026, art. 1º",
+    "fonte": "trt7-portaria-516-2026"
+  },
+  {
+    "tribunais": [
+      "TRT8"
+    ],
+    "inicio": "2027-01-02",
+    "fim": "2027-01-06",
+    "nome": "Recesso forense (Lei 5.010, art. 62, I)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria PRESI TRT8 844/2026, Anexo",
+    "fonte": "trt8-portaria-presi-844-2026"
+  },
+  {
+    "tribunais": [
+      "TRT8"
+    ],
+    "inicio": "2027-02-08",
+    "fim": "2027-02-09",
+    "nome": "Carnaval (Lei 5.010, art. 62, III)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria PRESI TRT8 844/2026, Anexo",
+    "fonte": "trt8-portaria-presi-844-2026"
+  },
+  {
+    "tribunais": [
+      "TRT8"
+    ],
+    "inicio": "2027-02-10",
+    "fim": "2027-02-10",
+    "nome": "Quarta-feira de Cinzas (ponto facultativo que os arts. 2º e 3º não suspendem): só alerta",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria PRESI TRT8 844/2026, Anexo",
+    "fonte": "trt8-portaria-presi-844-2026"
+  },
+  {
+    "tribunais": [
+      "TRT8"
+    ],
+    "inicio": "2027-03-24",
+    "fim": "2027-03-26",
+    "nome": "Semana Santa (Lei 5.010, art. 62, II)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria PRESI TRT8 844/2026, Anexo",
+    "fonte": "trt8-portaria-presi-844-2026"
+  },
+  {
+    "tribunais": [
+      "TRT8"
+    ],
+    "inicio": "2027-05-27",
+    "fim": "2027-05-27",
+    "nome": "Corpus Christi (municipal em Belém; ponto facultativo no resto da região): só alerta",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria PRESI TRT8 844/2026, Anexo",
+    "fonte": "trt8-portaria-presi-844-2026"
+  },
+  {
+    "tribunais": [
+      "TRT8"
+    ],
+    "inicio": "2027-05-28",
+    "fim": "2027-05-28",
+    "nome": "Suspensão do expediente e dos prazos",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria PRESI TRT8 844/2026, arts. 2º e 3º",
+    "fonte": "trt8-portaria-presi-844-2026"
+  },
+  {
+    "tribunais": [
+      "TRT8"
+    ],
+    "inicio": "2027-07-16",
+    "fim": "2027-07-16",
+    "nome": "Suspensão do expediente e dos prazos",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria PRESI TRT8 844/2026, arts. 2º e 3º",
+    "fonte": "trt8-portaria-presi-844-2026"
+  },
+  {
+    "tribunais": [
+      "TRT8"
+    ],
+    "inicio": "2027-07-23",
+    "fim": "2027-07-23",
+    "nome": "Suspensão do expediente e dos prazos",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria PRESI TRT8 844/2026, arts. 2º e 3º",
+    "fonte": "trt8-portaria-presi-844-2026"
+  },
+  {
+    "tribunais": [
+      "TRT8"
+    ],
+    "inicio": "2027-07-30",
+    "fim": "2027-07-30",
+    "nome": "Suspensão do expediente e dos prazos",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria PRESI TRT8 844/2026, arts. 2º e 3º",
+    "fonte": "trt8-portaria-presi-844-2026"
+  },
+  {
+    "tribunais": [
+      "TRT8"
+    ],
+    "inicio": "2027-08-11",
+    "fim": "2027-08-11",
+    "nome": "Criação dos Cursos Jurídicos (Lei 5.010, art. 62, IV)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria PRESI TRT8 844/2026, Anexo",
+    "fonte": "trt8-portaria-presi-844-2026"
+  },
+  {
+    "tribunais": [
+      "TRT8"
+    ],
+    "inicio": "2027-09-06",
+    "fim": "2027-09-06",
+    "nome": "Suspensão do expediente e dos prazos",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria PRESI TRT8 844/2026, arts. 2º e 3º",
+    "fonte": "trt8-portaria-presi-844-2026"
+  },
+  {
+    "tribunais": [
+      "TRT8"
+    ],
+    "inicio": "2027-09-13",
+    "fim": "2027-09-13",
+    "nome": "Criação do Território Federal do Amapá (feriado estadual só no Amapá): só alerta",
+    "efeito": "nao_util",
+    "verificacao": "pendente",
+    "fundamento": "Portaria PRESI TRT8 844/2026, Anexo",
+    "fonte": "trt8-portaria-presi-844-2026"
+  },
+  {
+    "tribunais": [
+      "TRT8"
+    ],
+    "inicio": "2027-10-11",
+    "fim": "2027-10-11",
+    "nome": "Suspensão do expediente e dos prazos",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria PRESI TRT8 844/2026, arts. 2º e 3º",
+    "fonte": "trt8-portaria-presi-844-2026"
+  },
+  {
+    "tribunais": [
+      "TRT8"
+    ],
+    "inicio": "2027-10-29",
+    "fim": "2027-10-29",
+    "nome": "Dia do Servidor Público (ponto facultativo transferido de 28/10, que os arts. 2º e 3º não suspendem): só alerta",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria PRESI TRT8 844/2026, Anexo",
+    "fonte": "trt8-portaria-presi-844-2026"
+  },
+  {
+    "tribunais": [
+      "TRT8"
+    ],
+    "inicio": "2027-11-01",
+    "fim": "2027-11-02",
+    "nome": "Todos os Santos e Finados (Lei 5.010, art. 62, IV)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria PRESI TRT8 844/2026, Anexo",
+    "fonte": "trt8-portaria-presi-844-2026"
+  },
+  {
+    "tribunais": [
+      "TRT8"
+    ],
+    "inicio": "2027-12-08",
+    "fim": "2027-12-08",
+    "nome": "Dia da Justiça (Lei 5.010, art. 62, IV)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria PRESI TRT8 844/2026, Anexo",
+    "fonte": "trt8-portaria-presi-844-2026"
+  },
+  {
+    "tribunais": [
+      "TRT8"
+    ],
+    "inicio": "2027-12-20",
+    "fim": "2027-12-31",
+    "nome": "Recesso forense (Lei 5.010, art. 62, I)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria PRESI TRT8 844/2026, Anexo",
+    "fonte": "trt8-portaria-presi-844-2026"
+  },
+  {
+    "tribunais": [
+      "TRT9"
+    ],
+    "inicio": "2027-01-02",
+    "fim": "2027-01-06",
+    "nome": "Recesso forense (Regimento Interno, art. 291)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Regimento Interno do TRT9, art. 291",
+    "fonte": "trt9-regimento-interno"
+  },
+  {
+    "tribunais": [
+      "TRT9"
+    ],
+    "inicio": "2027-02-08",
+    "fim": "2027-02-09",
+    "nome": "Carnaval",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Regimento Interno do TRT9, art. 292",
+    "fonte": "trt9-regimento-interno"
+  },
+  {
+    "tribunais": [
+      "TRT9"
+    ],
+    "inicio": "2027-02-10",
+    "fim": "2027-02-10",
+    "nome": "Quarta-feira de Cinzas",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Regimento Interno do TRT9, art. 292",
+    "fonte": "trt9-regimento-interno"
+  },
+  {
+    "tribunais": [
+      "TRT9"
+    ],
+    "inicio": "2027-03-24",
+    "fim": "2027-03-28",
+    "nome": "Semana Santa",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Regimento Interno do TRT9, art. 292",
+    "fonte": "trt9-regimento-interno"
+  },
+  {
+    "tribunais": [
+      "TRT9"
+    ],
+    "inicio": "2027-05-27",
+    "fim": "2027-05-27",
+    "nome": "Corpus Christi (nenhum ato de 2027 lido o prevê; em 2026 o tribunal não teve expediente): só alerta",
+    "efeito": "nao_util",
+    "verificacao": "pendente",
+    "fundamento": "Regimento Interno do TRT9, art. 292",
+    "fonte": "trt9-regimento-interno"
+  },
+  {
+    "tribunais": [
+      "TRT9"
+    ],
+    "inicio": "2027-08-13",
+    "fim": "2027-08-13",
+    "nome": "Dia do Advogado (transferido de 11/08)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria Presid-Correg TRT9 3/2026, art. 1º, I",
+    "fonte": "trt9-portaria-pres-correg-3-2026"
+  },
+  {
+    "tribunais": [
+      "TRT9"
+    ],
+    "inicio": "2027-10-29",
+    "fim": "2027-10-29",
+    "nome": "Dia do Servidor Público (transferido de 28/10)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria Presid-Correg TRT9 3/2026, art. 1º, II",
+    "fonte": "trt9-portaria-pres-correg-3-2026"
+  },
+  {
+    "tribunais": [
+      "TRT9"
+    ],
+    "inicio": "2027-11-01",
+    "fim": "2027-11-01",
+    "nome": "Dia de Todos os Santos",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Regimento Interno do TRT9, art. 292",
+    "fonte": "trt9-regimento-interno"
+  },
+  {
+    "tribunais": [
+      "TRT9"
+    ],
+    "inicio": "2027-12-17",
+    "fim": "2027-12-17",
+    "nome": "Dia da Justiça (transferido de 08/12)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria Presid-Correg TRT9 3/2026, art. 1º, III",
+    "fonte": "trt9-portaria-pres-correg-3-2026"
+  },
+  {
+    "tribunais": [
+      "TRT9"
+    ],
+    "inicio": "2027-12-20",
+    "fim": "2027-12-31",
+    "nome": "Recesso forense (Regimento Interno, art. 291)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Regimento Interno do TRT9, art. 291",
+    "fonte": "trt9-regimento-interno"
+  },
+  {
+    "tribunais": [
+      "TRT10"
+    ],
+    "inicio": "2027-01-02",
+    "fim": "2027-01-06",
+    "nome": "Recesso forense (Lei 5.010, art. 62, I)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Resolução Administrativa TRT10 61/2026, item I e Anexo",
+    "fonte": "trt10-ra-61-2026"
+  },
+  {
+    "tribunais": [
+      "TRT10"
+    ],
+    "inicio": "2027-02-08",
+    "fim": "2027-02-09",
+    "nome": "Carnaval",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Resolução Administrativa TRT10 61/2026, item I e Anexo",
+    "fonte": "trt10-ra-61-2026"
+  },
+  {
+    "tribunais": [
+      "TRT10"
+    ],
+    "inicio": "2027-03-24",
+    "fim": "2027-03-28",
+    "nome": "Semana Santa",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Resolução Administrativa TRT10 61/2026, item I e Anexo",
+    "fonte": "trt10-ra-61-2026"
+  },
+  {
+    "tribunais": [
+      "TRT10"
+    ],
+    "inicio": "2027-05-27",
+    "fim": "2027-05-27",
+    "nome": "Corpus Christi",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Resolução Administrativa TRT10 61/2026, item I e Anexo",
+    "fonte": "trt10-ra-61-2026"
+  },
+  {
+    "tribunais": [
+      "TRT10"
+    ],
+    "inicio": "2027-08-11",
+    "fim": "2027-08-11",
+    "nome": "Instalação dos Cursos Jurídicos e Dia do Advogado",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Resolução Administrativa TRT10 61/2026, item I e Anexo",
+    "fonte": "trt10-ra-61-2026"
+  },
+  {
+    "tribunais": [
+      "TRT10"
+    ],
+    "inicio": "2027-10-28",
+    "fim": "2027-10-28",
+    "nome": "Dia do Servidor Público",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Resolução Administrativa TRT10 61/2026, item I e Anexo",
+    "fonte": "trt10-ra-61-2026"
+  },
+  {
+    "tribunais": [
+      "TRT10"
+    ],
+    "inicio": "2027-11-01",
+    "fim": "2027-11-02",
+    "nome": "Todos os Santos e Finados",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Resolução Administrativa TRT10 61/2026, item I e Anexo",
+    "fonte": "trt10-ra-61-2026"
+  },
+  {
+    "tribunais": [
+      "TRT10"
+    ],
+    "inicio": "2027-12-08",
+    "fim": "2027-12-08",
+    "nome": "Dia da Justiça",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Resolução Administrativa TRT10 61/2026, item I e Anexo",
+    "fonte": "trt10-ra-61-2026"
+  },
+  {
+    "tribunais": [
+      "TRT10"
+    ],
+    "inicio": "2027-12-20",
+    "fim": "2027-12-31",
+    "nome": "Recesso forense (Lei 5.010, art. 62, I)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Resolução Administrativa TRT10 61/2026, item I e Anexo",
+    "fonte": "trt10-ra-61-2026"
+  },
+  {
+    "tribunais": [
+      "TRT12"
+    ],
+    "inicio": "2027-01-02",
+    "fim": "2027-01-06",
+    "nome": "Recesso forense (Regimento Interno, art. 153)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria SEAP TRT12 165/2025, Anexo I",
+    "fonte": "trt12-portaria-seap-165-2025"
+  },
+  {
+    "tribunais": [
+      "TRT12"
+    ],
+    "inicio": "2027-02-08",
+    "fim": "2027-02-10",
+    "nome": "Carnaval e Quarta-feira de Cinzas (Regimento Interno, art. 154)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria SEAP TRT12 165/2025, Anexo I",
+    "fonte": "trt12-portaria-seap-165-2025"
+  },
+  {
+    "tribunais": [
+      "TRT12"
+    ],
+    "inicio": "2027-03-24",
+    "fim": "2027-03-28",
+    "nome": "Semana Santa (Regimento Interno, art. 154)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria SEAP TRT12 165/2025, Anexo I",
+    "fonte": "trt12-portaria-seap-165-2025"
+  },
+  {
+    "tribunais": [
+      "TRT12"
+    ],
+    "inicio": "2027-05-27",
+    "fim": "2027-05-27",
+    "nome": "Corpus Christi (feriado municipal nos municípios-sede): só alerta",
+    "efeito": "nao_util",
+    "verificacao": "pendente",
+    "fundamento": "Portaria SEAP TRT12 165/2025, Anexo II",
+    "fonte": "trt12-portaria-seap-165-2025"
+  },
+  {
+    "tribunais": [
+      "TRT12"
+    ],
+    "inicio": "2027-08-13",
+    "fim": "2027-08-13",
+    "nome": "Dia do Magistrado e do Advogado (transferido de 11/08)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria SEAP TRT12 165/2025, art. 2º",
+    "fonte": "trt12-portaria-seap-165-2025"
+  },
+  {
+    "tribunais": [
+      "TRT12"
+    ],
+    "inicio": "2027-10-29",
+    "fim": "2027-10-29",
+    "nome": "Dia do Servidor Público (transferido de 28/10)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria SEAP TRT12 165/2025, art. 2º",
+    "fonte": "trt12-portaria-seap-165-2025"
+  },
+  {
+    "tribunais": [
+      "TRT12"
+    ],
+    "inicio": "2027-11-01",
+    "fim": "2027-11-02",
+    "nome": "Todos os Santos e Finados (Regimento Interno, art. 154)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria SEAP TRT12 165/2025, Anexo I",
+    "fonte": "trt12-portaria-seap-165-2025"
+  },
+  {
+    "tribunais": [
+      "TRT12"
+    ],
+    "inicio": "2027-12-06",
+    "fim": "2027-12-06",
+    "nome": "Dia da Justiça (transferido de 08/12)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria SEAP TRT12 165/2025, art. 2º",
+    "fonte": "trt12-portaria-seap-165-2025"
+  },
+  {
+    "tribunais": [
+      "TRT12"
+    ],
+    "inicio": "2027-12-20",
+    "fim": "2027-12-31",
+    "nome": "Recesso forense (Regimento Interno, art. 153)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria SEAP TRT12 165/2025, Anexo I",
+    "fonte": "trt12-portaria-seap-165-2025"
+  },
+  {
+    "tribunais": [
+      "TRT13"
+    ],
+    "inicio": "2027-01-02",
+    "fim": "2027-01-06",
+    "nome": "Recesso forense (Lei 5.010, art. 62, I)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Ato TRT13.SGP 156/2026, art. 4º e Anexo",
+    "fonte": "trt13-ato-sgp-156-2026"
+  },
+  {
+    "tribunais": [
+      "TRT13"
+    ],
+    "inicio": "2027-02-08",
+    "fim": "2027-02-09",
+    "nome": "Carnaval (Lei 5.010, art. 62, III)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Ato TRT13.SGP 156/2026, art. 4º e Anexo",
+    "fonte": "trt13-ato-sgp-156-2026"
+  },
+  {
+    "tribunais": [
+      "TRT13"
+    ],
+    "inicio": "2027-02-10",
+    "fim": "2027-02-10",
+    "nome": "Quarta-feira de Cinzas (ponto facultativo, prazos suspensos)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Ato TRT13.SGP 156/2026, art. 4º e Anexo",
+    "fonte": "trt13-ato-sgp-156-2026"
+  },
+  {
+    "tribunais": [
+      "TRT13"
+    ],
+    "inicio": "2027-03-24",
+    "fim": "2027-03-26",
+    "nome": "Semana Santa (Lei 5.010, art. 62, II)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Ato TRT13.SGP 156/2026, art. 4º e Anexo",
+    "fonte": "trt13-ato-sgp-156-2026"
+  },
+  {
+    "tribunais": [
+      "TRT13"
+    ],
+    "inicio": "2027-05-28",
+    "fim": "2027-05-28",
+    "nome": "Corpus Christi (transferido de 27/05)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Ato TRT13.SGP 156/2026, arts. 3º, I, e 4º",
+    "fonte": "trt13-ato-sgp-156-2026"
+  },
+  {
+    "tribunais": [
+      "TRT13"
+    ],
+    "inicio": "2027-06-23",
+    "fim": "2027-06-23",
+    "nome": "São João (ponto facultativo, prazos suspensos)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Ato TRT13.SGP 156/2026, arts. 2º, II, e 4º",
+    "fonte": "trt13-ato-sgp-156-2026"
+  },
+  {
+    "tribunais": [
+      "TRT13"
+    ],
+    "inicio": "2027-06-24",
+    "fim": "2027-06-24",
+    "nome": "São João (feriado municipal nas sedes): só alerta",
+    "efeito": "nao_util",
+    "verificacao": "pendente",
+    "fundamento": "Ato TRT13.SGP 156/2026, art. 4º e Anexo",
+    "fonte": "trt13-ato-sgp-156-2026"
+  },
+  {
+    "tribunais": [
+      "TRT13"
+    ],
+    "inicio": "2027-06-25",
+    "fim": "2027-06-25",
+    "nome": "São João (ponto facultativo, prazos suspensos)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Ato TRT13.SGP 156/2026, arts. 2º, II, e 4º",
+    "fonte": "trt13-ato-sgp-156-2026"
+  },
+  {
+    "tribunais": [
+      "TRT13"
+    ],
+    "inicio": "2027-08-05",
+    "fim": "2027-08-05",
+    "nome": "Data Magna do Estado da Paraíba (Lei estadual 10.601/2015)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Ato TRT13.SGP 156/2026, art. 4º e Anexo",
+    "fonte": "trt13-ato-sgp-156-2026"
+  },
+  {
+    "tribunais": [
+      "TRT13"
+    ],
+    "inicio": "2027-08-06",
+    "fim": "2027-08-06",
+    "nome": "Ponto facultativo (prazos suspensos)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Ato TRT13.SGP 156/2026, arts. 2º, IV, e 4º",
+    "fonte": "trt13-ato-sgp-156-2026"
+  },
+  {
+    "tribunais": [
+      "TRT13"
+    ],
+    "inicio": "2027-08-11",
+    "fim": "2027-08-11",
+    "nome": "Criação dos Cursos Jurídicos (Lei 5.010, art. 62, IV)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Ato TRT13.SGP 156/2026, art. 4º e Anexo",
+    "fonte": "trt13-ato-sgp-156-2026"
+  },
+  {
+    "tribunais": [
+      "TRT13"
+    ],
+    "inicio": "2027-09-06",
+    "fim": "2027-09-06",
+    "nome": "Ponto facultativo (prazos suspensos)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Ato TRT13.SGP 156/2026, arts. 2º, V, e 4º",
+    "fonte": "trt13-ato-sgp-156-2026"
+  },
+  {
+    "tribunais": [
+      "TRT13"
+    ],
+    "inicio": "2027-10-11",
+    "fim": "2027-10-11",
+    "nome": "Ponto facultativo (prazos suspensos)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Ato TRT13.SGP 156/2026, arts. 2º, VI, e 4º",
+    "fonte": "trt13-ato-sgp-156-2026"
+  },
+  {
+    "tribunais": [
+      "TRT13"
+    ],
+    "inicio": "2027-10-29",
+    "fim": "2027-10-29",
+    "nome": "Dia do Servidor Público (transferido de 28/10)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Ato TRT13.SGP 156/2026, arts. 3º, II, e 4º",
+    "fonte": "trt13-ato-sgp-156-2026"
+  },
+  {
+    "tribunais": [
+      "TRT13"
+    ],
+    "inicio": "2027-11-01",
+    "fim": "2027-11-02",
+    "nome": "Todos os Santos e Finados (Lei 5.010, art. 62, IV)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Ato TRT13.SGP 156/2026, art. 4º e Anexo",
+    "fonte": "trt13-ato-sgp-156-2026"
+  },
+  {
+    "tribunais": [
+      "TRT13"
+    ],
+    "inicio": "2027-12-08",
+    "fim": "2027-12-08",
+    "nome": "Dia da Justiça (Lei 5.010, art. 62, IV)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Ato TRT13.SGP 156/2026, art. 4º e Anexo",
+    "fonte": "trt13-ato-sgp-156-2026"
+  },
+  {
+    "tribunais": [
+      "TRT13"
+    ],
+    "inicio": "2027-12-20",
+    "fim": "2027-12-31",
+    "nome": "Recesso forense (Lei 5.010, art. 62, I)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Ato TRT13.SGP 156/2026, art. 4º e Anexo",
+    "fonte": "trt13-ato-sgp-156-2026"
+  },
+  {
+    "tribunais": [
+      "TRT15"
+    ],
+    "inicio": "2027-01-02",
+    "fim": "2027-01-06",
+    "nome": "Recesso forense (Lei 5.010, art. 62, I)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria GP-CR TRT15 10/2026, tabela",
+    "fonte": "trt15-portaria-gp-cr-10-2026"
+  },
+  {
+    "tribunais": [
+      "TRT15"
+    ],
+    "inicio": "2027-02-08",
+    "fim": "2027-02-09",
+    "nome": "Carnaval (Lei 5.010, art. 62, III)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria GP-CR TRT15 10/2026, tabela",
+    "fonte": "trt15-portaria-gp-cr-10-2026"
+  },
+  {
+    "tribunais": [
+      "TRT15"
+    ],
+    "inicio": "2027-02-10",
+    "fim": "2027-02-10",
+    "nome": "Quarta-feira de Cinzas (suspensão de expediente)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria GP-CR TRT15 10/2026, tabela",
+    "fonte": "trt15-portaria-gp-cr-10-2026"
+  },
+  {
+    "tribunais": [
+      "TRT15"
+    ],
+    "inicio": "2027-03-24",
+    "fim": "2027-03-26",
+    "nome": "Semana Santa (Lei 5.010, art. 62, II)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria GP-CR TRT15 10/2026, tabela",
+    "fonte": "trt15-portaria-gp-cr-10-2026"
+  },
+  {
+    "tribunais": [
+      "TRT15"
+    ],
+    "inicio": "2027-05-28",
+    "fim": "2027-05-28",
+    "nome": "Suspensão de expediente",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria GP-CR TRT15 10/2026, tabela",
+    "fonte": "trt15-portaria-gp-cr-10-2026"
+  },
+  {
+    "tribunais": [
+      "TRT15"
+    ],
+    "inicio": "2027-07-09",
+    "fim": "2027-07-09",
+    "nome": "Data Magna do Estado de São Paulo (Lei estadual 9.497/1997)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria GP-CR TRT15 10/2026, tabela",
+    "fonte": "trt15-portaria-gp-cr-10-2026"
+  },
+  {
+    "tribunais": [
+      "TRT15"
+    ],
+    "inicio": "2027-08-11",
+    "fim": "2027-08-11",
+    "nome": "Criação dos Cursos Jurídicos (Lei 5.010, art. 62, IV)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria GP-CR TRT15 10/2026, tabela",
+    "fonte": "trt15-portaria-gp-cr-10-2026"
+  },
+  {
+    "tribunais": [
+      "TRT15"
+    ],
+    "inicio": "2027-09-06",
+    "fim": "2027-09-06",
+    "nome": "Suspensão de expediente",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria GP-CR TRT15 10/2026, tabela",
+    "fonte": "trt15-portaria-gp-cr-10-2026"
+  },
+  {
+    "tribunais": [
+      "TRT15"
+    ],
+    "inicio": "2027-10-11",
+    "fim": "2027-10-11",
+    "nome": "Suspensão de expediente",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria GP-CR TRT15 10/2026, tabela",
+    "fonte": "trt15-portaria-gp-cr-10-2026"
+  },
+  {
+    "tribunais": [
+      "TRT15"
+    ],
+    "inicio": "2027-10-29",
+    "fim": "2027-10-29",
+    "nome": "Dia do Servidor Público (transferido de 28/10)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria GP-CR TRT15 10/2026, tabela",
+    "fonte": "trt15-portaria-gp-cr-10-2026"
+  },
+  {
+    "tribunais": [
+      "TRT15"
+    ],
+    "inicio": "2027-11-01",
+    "fim": "2027-11-02",
+    "nome": "Todos os Santos e Finados (Lei 5.010, art. 62, IV)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria GP-CR TRT15 10/2026, tabela",
+    "fonte": "trt15-portaria-gp-cr-10-2026"
+  },
+  {
+    "tribunais": [
+      "TRT15"
+    ],
+    "inicio": "2027-12-08",
+    "fim": "2027-12-08",
+    "nome": "Dia da Justiça (Lei 5.010, art. 62, IV)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria GP-CR TRT15 10/2026, tabela",
+    "fonte": "trt15-portaria-gp-cr-10-2026"
+  },
+  {
+    "tribunais": [
+      "TRT15"
+    ],
+    "inicio": "2027-12-20",
+    "fim": "2027-12-31",
+    "nome": "Recesso forense (Lei 5.010, art. 62, I)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria GP-CR TRT15 10/2026, tabela",
+    "fonte": "trt15-portaria-gp-cr-10-2026"
+  },
+  {
+    "tribunais": [
+      "TRT16"
+    ],
+    "inicio": "2027-01-02",
+    "fim": "2027-01-06",
+    "nome": "Recesso forense (Lei 5.010, art. 62, I)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria GP/TRT16 762/2026, art. 1º e calendário anexo",
+    "fonte": "trt16-portaria-gp-762-2026"
+  },
+  {
+    "tribunais": [
+      "TRT16"
+    ],
+    "inicio": "2027-02-08",
+    "fim": "2027-02-10",
+    "nome": "Carnaval (segunda, terça e quarta-feira)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria GP/TRT16 762/2026, art. 1º e calendário anexo",
+    "fonte": "trt16-portaria-gp-762-2026"
+  },
+  {
+    "tribunais": [
+      "TRT16"
+    ],
+    "inicio": "2027-03-24",
+    "fim": "2027-03-26",
+    "nome": "Semana Santa",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria GP/TRT16 762/2026, art. 1º e calendário anexo",
+    "fonte": "trt16-portaria-gp-762-2026"
+  },
+  {
+    "tribunais": [
+      "TRT16"
+    ],
+    "inicio": "2027-05-27",
+    "fim": "2027-05-27",
+    "nome": "Corpus Christi",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria GP/TRT16 762/2026, art. 1º e calendário anexo",
+    "fonte": "trt16-portaria-gp-762-2026"
+  },
+  {
+    "tribunais": [
+      "TRT16"
+    ],
+    "inicio": "2027-05-28",
+    "fim": "2027-05-28",
+    "nome": "Ponto facultativo com suspensão do expediente e dos prazos",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria GP/TRT16 762/2026, art. 2º",
+    "fonte": "trt16-portaria-gp-762-2026"
+  },
+  {
+    "tribunais": [
+      "TRT16"
+    ],
+    "inicio": "2027-07-28",
+    "fim": "2027-07-28",
+    "nome": "Adesão do Maranhão à Independência do Brasil",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria GP/TRT16 762/2026, art. 1º e calendário anexo",
+    "fonte": "trt16-portaria-gp-762-2026"
+  },
+  {
+    "tribunais": [
+      "TRT16"
+    ],
+    "inicio": "2027-08-11",
+    "fim": "2027-08-11",
+    "nome": "Criação dos Cursos Jurídicos",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria GP/TRT16 762/2026, art. 1º e calendário anexo",
+    "fonte": "trt16-portaria-gp-762-2026"
+  },
+  {
+    "tribunais": [
+      "TRT16"
+    ],
+    "inicio": "2027-09-06",
+    "fim": "2027-09-06",
+    "nome": "Ponto facultativo com suspensão do expediente e dos prazos",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria GP/TRT16 762/2026, art. 2º",
+    "fonte": "trt16-portaria-gp-762-2026"
+  },
+  {
+    "tribunais": [
+      "TRT16"
+    ],
+    "inicio": "2027-10-11",
+    "fim": "2027-10-11",
+    "nome": "Ponto facultativo com suspensão do expediente e dos prazos",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria GP/TRT16 762/2026, art. 2º",
+    "fonte": "trt16-portaria-gp-762-2026"
+  },
+  {
+    "tribunais": [
+      "TRT16"
+    ],
+    "inicio": "2027-10-29",
+    "fim": "2027-10-29",
+    "nome": "Dia do Servidor Público (feriado transferido de 28/10)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria GP/TRT16 762/2026, art. 3º",
+    "fonte": "trt16-portaria-gp-762-2026"
+  },
+  {
+    "tribunais": [
+      "TRT16"
+    ],
+    "inicio": "2027-11-01",
+    "fim": "2027-11-02",
+    "nome": "Todos os Santos e Finados",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria GP/TRT16 762/2026, art. 1º e calendário anexo",
+    "fonte": "trt16-portaria-gp-762-2026"
+  },
+  {
+    "tribunais": [
+      "TRT16"
+    ],
+    "inicio": "2027-12-08",
+    "fim": "2027-12-08",
+    "nome": "Dia da Justiça",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria GP/TRT16 762/2026, art. 1º e calendário anexo",
+    "fonte": "trt16-portaria-gp-762-2026"
+  },
+  {
+    "tribunais": [
+      "TRT16"
+    ],
+    "inicio": "2027-12-20",
+    "fim": "2027-12-31",
+    "nome": "Recesso forense (Lei 5.010, art. 62, I)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria GP/TRT16 762/2026, art. 1º e calendário anexo",
+    "fonte": "trt16-portaria-gp-762-2026"
+  },
+  {
+    "tribunais": [
+      "TRT17"
+    ],
+    "inicio": "2027-01-02",
+    "fim": "2027-01-06",
+    "nome": "Recesso forense (Lei 5.010, art. 62, I)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Ato Presi Secor TRT17 59/2026, art. 1º",
+    "fonte": "trt17-ato-presi-secor-59-2026"
+  },
+  {
+    "tribunais": [
+      "TRT17"
+    ],
+    "inicio": "2027-02-08",
+    "fim": "2027-02-09",
+    "nome": "Carnaval (Lei 5.010, art. 62, III)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Ato Presi Secor TRT17 59/2026, art. 1º",
+    "fonte": "trt17-ato-presi-secor-59-2026"
+  },
+  {
+    "tribunais": [
+      "TRT17"
+    ],
+    "inicio": "2027-02-10",
+    "fim": "2027-02-10",
+    "nome": "Quarta-feira de Cinzas (o ato não a menciona; em 2026 houve ato próprio): só alerta",
+    "efeito": "nao_util",
+    "verificacao": "pendente",
+    "fundamento": "Ato Presi Secor TRT17 59/2026, art. 1º",
+    "fonte": "trt17-ato-presi-secor-59-2026"
+  },
+  {
+    "tribunais": [
+      "TRT17"
+    ],
+    "inicio": "2027-03-24",
+    "fim": "2027-03-26",
+    "nome": "Semana Santa (Lei 5.010, art. 62, II)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Ato Presi Secor TRT17 59/2026, art. 1º",
+    "fonte": "trt17-ato-presi-secor-59-2026"
+  },
+  {
+    "tribunais": [
+      "TRT17"
+    ],
+    "inicio": "2027-04-05",
+    "fim": "2027-04-05",
+    "nome": "Nossa Senhora da Penha (leis estaduais 3.599/1983 e 11.010/2019)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Ato Presi Secor TRT17 59/2026, art. 1º",
+    "fonte": "trt17-ato-presi-secor-59-2026"
+  },
+  {
+    "tribunais": [
+      "TRT17"
+    ],
+    "inicio": "2027-05-27",
+    "fim": "2027-05-27",
+    "nome": "Corpus Christi (feriado religioso)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Ato Presi Secor TRT17 59/2026, art. 1º",
+    "fonte": "trt17-ato-presi-secor-59-2026"
+  },
+  {
+    "tribunais": [
+      "TRT17"
+    ],
+    "inicio": "2027-08-11",
+    "fim": "2027-08-11",
+    "nome": "Criação dos Cursos Jurídicos (Lei 5.010, art. 62, IV)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Ato Presi Secor TRT17 59/2026, art. 1º",
+    "fonte": "trt17-ato-presi-secor-59-2026"
+  },
+  {
+    "tribunais": [
+      "TRT17"
+    ],
+    "inicio": "2027-10-29",
+    "fim": "2027-10-29",
+    "nome": "Dia do Servidor Público (ponto facultativo transferido de 28/10, com prazos prorrogados)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Ato Presi Secor TRT17 59/2026, arts. 3º e 4º",
+    "fonte": "trt17-ato-presi-secor-59-2026"
+  },
+  {
+    "tribunais": [
+      "TRT17"
+    ],
+    "inicio": "2027-11-01",
+    "fim": "2027-11-02",
+    "nome": "Todos os Santos e Finados (Lei 5.010, art. 62, IV)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Ato Presi Secor TRT17 59/2026, art. 1º",
+    "fonte": "trt17-ato-presi-secor-59-2026"
+  },
+  {
+    "tribunais": [
+      "TRT17"
+    ],
+    "inicio": "2027-12-08",
+    "fim": "2027-12-08",
+    "nome": "Dia da Justiça (Lei 5.010, art. 62, IV)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Ato Presi Secor TRT17 59/2026, art. 1º",
+    "fonte": "trt17-ato-presi-secor-59-2026"
+  },
+  {
+    "tribunais": [
+      "TRT17"
+    ],
+    "inicio": "2027-12-20",
+    "fim": "2027-12-31",
+    "nome": "Recesso forense (Lei 5.010, art. 62, I)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Ato Presi Secor TRT17 59/2026, art. 1º",
+    "fonte": "trt17-ato-presi-secor-59-2026"
+  },
+  {
+    "tribunais": [
+      "TRT18"
+    ],
+    "inicio": "2027-01-02",
+    "fim": "2027-01-06",
+    "nome": "Recesso forense (Lei 5.010, art. 62, I)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Regimento Interno do TRT18, art. 255",
+    "fonte": "trt18-regimento-interno"
+  },
+  {
+    "tribunais": [
+      "TRT18"
+    ],
+    "inicio": "2027-02-08",
+    "fim": "2027-02-09",
+    "nome": "Carnaval (Lei 5.010, art. 62, III)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Regimento Interno do TRT18, art. 255",
+    "fonte": "trt18-regimento-interno"
+  },
+  {
+    "tribunais": [
+      "TRT18"
+    ],
+    "inicio": "2027-02-10",
+    "fim": "2027-02-10",
+    "nome": "Quarta-feira de Cinzas (suspensão das atividades)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria TRT 18ª 3205/2026, art. 1º, I",
+    "fonte": "trt18-portaria-3205-2026"
+  },
+  {
+    "tribunais": [
+      "TRT18"
+    ],
+    "inicio": "2027-03-24",
+    "fim": "2027-03-28",
+    "nome": "Semana Santa (Lei 5.010, art. 62, II)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Regimento Interno do TRT18, art. 255",
+    "fonte": "trt18-regimento-interno"
+  },
+  {
+    "tribunais": [
+      "TRT18"
+    ],
+    "inicio": "2027-05-27",
+    "fim": "2027-05-27",
+    "nome": "Corpus Christi",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Regimento Interno do TRT18, art. 255",
+    "fonte": "trt18-regimento-interno"
+  },
+  {
+    "tribunais": [
+      "TRT18"
+    ],
+    "inicio": "2027-05-28",
+    "fim": "2027-05-28",
+    "nome": "Suspensão das atividades",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria TRT 18ª 3205/2026, art. 1º, II",
+    "fonte": "trt18-portaria-3205-2026"
+  },
+  {
+    "tribunais": [
+      "TRT18"
+    ],
+    "inicio": "2027-08-11",
+    "fim": "2027-08-11",
+    "nome": "Criação dos Cursos Jurídicos (Lei 5.010, art. 62, IV)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Regimento Interno do TRT18, art. 255",
+    "fonte": "trt18-regimento-interno"
+  },
+  {
+    "tribunais": [
+      "TRT18"
+    ],
+    "inicio": "2027-09-06",
+    "fim": "2027-09-06",
+    "nome": "Suspensão das atividades",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria TRT 18ª 3205/2026, art. 1º, III",
+    "fonte": "trt18-portaria-3205-2026"
+  },
+  {
+    "tribunais": [
+      "TRT18"
+    ],
+    "inicio": "2027-10-11",
+    "fim": "2027-10-11",
+    "nome": "Suspensão das atividades",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria TRT 18ª 3205/2026, art. 1º, IV",
+    "fonte": "trt18-portaria-3205-2026"
+  },
+  {
+    "tribunais": [
+      "TRT18"
+    ],
+    "inicio": "2027-10-28",
+    "fim": "2027-10-28",
+    "nome": "Dia do Servidor Público",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Regimento Interno do TRT18, art. 255",
+    "fonte": "trt18-regimento-interno"
+  },
+  {
+    "tribunais": [
+      "TRT18"
+    ],
+    "inicio": "2027-10-29",
+    "fim": "2027-10-29",
+    "nome": "Suspensão das atividades",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria TRT 18ª 3205/2026, art. 1º, V",
+    "fonte": "trt18-portaria-3205-2026"
+  },
+  {
+    "tribunais": [
+      "TRT18"
+    ],
+    "inicio": "2027-11-01",
+    "fim": "2027-11-02",
+    "nome": "Todos os Santos e Finados (Lei 5.010, art. 62, IV)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Regimento Interno do TRT18, art. 255",
+    "fonte": "trt18-regimento-interno"
+  },
+  {
+    "tribunais": [
+      "TRT18"
+    ],
+    "inicio": "2027-12-08",
+    "fim": "2027-12-08",
+    "nome": "Dia da Justiça (Lei 5.010, art. 62, IV)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Regimento Interno do TRT18, art. 255",
+    "fonte": "trt18-regimento-interno"
+  },
+  {
+    "tribunais": [
+      "TRT18"
+    ],
+    "inicio": "2027-12-20",
+    "fim": "2027-12-31",
+    "nome": "Recesso forense (Lei 5.010, art. 62, I)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Regimento Interno do TRT18, art. 255",
+    "fonte": "trt18-regimento-interno"
+  },
+  {
+    "tribunais": [
+      "TRT19"
+    ],
+    "inicio": "2027-01-02",
+    "fim": "2027-01-06",
+    "nome": "Recesso forense (Lei 5.010, art. 62, I)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Ato 124/GP/TRT 19ª/2026, art. 1º",
+    "fonte": "trt19-ato-124-2026"
+  },
+  {
+    "tribunais": [
+      "TRT19"
+    ],
+    "inicio": "2027-02-08",
+    "fim": "2027-02-09",
+    "nome": "Carnaval",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Ato 124/GP/TRT 19ª/2026, art. 1º",
+    "fonte": "trt19-ato-124-2026"
+  },
+  {
+    "tribunais": [
+      "TRT19"
+    ],
+    "inicio": "2027-02-10",
+    "fim": "2027-02-10",
+    "nome": "Quarta-feira de Cinzas",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Ato 124/GP/TRT 19ª/2026, art. 1º",
+    "fonte": "trt19-ato-124-2026"
+  },
+  {
+    "tribunais": [
+      "TRT19"
+    ],
+    "inicio": "2027-03-24",
+    "fim": "2027-03-26",
+    "nome": "Semana Santa",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Ato 124/GP/TRT 19ª/2026, art. 1º",
+    "fonte": "trt19-ato-124-2026"
+  },
+  {
+    "tribunais": [
+      "TRT19"
+    ],
+    "inicio": "2027-05-27",
+    "fim": "2027-05-27",
+    "nome": "Corpus Christi",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Ato 124/GP/TRT 19ª/2026, art. 1º",
+    "fonte": "trt19-ato-124-2026"
+  },
+  {
+    "tribunais": [
+      "TRT19"
+    ],
+    "inicio": "2027-06-24",
+    "fim": "2027-06-24",
+    "nome": "São João (Lei estadual 5.508/1993)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Ato 124/GP/TRT 19ª/2026, art. 1º",
+    "fonte": "trt19-ato-124-2026"
+  },
+  {
+    "tribunais": [
+      "TRT19"
+    ],
+    "inicio": "2027-06-29",
+    "fim": "2027-06-29",
+    "nome": "São Pedro (Lei estadual 5.509/1993)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Ato 124/GP/TRT 19ª/2026, art. 1º",
+    "fonte": "trt19-ato-124-2026"
+  },
+  {
+    "tribunais": [
+      "TRT19"
+    ],
+    "inicio": "2027-08-11",
+    "fim": "2027-08-11",
+    "nome": "Criação dos Cursos Jurídicos, Dia da Magistratura e do Advogado",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Ato 124/GP/TRT 19ª/2026, art. 1º",
+    "fonte": "trt19-ato-124-2026"
+  },
+  {
+    "tribunais": [
+      "TRT19"
+    ],
+    "inicio": "2027-09-16",
+    "fim": "2027-09-16",
+    "nome": "Emancipação Política de Alagoas",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Ato 124/GP/TRT 19ª/2026, art. 1º",
+    "fonte": "trt19-ato-124-2026"
+  },
+  {
+    "tribunais": [
+      "TRT19"
+    ],
+    "inicio": "2027-10-29",
+    "fim": "2027-10-29",
+    "nome": "Dia do Servidor Público",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Ato 124/GP/TRT 19ª/2026, art. 1º",
+    "fonte": "trt19-ato-124-2026"
+  },
+  {
+    "tribunais": [
+      "TRT19"
+    ],
+    "inicio": "2027-11-01",
+    "fim": "2027-11-02",
+    "nome": "Todos os Santos e Finados",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Ato 124/GP/TRT 19ª/2026, art. 1º",
+    "fonte": "trt19-ato-124-2026"
+  },
+  {
+    "tribunais": [
+      "TRT19"
+    ],
+    "inicio": "2027-12-08",
+    "fim": "2027-12-08",
+    "nome": "Dia da Justiça",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Ato 124/GP/TRT 19ª/2026, art. 1º",
+    "fonte": "trt19-ato-124-2026"
+  },
+  {
+    "tribunais": [
+      "TRT19"
+    ],
+    "inicio": "2027-12-20",
+    "fim": "2027-12-31",
+    "nome": "Recesso forense (Lei 5.010, art. 62, I)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Ato 124/GP/TRT 19ª/2026, art. 1º",
+    "fonte": "trt19-ato-124-2026"
+  },
+  {
+    "tribunais": [
+      "TRT22"
+    ],
+    "inicio": "2027-01-02",
+    "fim": "2027-01-06",
+    "nome": "Recesso forense (Lei 5.010, art. 62, I)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Ato GP TRT22 154/2026, art. 1º",
+    "fonte": "trt22-ato-gp-154-2026"
+  },
+  {
+    "tribunais": [
+      "TRT22"
+    ],
+    "inicio": "2027-02-08",
+    "fim": "2027-02-09",
+    "nome": "Carnaval (Lei 5.010, art. 62, III)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Ato GP TRT22 154/2026, art. 1º",
+    "fonte": "trt22-ato-gp-154-2026"
+  },
+  {
+    "tribunais": [
+      "TRT22"
+    ],
+    "inicio": "2027-02-10",
+    "fim": "2027-02-10",
+    "nome": "Quarta-feira de Cinzas (suspensão das atividades)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Ato GP TRT22 154/2026, art. 2º",
+    "fonte": "trt22-ato-gp-154-2026"
+  },
+  {
+    "tribunais": [
+      "TRT22"
+    ],
+    "inicio": "2027-03-24",
+    "fim": "2027-03-28",
+    "nome": "Semana Santa (Lei 5.010, art. 62, II)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Ato GP TRT22 154/2026, art. 1º",
+    "fonte": "trt22-ato-gp-154-2026"
+  },
+  {
+    "tribunais": [
+      "TRT22"
+    ],
+    "inicio": "2027-05-27",
+    "fim": "2027-05-27",
+    "nome": "Corpus Christi",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Ato GP TRT22 154/2026, art. 1º",
+    "fonte": "trt22-ato-gp-154-2026"
+  },
+  {
+    "tribunais": [
+      "TRT22"
+    ],
+    "inicio": "2027-05-28",
+    "fim": "2027-05-28",
+    "nome": "Ponto facultativo (dia não computado nos prazos)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Ato GP TRT22 154/2026, art. 3º, I e § 2º",
+    "fonte": "trt22-ato-gp-154-2026"
+  },
+  {
+    "tribunais": [
+      "TRT22"
+    ],
+    "inicio": "2027-08-11",
+    "fim": "2027-08-11",
+    "nome": "Criação dos Cursos Jurídicos (Lei 5.010, art. 62, IV)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Ato GP TRT22 154/2026, art. 1º",
+    "fonte": "trt22-ato-gp-154-2026"
+  },
+  {
+    "tribunais": [
+      "TRT22"
+    ],
+    "inicio": "2027-09-06",
+    "fim": "2027-09-06",
+    "nome": "Ponto facultativo (dia não computado nos prazos)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Ato GP TRT22 154/2026, art. 3º, II e § 2º",
+    "fonte": "trt22-ato-gp-154-2026"
+  },
+  {
+    "tribunais": [
+      "TRT22"
+    ],
+    "inicio": "2027-10-11",
+    "fim": "2027-10-11",
+    "nome": "Ponto facultativo (dia não computado nos prazos)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Ato GP TRT22 154/2026, art. 3º, III e § 2º",
+    "fonte": "trt22-ato-gp-154-2026"
+  },
+  {
+    "tribunais": [
+      "TRT22"
+    ],
+    "inicio": "2027-10-19",
+    "fim": "2027-10-19",
+    "nome": "Dia do Piauí (Lei estadual 176/1937)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Ato GP TRT22 154/2026, art. 1º",
+    "fonte": "trt22-ato-gp-154-2026"
+  },
+  {
+    "tribunais": [
+      "TRT22"
+    ],
+    "inicio": "2027-10-28",
+    "fim": "2027-10-28",
+    "nome": "Dia do Servidor Público",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Ato GP TRT22 154/2026, art. 1º",
+    "fonte": "trt22-ato-gp-154-2026"
+  },
+  {
+    "tribunais": [
+      "TRT22"
+    ],
+    "inicio": "2027-11-01",
+    "fim": "2027-11-02",
+    "nome": "Todos os Santos e Finados (Lei 5.010, art. 62, IV)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Ato GP TRT22 154/2026, art. 1º",
+    "fonte": "trt22-ato-gp-154-2026"
+  },
+  {
+    "tribunais": [
+      "TRT22"
+    ],
+    "inicio": "2027-12-08",
+    "fim": "2027-12-08",
+    "nome": "Dia da Justiça (Lei 5.010, art. 62, IV)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Ato GP TRT22 154/2026, art. 1º",
+    "fonte": "trt22-ato-gp-154-2026"
+  },
+  {
+    "tribunais": [
+      "TRT22"
+    ],
+    "inicio": "2027-12-20",
+    "fim": "2027-12-31",
+    "nome": "Recesso forense (Lei 5.010, art. 62, I)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Ato GP TRT22 154/2026, art. 1º",
+    "fonte": "trt22-ato-gp-154-2026"
+  },
+  {
+    "tribunais": [
+      "TRT23"
+    ],
+    "inicio": "2027-01-02",
+    "fim": "2027-01-06",
+    "nome": "Recesso forense (Lei 5.010, art. 62, I)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria Conjunta TRT CORREG GP TRT23 13/2026, Anexo",
+    "fonte": "trt23-portaria-conjunta-13-2026"
+  },
+  {
+    "tribunais": [
+      "TRT23"
+    ],
+    "inicio": "2027-02-08",
+    "fim": "2027-02-10",
+    "nome": "Carnaval (feriado regimental, segunda a quarta-feira)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria Conjunta TRT CORREG GP TRT23 13/2026, Anexo",
+    "fonte": "trt23-portaria-conjunta-13-2026"
+  },
+  {
+    "tribunais": [
+      "TRT23"
+    ],
+    "inicio": "2027-03-24",
+    "fim": "2027-03-26",
+    "nome": "Semana Santa (feriado regimental)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria Conjunta TRT CORREG GP TRT23 13/2026, Anexo",
+    "fonte": "trt23-portaria-conjunta-13-2026"
+  },
+  {
+    "tribunais": [
+      "TRT23"
+    ],
+    "inicio": "2027-05-27",
+    "fim": "2027-05-27",
+    "nome": "Corpus Christi (feriado regimental)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria Conjunta TRT CORREG GP TRT23 13/2026, Anexo",
+    "fonte": "trt23-portaria-conjunta-13-2026"
+  },
+  {
+    "tribunais": [
+      "TRT23"
+    ],
+    "inicio": "2027-08-11",
+    "fim": "2027-08-11",
+    "nome": "Dia do Advogado (feriado regimental)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria Conjunta TRT CORREG GP TRT23 13/2026, Anexo",
+    "fonte": "trt23-portaria-conjunta-13-2026"
+  },
+  {
+    "tribunais": [
+      "TRT23"
+    ],
+    "inicio": "2027-10-28",
+    "fim": "2027-10-28",
+    "nome": "Dia do Servidor Público (feriado regimental)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria Conjunta TRT CORREG GP TRT23 13/2026, Anexo",
+    "fonte": "trt23-portaria-conjunta-13-2026"
+  },
+  {
+    "tribunais": [
+      "TRT23"
+    ],
+    "inicio": "2027-11-01",
+    "fim": "2027-11-02",
+    "nome": "Todos os Santos (feriado regimental) e Finados",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria Conjunta TRT CORREG GP TRT23 13/2026, Anexo",
+    "fonte": "trt23-portaria-conjunta-13-2026"
+  },
+  {
+    "tribunais": [
+      "TRT23"
+    ],
+    "inicio": "2027-12-08",
+    "fim": "2027-12-08",
+    "nome": "Dia da Justiça (feriado regimental)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria Conjunta TRT CORREG GP TRT23 13/2026, Anexo",
+    "fonte": "trt23-portaria-conjunta-13-2026"
+  },
+  {
+    "tribunais": [
+      "TRT23"
+    ],
+    "inicio": "2027-12-20",
+    "fim": "2027-12-31",
+    "nome": "Recesso forense (Lei 5.010, art. 62, I)",
+    "efeito": "nao_util",
+    "verificacao": "ato_do_tribunal",
+    "fundamento": "Portaria Conjunta TRT CORREG GP TRT23 13/2026, Anexo",
+    "fonte": "trt23-portaria-conjunta-13-2026"
   }
 ];
 
@@ -3907,7 +6888,10 @@ export const PONTOS_FACULTATIVOS_TRTS: Record<string, string[]> = {
     "2026-12-07"
   ],
   "TRT8": [
-    "2026-02-18"
+    "2026-02-18",
+    "2027-02-10",
+    "2027-05-27",
+    "2027-10-29"
   ],
   "TRT10": [
     "2026-10-28",
@@ -3956,91 +6940,126 @@ export const PONTOS_FACULTATIVOS_TRTS: Record<string, string[]> = {
 export const COBERTURA_TRTS: Record<string, { anos: number[]; fontes: Array<keyof typeof FONTES_TRTS> }> = {
   "TRT7": {
     "anos": [
-      2026
+      2026,
+      2027
     ],
     "fontes": [
-      "trt7-portaria-518-2025"
+      "trt7-portaria-518-2025",
+      "trt7-portaria-516-2026",
+      "trt7-portaria-550-2026",
+      "tst-ato-conjunto-82-2026"
     ]
   },
   "TRT4": {
     "anos": [
-      2026
+      2026,
+      2027
     ],
     "fontes": [
       "trt4-portaria-8-2025",
-      "trt4-ra-10-2026"
+      "trt4-ra-10-2026",
+      "trt4-portaria-13-2026",
+      "tst-ato-conjunto-82-2026"
     ]
   },
   "TRT6": {
     "anos": [
-      2026
+      2026,
+      2027
     ],
     "fontes": [
-      "trt6-portaria-495-2025"
+      "trt6-portaria-495-2025",
+      "trt6-portaria-391-2026",
+      "tst-ato-conjunto-82-2026"
     ]
   },
   "TRT15": {
     "anos": [
-      2026
+      2026,
+      2027
     ],
     "fontes": [
-      "trt15-portaria-gp-cr-16-2025"
+      "trt15-portaria-gp-cr-16-2025",
+      "trt15-portaria-gp-cr-10-2026",
+      "tst-ato-conjunto-82-2026"
     ]
   },
   "TRT12": {
     "anos": [
-      2026
+      2026,
+      2027
     ],
     "fontes": [
-      "trt12-portaria-seap-191-2024"
+      "trt12-portaria-seap-191-2024",
+      "trt12-portaria-seap-165-2025",
+      "tst-ato-conjunto-82-2026"
     ]
   },
   "TRT1": {
     "anos": [
-      2026
+      2026,
+      2027
     ],
     "fontes": [
-      "trt1-ato-109-2025"
+      "trt1-ato-109-2025",
+      "trt1-ato-147-2026",
+      "trt1-ato-149-2026",
+      "tst-ato-conjunto-82-2026"
     ]
   },
   "TRT2": {
     "anos": [
-      2026
+      2026,
+      2027
     ],
     "fontes": [
-      "trt2-portaria-gp-50-2025"
+      "trt2-portaria-gp-50-2025",
+      "trt2-portaria-gp-19-2026",
+      "tst-ato-conjunto-82-2026"
     ]
   },
   "TRT3": {
     "anos": [
-      2026
+      2026,
+      2027
     ],
     "fontes": [
-      "trt3-ra-109-2025"
+      "trt3-ra-109-2025",
+      "trt3-ra-193-2026",
+      "tst-ato-conjunto-82-2026"
     ]
   },
   "TRT5": {
     "anos": [
-      2026
+      2026,
+      2027
     ],
     "fontes": [
-      "trt5-ra-37-2025"
+      "trt5-ra-37-2025",
+      "trt5-ra-23-2026",
+      "tst-ato-conjunto-82-2026"
     ]
   },
   "TRT8": {
     "anos": [
-      2026
+      2026,
+      2027
     ],
     "fontes": [
-      "trt8-calendario-2026"
+      "trt8-calendario-2026",
+      "trt8-portaria-presi-844-2026",
+      "tst-ato-conjunto-82-2026"
     ]
   },
   "TRT10": {
     "anos": [
-      2026
+      2026,
+      2027
     ],
     "fontes": [
-      "trt10-calendario-2026"
+      "trt10-calendario-2026",
+      "trt10-ra-61-2026",
+      "tst-ato-conjunto-82-2026"
     ]
   },
   "TRT14": {
@@ -4054,10 +7073,13 @@ export const COBERTURA_TRTS: Record<string, { anos: number[]; fontes: Array<keyo
   },
   "TRT19": {
     "anos": [
-      2026
+      2026,
+      2027
     ],
     "fontes": [
-      "trt19-ato-170-2025"
+      "trt19-ato-170-2025",
+      "trt19-ato-124-2026",
+      "tst-ato-conjunto-82-2026"
     ]
   },
   "TRT20": {
@@ -4070,18 +7092,24 @@ export const COBERTURA_TRTS: Record<string, { anos: number[]; fontes: Array<keyo
   },
   "TRT23": {
     "anos": [
-      2026
+      2026,
+      2027
     ],
     "fontes": [
-      "trt23-portaria-conjunta-007-2026"
+      "trt23-portaria-conjunta-007-2026",
+      "trt23-portaria-conjunta-13-2026",
+      "tst-ato-conjunto-82-2026"
     ]
   },
   "TRT16": {
     "anos": [
-      2026
+      2026,
+      2027
     ],
     "fontes": [
-      "trt16-portaria-gp-681-2025"
+      "trt16-portaria-gp-681-2025",
+      "trt16-portaria-gp-762-2026",
+      "tst-ato-conjunto-82-2026"
     ]
   },
   "TRT24": {
@@ -4094,10 +7122,13 @@ export const COBERTURA_TRTS: Record<string, { anos: number[]; fontes: Array<keyo
   },
   "TRT22": {
     "anos": [
-      2026
+      2026,
+      2027
     ],
     "fontes": [
-      "trt22-ato-gp-184-2025"
+      "trt22-ato-gp-184-2025",
+      "trt22-ato-gp-154-2026",
+      "tst-ato-conjunto-82-2026"
     ]
   },
   "TRT11": {
@@ -4110,10 +7141,15 @@ export const COBERTURA_TRTS: Record<string, { anos: number[]; fontes: Array<keyo
   },
   "TRT9": {
     "anos": [
-      2026
+      2026,
+      2027
     ],
     "fontes": [
-      "trt9-calendario-2026"
+      "trt9-calendario-2026",
+      "trt9-regimento-interno",
+      "trt9-portaria-pres-correg-3-2026",
+      "trt9-portaria-pres-correg-14-2026",
+      "tst-ato-conjunto-82-2026"
     ]
   },
   "TRT21": {
@@ -4126,10 +7162,32 @@ export const COBERTURA_TRTS: Record<string, { anos: number[]; fontes: Array<keyo
   },
   "TRT17": {
     "anos": [
-      2026
+      2026,
+      2027
     ],
     "fontes": [
-      "trt17-ato-presi-secor-44-2025"
+      "trt17-ato-presi-secor-44-2025",
+      "trt17-ato-presi-secor-59-2026",
+      "tst-ato-conjunto-82-2026"
+    ]
+  },
+  "TRT13": {
+    "anos": [
+      2027
+    ],
+    "fontes": [
+      "trt13-ato-sgp-156-2026",
+      "tst-ato-conjunto-82-2026"
+    ]
+  },
+  "TRT18": {
+    "anos": [
+      2027
+    ],
+    "fontes": [
+      "trt18-regimento-interno",
+      "trt18-portaria-3205-2026",
+      "tst-ato-conjunto-82-2026"
     ]
   }
 };

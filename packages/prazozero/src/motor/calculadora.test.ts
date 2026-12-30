@@ -90,9 +90,37 @@ describe('MotorPrazoZero - Testes Processuais Reais (Sem Mocks)', () => {
     assert.strictEqual(resultado.calendarioVerificado, true);
   });
 
-  it('9 de julho no TJSP em 2027: sem provimento publicado, o dia segue pendente (tabela estadual)', () => {
-    const r = motor.calcularPrazo({ dataEvento: '2027-07-08', tipoEvento: 'publicacao', diasPrazo: 5, tribunalId: 'TJSP', modo: 'completo' });
-    const item = r.memoriaCalculo.find(m => m.data === '2027-07-09');
+  it('TJSP: 15 dias úteis publicados em 18/12/2026 atravessam o recesso e o Carnaval de 2027 com selo (Provimento CSM 2.850/2026)', () => {
+    const r = motor.calcularPrazo({ dataEvento: '2026-12-18', tipoEvento: 'publicacao', diasPrazo: 15, tribunalId: 'TJSP' });
+    assert.strictEqual(r.dataVencimentoFinal, '2027-02-12');
+    assert.strictEqual(r.calendarioVerificado, true);
+    assert.strictEqual(r.alternativa, undefined);
+    assert.ok(r.fontesCalendario?.some(f => f.ato.includes('2.850/2026')));
+    for (const dia of ['2027-02-08', '2027-02-09']) assert.strictEqual(r.memoriaCalculo.find(m => m.data === dia)?.verificacao, 'ato_do_tribunal');
+  });
+
+  it('STF em 2027: o ato vai só até setembro, então o selo acaba em 30/09/2027 e o aviso diz isso', () => {
+    const dentro = motor.calcularPrazo({ dataEvento: '2027-09-08', tipoEvento: 'publicacao', diasPrazo: 15, tribunalId: 'STF' });
+    assert.strictEqual(dentro.dataVencimentoFinal, '2027-09-29');
+    assert.strictEqual(dentro.calendarioVerificado, true);
+    const fora = motor.calcularPrazo({ dataEvento: '2027-09-20', tipoEvento: 'publicacao', diasPrazo: 15, tribunalId: 'STF' });
+    assert.strictEqual(fora.dataVencimentoFinal, '2027-10-11');
+    assert.strictEqual(fora.calendarioVerificado, false);
+    assert.strictEqual(fora.fontesCalendario, undefined);
+    assert.ok(fora.avisos.some(a => a.includes('conferido só até 30/09/2027') && a.includes('vai até 11/10/2027')));
+  });
+
+  it('Justiça do Trabalho: 21 e 22/01/2027 não contam no TST e em nenhum TRT, com ou sem o calendário do ano lido', () => {
+    for (const tribunalId of ['TST', ...Array.from({ length: 24 }, (_, i) => `TRT${i + 1}`)]) {
+      const r = motor.calcularPrazo({ dataEvento: '2026-12-18', tipoEvento: 'publicacao', diasPrazo: 1, tribunalId, regime: 'clt_dias_uteis' });
+      assert.strictEqual(r.dataVencimentoFinal, '2027-01-25', tribunalId);
+    }
+    assert.strictEqual(motor.calcularPrazo({ dataEvento: '2026-12-18', tipoEvento: 'publicacao', diasPrazo: 1, tribunalId: 'TJSP' }).dataVencimentoFinal, '2027-01-21');
+  });
+
+  it('9 de julho no TJSP em 2029: sem provimento publicado, o dia segue pendente (tabela estadual)', () => {
+    const r = motor.calcularPrazo({ dataEvento: '2029-07-06', tipoEvento: 'publicacao', diasPrazo: 5, tribunalId: 'TJSP', modo: 'completo' });
+    const item = r.memoriaCalculo.find(m => m.data === '2029-07-09');
     assert.strictEqual(item?.status, 'feriado');
     assert.strictEqual(item?.verificacao, 'pendente');
     assert.strictEqual(r.calendarioVerificado, false);
@@ -100,16 +128,16 @@ describe('MotorPrazoZero - Testes Processuais Reais (Sem Mocks)', () => {
 
   it('modo conservador (padrão) mostra a data mais cedo e descreve a alternativa com o dia pendente', () => {
     const r = motor.calcularPrazo({
-      dataEvento: '2027-07-08',
+      dataEvento: '2029-07-06',
       tipoEvento: 'publicacao',
       diasPrazo: 5,
       tribunalId: 'TJSP'
     });
 
     assert.strictEqual(r.modo, 'conservador');
-    assert.strictEqual(r.dataVencimentoFinal, '2027-07-15');
-    assert.strictEqual(r.alternativa?.dataVencimentoFinal, '2027-07-16');
-    assert.deepStrictEqual(r.alternativa?.eventosPendentes.map(e => e.data), ['2027-07-09']);
+    assert.strictEqual(r.dataVencimentoFinal, '2029-07-13');
+    assert.strictEqual(r.alternativa?.dataVencimentoFinal, '2029-07-16');
+    assert.deepStrictEqual(r.alternativa?.eventosPendentes.map(e => e.data), ['2029-07-09']);
     assert.ok(r.avisos.some(a => a.includes('data mais cedo')));
     assert.ok(r.certidaoAuditavel.includes('Atenção'));
     assert.strictEqual(r.calendarioVerificado, false);
@@ -205,7 +233,7 @@ describe('MotorPrazoZero - Testes Processuais Reais (Sem Mocks)', () => {
     assert.ok(suspenso.avisos.some(a => a.startsWith('Prazo criminal suspenso de 20/12 a 20/01 (CPP, art. 798-A)') && a.includes('Não se suspende em processo com réu preso')));
 
     const preso = motor.calcularPrazo({ ...base, excecaoSuspensaoCriminal: true });
-    assert.strictEqual(preso.dataVencimentoFinal, '2027-01-04', 'sem suspensão: vence no domingo 20/12; 21 a 31/12 são recesso sem expediente no TJSP');
+    assert.strictEqual(preso.dataVencimentoFinal, '2027-01-07', 'sem suspensão: vence no domingo 20/12; 21/12 a 06/01 são recesso sem expediente no TJSP');
     assert.ok(preso.avisos.some(a => a.startsWith('Exceção do CPP, art. 798-A')));
     assert.ok(!preso.memoriaCalculo.some(m => m.status === 'recesso_forense'));
   });
@@ -335,7 +363,7 @@ describe('Task 2.5: modo conservador entre disponibilização/publicação, vira
       regime: 'cpp_dias_corridos',
       excecaoSuspensaoCriminal: true
     });
-    assert.strictEqual(em2026.dataVencimentoFinal, '2027-01-04');
+    assert.strictEqual(em2026.dataVencimentoFinal, '2027-01-07', 'recesso do TJPE até 06/01/2027 (Ato 1502/2026)');
 
     const em2025 = motor.calcularPrazo({
       dataEvento: '2025-12-15',
