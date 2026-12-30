@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import Paineis from '@/components/Paineis';
 import { Bookmark, Check, ExternalLink, Search } from 'lucide-react';
+import manifestoStj from '@ratione/tesemap/manifesto-stj.json';
 import PageHeader from '../../components/PageHeader';
 import Notice from '../../components/Notice';
 import EmptyState from '../../components/EmptyState';
@@ -12,7 +13,7 @@ import { useSalvar } from '../../lib/useSalvar';
 import { rotuloSalvar } from '../../lib/rotuloSalvar';
 import { lerBusca, lerTeseMap, urlDoNormaViva, urlDoTeseMap } from '../../lib/parametrosSalvos';
 import { obterSupabase } from '../../lib/supabase/client';
-import { abrirNo, aplicacaoDoNo, buscarNos, citacoesDoNo, coberturaPorExtenso, ESPECIES, especieDoNo, especiesDoTribunal, lerCobertura, ligadosPelasFontes, resumoDoNo, textoDoTotalDeAplicacao, type Cobertura, type NoLigado, type NoTese, type Vizinhanca } from '../../lib/tesemap';
+import { abrirNo, aplicacaoDoNo, avisoDeQuarentena, buscarNos, citacoesDoNo, coberturaPorExtenso, ESPECIES, especieDoNo, especiesDoTribunal, lerCobertura, ligadosPelasFontes, numerosEmFaixas, resumoDoNo, textoDoTotalDeAplicacao, type Cobertura, type NoLigado, type NoTese, type QuarentenaDoStj, type Vizinhanca } from '../../lib/tesemap';
 import FaixaDoCaso from '../../components/FaixaDoCaso';
 import RelacaoComOCaso from '../../components/RelacaoComOCaso';
 import ExplicacaoDoPrecedente from '../../components/ExplicacaoDoPrecedente';
@@ -30,6 +31,10 @@ const ROTULO_TIPO: Record<string, string> = {
   tema: 'Tema', questao: 'Questão jurídica', tese: 'Tese', precedente: 'Precedente', sumula: 'Súmula', dispositivo: 'Dispositivo',
   conceito: 'Conceito', excecao: 'Exceção', distinguishing: 'Distinguishing', superacao: 'Superação'
 };
+
+const QUARENTENA: QuarentenaDoStj = manifestoStj.quarentena;
+const AVISO_DE_QUARENTENA = avisoDeQuarentena(QUARENTENA, manifestoStj.lidoEm, dataCurta);
+const NUMEROS_EM_QUARENTENA = numerosEmFaixas([...QUARENTENA.novos, ...QUARENTENA.mantidos].map(q => q.numero));
 
 const texto = (v: unknown): string | null => (typeof v === 'string' && v.trim() ? v.trim() : null);
 
@@ -185,6 +190,15 @@ export default function TeseMapPage() {
         <p>
           Reúne {declarada}. Atualizado em {atualizado ? dataCurta(atualizado) : '—'}.
         </p>
+        {AVISO_DE_QUARENTENA && (
+          <div className="mt-2" data-testid="quarentena">
+            <p>{AVISO_DE_QUARENTENA}</p>
+            <details className="mt-1">
+              <summary className="cursor-pointer text-ink-mute hover:text-ink">Números que o STJ deu a esses registros</summary>
+              <p className="mt-1">{NUMEROS_EM_QUARENTENA}. Consulte-os no site do STJ.</p>
+            </details>
+          </div>
+        )}
         <details className="mt-1">
           <summary className="cursor-pointer text-ink-mute hover:text-ink">Fontes</summary>
           <p className="mt-1">STJ, Dados Abertos (licença CC BY); STF, Portal da Transparência e base de jurisprudência.</p>

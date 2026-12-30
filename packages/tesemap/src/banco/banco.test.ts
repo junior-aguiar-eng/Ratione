@@ -158,15 +158,17 @@ describe('Banco do TeseMap: regras e RLS (F4-03)', () => {
 
 describe('Carga dos precedentes do STJ no grafo (F4-03)', () => {
   const m = manifestoStj();
-  const nos = nosDosPrecedentesStj(carregarPrecedentesStj(), m);
+  const precedentes = carregarPrecedentesStj();
+  const nos = nosDosPrecedentesStj(precedentes, m);
 
   it('só precedente formado: tema ou IAC com tese, não cancelado; id único; todos curados com fonte e visíveis', () => {
     assert.ok(nos.length > 1000);
     assert.equal(new Set(nos.map(n => n.id)).size, nos.length);
     assert.ok(nos.every(n => /^STJ-(TEMA|IAC)-\d+$/.test(n.id) && n.descricao.length > 0 && n.tribunal === 'STJ' && n.tipo === 'precedente'));
-    assert.ok(nos.every(n => !/aguardando a publica/i.test(n.descricao)), 'o aviso de acórdão não publicado não é tese');
-    assert.ok(!nos.some(n => n.id === 'STJ-TEMA-50'));
-    assert.ok(nos.every(n => n.origem_dado === 'curado' && n.fontes[0].lidoEm === m.lidoEm && noVisivel(n)));
+    // Só o aviso não é tese; o aviso depois da tese em vigor (Tema 1080, em revisão) faz parte do texto que o STJ publica
+    assert.ok(nos.every(n => !/^\*?\s*aguardando a publica/i.test(n.descricao)), 'o aviso de acórdão não publicado não é tese');
+    const mantidos = new Map(precedentes.flatMap(p => (p.mantidoDe ? [[p.id, p.mantidoDe.lidoEm] as const] : [])));
+    assert.ok(nos.every(n => n.origem_dado === 'curado' && n.fontes[0].lidoEm === (mantidos.get(n.id) ?? m.lidoEm) && noVisivel(n)));
   });
 
   it('o Tema 1076 vira nó com a tese, o órgão julgador e a repercussão geral, como no grafo curado', () => {

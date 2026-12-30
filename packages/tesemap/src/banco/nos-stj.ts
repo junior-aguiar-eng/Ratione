@@ -6,23 +6,17 @@
  */
 import { NoBancoSchema, type NoBanco } from './esquemas';
 import type { CitacaoNormativa } from './citacoes';
-import { linkOficialDoTema } from '../stj/corpus';
+import { fonteDoPrecedente, linkOficialDoTema } from '../stj/corpus';
 import type { ManifestoStj } from '../stj/coletar';
-import { temTeseFirmada, type PrecedenteStj } from '../stj/precedentes';
+import { entraNoGrafo, type PrecedenteStj } from '../stj/precedentes';
 
 /** `citacoes` extrai, de um texto, os dispositivos do NormaViva que ele cita (ver `citacoes.ts`); sem ela, o nó sai sem atalhos. */
 export function nosDosPrecedentesStj(precedentes: PrecedenteStj[], m: ManifestoStj, citacoes: (texto: string) => CitacaoNormativa[] = () => []): NoBanco[] {
-  const fonte = {
-    id: 'stj-dados-abertos-precedentes-qualificados',
-    ato: `Dados Abertos do STJ, conjunto "${m.titulo}" (${m.licenca})`,
-    url: m.paginaUrl,
-    lido: `Temas.csv (modificado em ${m.arquivos.find(a => a.nome === 'Temas.csv')?.modificadoEm ?? 'data não informada'}) e Processos.csv; importação mecânica do arquivo oficial`,
-    lidoEm: m.lidoEm
-  };
   return precedentes
-    .filter(p => temTeseFirmada(p) && !p.cancelado && (p.tipo === 'Tema' || p.tipo === 'IAC'))
-    .map(p =>
-      NoBancoSchema.parse({
+    .filter(entraNoGrafo)
+    .map(p => {
+      const fonte = fonteDoPrecedente(p, m);
+      return NoBancoSchema.parse({
         id: p.id,
         tipo: 'precedente',
         rotulo: p.tipo === 'Tema' ? `Tema ${p.numero} do STJ` : `IAC ${p.numero} do STJ`,
@@ -50,9 +44,9 @@ export function nosDosPrecedentesStj(precedentes: PrecedenteStj[], m: ManifestoS
         fontes: [fonte],
         validado_por: null,
         validado_em: null,
-        atualizado_em: m.lidoEm
-      })
-    );
+        atualizado_em: fonte.lidoEm
+      });
+    });
 }
 
 /** Números de tema de repercussão geral do STF que os nós do STJ ligam (`detalhes.repercussaoGeral`), para o STF trazer a outra ponta. */
