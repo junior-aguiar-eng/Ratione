@@ -1,6 +1,8 @@
 # Calendários por tribunal: registro de leitura (F2-04)
 
-> Este é o registro tribunal a tribunal que estava na linha **F2-04** do [`PLANO.md`](../PLANO.md) até 04/11/2026; foi movido para cá, **sem mudar o conteúdo**, para o plano voltar a ser legível. O estado atual (o que falta para cada selo) fica no F2-18 do plano; as fontes, em [`VERIFICACAO_FONTES.md`](VERIFICACAO_FONTES.md) §11; o método, em [`METODO_CALENDARIO_FORENSE.md`](METODO_CALENDARIO_FORENSE.md). Os números de cenários citados abaixo são os da data de cada registro; o total atual já está fechado com **415 de 415 cenários validados** (0 pendentes) em [`REVISAO_CENARIOS.md`](REVISAO_CENARIOS.md).
+> Este é o registro tribunal a tribunal que estava na linha **F2-04** do [`PLANO.md`](../PLANO.md) até 04/11/2026; foi movido para cá, **sem mudar o conteúdo**, para o plano voltar a ser legível. O estado atual (o que falta para cada selo) fica no F2-18 do plano; as fontes, em [`VERIFICACAO_FONTES.md`](VERIFICACAO_FONTES.md) §11; o método, em [`METODO_CALENDARIO_FORENSE.md`](METODO_CALENDARIO_FORENSE.md). Os números de cenários citados abaixo são os da data de cada registro; o total atual está em [`REVISAO_CENARIOS.md`](REVISAO_CENARIOS.md) (29/12/2026: 523 cenários, 408 validados e 115 pendentes, estes por causa da carga de 2027).
+
+## 2026
 
 - **TJSP e TJMG (2026) com ato lido e selo**;
 - **TJAL com selo 2026** (recesso de junho de 2026 de 22 a 30/06 pela notícia oficial, lida em 28/10/2026; 28/08 pendente);
@@ -36,3 +38,27 @@
 - **TST carregado com selo 2026 (28/10/2026)** pelo Ato Conjunto TST.CSJT.GP 5/2026 (anexo do Ato Conjunto 61/2025), lido por inteiro: aplica o art. 62 da Lei 5.010 e tem os mesmos sete pontos facultativos de STF e STJ (efeito igual ao deles, a validar); férias coletivas de julho dos Ministros não modeladas. 8 cenários do TST (4 novos e 4 refeitos) aguardam validação.
 - **TRTs: os 24 carregados em 28/10/2026**, 22 com selo 2026 e 2 sem selo (TRT13 e TRT18, só os dias que os atos lidos citam); TRT8, TRT10, TRT11, TRT20 e TRT24 pelo calendário institucional, sem o ato. O dado dos calendários fica em `cenarios/trts-2026.json` (fonte única do motor e do oráculo, gerada para `trts-dados.ts`); 96 cenários (4 por TRT) aguardam validação. Pendências: o Ato TRT13.SGP 181/2025 e o calendário completo do TRT18. Ver `VERIFICACAO_FONTES.md` §11
 - **Fechamento da validação da suíte:** os 8 cenários do TST e os 96 cenários dos TRTs registrados acima foram validados posteriormente, encerrando a suíte atual com **415 de 415 cenários validados** (0 pendentes) em [`REVISAO_CENARIOS.md`](REVISAO_CENARIOS.md).
+
+## 2027 (carga em lotes, a partir de 29/12/2026)
+
+Regra desta carga (decisão do responsável, 29/12/2026): cada tribunal entra quando o seu ato é publicado e lido por inteiro pelo script de acesso; calendário institucional, notícia ou leitura pelo navegador não bastam para o selo. Ato, URL, tratamento e o que falta de cada tribunal estão em [`VERIFICACAO_FONTES.md`](VERIFICACAO_FONTES.md) §11, "Calendários de 2027". Todos os cenários de 2027 nascem pendentes de validação.
+
+**Com selo (33 tribunais)**
+
+- **STF até 30/09/2027** (Portaria GDG 189/2025, que vai de janeiro de 2026 a setembro de 2027) e **TST** (Atos Conjuntos TST.CSJT.GP 63 e 82/2026): pontos facultativos com o efeito próprio dos tribunais superiores.
+- **TJSP** (Provimento CSM 2.850/2026): Dia do Servidor em 28/10, sem transferência; Cinzas com expediente parcial.
+- **TJPR** (Decreto Judiciário 693/2026): Dia da Justiça em 17/12; recesso de janeiro só pelo comunicado oficial, então só alerta.
+- **TJBA** (Decreto Judiciário 1.846/2026): sem expediente também em 04 e 05/02, 25/06 e 23, 24, 30 e 31/12.
+- **TJDFT** (Portaria Conjunta 85/2026): os quatro pontos facultativos passaram a só alertar, porque o ato suspende expediente e prazos só no feriado (em 2026 contavam).
+- **TJPE** (Ato 1502/2026): Corpus Christi em 28/05, Cursos Jurídicos em 09/08 e Dia do Servidor em 29/10; os dias originais são normais.
+- **TJRS** (Ato 06/2026 do Órgão Especial): já estava carregado desde 10/10/2026.
+- **TJCE até 31/01/2027**: a Portaria 2924/2025, de 2026, vai até janeiro de 2027.
+- **TJMA** (Resolução-GP 113/2026) e **TJMS** (Portaria 3512/2026): os atos de 2027 dizem que não há expediente também nos pontos facultativos, que passam a contar (em 2026 alertavam).
+- **TJTO** (Portaria 3474/2026): 28/05 e 11/10 só alertam; feriados transferidos para 06/09, 01/11 e 17/12.
+- **TJAP** (Portarias 80821 e 80846/2026-GP): atos lidos pela primeira vez; os pontos facultativos contam porque o art. 3º suspende os prazos.
+- **TRF4** (calendário oficial do órgão TRF4): 20/09 e 28/10, além da Lei 5.010.
+- **19 TRTs:** todos menos TRT11, TRT14, TRT20, TRT21 e TRT24. TRT13 e TRT18, sem selo em 2026, têm selo em 2027.
+
+**Sem selo:** STJ, TRF1, TRF2, TRF3, TRF5, TRF6, TJMG, TJAL, TJRJ, TJSC, TJES, TJGO, TJPA, TJMT, TJAM, TJRO, TJPB, TJRN, TJAC, TJRR, TJPI, TJSE, TRT11, TRT14, TRT20, TRT21, TRT24 e TSE.
+
+**Em toda a Justiça do Trabalho:** prazos suspensos em 21 e 22/01/2027 (Ato Conjunto TST.CSJT.GP 82/2026), inclusive nos TRTs ainda sem calendário.
