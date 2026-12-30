@@ -42,12 +42,17 @@ describe('Demonstrações da página inicial: PrazoZero', () => {
     const dezCruzaAno = calcularDemoPrazo({ data: '2026-12-10', atoId: 'apelacao', tribunalId: 'TJSP' });
     assert.ok(dezCruzaAno);
     assert.equal(dezCruzaAno.diasUteis, 15);
-    assert.equal(dezCruzaAno.calendarioConferido, false);
+    assert.equal(dezCruzaAno.calendarioConferido, true, 'TJSP: 2027 conferido pelo Provimento CSM 2.850/2026');
 
     const ultimoDia = calcularDemoPrazo({ data: '2026-12-31', atoId: 'embargos', tribunalId: 'TJSP' });
     assert.ok(ultimoDia);
     assert.equal(ultimoDia.diasUteis, 5);
-    assert.equal(ultimoDia.calendarioConferido, false);
+    assert.equal(ultimoDia.calendarioConferido, true);
+
+    const semAtoDe2027 = calcularDemoPrazo({ data: '2026-12-10', atoId: 'apelacao', tribunalId: 'TJMG' });
+    assert.ok(semAtoDe2027);
+    assert.equal(semAtoDe2027.diasUteis, 15);
+    assert.equal(semAtoDe2027.calendarioConferido, false, 'TJMG: 2027 ainda sem portaria');
   });
 
   it('recusa o que está fora da demonstração: data fora do ano conferido, ato ou tribunal desconhecido', () => {
