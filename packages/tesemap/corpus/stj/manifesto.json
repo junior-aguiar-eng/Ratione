@@ -22,5 +22,14 @@
       "sha256": "6f7a4f6b2716d9dc5207852a49f2cc7604bb2e427a51de1e68ae7b146d3f8585",
       "arquivo": "processos.csv.gz"
     }
-  ]
+  ],
+  "quarentena": {
+    "linhas": 0,
+    "novos": [],
+    "mantidos": []
+  },
+  "versoesMantidas": {
+    "arquivo": "mantidos.json",
+    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+  }
 }

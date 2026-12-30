@@ -7,6 +7,8 @@
  * - `tipoPrecedente` vale `Tema` (não "Tema Repetitivo"), `Controvérsia`, `IAC`, `SIRDR` ou `PUIL`;
  * - o mesmo precedente repete em várias linhas quando o STJ o liga a mais de um Tema de Repercussão Geral do STF; as linhas só diferem aí;
  * - no arquivo de Processos `tipoPrecedente` pode vir vazio e `Embargos de Divergência` tem espaços no nome.
+ * Desde 15/10/2026 os registros novos de Temas também vêm sem `tipoPrecedente` (F4-07). Vão para quarentena: não são descartados, não ganham tipo
+ * presumido e não contam como exclusão. Quem já estava no corpus fica na última versão íntegra.
  * Coluna esperada que faltar derruba a leitura: layout mudado não pode virar dado em branco.
  */
 import { z } from 'zod';
@@ -67,7 +69,39 @@ export interface PrecedenteStj {
   assuntos: string | null;
   repercussaoGeral: RepercussaoGeralLigada[];
   processos: ProcessoDoPrecedente[];
+  /** Só em quem perdeu o tipo e ficou na última versão íntegra (F4-07): a leitura de onde essa versão vem. */
+  mantidoDe?: { lidoEm: string; modificadoEm: string | null };
 }
+
+export type LinhaCsv = Record<string, string>;
+
+/** Registro publicado sem `tipoPrecedente`, à espera de o STJ dizer o que é. */
+export interface RegistroSemTipo {
+  sequencial: string;
+  /** `numeroPrecedente` como publicado. Sem o tipo não identifica o precedente: Tema 5, IAC 5 e Controvérsia 5 são registros diferentes. */
+  numero: string;
+  /** Linhas do arquivo com este sequencial. */
+  linhas: number;
+}
+
+export interface LeituraStj {
+  precedentes: PrecedenteStj[];
+  quarentena: RegistroSemTipo[];
+}
+
+/** A quarentena vista do corpus: o que é novo espera fora dele; o que já estava segue na versão lida em `versaoDe`. */
+export interface QuarentenaStj {
+  linhas: number;
+  novos: RegistroSemTipo[];
+  mantidos: Array<RegistroSemTipo & { id: string; versaoDe: string }>;
+}
+
+/**
+ * Quanto pode esperar identificação antes de o arquivo ser dado por quebrado: 10% dos sequenciais lidos e, entre os que o corpus já conhece, 1%.
+ * Em 29/12/2026 eram 1,8% e 0,2%; no ritmo de então (4 a 5 registros por semana), os dois tetos ficam a uns nove meses. A justificativa está em
+ * `docs/produto/VERIFICACAO_FONTES.md` §33.
+ */
+export const LIMITE_SEM_TIPO = { doArquivo: 0.1, doCorpus: 0.01 };
 
 const COLUNAS_TEMAS = [
   'sequencialPrecedente', 'tipoPrecedente', 'numeroPrecedente', 'dataPrimeiraAfetacao', 'dataJulgamento', 'dataPublicacaoAcordao', 'situacao',
@@ -79,7 +113,7 @@ const COLUNAS_PROCESSOS = [
   'processoSTF', 'tribunalOrigem', 'siglaTribunalOrigem', 'origemUF', 'Desafetação'
 ];
 
-function exigirColunas(linhas: Array<Record<string, string>>, colunas: string[], arquivo: string) {
+function exigirColunas(linhas: LinhaCsv[], colunas: string[], arquivo: string) {
   if (linhas.length === 0) throw new Error(`${arquivo}: arquivo sem linhas`);
   const faltam = colunas.filter(c => !(c in linhas[0]));
   if (faltam.length > 0) throw new Error(`${arquivo}: faltam colunas ${faltam.join(', ')} (o STJ mudou o layout?)`);
@@ -89,9 +123,7 @@ const simNao = (s: string) => /^(s|sim|true|1)$/i.test(s.trim());
 
 const TipoSchema = z.enum(TIPOS_STJ);
 
-export function lerProcessos(csv: string): Map<string, ProcessoDoPrecedente[]> {
-  const linhas = lerCsv(csv);
-  exigirColunas(linhas, COLUNAS_PROCESSOS, 'Processos.csv');
+function processosPorSequencial(linhas: LinhaCsv[]): Map<string, ProcessoDoPrecedente[]> {
   const porSeq = new Map<string, ProcessoDoPrecedente[]>();
   for (const l of linhas) {
     const lista = porSeq.get(l.sequencialPrecedente) ?? [];
@@ -119,36 +151,64 @@ export function ehSituacaoCancelada(situacao: string): boolean {
   return /^cancelad[oa](?:\s|$|[-–—(/])/i.test(situacao.trim());
 }
 
+/** Até 30 itens por extenso; o resto, contado. */
+export const emAmostra = (itens: string[], maximo = 30) => `${itens.slice(0, maximo).join(', ')}${itens.length > maximo ? ` e mais ${itens.length - maximo}` : ''}`;
+
+export const porTipoENumero = (a: PrecedenteStj, b: PrecedenteStj) => a.tipo.localeCompare(b.tipo) || a.numero - b.numero;
+
+function exigirIdsUnicos(precedentes: PrecedenteStj[]) {
+  const ids = new Set<string>();
+  for (const p of precedentes) {
+    if (ids.has(p.id)) throw new Error(`Temas.csv: ${p.id} repetido com sequenciais diferentes`);
+    ids.add(p.id);
+  }
+}
+
+/** Lê os dois arquivos do STJ. Tipo vazio vai para a quarentena; tipo não vazio que não se conhece recusa a leitura inteira. */
+export function lerPrecedentes(temasCsv: string, processosCsv: string, origem = 'Temas.csv'): LeituraStj {
+  const temas = lerCsv(temasCsv);
+  const processos = lerCsv(processosCsv);
+  exigirColunas(temas, COLUNAS_TEMAS, 'Temas.csv');
+  exigirColunas(processos, COLUNAS_PROCESSOS, 'Processos.csv');
+  return montarPrecedentes(temas, processos, origem);
+}
+
 /** Junta as linhas repetidas de cada precedente, somando os Temas de Repercussão Geral ligados, e anexa os processos. */
-export function lerPrecedentes(temasCsv: string, processosCsv: string, origem = 'Temas.csv'): PrecedenteStj[] {
-  const linhas = lerCsv(temasCsv);
-  exigirColunas(linhas, COLUNAS_TEMAS, 'Temas.csv');
-  const processos = lerProcessos(processosCsv);
+export function montarPrecedentes(linhas: LinhaCsv[], linhasDeProcessos: LinhaCsv[], origem: string): LeituraStj {
+  const processos = processosPorSequencial(linhasDeProcessos);
   const porSeq = new Map<string, PrecedenteStj>();
-  const rejeitados = new Map<string, string[]>();
+  const quarentena = new Map<string, RegistroSemTipo>();
+  const semTipo = new Set<string>();
+  const desconhecidos = new Map<string, string[]>();
   for (const l of linhas) {
-    const valor = l.tipoPrecedente.trim();
+    const tipo = l.tipoPrecedente.trim();
     const sequencial = l.sequencialPrecedente.trim();
-    const tipo = TipoSchema.safeParse(valor);
-    if (!tipo.success) {
-      const seqs = rejeitados.get(valor) ?? [];
-      seqs.push(sequencial || '(ausente)');
-      rejeitados.set(valor, seqs);
+    if (!sequencial) throw Error(`Temas.csv: sequencial ausente em ${tipo || 'registro sem tipo'} ${l.numeroPrecedente}. Origem: ${origem}`);
+    if (!tipo) semTipo.add(sequencial);
+    else if (!TipoSchema.safeParse(tipo).success) {
+      const seqs = desconhecidos.get(tipo) ?? [];
+      seqs.push(sequencial);
+      desconhecidos.set(tipo, seqs);
     }
   }
-  if (rejeitados.size) {
-    const todos = [...rejeitados.values()].flat();
-    const grupos = [...rejeitados].map(([valor, seqs]) =>
-      `${valor || '(vazio)'}: ${seqs.length} registro(s), sequenciais ${[...new Set(seqs)].join(', ')}`);
-    throw Error(`Temas.csv: tipoPrecedente inválido em ${todos.length} registros, ${new Set(todos).size} sequenciais. ${grupos.join(' | ')}. Origem: ${origem}`);
+  if (desconhecidos.size) {
+    const grupos = [...desconhecidos].map(([valor, seqs]) => `${valor}: ${seqs.length} linha(s), sequenciais ${emAmostra([...new Set(seqs)])}`);
+    throw Error(`Temas.csv: tipoPrecedente desconhecido em ${[...desconhecidos.values()].flat().length} linhas. ${grupos.join(' | ')}. Origem: ${origem}`);
   }
   for (const l of linhas) {
+    const sequencial = l.sequencialPrecedente.trim();
+    // Basta uma linha sem tipo para o sequencial inteiro esperar: montado só com as outras, ele perderia parte do que o STJ publicou
+    if (semTipo.has(sequencial)) {
+      const registro = quarentena.get(sequencial) ?? { sequencial, numero: l.numeroPrecedente.trim(), linhas: 0 };
+      if (registro.numero !== l.numeroPrecedente.trim()) throw new Error(`Temas.csv: sequencial ${sequencial} aparece com dois precedentes diferentes`);
+      registro.linhas++;
+      quarentena.set(sequencial, registro);
+      continue;
+    }
     const tipo = TipoSchema.parse(l.tipoPrecedente.trim());
     const numero = Number(l.numeroPrecedente.trim());
     if (!Number.isInteger(numero) || numero <= 0) throw new Error(`Temas.csv: número inválido "${l.numeroPrecedente}" (sequencial ${l.sequencialPrecedente})`);
     const rg: RepercussaoGeralLigada | null = l.numeroRepercussaoGeralSTF.trim() ? { numero: l.numeroRepercussaoGeralSTF.trim(), descricao: textoOuNulo(l.descricaoRepercussaoGeral) } : null;
-    const sequencial = l.sequencialPrecedente.trim();
-    if (!sequencial) throw Error(`Temas.csv: sequencial ausente em ${tipo} ${numero}. Origem: ${origem}`);
     const situacao = l.situacao.trim();
     const tese = textoOuNulo(l.teseFirmada);
     const existente = porSeq.get(sequencial);
@@ -185,12 +245,9 @@ export function lerPrecedentes(temasCsv: string, processosCsv: string, origem = 
       processos: processos.get(sequencial) ?? []
     });
   }
-  const ids = new Set<string>();
-  for (const p of porSeq.values()) {
-    if (ids.has(p.id)) throw new Error(`Temas.csv: ${p.id} repetido com sequenciais diferentes`);
-    ids.add(p.id);
-  }
-  return [...porSeq.values()].sort((a, b) => a.tipo.localeCompare(b.tipo) || a.numero - b.numero);
+  const precedentes = [...porSeq.values()].sort(porTipoENumero);
+  exigirIdsUnicos(precedentes);
+  return { precedentes, quarentena: [...quarentena.values()] };
 }
 
 /**
@@ -206,7 +263,37 @@ export function exigirCobertura(antes: PrecedenteStj[], depois: PrecedenteStj[])
   const ids = new Set(depois.map(p => p.id));
   const ausentes = antes.filter(p => !ids.has(p.id));
   if (ausentes.length) {
-    const amostra = ausentes.slice(0, 30).map(p => `${p.id} (sequencial ${p.sequencial})`);
-    throw Error(`Temas.csv: ${ausentes.length} precedente(s) ausente(s). Conferir na fonte: ${amostra.join(', ')}`);
+    throw Error(`Temas.csv: ${ausentes.length} precedente(s) ausente(s). Conferir na fonte: ${emAmostra(ausentes.map(p => `${p.id} (sequencial ${p.sequencial})`))}`);
   }
+}
+
+/**
+ * Junta a leitura nova ao corpus de `lidoAntesEm` (F4-07): quem perdeu o tipo segue na versão que o corpus tem, e o registro novo sem tipo fica fora.
+ * Recusa a quarentena acima de `LIMITE_SEM_TIPO` e, por `exigirCobertura`, o precedente que não veio nem com tipo nem sem ele.
+ */
+export function conciliarLeitura(antes: PrecedenteStj[], leitura: LeituraStj, lidoAntesEm: string, origem = 'Temas.csv'): { precedentes: PrecedenteStj[]; quarentena: QuarentenaStj } {
+  const conhecidos = new Map(antes.map(p => [p.sequencial, p]));
+  const quarentena: QuarentenaStj = { linhas: 0, novos: [], mantidos: [] };
+  const versoesMantidas: PrecedenteStj[] = [];
+  for (const registro of leitura.quarentena) {
+    const conhecido = conhecidos.get(registro.sequencial);
+    quarentena.linhas += registro.linhas;
+    // Com outro número já não é o mesmo registro: o do corpus fica ausente, e isso é erro
+    if (conhecido && conhecido.numero === Number(registro.numero)) {
+      versoesMantidas.push(conhecido);
+      quarentena.mantidos.push({ ...registro, id: conhecido.id, versaoDe: conhecido.mantidoDe?.lidoEm ?? lidoAntesEm });
+    } else quarentena.novos.push(registro);
+  }
+  const lidos = leitura.precedentes.length + leitura.quarentena.length;
+  const tetoDoArquivo = Math.floor(lidos * LIMITE_SEM_TIPO.doArquivo);
+  const tetoDoCorpus = Math.floor(antes.length * LIMITE_SEM_TIPO.doCorpus);
+  if (leitura.quarentena.length > tetoDoArquivo || quarentena.mantidos.length > tetoDoCorpus) {
+    throw Error(
+      `Temas.csv: quarentena acima do limite. ${leitura.quarentena.length} de ${lidos} sequenciais sem tipoPrecedente (até ${tetoDoArquivo}), ${quarentena.mantidos.length} deles já no corpus (até ${tetoDoCorpus}). Sequenciais: ${emAmostra(leitura.quarentena.map(q => q.sequencial))}. Origem: ${origem}`
+    );
+  }
+  const precedentes = [...leitura.precedentes, ...versoesMantidas].sort(porTipoENumero);
+  exigirIdsUnicos(precedentes);
+  exigirCobertura(antes, precedentes);
+  return { precedentes, quarentena };
 }
