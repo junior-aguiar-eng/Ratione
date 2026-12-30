@@ -521,7 +521,8 @@ Mesma fonte do §25, lida em **29/12/2026** pelo portal de Dados Abertos (licen�
 | Entram (24) | Temas 50, 51, 929, 1180, 1211, 1228, 1285, 1322, 1324, 1334, 1352, 1362, 1364, 1370, 1379, 1384, 1386, 1400, 1412, 1423, 1426, 1427, 1431 e 1432 |
 | Campo preenchido só com o aviso "*Aguardando a publicação do acórdão" (5), não entram | Temas 1243, 1341, 1351, 1359 e 1415 |
 | Tese com outra redação (4) | Temas 1154 e 1241, texto novo; Tema 1080, a tese de 2025 continua e o fim passou de "a definir" para o aviso de que a tese revista aguarda publicação; Tema 1291, só um espaço |
-| Só a situação (28) e nenhuma saída | lista em `atualizacao-relatorio.json`, gerado por `pnpm verificar:tesemap` |
+| Só a situação (28) | Temas 66, 67, 1079, 1119, 1124, 1129, 1130, 1153, 1158, 1190, 1198, 1225, 1230, 1251, 1304, 1311, 1312, 1329, 1339, 1369, 1373, 1380, 1391, 1393, 1401, 1406, 1421 e 1429 |
+| Saem | nenhum |
 
 **Quarentena.** O manifesto (`corpus/stj/manifesto.json`) lista os 43 registros. Os 39 novos ficam fora do corpus. Os 4 conhecidos seguem na leitura de 22/10/2026, com as linhas originais em `corpus/stj/mantidos.json` e aquela data na procedência. Nenhum dos 4 tinha tese na versão mantida, então não aparecem no site, embora o STJ já publique texto no campo da tese para eles.
 

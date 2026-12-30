@@ -7,23 +7,26 @@ import { compararPrecedentes, fontesManuaisVencidas, montarRelatorio, PRAZO_FONT
 import { hojeEmBrasilia, selecionarRecurso } from '../stj/coletar';
 import { carregarPrecedentesStj, manifestoStj } from '../stj/corpus';
 import { lerPrecedentes, type PrecedenteStj } from '../stj/precedentes';
+import { manifestoSumulasStj } from '../stj/sumulas-corpus';
+import { manifestoStf } from '../stf/corpus';
 
 const real = carregarPrecedentesStj();
 const tema1076 = real.find(p => p.id === 'STJ-TEMA-1076')!;
 const semTese = real.find(p => p.tipo === 'Tema' && !p.tese && !p.cancelado)!;
 const com = (p: PrecedenteStj, sobre: Partial<PrecedenteStj>): PrecedenteStj => ({ ...p, ...sobre });
+// Data em que nenhuma fonte manual está vencida: o código 0 não pode depender de quando o STF foi renovado
+const hoje = [...manifestoStf().arquivos.map(a => a.lidoEm), manifestoSumulasStj().lidoEm].sort()[0];
 const semQuarentena = { linhas: 0, novos: [], mantidos: [], sumiram: [] };
 
 describe('Atualização periódica do TeseMap: o que mudou nos precedentes do STJ', () => {
   it('distingue conjunto íntegro, diferença para revisão e falha HTTP sem fila de exclusões', async () => {
     const atual = manifestoStj();
-    const hoje = atual.lidoEm;
     const novo = { ...atual, arquivos: atual.arquivos.map(a => ({ ...a, sha256: '0'.repeat(64) })) };
     assert.equal((await verificarAtualizacao(hoje, async () => ({ manifesto: atual, precedentes: real, quarentena: [] }))).codigo, 0);
     assert.equal((await verificarAtualizacao(hoje, async () => ({ manifesto: novo, precedentes: real, quarentena: [] }))).codigo, 2);
     const falha = await verificarAtualizacao(hoje, async () => { throw Error('Temas.csv: HTTP 503'); });
     assert.equal(falha.codigo, 1);
-    assert.equal(falha.ultimoCorpus, hoje);
+    assert.equal(falha.ultimoCorpus, atual.lidoEm);
     assert.match(falha.erro, /Temas.csv: HTTP 503/);
     assert.ok(!('relatorio' in falha));
   });
@@ -36,7 +39,7 @@ describe('Atualização periódica do TeseMap: o que mudou nos precedentes do ST
     const manifesto = { ...atual, arquivos: atual.arquivos.map(a => ({ ...a, sha256: '0'.repeat(64) })) };
     const incompleto = real.filter(p => p !== tema1076);
     assert.throws(() => compararPrecedentes(real, incompleto), /ausente.*STJ-TEMA-1076/);
-    const resultado = await verificarAtualizacao(atual.lidoEm, async () => ({ manifesto, precedentes: incompleto, quarentena: [] }));
+    const resultado = await verificarAtualizacao(hoje, async () => ({ manifesto, precedentes: incompleto, quarentena: [] }));
     assert.equal(resultado.codigo, 1);
     assert.ok(!('relatorio' in resultado));
   });
@@ -75,7 +78,7 @@ describe('Verificação semanal com registros do STJ sem tipo (F4-07)', () => {
     return `${colunas.map(k => c[k] ?? '').join(',')}\n`;
   };
   const verificar = (temas: string, sha256?: string) =>
-    verificarAtualizacao(atual.lidoEm, async () => ({
+    verificarAtualizacao(hoje, async () => ({
       manifesto: { ...atual, arquivos: atual.arquivos.map(a => ({ ...a, sha256: sha256 ?? a.sha256 })) },
       ...lerPrecedentes(temas, PROCESSOS)
     }));
@@ -121,9 +124,9 @@ describe('Verificação semanal com registros do STJ sem tipo (F4-07)', () => {
     const [arquivo] = atual.arquivos;
     const recurso = { id: arquivo.url.split('/resource/')[1].split('/')[0], name: arquivo.nome, url: arquivo.url, last_modified: null };
     const casos: Array<[Promise<Awaited<ReturnType<typeof verificar>>>, RegExp]> = [
-      [verificarAtualizacao(atual.lidoEm, async () => ({ manifesto: atual, ...lerPrecedentes(TEMAS + linha('999001', 'Controvérsi', '1'), PROCESSOS) })), /desconhecido.*Controvérsi.*999001/],
+      [verificarAtualizacao(hoje, async () => ({ manifesto: atual, ...lerPrecedentes(TEMAS + linha('999001', 'Controvérsi', '1'), PROCESSOS) })), /desconhecido.*Controvérsi.*999001/],
       [verificar(TEMAS + muitos, OUTRO), /acima do limite/],
-      [verificarAtualizacao(atual.lidoEm, async () => { selecionarRecurso([recurso, recurso], arquivo); throw Error('não deveria chegar aqui'); }), /ambígua/]
+      [verificarAtualizacao(hoje, async () => { selecionarRecurso([recurso, recurso], arquivo); throw Error('não deveria chegar aqui'); }), /ambígua/]
     ];
     for (const [resultado, mensagem] of casos) {
       const r = await resultado;

@@ -98,8 +98,8 @@ export interface QuarentenaStj {
 
 /**
  * Quanto pode esperar identificação antes de o arquivo ser dado por quebrado: 10% dos sequenciais lidos e, entre os que o corpus já conhece, 1%.
- * Em 29/12/2026 eram 1,8% e 0,2%; no ritmo de então (4 a 5 registros por semana), os dois tetos ficam a uns nove meses. A justificativa está em
- * `docs/produto/VERIFICACAO_FONTES.md` §33.
+ * Em 29/12/2026 eram 1,8% e 0,2%; no ritmo de então (4 a 5 registros por semana), nenhum dos tetos chega antes de nove meses. A justificativa está
+ * em `docs/produto/VERIFICACAO_FONTES.md` §33.
  */
 export const LIMITE_SEM_TIPO = { doArquivo: 0.1, doCorpus: 0.01 };
 
