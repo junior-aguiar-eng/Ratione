@@ -36,8 +36,8 @@ O **Ratione** não é um chat jurídico genérico. Cada necessidade do dia a dia
 ### ⏱️ PrazoZero
 Contagem de prazos processuais com **memória de cálculo auditável dia a dia**: cada feriado, suspensão ou recesso aponta o ato oficial de origem.
 - **Regimes suportados:** CPC (dias úteis), CLT, Juizados Especiais (Lei 9.099/1995), CPP (dias corridos), além de prazos materiais (MS e ação rescisória).
-- **Cobertura 2026:** STF, STJ, TST, 6 TRFs, 27 TJs e 24 TRTs com fonte registrada e modo conservador para dias pendentes.
-- **Confiabilidade:** validado contra um **oráculo independente em Python** com **415 cenários** revisados juridicamente e **600 entradas aleatórias**.
+- **Cobertura:** 2026 em STF, STJ, TST, 6 TRFs, 27 TJs e 24 TRTs, e 2027 em 33 tribunais, com fonte registrada e modo conservador para dias pendentes.
+- **Confiabilidade:** validado contra um **oráculo independente em Python** com **524 cenários** (408 revisados juridicamente e 116 à espera da revisão) e **600 entradas aleatórias**.
 
 ### 📜 NormaViva
 Linha do tempo da legislação brasileira compilada diretamente do Planalto, estruturada segundo a LC nº 95/1998.

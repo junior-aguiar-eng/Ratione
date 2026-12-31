@@ -21,11 +21,30 @@ SUPERIORES_SEM_ATO = {"TSE"}  # citado no art. 62, sem ato próprio conferido: p
 # Só tribunais estaduais: a Justiça Federal segue a Lei 5.010, art. 62, e não a tabela estadual.
 UF_DO_TRIBUNAL = {"TRT1": "RJ", "TRT2": "SP", "TRT3": "MG", "TRT4": "RS", "TRT5": "BA", "TRT6": "PE", "TRT7": "CE", "TRT8": "PA", "TRT9": "PR", "TRT10": "DF", "TRT11": "AM", "TRT12": "SC", "TRT13": "PB", "TRT14": "RO", "TRT15": "SP", "TRT16": "MA", "TRT17": "ES", "TRT18": "GO", "TRT19": "AL", "TRT20": "SE", "TRT21": "RN", "TRT22": "PI", "TRT23": "MT", "TRT24": "MS", "TJSP": "SP", "TJRJ": "RJ", "TJMG": "MG", "TJRS": "RS", "TJPR": "PR", "TJSC": "SC", "TJBA": "BA", "TJDF": "DF",
                   "TJGO": "GO", "TJPE": "PE", "TJCE": "CE", "TJAL": "AL", "TJES": "ES", "TJPA": "PA", "TJMA": "MA", "TJMT": "MT", "TJAM": "AM", "TJMS": "MS", "TJRO": "RO", "TJPB": "PB", "TJRN": "RN", "TJAC": "AC", "TJRR": "RR", "TJAP": "AP", "TJTO": "TO", "TJPI": "PI", "TJSE": "SE"}
-# Calendários dos Tribunais Regionais do Trabalho (dado compartilhado com o motor: ver gerar_trts.py)
-TRTS = {t["id"]: t for t in json.loads(Path(__file__).with_name("trts-2026.json").read_text(encoding="utf-8"))}
+# Calendários dos Tribunais Regionais do Trabalho, por ano (dado compartilhado com o motor: ver gerar_trts.py). A entrada "TODOS" vale para os 24 TRTs.
+TRTS_DO_ANO = {a: {t["id"]: t for t in json.loads(Path(__file__).with_name(f"trts-{a}.json").read_text(encoding="utf-8"))} for a in (2026, 2027)}
+TRTS = TRTS_DO_ANO[2026]  # os 24 tribunais
+# Prazo suspenso com expediente e publicações normais, (tribunal, dia) -> motivo: o dia não conta, mas a publicação pode cair nele.
+# Ato Conjunto TST.CSJT.GP 82/2026, arts. 1º a 3º: no TST pela transcrição abaixo; nos 24 TRTs pela opção `suspensao` do JSON (entrada "TODOS").
+PRAZO_SUSPENSO = {("TST", date(2027, 1, dia_)): "Suspensão dos prazos em toda a Justiça do Trabalho (Ato Conjunto TST.CSJT.GP 82/2026)" for dia_ in (21, 22)}
+for _trts in TRTS_DO_ANO.values():
+    for _id, _dados in _trts.items():
+        for _spec, _nome, *_op in _dados["dias"]:
+            if _op and _op[0].get("suspensao"):
+                _ini, _, _fim = _spec.partition("/")
+                _d, _ate = date.fromisoformat(_ini), date.fromisoformat(_fim or _ini)
+                while _d <= _ate:
+                    PRAZO_SUSPENSO.update({(_t, _d): _nome for _t in (TRTS if _id == "TODOS" else [_id])})
+                    _d += timedelta(1)
 FIXOS_VERIFICADOS = [(1, 1), (4, 21), (5, 1), (9, 7), (10, 12), (11, 2), (11, 15), (12, 25)]
 # Pontos facultativos de 2026, idênticos nos atos de STF, STJ e TST: (mês, dia, parcial)
 PF_2026 = [(2, 18, True), (4, 20, False), (6, 4, False), (6, 5, False), (8, 10, False), (10, 30, False), (12, 7, False)]
+# 2027: STF, Portaria GDG 189/2025, art. 1º, § 1º, VIII a XI (o ato vai só até setembro); TST, Ato Conjunto TST.CSJT.GP 63/2026, Anexo.
+PF_SUPERIORES = {
+    ("STF", 2026): PF_2026, ("STJ", 2026): PF_2026, ("TST", 2026): PF_2026,
+    ("STF", 2027): [(2, 10, True), (5, 27, False), (5, 28, False), (9, 6, False)],
+    ("TST", 2027): [(2, 10, True), (5, 27, False), (5, 28, False), (9, 6, False), (10, 11, False), (10, 29, False)],
+}
 # Pontos facultativos (decisão do revisor jurídico em 10/10/2026): viram alerta (dia pendente), salvo quando o ato prevê expressamente que não haverá expediente
 # (TJBA, TJCE e TJDFT: contam como dia sem expediente). Espelha PONTOS_FACULTATIVOS de eventos.ts.
 PF = {("TJES", d) for d in ["04-20", "06-04", "06-05", "08-10", "10-30", "12-07"]} | {
@@ -44,8 +63,49 @@ PF = {("TJES", d) for d in ["04-20", "06-04", "06-05", "08-10", "10-30", "12-07"
 # (hoje nenhum: todos os tribunais estaduais cadastrados já têm ato lido, e por isso o exemplo é "sem tribunal informado", que mantém os mesmos dias pendentes) e acertar o mesmo tribunal em src/motor/relatorio.test.ts.
 TRIBUNAL_SEM_ATO = None
 
-ANOS_VERIFICADOS = {"STF": {2026}, "STJ": {2026}, "TST": {2026}, "TJSP": {2026}, "TJMG": {2026}, "TJAL": {2026}, "TJPR": {2026}, "TJRS": {2026, 2027}, "TJBA": {2026}, "TJDF": {2026}, "TJSC": {2026}, "TJPE": {2026}, "TJCE": {2026}, "TJES": {2026}, "TJGO": {2026},
-                    "TRF1": {2026}, "TRF2": {2026}, "TRF3": {2026}, "TRF4": {2026}, "TRF5": {2026}, "TRF6": {2026}, "TJPA": {2026}, "TJMA": {2026}, "TJMT": {2026}, "TJAM": {2026}, "TJMS": {2026}, "TJRO": {2026}, "TJPB": {2026}, "TJRN": {2026}, "TJAC": {2026}, "TJRR": {2026}, "TJAP": {2026}, "TJTO": {2026}, "TJPI": {2026}, "TJSE": {2026}}
+ANOS_VERIFICADOS = {"STF": {2026, 2027}, "STJ": {2026}, "TST": {2026, 2027}, "TJSP": {2026, 2027}, "TJMG": {2026}, "TJAL": {2026}, "TJPR": {2026, 2027}, "TJRS": {2026, 2027}, "TJBA": {2026, 2027}, "TJDF": {2026, 2027}, "TJSC": {2026}, "TJPE": {2026, 2027}, "TJCE": {2026, 2027}, "TJES": {2026}, "TJGO": {2026},
+                    "TRF1": {2026}, "TRF2": {2026}, "TRF3": {2026}, "TRF4": {2026, 2027}, "TRF5": {2026}, "TRF6": {2026}, "TJPA": {2026}, "TJMA": {2026, 2027}, "TJMT": {2026}, "TJAM": {2026}, "TJMS": {2026, 2027}, "TJRO": {2026}, "TJPB": {2026}, "TJRN": {2026}, "TJAC": {2026}, "TJRR": {2026}, "TJAP": {2026, 2027}, "TJTO": {2026, 2027}, "TJPI": {2026}, "TJSE": {2026}}
+# Ato que só alcança parte do ano: último dia coberto (depois dele não há selo e os dias provisórios voltam a alertar).
+# STF: Portaria GDG 189/2025 (janeiro de 2026 a setembro de 2027). TJCE: Portaria 2924/2025 (janeiro de 2026 a janeiro de 2027).
+COBERTO_ATE = {("STF", 2027): date(2027, 9, 30), ("TJCE", 2027): date(2027, 1, 31)}
+
+# Calendários de 2027, transcritos dos atos lidos em 29/12/2026 (independente do eventos.ts); dia "MM-DD" ou intervalo "MM-DD/MM-DD". Sem expediente:
+#  TJSP: Provimento CSM 2.850/2026, art. 1º e § 1º (28/10 não é transferido).
+#  TJPR: Decreto Judiciário 693/2026, arts. 1º a 3º (29/10 e 17/12 transferidos; 08/12 normal; Cinzas não consta).
+#  TJBA: Decreto Judiciário 1.846/2026, arts. 2º (recesso até 06/01) e 5º (nenhum expediente; art. 8º prorroga).
+#  TJDF: Portaria Conjunta 85/2026, art. 2º (feriados). Os pontos facultativos do parágrafo único só alertam (arts. 4º e 5º falam só em feriado).
+#  TJPE: Ato 1502/2026, art. 1º e parágrafo único e art. 4º (Corpus Christi em 28/05, Cursos Jurídicos em 09/08, Servidor em 29/10).
+#  TJCE: Portaria 2924/2025, Anexo Único: recesso até 06/01/2027 (o ato acaba em janeiro).
+#  TRF4: calendário do órgão TRF4 no portal: 20/09 (Data Magna do RS) e 28/10, além da Lei 5.010.
+#  TJMA: Resolução-GP 113/2026, art. 1º (pontos facultativos da lista também sem expediente).
+#  TJMS: Portaria 3512/2026, art. 1º (sem expediente nos feriados e nos pontos facultativos da portaria).
+#  TJTO: Portaria 3474/2026 (11/08 vai para 06/09, 28/10 para 01/11 e 08/12 para 17/12; recesso do art. 6º). 28/05 e 11/10 só alertam.
+#  TJAP: Portaria 80821/2026-GP, arts. 1º e 3º (pontos facultativos com prazos suspensos), e Portaria 80846/2026-GP (28/05, 06/09, 11/10 e 29/10).
+NU_2027 = {
+    "TJSP": "01-01/01-06 02-08 02-09 03-25 03-26 05-27 05-28 07-09 09-06 10-11 10-28 11-01 12-08 12-20/12-31",
+    "TJPR": "02-08 02-09 03-25 03-26 05-27 05-28 09-06 10-11 10-29 11-01 12-17 12-24 12-31",
+    "TJBA": "01-02/01-06 02-04 02-05 02-08 02-09 02-10 03-25 03-26 05-27 05-28 06-24 06-25 07-02 08-11 09-06 10-11 10-29 11-01 12-08 12-23 12-24 12-30 12-31",
+    "TJDF": "02-08 02-09 02-10 03-24/03-28 05-27 08-11 11-01 12-08 12-24 12-31",
+    "TJPE": "01-02/01-06 02-08 02-09 02-10 03-25 03-26 05-28 06-23/06-30 08-09 10-29 11-01 12-08 12-20/12-31",
+    "TJCE": "01-02/01-06",
+    "TRF4": "09-20 10-28",
+    "TJMA": "02-08 02-09 02-10 03-24 03-25 03-26 05-27 05-28 07-28 08-11 09-06 10-28 10-29 12-08",
+    "TJMS": "01-02/01-06 02-08 02-09 02-10 03-25 03-26 05-27 05-28 08-11 09-06 10-11 10-29 11-01 12-08 12-20/12-31",
+    "TJTO": "02-08 02-09 03-24 03-25 03-26 05-27 09-06 09-08 10-05 11-01 12-17 12-20/12-31",
+    "TJAP": "02-08 02-09 02-10 03-19 03-24 03-25 03-26 05-27 05-28 08-11 09-06 09-13 10-11 10-29 11-01 11-30 12-08 12-24 12-31",
+}
+# Só alertam em 2027. TRF2: as Portarias PRES 603 e 604/2026 valem só para as Seções do RJ e do ES (23/04 só RJ, 05/04 só ES); o ato do Tribunal não foi achado.
+# TJPR: recesso de janeiro pela Resolução 575/2026, lida só no comunicado oficial.
+ALERTA_2027 = {
+    "TJDF": "05-28 09-06 10-11 10-29",
+    "TJTO": "05-28 10-11",
+    "TRF2": "02-10 04-05 04-23 05-27 10-28",
+    "TJPR": "01-02/01-06",
+}
+PARCIAL_2027 = {"TJSP": "02-10"}  # Cinzas: Provimento CSM 2.850/2026, art. 2º (jornada começa 3 horas depois)
+FONTE_2027 = {"TJSP": "Provimento CSM 2.850/2026", "TJPR": "Decreto Judiciário 693/2026", "TJBA": "Decreto Judiciário 1.846/2026", "TJDF": "Portaria Conjunta 85/2026",
+              "TJPE": "Ato 1502/2026", "TJCE": "Portaria 2924/2025", "TRF2": "Portarias PRES 603 e 604/2026", "TRF4": "calendário oficial de 2027", "TJMA": "Resolução-GP 113/2026",
+              "TJMS": "Portaria 3512/2026", "TJTO": "Portaria 3474/2026", "TJAP": "Portarias 80821 e 80846/2026-GP"}
 
 # Calendário dos tribunais estaduais, 2026, transcrito dos atos (independente do eventos.ts):
 #  TJSP: Provimento CSM 2.813/2025, art. 1º e 2º (e 30/10 em lugar de 28/10, conforme nota do próprio provimento)
@@ -176,19 +236,22 @@ FERIADOS_ESTADUAIS_PENDENTES = {
 }
 
 
-for _trt, _dados in TRTS.items():
-    if not _dados.get("semSelo"):  # `semSelo`: só parte do calendário foi lida (sem o selo de calendário conferido)
-        ANOS_VERIFICADOS[_trt] = {2026}
+for _ano, _trts in TRTS_DO_ANO.items():
+    for _trt, _dados in _trts.items():
+        if _trt != "TODOS" and not _dados.get("semSelo"):  # `semSelo`: só parte do calendário foi lida (sem o selo de calendário conferido)
+            ANOS_VERIFICADOS.setdefault(_trt, set()).add(_ano)
 
 
 def calendario(ano: int, trib: str, uf: str, completo: bool):
     """Retorna (nao_util, parcial, nomes) do ano. `completo` inclui os dias ainda pendentes de conferência."""
     nao_util, parcial, nomes, facultativo = set(), set(), {}, set()
     # Calendário do ano lido por inteiro: o ato é a lista completa e a tabela provisória de dias pendentes não vale (espelha feriados.ts)
-    coberto = ano in ANOS_VERIFICADOS.get(trib, set())
+    # e, se o ato só alcança parte do ano, isso vale até o último dia coberto
+    def coberto(d):
+        return ano in ANOS_VERIFICADOS.get(trib, set()) and d <= COBERTO_ATE.get((trib, ano), date.max)
 
     def nu(d, verificado, nome):
-        if verificado or (completo and not coberto):
+        if verificado or (completo and not coberto(d)):
             nao_util.add(d)
             nomes[d] = nome
 
@@ -204,7 +267,7 @@ def calendario(ano: int, trib: str, uf: str, completo: bool):
     nu(p - timedelta(48), aplica, "Carnaval (segunda)")
     nu(p - timedelta(47), aplica, "Carnaval (terça)")
     nu(p + timedelta(60), False, "Corpus Christi")
-    if completo and not coberto:
+    if completo and not coberto(p - timedelta(46)):
         parcial.add(p - timedelta(46))
         nomes[p - timedelta(46)] = "Quarta-feira de Cinzas (expediente parcial)"
     if aplica or trib in SUPERIORES_SEM_ATO:
@@ -217,8 +280,8 @@ def calendario(ano: int, trib: str, uf: str, completo: bool):
             nu(date(ano, 12, dia), aplica, "Recesso (Lei 5.010, art. 62, I)")
         for dia in range(2, 7):
             nu(date(ano, 1, dia), aplica, "Recesso (Lei 5.010, art. 62, I)")
-    if ano == 2026 and trib in ("STF", "STJ", "TST"):
-        for mes, dia, eh_parcial in PF_2026:
+    if (trib, ano) in PF_SUPERIORES:
+        for mes, dia, eh_parcial in PF_SUPERIORES[trib, ano]:
             d = date(ano, mes, dia)
             if eh_parcial:
                 parcial.add(d)
@@ -249,17 +312,34 @@ def calendario(ano: int, trib: str, uf: str, completo: bool):
             yield d
             d += timedelta(1)
 
-    if ano == 2026 and trib in TRTS:
-        for item in TRTS[trib]["dias"]:
-            spec, nome, *resto = item
-            op = resto[0] if resto else {}
-            ini, _, fim = spec.partition("/")
-            for d in intervalo(date.fromisoformat(ini), date.fromisoformat(fim or ini)):
-                if op.get("parcial"):
-                    parcial.add(d)
-                    nomes[d] = nome
-                else:
-                    ev(d, not op.get("pf"), nome)
+    def dias_de(lista):
+        """ "MM-DD" e "MM-DD/MM-DD" separados por espaço """
+        for spec in lista.split():
+            de, _, ate = spec.partition("/")
+            yield from intervalo(dia(de), dia(ate or de))
+
+    if trib in TRTS and ano in TRTS_DO_ANO:
+        for dados in (TRTS_DO_ANO[ano].get("TODOS"), TRTS_DO_ANO[ano].get(trib)):
+            for item in dados["dias"] if dados else []:
+                spec, nome, *resto = item
+                op = resto[0] if resto else {}
+                if op.get("suspensao"):
+                    continue  # há expediente: ver PRAZO_SUSPENSO
+                ini, _, fim = spec.partition("/")
+                for d in intervalo(date.fromisoformat(ini), date.fromisoformat(fim or ini)):
+                    if op.get("parcial"):
+                        parcial.add(d)
+                        nomes[d] = nome
+                    else:
+                        ev(d, not (op.get("pf") or op.get("alerta")), nome)
+    if ano == 2027:
+        for d in dias_de(NU_2027.get(trib, "")):
+            ev(d, True, f"{trib}: sem expediente ({FONTE_2027.get(trib)})")
+        for d in dias_de(ALERTA_2027.get(trib, "")):
+            ev(d, False, f"{trib}: só alerta ({FONTE_2027.get(trib)})")
+        for d in dias_de(PARCIAL_2027.get(trib, "")):
+            parcial.add(d)
+            nomes[d] = f"{trib}: expediente parcial ({FONTE_2027.get(trib)})"
     if ano == 2026 and trib == "TJSP":
         for s in TJSP_2026_NU:
             ev(dia(s), True, "TJSP: " + s)
@@ -431,10 +511,10 @@ def calendario(ano: int, trib: str, uf: str, completo: bool):
                 ev(d, False, "TJAL: feriados forenses de junho (Lei 6.564/2005, art. 37)")
         for d in intervalo(date(ano, 12, 20), date(ano, 12, 31)):
             ev(d, True, "TJAL: feriados forenses de dezembro (Lei 6.564/2005, art. 37)")
-    if completo and not coberto and uf in FERIADOS_ESTADUAIS_PENDENTES:
+    if completo and uf in FERIADOS_ESTADUAIS_PENDENTES:
         m, dd, nome = FERIADOS_ESTADUAIS_PENDENTES[uf]
         d = date(ano, m, dd)
-        if d not in nao_util and d not in parcial:
+        if not coberto(d) and d not in nao_util and d not in parcial:
             nao_util.add(d)
             nomes[d] = nome + " (estadual, pendente)"
     return nao_util, parcial, nomes, facultativo
@@ -468,9 +548,14 @@ class Ctx:
         nu, pa, _, fac = self.cal(d.year)
         return d not in nu and d not in pa and d not in fac
 
-    def proximo_util(self, d):
+    def suspenso_por_ato(self, d):
+        """Só o prazo para: o dia tem expediente e publicações."""
+        return PRAZO_SUSPENSO.get((self.trib, d))
+
+    def proximo_util(self, d, com_prazo=False):
+        """Dia útil seguinte; com `com_prazo`, o primeiro em que o prazo também corre."""
         d += timedelta(1)
-        while not self.util(d):
+        while not self.util(d) or (com_prazo and self.suspenso_por_ato(d)):
             d += timedelta(1)
         return d
 
@@ -489,7 +574,7 @@ def calcular(e: dict, completo: bool) -> dict:
     evento = date.fromisoformat(e["dataEvento"])
     # DJe (CPC 224 §2º) e intimação eletrônica (CPC 231, V): o dia do começo é o dia útil seguinte
     pub = ctx.proximo_util(evento) if e["tipoEvento"] in ("disponibilizacao_dje", "intimacao_portal") else evento
-    termo_inicial = ctx.proximo_util(pub)
+    termo_inicial = ctx.proximo_util(pub, com_prazo=True)
     prorrogado = False
 
     rastro = {"fimsDeSemana": 0, "suspensaoDias": 0, "suspensaoDe": None, "suspensaoAte": None, "diasNaoUteis": []}
@@ -507,6 +592,9 @@ def calcular(e: dict, completo: bool) -> dict:
             if recesso and ctx.em_suspensao(fim):
                 marca_suspensao(fim)
                 continue
+            if ctx.suspenso_por_ato(fim):
+                rastro["diasNaoUteis"].append({"data": fim.isoformat(), "motivo": ctx.suspenso_por_ato(fim)})
+                continue
             contados += 1
             if contados == 1:
                 # No CPP a contagem é em dias corridos e o termo inicial é o primeiro dia contado (CPP, art. 798, § 1º), não o próximo dia útil
@@ -515,7 +603,7 @@ def calcular(e: dict, completo: bool) -> dict:
             prorrogado = True
             _, _, nomes_fim, _ = ctx.cal(fim.year)
             rastro["diasNaoUteis"].append({"data": fim.isoformat(), "motivo": "vencimento em dia não útil (" + ("fim de semana" if ctx.fim_de_semana(fim) else nomes_fim.get(fim, "sem expediente")) + "), prorrogado (CPP, art. 798, § 3º)"})
-            fim = ctx.proximo_util(fim)
+            fim = ctx.proximo_util(fim, com_prazo=True)
     else:
         contados, d = 0, pub
         while True:
@@ -525,6 +613,9 @@ def calcular(e: dict, completo: bool) -> dict:
                 continue
             if recesso and ctx.em_suspensao(d):
                 marca_suspensao(d)
+                continue
+            if ctx.suspenso_por_ato(d):
+                rastro["diasNaoUteis"].append({"data": d.isoformat(), "motivo": ctx.suspenso_por_ato(d)})
                 continue
             nu, pa, nomes_ano, fac = ctx.cal(d.year)
             if d in fac and (contados == 0 or contados + 1 == efetivo):
@@ -544,7 +635,7 @@ def calcular(e: dict, completo: bool) -> dict:
                 break
 
     anos = range(pub.year, fim.year + 1)
-    verificado = trib in ANOS_VERIFICADOS and all(a in ANOS_VERIFICADOS[trib] for a in anos)
+    verificado = trib in ANOS_VERIFICADOS and all(a in ANOS_VERIFICADOS[trib] for a in anos) and fim <= COBERTO_ATE.get((trib, fim.year), date.max)
     return {
         "dataPublicacao": pub.isoformat(),
         "dataTermoInicial": termo_inicial.isoformat(),
@@ -670,10 +761,10 @@ add("sexta-santa-completo", "pendente", "Sexta-feira Santa 2026 considerada (TJS
     entrada("2026-04-01", "publicacao", 3, TRIBUNAL_SEM_ATO, modo="completo"))
 add("onze-agosto-tjsp-completo", "pendente", "11 de agosto não é feriado forense no TJSP", PEND,
     entrada("2026-08-07", "publicacao", 3, "TJSP", modo="completo"))
-add("sp-9-julho-conservador", "pendente", "TJSP 2027 (sem provimento publicado): 9 de julho ignorado no modo conservador", PEND + "; lei estadual a conferir",
-    entrada("2027-07-08", "publicacao", 5))
-add("sp-9-julho-completo", "pendente", "TJSP 2027 (sem provimento publicado): 9 de julho considerado no modo completo", PEND + "; lei estadual a conferir",
-    entrada("2027-07-08", "publicacao", 5, modo="completo"))
+add("sp-9-julho-conservador", "pendente", "TJSP 2029 (sem provimento publicado): 9 de julho ignorado no modo conservador", PEND + "; lei estadual a conferir",
+    entrada("2029-07-06", "publicacao", 5))
+add("sp-9-julho-completo", "pendente", "TJSP 2029 (sem provimento publicado): 9 de julho considerado no modo completo", PEND + "; lei estadual a conferir",
+    entrada("2029-07-06", "publicacao", 5, modo="completo"))
 add("consciencia-negra-2023-completo", "pendente", "20/11/2023 considerado (lei local, pendente)", PEND,
     entrada("2023-11-17", "publicacao", 2, modo="completo"))
 add("dobro-sexta-santa-completo", "pendente", "Prazo em dobro com Sexta-feira Santa considerada", PEND,
@@ -724,7 +815,7 @@ add("clt-recesso-775a", "clt", "CLT: o recesso de 20/12 a 20/01 também suspende
     entrada("2025-12-15", "publicacao", 8, "TST", regime="clt_dias_uteis"))
 add("cpp-trf3-reu-preso", "cpp", "CPP, réu preso no TRF3: sem suspensão (art. 798-A, I); vencimento em 20/12 cai em feriado forense (Lei 5.010, art. 62, I) e vai a 07/01", "CPP, arts. 798, § 3º, e 798-A, I; Lei 5.010/1966, art. 62, I",
     entrada("2026-12-15", "publicacao", 5, "TRF3", regime="cpp_dias_corridos", excecaoSuspensaoCriminal=True))
-add("cpp-tjsp-reu-preso", "cpp", "CPP, réu preso no TJSP: sem suspensão; vence no domingo 20/12 e, com 21 a 31/12 em recesso sem expediente, vai a 04/01/2027 (o recesso de 1º a 6/01/2027 ainda não está carregado: sem selo)", "CPP, arts. 798, § 3º, e 798-A, I",
+add("cpp-tjsp-reu-preso", "cpp", "CPP, réu preso no TJSP: sem suspensão; vence no domingo 20/12 e, com 21/12/2026 a 06/01/2027 em recesso sem expediente, vai a 07/01/2027", "CPP, arts. 798, § 3º, e 798-A, I",
     entrada("2026-12-15", "publicacao", 5, "TJSP", regime="cpp_dias_corridos", excecaoSuspensaoCriminal=True))
 add("cpp-recesso-suspende", "cpp", "CPP: prazo de 5 dias que atravessa 20/12 fica suspenso até 20/01 e retoma em 21/01", "CPP, art. 798-A (Lei 14.365/2022)",
     entrada("2026-12-15", "publicacao", 5, "TJSP", regime="cpp_dias_corridos"))
@@ -810,7 +901,7 @@ add("tjsp-9-julho-2026", "verificado", "TJSP 2026: 9 de julho (Data Magna, Lei E
     entrada("2026-07-08", "publicacao", 3, "TJSP"))
 add("tjsp-semana-santa-2026", "verificado", "TJSP 2026: Endoenças (02/04) e Sexta-feira da Paixão (03/04) não contam", PROV + ", art. 1º",
     entrada("2026-04-01", "publicacao", 3, "TJSP"))
-add("tjsp-dje-recesso-2026", "verificado", "TJSP: disponibilização em 18/12/2026; recesso até 20/01/2027; 2027 ainda sem provimento (sem selo)", PROV + ", art. 1º, § 1º; CPC, art. 220",
+add("tjsp-dje-recesso-2026", "verificado", "TJSP: disponibilização em 18/12/2026; recesso até 20/01/2027", PROV + ", art. 1º, § 1º; CPC, art. 220",
     entrada("2026-12-18", "disponibilizacao_dje", 5, "TJSP"))
 add("tjmg-carnaval-2026", "verificado", "TJMG 2026: segunda, terça e quarta-feira de cinzas (16 a 18/02) suspensas por inteiro", PCTJMG + ", art. 1º, I; Res. OE 458/2004, art. 1º, III",
     entrada("2026-02-13", "publicacao", 3, "TJMG"))
@@ -1291,21 +1382,149 @@ add("tjse-2026-dia-da-justica", "pendente", "TJSE 2026: 07/12 (ponto facultativo
 add("tjse-2026-dia-do-ministerio-publico", "pendente", "TJSE 2026: 14/12 (Dia do Ministério Público) só alerta", TJSE,
     entrada("2026-12-11", "publicacao", 3, "TJSE"))
 
+# ==================== 2027 (atos lidos em 29/12/2026). Nascem pendentes de validação do revisor. ====================
+STF27 = "Portaria GDG/STF 189/2025, art. 1º (janeiro de 2026 a setembro de 2027; lida em 29/12/2026); CPC, arts. 219 e 224, § 1º"
+add("stf-2027-corpus-christi", "verificado", "STF 2027: 27/05 (Corpus Christi) e 28/05 são pontos facultativos; o 27/05, no meio do prazo, conta no modo conservador e o 28/05, no vencimento, prorroga", STF27,
+    entrada("2027-05-25", "publicacao", 3, "STF"))
+add("stf-2027-setembro", "verificado", "STF 2027: 06/09 (ponto facultativo, no vencimento) e 07/09 (Independência) prorrogam para 08/09", STF27,
+    entrada("2027-09-03", "publicacao", 1, "STF"))
+add("stf-2027-depois-de-setembro", "verificado", "STF 2027: o ato lido vai só até setembro; prazo que vence em outubro sai sem o selo", STF27,
+    entrada("2027-09-20", "publicacao", 15, "STF"))
+TST27 = "Ato Conjunto TST.CSJT.GP 63/2026, Anexo, e Ato Conjunto TST.CSJT.GP 82/2026, arts. 1º e 3º (lidos em 29/12/2026); CLT, arts. 775 e 775-A"
+add("tst-2027-suspensao-janeiro", "verificado", "TST: recesso até 20/01/2027 e prazos suspensos também em 21 e 22/01; a contagem volta em 25/01", TST27,
+    entrada("2026-12-17", "publicacao", 8, "TST", regime="clt_dias_uteis"))
+add("tst-2027-suspensao-janeiro-dje", "verificado", "TST: disponibilização em 21/01/2027. Nos dias 21 e 22/01 só os prazos param e as publicações continuam (art. 3º): publicação em 22/01 e contagem desde 25/01. Confirmar: se nada se publicasse antes de 25/01, o vencimento seria um dia depois", TST27,
+    entrada("2027-01-21", "disponibilizacao_dje", 5, "TST", regime="clt_dias_uteis"))
+add("tst-2027-dia-do-servidor", "verificado", "TST 2027: 29/10 (ponto facultativo, no vencimento), 01/11 (Todos os Santos) e 02/11 (Finados) prorrogam para 03/11", TST27,
+    entrada("2027-10-27", "publicacao", 2, "TST", regime="clt_dias_uteis"))
+PROV27 = "Provimento CSM 2.850/2026 (lido em 29/12/2026)"
+add("tjsp-2027-virada-15-dias", "verificado", "TJSP: 15 dias úteis publicados em 18/12/2026; recesso até 20/01, Carnaval em 08 e 09/02; Cinzas (10/02), no meio do prazo, conta", PROV27 + ", arts. 1º e 2º; CPC, arts. 219 e 220",
+    entrada("2026-12-18", "publicacao", 15))
+add("tjsp-2027-cinzas-vencimento", "verificado", "TJSP 2027: vencimento na Quarta-feira de Cinzas (10/02, expediente começa 3 horas depois) vai para 11/02", PROV27 + ", art. 2º; CPC, art. 224, § 1º",
+    entrada("2027-02-05", "publicacao", 1))
+add("tjsp-2027-semana-santa", "verificado", "TJSP 2027: 24/03 (quarta-feira) conta; 25/03 (Endoenças) e 26/03 (Paixão) não contam", PROV27 + ", art. 1º; CPC, art. 219",
+    entrada("2027-03-23", "publicacao", 2))
+add("tjsp-2027-corpus-christi", "verificado", "TJSP 2027: 27/05 (Corpus Christi) e 28/05 (suspensão do expediente) não contam", PROV27 + ", art. 1º; CPC, art. 219",
+    entrada("2027-05-26", "publicacao", 1))
+add("tjsp-2027-data-magna", "verificado", "TJSP 2027: 09/07 (Data Magna do Estado) não conta", PROV27 + ", art. 1º; CPC, art. 219",
+    entrada("2027-07-08", "publicacao", 1))
+add("tjsp-2027-dia-do-servidor", "verificado", "TJSP 2027: 28/10 (Dia do Servidor, sem transferência) não conta, 29/10 conta e 01/11 (suspensão do expediente) não conta", PROV27 + ", art. 1º; CPC, art. 219",
+    entrada("2027-10-27", "publicacao", 2))
+TJPR27 = "Decreto Judiciário TJPR 693/2026, arts. 1º a 3º (lido em 29/12/2026); CPC, arts. 219 e 224"
+add("tjpr-2027-carnaval", "verificado", "TJPR 2027: 08/02 (suspensão do expediente) e 09/02 (Carnaval) não contam; 10/02 (Cinzas), que o decreto não traz, conta", TJPR27,
+    entrada("2027-02-05", "publicacao", 1, "TJPR"))
+add("tjpr-2027-semana-santa", "verificado", "TJPR 2027: 24/03 conta; 25/03 (suspensão do expediente) e 26/03 (Paixão) não contam", TJPR27,
+    entrada("2027-03-23", "publicacao", 2, "TJPR"))
+add("tjpr-2027-dia-do-servidor", "verificado", "TJPR 2027: 28/10 conta; 29/10 (feriado transferido) e 01/11 (suspensão do expediente) não contam", TJPR27,
+    entrada("2027-10-27", "publicacao", 2, "TJPR"))
+add("tjpr-2027-dia-da-justica", "verificado", "TJPR 2027: 08/12 conta (o Dia da Justiça foi transferido para 17/12)", TJPR27,
+    entrada("2027-12-07", "publicacao", 1, "TJPR"))
+add("tjpr-2027-recesso-alerta", "pendente", "TJPR, réu preso: vence em 04/01/2027; o recesso até 06/01 (Resolução 575/2026, só pelo comunicado oficial) apenas alerta", "Resolução TJPR 575/2026 (comunicado oficial); CPP, arts. 798, § 3º, e 798-A, I",
+    entrada("2026-12-30", "publicacao", 5, "TJPR", regime="cpp_dias_corridos", excecaoSuspensaoCriminal=True))
+TJBA27 = "Decreto Judiciário TJBA 1.846/2026, arts. 5º e 8º, III (lido em 29/12/2026); CPC, arts. 219 e 224"
+add("tjba-2027-carnaval", "verificado", "TJBA 2027: 04, 05, 08, 09 e 10/02 (Carnaval e Cinzas) não contam", TJBA27,
+    entrada("2027-02-03", "publicacao", 1, "TJBA"))
+add("tjba-2027-sao-joao-dois-de-julho", "verificado", "TJBA 2027: 24 e 25/06 (São João) e 02/07 (Independência da Bahia) não contam", TJBA27,
+    entrada("2027-06-23", "publicacao", 5, "TJBA"))
+add("tjba-2027-outubro", "verificado", "TJBA 2027: 11/10 (sem expediente) e 12/10 (Nossa Senhora Aparecida) não contam", TJBA27,
+    entrada("2027-10-08", "publicacao", 1, "TJBA"))
+add("tjba-2027-novembro", "verificado", "TJBA 2027: 29/10 (Dia do Servidor), 01/11 e 02/11 (Finados) não contam", TJBA27,
+    entrada("2027-10-28", "publicacao", 1, "TJBA"))
+TJDF27 = "Portaria Conjunta TJDFT 85/2026, arts. 2º, 4º e 5º (lida em 29/12/2026); CPC, arts. 219 e 224"
+add("tjdf-2027-semana-santa", "verificado", "TJDFT 2027: Semana Santa de quarta a sexta-feira (24 a 26/03) não conta", TJDF27,
+    entrada("2027-03-23", "publicacao", 1, "TJDF"))
+add("tjdf-2027-corpus-christi", "pendente", "TJDFT 2027: 27/05 (Corpus Christi, feriado) não conta e 28/05 (ponto facultativo) só alerta. Confirmar: em 2026 os pontos facultativos contavam; a portaria de 2027 suspende o expediente só no feriado", TJDF27,
+    entrada("2027-05-26", "publicacao", 1, "TJDF"))
+add("tjdf-2027-dia-do-servidor", "pendente", "TJDFT 2027: 29/10 (ponto facultativo) só alerta; 01/11 (feriado forense) e 02/11 não contam", TJDF27,
+    entrada("2027-10-28", "publicacao", 2, "TJDF"))
+TJPE27 = "Ato TJPE 1502/2026, arts. 1º e 4º (lido em 29/12/2026); CPC, arts. 219 e 224"
+add("tjpe-2027-corpus-christi-transferido", "verificado", "TJPE 2027: 27/05 conta e 28/05 (Corpus Christi transferido) não conta", TJPE27,
+    entrada("2027-05-26", "publicacao", 2, "TJPE"))
+add("tjpe-2027-sao-joao", "verificado", "TJPE 2027: 23 a 30/06 (São João e feriados forenses) não contam", TJPE27,
+    entrada("2027-06-22", "publicacao", 1, "TJPE"))
+add("tjpe-2027-cursos-juridicos-antecipado", "verificado", "TJPE 2027: 09/08 (feriado antecipado) não conta e 11/08 conta", TJPE27,
+    entrada("2027-08-06", "publicacao", 2, "TJPE"))
+add("tjpe-2027-novembro", "verificado", "TJPE 2027: 28/10 conta; 29/10 (Dia do Servidor), 01/11 (art. 4º) e 02/11 não contam", TJPE27,
+    entrada("2027-10-27", "publicacao", 2, "TJPE"))
+TJCE27 = "Portaria TJCE 2924/2025, art. 1º e Anexo Único (janeiro de 2026 a janeiro de 2027); CPC, arts. 219 e 220"
+add("tjce-2027-janeiro", "verificado", "TJCE: prazo que vence em janeiro de 2027, último mês que a portaria alcança: com selo", TJCE27,
+    entrada("2026-12-10", "publicacao", 10, "TJCE"))
+add("tjce-2027-fevereiro", "pendente", "TJCE: prazo que passa de 31/01/2027, fim da portaria: sem selo; Carnaval e Cinzas de 2027 só alertam", TJCE27,
+    entrada("2026-12-18", "publicacao", 15, "TJCE"))
+add("trf2-2027-cinzas-alerta", "pendente", "TRF2 2027 (ato do Tribunal não localizado): 08 e 09/02 não contam pela Lei 5.010; 10/02 (Cinzas), sem expediente nas Seções do RJ e do ES, só alerta; sem selo", "Portarias PRES/TRF2 603 e 604/2026, art. 1º (lidas em 29/12/2026); Lei 5.010/1966, art. 62, III",
+    entrada("2027-02-05", "publicacao", 1, "TRF2"))
+TRF427 = "Calendário de Feriados 2027 do TRF4 (lido em 29/12/2026; Portaria TRF4 1064/2022, art. 1º); CPC, arts. 219 e 224"
+add("trf4-2027-data-magna", "verificado", "TRF4 2027: 20/09 (Data Magna do Rio Grande do Sul, sede do Tribunal) não conta. Confirmar se vale também para processos de Santa Catarina e do Paraná", TRF427,
+    entrada("2027-09-17", "publicacao", 1, "TRF4"))
+add("trf4-2027-dia-do-servidor", "verificado", "TRF4 2027: 28/10 (Dia do Servidor, sem transferência) não conta e 29/10 conta", TRF427,
+    entrada("2027-10-27", "publicacao", 1, "TRF4"))
+TJMA27 = "Resolução-GP TJMA 113/2026, art. 1º (lida em 29/12/2026); CPC, arts. 219 e 224"
+add("tjma-2027-carnaval-cinzas", "verificado", "TJMA 2027: 08 e 09/02 (Carnaval) e 10/02 (Cinzas, ponto facultativo sem expediente) não contam", TJMA27,
+    entrada("2027-02-05", "publicacao", 1, "TJMA"))
+add("tjma-2027-semana-santa", "verificado", "TJMA 2027: 24/03 (ponto facultativo sem expediente), 25 e 26/03 não contam", TJMA27,
+    entrada("2027-03-23", "publicacao", 1, "TJMA"))
+add("tjma-2027-corpus-christi", "verificado", "TJMA 2027: 27/05 (Corpus Christi) e 28/05 (ponto facultativo sem expediente) não contam", TJMA27,
+    entrada("2027-05-26", "publicacao", 1, "TJMA"))
+add("tjma-2027-dia-do-servidor", "verificado", "TJMA 2027: 28/10 (feriado) e 29/10 (ponto facultativo sem expediente) não contam; 01/11 conta", TJMA27,
+    entrada("2027-10-27", "publicacao", 1, "TJMA"))
+TJMS27 = "Portaria TJMS 3512/2026, art. 1º e parágrafo único (lida em 29/12/2026); CPC, arts. 219 e 224"
+add("tjms-2027-carnaval-cinzas", "verificado", "TJMS 2027: 08 e 09/02 (Carnaval) e 10/02 (Cinzas) não contam", TJMS27,
+    entrada("2027-02-05", "publicacao", 1, "TJMS"))
+add("tjms-2027-corpus-christi", "verificado", "TJMS 2027: 27/05 (Corpus Christi) e 28/05 (ponto facultativo sem expediente) não contam", TJMS27,
+    entrada("2027-05-26", "publicacao", 1, "TJMS"))
+add("tjms-2027-divisao-do-estado", "verificado", "TJMS 2027: 11/10 (Divisão do Estado) e 12/10 (Nossa Senhora Aparecida) não contam", TJMS27,
+    entrada("2027-10-08", "publicacao", 1, "TJMS"))
+add("tjms-2027-dia-do-servidor", "verificado", "TJMS 2027: 29/10 (Dia do Servidor), 01/11 (ponto facultativo sem expediente) e 02/11 não contam", TJMS27,
+    entrada("2027-10-28", "publicacao", 1, "TJMS"))
+TJTO27 = "Portaria TJTO 3474/2026, arts. 1º a 3º (lida em 29/12/2026); CPC, arts. 219 e 224"
+add("tjto-2027-corpus-christi", "pendente", "TJTO 2027: 27/05 (Corpus Christi) não conta e 28/05 (ponto facultativo) só alerta", TJTO27,
+    entrada("2027-05-26", "publicacao", 1, "TJTO"))
+add("tjto-2027-setembro", "verificado", "TJTO 2027: 06/09 (feriado transferido de 11/08), 07/09 (Independência) e 08/09 (Padroeira do Tocantins) não contam", TJTO27,
+    entrada("2027-09-03", "publicacao", 1, "TJTO"))
+add("tjto-2027-criacao-do-estado", "verificado", "TJTO 2027: 05/10 (Criação do Estado do Tocantins) não conta", TJTO27,
+    entrada("2027-10-04", "publicacao", 1, "TJTO"))
+add("tjto-2027-dia-do-servidor", "verificado", "TJTO 2027: 28 e 29/10 contam; 01/11 (Dia do Servidor transferido) e 02/11 não contam", TJTO27,
+    entrada("2027-10-27", "publicacao", 3, "TJTO"))
+TJAP27 = "Portarias TJAP 80821/2026-GP, arts. 1º e 3º, e 80846/2026-GP, arts. 1º e 4º (lidas em 29/12/2026); CPC, arts. 219 e 224"
+add("tjap-2027-padroeiro", "verificado", "TJAP 2027: 19/03 (Padroeiro do Estado) não conta", TJAP27,
+    entrada("2027-03-18", "publicacao", 1, "TJAP"))
+add("tjap-2027-corpus-christi", "verificado", "TJAP 2027: 27/05 (ponto facultativo com prazos suspensos) e 28/05 (expediente suspenso) não contam", TJAP27,
+    entrada("2027-05-26", "publicacao", 1, "TJAP"))
+add("tjap-2027-territorio-federal", "verificado", "TJAP 2027: 13/09 (aniversário do ex-Território Federal do Amapá) não conta", TJAP27,
+    entrada("2027-09-10", "publicacao", 1, "TJAP"))
+add("tjap-2027-dia-do-evangelico", "verificado", "TJAP 2027: 30/11 (Dia do Evangélico, ponto facultativo com prazos suspensos) não conta", TJAP27,
+    entrada("2027-11-29", "publicacao", 1, "TJAP"))
+JT27 = "Ato Conjunto TST.CSJT.GP 82/2026, arts. 1º e 3º (lido em 29/12/2026); CLT, arts. 775 e 775-A"
+add("trt2-2027-suspensao-janeiro", "verificado", "TRT2: recesso até 20/01/2027 e prazos suspensos também em 21 e 22/01; a contagem volta em 25/01 (feriado municipal de São Paulo, que não entra)", JT27,
+    entrada("2026-12-17", "publicacao", 8, "TRT2", regime="clt_dias_uteis"))
+add("trt2-2027-suspensao-janeiro-dje", "verificado", "TRT2: disponibilização em 08/01/2027, no recesso: publicação em 21/01, primeiro dia útil depois dele (há expediente), e contagem desde 25/01, quando os prazos voltam. Mesma dúvida do cenário do TST", JT27,
+    entrada("2027-01-08", "disponibilizacao_dje", 8, "TRT2", regime="clt_dias_uteis"))
+add("trt11-2027-suspensao-janeiro", "verificado", "TRT11 (sem calendário de 2027 lido): a suspensão de 21 e 22/01/2027 vale em toda a Justiça do Trabalho; sem selo", JT27,
+    entrada("2026-12-17", "publicacao", 8, "TRT11", regime="clt_dias_uteis"))
+
 # Tribunais Regionais do Trabalho: cenários de cada tribunal, escolhidos nos dias próprios dele (campo `cenarios` do JSON)
-for _id, _t in TRTS.items():
-    for _suf, _desc, _pub, _dias in _t.get("cenarios", []):
-        add(f"{_id.lower()}-{_suf}", "verificado", f"{_id} 2026: {_desc}", _t["fund"] + "; CLT, art. 775",
-            entrada(_pub, "publicacao", _dias, _id, regime="clt_dias_uteis"))
+for _ano, _trts in TRTS_DO_ANO.items():
+    for _id, _t in _trts.items():
+        for _suf, _desc, _pub, _dias in _t.get("cenarios", []):
+            add(f"{_id.lower()}-{'' if _ano == 2026 else str(_ano) + '-'}{_suf}", "verificado", f"{_id} {_ano}: {_desc}", _t["fund"] + "; CLT, art. 775",
+                entrada(_pub, "publicacao", _dias, _id, regime="clt_dias_uteis"))
 
 
-def validacoes_existentes(destino):
-    """Lê as validações já registradas em cenarios.json para que regenerar o gabarito nunca as apague."""
+def cenarios_existentes(destino):
+    """Lê o gabarito já gravado: regenerar não apaga a validação de um cenário que continua igual."""
     if not destino.exists():
         return {}
     try:
-        return {c["id"]: c["validacao"] for c in json.loads(destino.read_text(encoding="utf-8"))}
+        return {c["id"]: c for c in json.loads(destino.read_text(encoding="utf-8"))}
     except Exception:
         return {}
+
+
+def conteudo(c):
+    """O que o revisor validou: fundamento, entrada, datas, selo, alternativa e dias que não contaram (sem o texto do motivo, que pode só mudar de redação)."""
+    esperado = {k: v for k, v in c["esperado"].items() if k != "rastro"}
+    rastro = {k: [d["data"] for d in v] if k == "diasNaoUteis" else v for k, v in c["esperado"].get("rastro", {}).items()}
+    return c["fundamento"], c["entrada"], esperado, rastro, c.get("alternativaEsperada")
 
 
 def gerar(preservar=None):
@@ -1321,7 +1540,7 @@ def gerar(preservar=None):
             "fundamento": fund,
             "entrada": ent,
             "esperado": principal,
-            "validacao": preservar.get(cid, {"status": "pendente", "por": None, "em": None}),
+            "validacao": {"status": "pendente", "por": None, "em": None},
         }
         if modo == "conservador":
             completo = calcular(ent, completo=True)
@@ -1330,6 +1549,9 @@ def gerar(preservar=None):
                 if completo["dataVencimentoFinal"] != principal["dataVencimentoFinal"]
                 else None
             )
+        # A validação só vale para o que foi validado: se a entrada ou o resultado mudou, o cenário volta a esperar o revisor
+        if cid in preservar and conteudo(preservar[cid]) == conteudo(item):
+            item["validacao"] = preservar[cid]["validacao"]
         saida.append(item)
     return saida
 
@@ -1426,7 +1648,7 @@ def gerar_pendentes(cenarios):
             caso = f"`{c['id']}`<br>{c['descricao']}".replace("|", "/")
             L.append(f"| {n} | {caso} | {dados} | {diz} | {'; '.join(partes).replace('|', '/') if partes else 'só o dia do começo'} |")
         L.append("")
-    return "\n".join(L) + "\n"
+    return "\n".join(L).rstrip("\n") + "\n"
 
 
 def gerar_revisao(cenarios):
@@ -1455,7 +1677,8 @@ def gerar_revisao(cenarios):
     L.append("")
     L.append("- **Indisponibilidade do sistema** (CPC, art. 224, § 1º, parte final): o motor não modela; é preciso o ato do tribunal.")
     L.append("- **Feriados estaduais e municipais**: TJSP, TJMG e TJRJ (2026) têm ato lido e PE, RS e GO têm feriado estadual lido em lei; a tabela estadual dos demais segue pendente e feriado municipal nunca é calculado (CPC, art. 1.003, § 6º).")
-    L.append("- **Calendário fora de 2026** (os tribunais só divulgam o ano seguinte no fim do ano) e **TJRS, TJPR, TJSC, TJBA, TJDF, TJGO, TJPE, TJCE, TJES, TJPA, TJMA, TJMT, TJAM, TJMS, TJRO, TJPB, TJRN, TJAC, TJRR, TJAP, TJTO, TJPI, TJSE, TRF1, TRF2, TRF3, TRF5 e TRF6** (2026 lido) além da Lei 5.010 e dos feriados nacionais; **TRF4** pelo calendário do portal e pela Portaria 233/2026; **TJRJ** só até 12/10/2026 e sem selo (informativo oficial; os atos não foram lidos); **TJAL** com selo, mas o recesso de 23/06 a 01/07 (art. 37 da Lei 6.564/2005) e o 28/08 (só em alguns municípios) ficam pendentes.")
+    L.append("- **2027 em lotes**: têm o ato de 2027 lido TJSP, TJPR, TJBA, TJDF, TJPE, TJRS, TJMA, TJMS, TJTO, TJAP, TRF4, TST e 19 TRTs (todos menos TRT11, TRT14, TRT20, TRT21 e TRT24); STF só até 30/09/2027 e TJCE só até 31/01/2027, que é até onde vai o ato. Nos demais, 2027 segue sem o ato (só a Lei 5.010, os feriados nacionais e as regras permanentes).")
+    L.append("- **2026**: **TJRJ** só até 12/10/2026 e sem selo (informativo oficial; os atos não foram lidos); **TJAL** com selo, mas o recesso de 23/06 a 01/07 dos outros anos (art. 37 da Lei 6.564/2005) e o 28/08 (só em alguns municípios) ficam pendentes. Atos publicados depois da leitura não entram.")
     L.append("- **Prazos criminais nas férias de STF e STJ**: coberto apenas pelo que os comunicados oficiais dizem (seguem o CPP, art. 798); a Portaria GDG 218/2024 do STF não foi lida, só o comunicado.")
     L.append("")
     L.append("## Resumo")
@@ -1538,6 +1761,22 @@ def gerar_aleatorios(n=600, semente=20261007):
     return saida
 
 
+def gerar_dias(ano):
+    """Calendário do ano, dia a dia (só de segunda a sexta), em todo tribunal. O teste compara com o do motor: um dia trocado ou esquecido de um
+    dos lados aparece mesmo que nenhum cenário passe por ele."""
+    def lista(dias):
+        return sorted(d.strftime("%m-%d") for d in dias if d.weekday() < 5)
+    saida = {}
+    for trib in ["STF", "STJ", "TST", "TSE"] + [f"TRF{n}" for n in range(1, 7)] + sorted(UF_DO_TRIBUNAL, key=lambda t: (t[:2], len(t), t)):
+        nu, pa, _, fac = calendario(ano, trib, UF_DO_TRIBUNAL.get(trib, ""), False)
+        nu_todos, pa_todos, _, _ = calendario(ano, trib, UF_DO_TRIBUNAL.get(trib, ""), True)
+        saida[trib] = {
+            "semExpediente": lista(nu), "parcial": lista(pa), "facultativo": lista(fac), "prazoSuspenso": lista(d for t, d in PRAZO_SUSPENSO if t == trib and d.year == ano),
+            "alerta": lista(nu_todos - nu - fac), "alertaParcial": lista(pa_todos - pa),
+        }
+    return "{\n" + ",\n".join(f'  "{t}": {json.dumps(v)}' for t, v in saida.items()) + "\n}\n"
+
+
 if __name__ == "__main__":
     # Checagem da Páscoa contra datas conhecidas antes de gerar qualquer gabarito
     conhecidas = {2023: (4, 9), 2024: (3, 31), 2025: (4, 20), 2026: (4, 5), 2027: (3, 28), 2028: (4, 16), 2029: (4, 1), 2030: (4, 21)}
@@ -1547,12 +1786,13 @@ if __name__ == "__main__":
     import sys
     subprocess.run([sys.executable, "-I", str(Path(__file__).with_name("gerar_trts.py"))], check=True)
     destino = Path(__file__).with_name("cenarios.json")
-    cenarios = gerar(validacoes_existentes(destino))
+    cenarios = gerar(cenarios_existentes(destino))
     destino.write_text(json.dumps(cenarios, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     doc = Path(__file__).resolve().parents[3] / "docs" / "produto" / "REVISAO_CENARIOS.md"
     doc.write_text(gerar_revisao(cenarios), encoding="utf-8", newline="\n")
     aleatorios = Path(__file__).with_name("cenarios_aleatorios.json")
     aleatorios.write_text(json.dumps(gerar_aleatorios(), ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8", newline="\n")
+    Path(__file__).with_name("dias-2027.json").write_text(gerar_dias(2027), encoding="utf-8", newline="\n")
     pend = doc.with_name("VALIDACAO_PENDENTES.md")
     pend.write_text(gerar_pendentes(cenarios), encoding="utf-8", newline="\n")
     print(f"{len(cenarios)} cenários gravados em {destino.name} e {doc.name}; {aleatorios.name} atualizado")

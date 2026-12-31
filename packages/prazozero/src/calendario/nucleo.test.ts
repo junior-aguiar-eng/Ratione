@@ -65,4 +65,25 @@ describe('PrazoZero: feriados estaduais nos TRTs, precedência MT 11-20, TJPE e 
     assert.ok(TRIBUNAIS_MULTIESTADUAIS.TRF1.includes('DF') && TRIBUNAIS_MULTIESTADUAIS.TRF5.includes('PE'));
     assert.strictEqual(obterFeriadosAno(2027, 'SP', 'TRF3').get('2027-07-09'), undefined);
   });
+
+  it('ato que só alcança parte do ano (TJCE até 31/01/2027): depois do último dia coberto os dias provisórios voltam a alertar', () => {
+    const tjce = obterFeriadosAno(2027, 'CE', 'TJCE');
+    assert.strictEqual(tjce.get('2027-01-04')?.verificacao, 'ato_do_tribunal');
+    for (const dia of ['2027-02-08', '2027-02-10', '2027-03-25', '2027-05-27']) assert.strictEqual(tjce.get(dia)?.verificacao, 'pendente', dia);
+    // Em 2026, ano coberto por inteiro, o que o ato não traz não alerta
+    assert.ok(![...obterFeriadosAno(2026, 'CE', 'TJCE').values()].some(f => f.verificacao === 'pendente' && f.data !== '2026-04-13'));
+  });
+
+  it('2027: ponto facultativo que o ato não suspende só alerta (TJDFT, TJTO, TRT8) e o que ele suspende conta (TJMA, TJAP, TRT7)', () => {
+    const em = (tribunal: string, dia: string) => obterFeriadosAno(2027, undefined, tribunal).get(dia)?.verificacao;
+    for (const t of ['TJDF', 'TJTO']) assert.strictEqual(em(t, '2027-05-28'), 'pendente', t);
+    assert.strictEqual(em('TRT8', '2027-10-29'), 'pendente');
+    for (const t of ['TJMA', 'TJAP', 'TRT7']) assert.strictEqual(em(t, '2027-05-28'), 'ato_do_tribunal', t);
+  });
+
+  it('TRF2 em 2027: as portarias das Seções do RJ e do ES só alertam, porque o ato do Tribunal não foi lido', () => {
+    const trf2 = obterFeriadosAno(2027, undefined, 'TRF2');
+    for (const dia of ['2027-02-10', '2027-04-05', '2027-04-23', '2027-05-27', '2027-10-28']) assert.strictEqual(trf2.get(dia)?.verificacao, 'pendente', dia);
+    assert.strictEqual(trf2.get('2027-02-08')?.verificacao, 'lei_federal');
+  });
 });

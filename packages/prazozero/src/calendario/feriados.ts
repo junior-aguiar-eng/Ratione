@@ -1,4 +1,4 @@
-import { COBERTURA_CALENDARIO, EVENTOS_CALENDARIO, FONTES_CALENDARIO, REGRAS_ANUAIS } from './eventos';
+import { COBERTURA_CALENDARIO, EVENTOS_CALENDARIO, FONTES_CALENDARIO, REGRAS_ANUAIS, type EfeitoEvento } from './eventos';
 import { anoDe, formatarCivil, pascoaIso, somarDiasIso } from '../datas/civil';
 
 export interface FeriadoLegal {
@@ -10,7 +10,7 @@ export interface FeriadoLegal {
   fundamentoLegal: string;
   /** `nao_util`: o dia não conta. `expediente_parcial`: só protrai o dia do começo ou do vencimento (CPC, art. 224, § 1º). */
   /** `ponto_facultativo`: STF e STJ (decisão do revisor, 19/10/2026): prorroga o início e o fim do prazo; no meio, o modo conservador conta o dia e mostra a data alternativa sem contá-lo. */
-  efeito: 'nao_util' | 'expediente_parcial' | 'ponto_facultativo';
+  efeito: EfeitoEvento;
   /**
    * `lei_federal`: texto de lei federal conferido no Planalto; entra em qualquer cálculo.
    * `ato_do_tribunal`: ato do próprio tribunal lido na fonte oficial (ver `fonte`); vale para o ano do ato.
@@ -25,11 +25,12 @@ export interface FeriadoLegal {
 /**
  * Tribunais cujo calendário anual foi conferido contra o ato oficial, e os anos cobertos
  * (derivado de `eventos.ts`). Fora disso o resultado nunca é apresentado como calendário verificado.
+ * `ate`: último dia alcançado pelos atos, quando o ano mais recente só está coberto em parte.
  */
-export const CALENDARIO_VERIFICADO: Record<string, { anos: number[]; fontes: Array<{ ato: string; url: string }> }> = Object.fromEntries(
+export const CALENDARIO_VERIFICADO: Record<string, { anos: number[]; ate?: string; fontes: Array<{ ato: string; url: string }> }> = Object.fromEntries(
   Object.entries(COBERTURA_CALENDARIO).map(([trib, c]) => [
     trib,
-    { anos: c.anos, fontes: c.fontes.map(id => ({ ato: FONTES_CALENDARIO[id].ato, url: FONTES_CALENDARIO[id].url })) }
+    { anos: c.anos, ...(c.ate ? { ate: c.ate } : {}), fontes: c.fontes.map(id => ({ ato: FONTES_CALENDARIO[id].ato, url: FONTES_CALENDARIO[id].url })) }
   ])
 );
 
@@ -212,10 +213,10 @@ export function obterFeriadosAno(ano: number, uf?: string, tribunalSigla?: strin
   // Tribunal com o calendário do ano lido por inteiro (COBERTURA_CALENDARIO): o ato é a lista completa. A tabela provisória de dias
   // pendentes (Carnaval, Cinzas, Paixão, Corpus Christi) e os feriados estaduais provisórios deixam de valer para esse ano; sem isso, um
   // ato que transfere o feriado (TJPE: Corpus Christi em 22/06) ainda alertaria "04/06 pendente". Os alertas dos próprios atos continuam.
-  const calendarioLidoPorInteiro = !!trib && !!COBERTURA_CALENDARIO[trib]?.anos.includes(ano);
-  if (calendarioLidoPorInteiro) {
-    for (const [dataIso, f] of mapa) if (f.verificacao === 'pendente') mapa.delete(dataIso);
-  }
+  // Ato que só alcança parte do ano (`ate`): depois do último dia coberto os dias provisórios voltam a valer como alerta.
+  const cobertura = trib ? COBERTURA_CALENDARIO[trib] : undefined;
+  const cobertoPeloAto = (dataIso: string) => !!cobertura?.anos.includes(ano) && (!cobertura.ate || dataIso <= cobertura.ate);
+  for (const [dataIso, f] of mapa) if (f.verificacao === 'pendente' && cobertoPeloAto(dataIso)) mapa.delete(dataIso);
 
   // 4. Calendário como dado (eventos.ts): eventos do ano e regras anuais do tribunal.
   //    Um dia pendente nunca apaga um dia já conferido.
@@ -259,9 +260,10 @@ export function obterFeriadosAno(ano: number, uf?: string, tribunalSigla?: strin
   }
 
   // 5. Feriados estaduais (pendentes de conferência). Não valem para a Justiça Federal, que segue a Lei 5.010, art. 62.
-  if (uf && !aplica5010 && !calendarioLidoPorInteiro && FERIADOS_ESTADUAIS_TABELA[uf.toUpperCase()]) {
+  if (uf && !aplica5010 && FERIADOS_ESTADUAIS_TABELA[uf.toUpperCase()]) {
     for (const fe of FERIADOS_ESTADUAIS_TABELA[uf.toUpperCase()]) {
       const dataIso = `${ano}-${String(fe.mes).padStart(2, '0')}-${String(fe.dia).padStart(2, '0')}`;
+      if (cobertoPeloAto(dataIso)) continue;
       const atual = mapa.get(dataIso);
       const mtHistoricoPreNacional =
         !!atual && atual.verificacao === 'pendente' && dataIso.endsWith('-11-20') && ano < 2024;

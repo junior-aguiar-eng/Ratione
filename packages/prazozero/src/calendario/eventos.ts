@@ -6,7 +6,11 @@
  */
 import { COBERTURA_TRTS, EVENTOS_TRTS, FONTES_TRTS, PONTOS_FACULTATIVOS_TRTS } from './trts-dados';
 
-export type EfeitoEvento = 'nao_util' | 'expediente_parcial' | 'ponto_facultativo';
+/**
+ * `prazo_suspenso`: há expediente e as publicações continuam, só o prazo não corre. O dia não entra na contagem, mas não adia a publicação
+ * nem prorroga a decadência (ação rescisória).
+ */
+export type EfeitoEvento = 'nao_util' | 'expediente_parcial' | 'ponto_facultativo' | 'prazo_suspenso';
 export type VerificacaoEvento = 'ato_do_tribunal' | 'lei_estadual' | 'pendente';
 
 export interface FonteCalendario {
@@ -50,9 +54,10 @@ const LIDO_12_10 = '2026-10-12';
 const LIDO_14_10 = '2026-10-14';
 const LIDO_19_10 = '2026-10-19';
 const LIDO_28_10 = '2026-10-28';
+const LIDO_29_12 = '2026-12-29';
 
 export const FONTES_CALENDARIO = {
-  // Tribunais Regionais do Trabalho: gerado de `cenarios/trts-2026.json` (ver `trts-dados.ts`)
+  // Tribunais Regionais do Trabalho: gerado de `cenarios/trts-AAAA.json` (ver `trts-dados.ts`)
   ...FONTES_TRTS,
   'stj-gdg-1010': {
     ato: 'Portaria STJ/GDG nº 1.010/2025 (DJe 26/12/2025): feriados e pontos facultativos de 2026',
@@ -69,7 +74,7 @@ export const FONTES_CALENDARIO = {
   'stf-cal-2026': {
     ato: 'Calendário oficial do STF 2026 (Portaria GDG/STF nº 189/2025; RISTF, art. 78)',
     url: 'https://www.stf.jus.br/arquivo/cms/processoCalendarioStf/anexo/CalendarioSTFOficial2026.pdf',
-    lido: 'calendário oficial (PDF); a portaria em si não foi lida',
+    lido: 'calendário oficial (PDF); a portaria foi lida em 29/12/2026 (fonte stf-gdg-189-2025) e traz os mesmos dias de 2026',
     lidoEm: LIDO
   },
   'tjsp-csm-2813': {
@@ -455,6 +460,104 @@ export const FONTES_CALENDARIO = {
     url: 'https://www.tjse.jus.br/',
     lido: 'PDF inteiro entregue pelo responsável em 14/10/2026. Não é o ato normativo: nenhuma portaria foi lida. Contam os dias da coluna de feriados que não indicam município: 17/02 (Carnaval), 03/04 (Paixão de Cristo), 04/06 (Corpus Christi), 24/06 (festejos juninos, São João), 08/07 (Emancipação Política de Sergipe), 11/08 (Dia do Magistrado), 30/10 (Dia do Funcionário Público) e 08/12 (Dia da Justiça). Alertam os da coluna "previsão de pontos facultativos" que ainda não tiveram portaria: 07/12; e 14/12 (Dia do Ministério Público), que vem como feriado sem município mas é data própria do Ministério Público. Fora: os feriados com município (Comarcas e distritos), 16/03 (ponto facultativo só na Comarca de Aracaju e no Tribunal) e o recesso de 20/12 a 06/01',
     lidoEm: LIDO_14_10
+  },
+
+  // ---------- 2027 (lidos em 29/12/2026 pelo script de acesso às fontes oficiais, salvo indicação) ----------
+  'stf-gdg-189-2025': {
+    ato: 'Portaria da Diretoria-Geral do STF nº 189, de 26/09/2025 (DJe divulgado em 30/09/2025, publicado em 01/10/2025): feriados e pontos facultativos de janeiro de 2026 a setembro de 2027',
+    url: 'https://digital.stf.jus.br/publico/publicacao/754133',
+    lido: 'inteiro teor (texto da publicação no DJe; a página pública só abre com JavaScript, e o script leu o mesmo texto em https://digital.stf.jus.br/decisoes-publicacoes/api/public/publicacoes/754133). O art. 1º divulga os feriados de janeiro de 2026 a setembro de 2027 e manda cumprir os arts. 219 e 224, § 1º, do CPC; o § 1º estabelece os pontos facultativos de 2027: 10/02 até as 14h, 27/05, 28/05 e 06/09. O ato não alcança outubro a dezembro de 2027: o selo vale só até 30/09/2027 e o restante espera a portaria seguinte',
+    lidoEm: LIDO_29_12
+  },
+  'tst-ato-conjunto-63-2026': {
+    ato: 'Ato Conjunto TST.CSJT.GP nº 63, de 06/11/2026 (DEJT nº 4582, de 09/11/2026, p. 1): calendário oficial do TST e do CSJT para 2027',
+    url: 'https://juslaboris.tst.jus.br/bitstream/handle/20.500.12178/273036/2026_atc0063_tst_csjt.pdf?sequence=4&isAllowed=y',
+    lido: 'inteiro teor, com o Anexo "Calendário 2027" (PDF de 2 páginas na JusLaboris). Feriados da Lei 5.010, art. 62, e nacionais; pontos facultativos em 10/02 (até as 14h), 27/05, 28/05, 06/09, 11/10 e 29/10 (transferência do Dia do Servidor). As férias coletivas dos Ministros não são modeladas. Atos posteriores não lidos, salvo o Ato Conjunto 82/2026 (suspensão dos prazos em 21 e 22/01/2027)',
+    lidoEm: LIDO_29_12
+  },
+  'tjsp-csm-2850': {
+    ato: 'Provimento CSM nº 2.850/2026, de 16/11/2026 (DJESP, edição 4561, de 17/11/2026, p. 1-2): suspensão do expediente forense no exercício de 2027',
+    url: 'https://www.tjsp.jus.br/atcapi/dje/v1/caderno/pagina/download/site?idCaderno=10&idEdicao=4561&idVolume=4561&pagina=1',
+    lido: 'inteiro teor (caderno administrativo do diário oficial). O art. 1º diz que não haverá expediente em 08 e 09/02, 25 e 26/03, 27 e 28/05, 09/07, 06/09, 11/10, 28/10 (Dia do Servidor, sem transferência), 01/11 e 08/12, além dos feriados nacionais; o § 1º, de 1º a 06/01 e de 20 a 31/12; o art. 2º atrasa em 3 horas o começo do expediente em 10/02 (Cinzas). Fora: a relação de feriados municipais (CPC, art. 1.003, § 6º). Atos posteriores não lidos',
+    lidoEm: LIDO_29_12
+  },
+  'tjpr-dj-693-2026': {
+    ato: 'Decreto Judiciário TJPR nº 693/2026 - P-SEP, de 01/12/2026 (SEI 0079376-51.2026.8.16.6000): calendário de feriados de 2027',
+    url: 'https://extrajudicial.tjpr.jus.br/documents/d/comunicacao/sei_13805327_decreto',
+    lido: 'inteiro teor (5 páginas). O art. 1º lista os feriados (o Dia do Funcionário Público vai para 29/10 e o Dia da Justiça para 17/12; 08/12 é dia normal), o art. 2º suspende o expediente com compensação de horas e o art. 3º, em 24 e 31/12. A Quarta-feira de Cinzas não consta. Fora: 08/09, só em Curitiba, e os feriados municipais do art. 4º (CPC, art. 1.003, § 6º). Atos posteriores não lidos',
+    lidoEm: LIDO_29_12
+  },
+  'tjpr-recesso-2026-2027': {
+    ato: 'TJPR, comunicado oficial sobre a Resolução nº 575/2026: suspensão do expediente forense de 20/12/2026 a 06/01/2027',
+    url: 'https://www.tjpr.jus.br/web/guest/destaques/-/asset_publisher/1lKI/content/id/116715783',
+    lido: 'só o comunicado oficial; a resolução em si não foi localizada, por isso os dias de recesso de janeiro de 2027 ficam pendentes (só importam nos prazos criminais com réu preso, em que o CPC, art. 220, não se aplica)',
+    lidoEm: LIDO_29_12
+  },
+  'tjba-dj-1846-2026': {
+    ato: 'Decreto Judiciário TJBA nº 1.846, de 30/11/2026 (DJE nº 4.168, de 01/12/2026, cad. 1, p. 28-30): recesso 2026/2027, expediente forense de 2027 e suspensão de prazos',
+    url: 'https://www7.tjba.jus.br/secao/arquivo/9/44410/DECRETO%20JUDICIARIO%20N%201846%20DE%2030%20DE%20NOVEMBRO%20DE%202026.pdf',
+    lido: 'inteiro teor. O art. 2º suspende o expediente e os prazos de 20/12/2026 a 06/01/2027; o art. 5º diz que não haverá expediente em 04, 05, 08, 09 e 10/02, 25 e 26/03, 27 e 28/05, 24 e 25/06, 02/07, 11/08, 06/09, 11/10, 29/10, 01/11, 08/12 e 23, 24, 30 e 31/12, além dos feriados nacionais; o art. 8º, III, prorroga os prazos. O art. 10, parágrafo único, diz que ponto facultativo da União, do Estado ou do Município não suspende o expediente sem determinação do tribunal. Atos posteriores não lidos',
+    lidoEm: LIDO_29_12
+  },
+  'tjdft-pc-85-2026': {
+    ato: 'Portaria Conjunta TJDFT nº 85, de 24/11/2026 (Diário Administrativo disponibilizado em 26/11/2026): calendário de feriados de 2027',
+    url: 'https://sei.tjdft.jus.br/sei/publicacoes/controlador_publicacoes.php?acao=publicacao_visualizar&id_orgao_publicacao=0&id_documento=5923283',
+    lido: 'inteiro teor. O art. 2º lista os feriados; o parágrafo único diz só que "haverá ponto facultativo" em 28/05, 06/09, 11/10 e 29/10 (transferido de 28/10). Os arts. 4º e 5º suspendem o expediente e prorrogam os prazos "quando o feriado acontecer" e "nos dias de feriado", sem falar em ponto facultativo (em 2026 os pontos facultativos estavam na própria lista de feriados e contavam), por isso os quatro só alertam. Fora: 30/11, só dos ofícios extrajudiciais (art. 3º). Atos posteriores não lidos',
+    lidoEm: LIDO_29_12
+  },
+  'tjpe-ato-1502-2026': {
+    ato: 'Ato TJPE nº 1502, de 24/09/2026 (DJe nº 199/2026, de 25/09/2026, p. 3-4): calendário de feriados forenses de 2027',
+    url: 'https://portal.tjpe.jus.br/documents/d/portal/ato_n-1502-2026-pdf',
+    lido: 'inteiro teor. O art. 1º diz que não haverá expediente nos feriados da lista (Corpus Christi vai de 27/05 para 28/05, o Dia dos Cursos Jurídicos de 11/08 para 09/08 e o Dia do Servidor de 28/10 para 29/10; os dias originais são normais) e o parágrafo único acrescenta 02 a 06/01, 23 e 25 a 30/06 e 20 a 31/12; o art. 4º, 01/11. 05/02 tem expediente normal (art. 3º). 06/03 (Data Magna) cai no sábado e já é regra anual. Fora: 16/07, municipal do Recife, e os feriados municipais do interior (CPC, art. 1.003, § 6º). Atos posteriores não lidos',
+    lidoEm: LIDO_29_12
+  },
+  'trf2-pres-603-2026': {
+    ato: 'Portaria PRES/TRF2 nº 603, de 01/12/2026: expediente da Seção Judiciária do Rio de Janeiro em 2027',
+    url: 'https://www.trf2.jus.br/sites/default/publico/motivo-ato/2026-12/sei_2158056_portaria_pres_603_1.pdf',
+    lido: 'inteiro teor (4 páginas). Vale só para a Seção do Rio de Janeiro, não para o Tribunal: além da Lei 5.010, art. 62, traz 10/02, 27/05 e 28/10 (pontos facultativos sem expediente) e 23/04 (São Jorge). A portaria do próprio Tribunal para 2027 (equivalente à 843/2025) não foi localizada, por isso esses dias ficam pendentes e o TRF2 fica sem o selo de 2027',
+    lidoEm: LIDO_29_12
+  },
+  'trf2-pres-604-2026': {
+    ato: 'Portaria PRES/TRF2 nº 604, de 01/12/2026: expediente da Seção Judiciária do Espírito Santo em 2027',
+    url: 'https://www.trf2.jus.br/sites/default/publico/2026-12/sei_2158850_portaria_pres_604_feriados-2027-na-sjes.pdf',
+    lido: 'inteiro teor (3 páginas). Vale só para a Seção do Espírito Santo: mesmos dias da Portaria 603, com 05/04 (Nossa Senhora da Penha, Lei estadual 11.010/2019) em lugar de 23/04',
+    lidoEm: LIDO_29_12
+  },
+  'trf4-calendario-2027': {
+    ato: 'Calendário de Feriados 2027 do TRF4, órgão "TRF4" (portal do tribunal, atualizado em 18/11/2026), oficializado pela Portaria TRF4 nº 1064/2022, art. 1º',
+    url: 'https://www.trf4.jus.br/trf4/controlador.php?acao=calendario_feriados_listar&selOrgao=1&ano=2027',
+    lido: 'a tabela inteira do órgão "TRF4" e a Portaria 1064/2022 (https://www.trf4.jus.br/trf4/upload/editor/2022/apb17_portaria_1064.pdf), que faz desse calendário o oficial. Além dos dias da Lei 5.010, art. 62, traz 20/09 (Data Magna do Rio Grande do Sul, feriado estadual que não alcança Santa Catarina e Paraná) e 28/10 (Dia do Servidor, sem transferência). Fora: 02/02 e 27/05 (Corpus Christi), municipais de Porto Alegre (CPC, art. 1.003, § 6º). Atos posteriores não lidos',
+    lidoEm: LIDO_29_12
+  },
+  'tjma-res-gp-113-2026': {
+    ato: 'Resolução-GP TJMA nº 113, de 24/11/2026 (DJE nº 209/2026, de 25/11/2026): dias sem expediente em 2027',
+    url: 'https://novogerenciador.tjma.jus.br/storage/arquivos/resolucoes_2026/resolucao_gp_n_113_de_24_de_novembro_de_2026_24_11_2026_15_50_51.pdf',
+    lido: 'inteiro teor (2 páginas). O art. 1º diz que "não haverá expediente" nas datas da lista e, diferente de 2026, inclui nela os pontos facultativos (10/02, 24/03, 28/05, 06/09 e 29/10), por isso contam. O art. 2º diz que ponto facultativo do Executivo não vincula o tribunal. Fora: 29/06 e 08/09, municipais de São Luís, e os do interior (CPC, art. 1.003, § 6º). Atos posteriores não lidos',
+    lidoEm: LIDO_29_12
+  },
+  'tjms-portaria-3512-2026': {
+    ato: 'Portaria TJMS nº 3512, de 06/11/2026 (DJ nº 5988, de 16/11/2026, caderno administrativo, p. 2-3): feriados e pontos facultativos de 2027',
+    url: 'https://esaj.tjms.jus.br/cdje/downloadCaderno.do?dtDiario=16/11/2026&nuEdicao=5988&cdCaderno=-1&tpDownload=V',
+    lido: 'inteiro teor. O art. 1º diz que não haverá expediente "em razão dos feriados e pontos facultativos previstos nesta Portaria"; os pontos facultativos do parágrafo único (28/05, 06/09 e 01/11) contam por isso. Traz também 1º a 06/01 e 20 a 31/12 (feriado forense), 10/02 (Cinzas), 11/10 (Divisão do Estado) e 29/10 (Dia do Servidor). Fora: 26 e 27/08, só em Campo Grande, e os municipais (CPC, art. 1.003, § 6º). Atos posteriores não lidos',
+    lidoEm: LIDO_29_12
+  },
+  'tjto-portaria-3474-2026': {
+    ato: 'Portaria TJTO nº 3474, de 13/11/2026 (Diário da Justiça nº 6220): calendário de feriados e pontos facultativos de 2027',
+    url: 'https://diario.tjto.jus.br/materia/932717',
+    lido: 'inteiro teor. O art. 1º traz a tabela; o art. 2º transfere 11/08 para 06/09, 28/10 para 01/11 e 08/12 para 17/12 (os dias originais são normais); o art. 3º diz que 28/05 e 11/10 "são pontos facultativos", sem dizer que não há expediente, por isso só alertam; o art. 6º fixa o recesso de 20/12/2027 a 06/01/2028. 15/08 cai no domingo. Fora: 19/03 e 20/05, municipais de Palmas, e os do interior (CPC, art. 1.003, § 6º). Atos posteriores não lidos',
+    lidoEm: LIDO_29_12
+  },
+  'tjap-portaria-80821-2026': {
+    ato: 'Portaria TJAP nº 80821/2026-GP, de 18/11/2026 (DJE nº 205, de 19/11/2026, p. 2-3): calendário de feriados e pontos facultativos de 2027',
+    url: 'https://sig.tjap.jus.br/ato_normativo_grid_ato_normativo_vertical/ato_normativo_grid_ato_normativo_vertical.php?var_ato=55407',
+    lido: 'inteiro teor. O art. 3º suspende o expediente e os prazos "nas datas consideradas como feriados e/ou pontos facultativos", por isso os pontos facultativos de todas as comarcas (27/05 e 30/11) contam. Fora: as linhas de uma comarca só (CPC, art. 1.003, § 6º), 15/05 (sábado) e os feriados nacionais (já no motor)',
+    lidoEm: LIDO_29_12
+  },
+  'tjap-portaria-80846-2026': {
+    ato: 'Portaria TJAP nº 80846/2026-GP, de 24/11/2026 (DJE nº 207): expediente suspenso em 28/05, 06/09 e 11/10/2027 e Dia do Servidor em 29/10/2027',
+    url: 'https://sig.tjap.jus.br/ato_normativo_grid_ato_normativo_vertical/ato_normativo_grid_ato_normativo_vertical.php?var_ato=55409',
+    lido: 'inteiro teor. O art. 1º suspende o expediente nos três dias e prorroga os prazos; o art. 4º transfere o ponto facultativo do Dia do Servidor para 29/10 e mantém expediente e prazos normais em 28/10. Atos posteriores não lidos',
+    lidoEm: LIDO_29_12
   }
 } satisfies Record<string, FonteCalendario>;
 
@@ -468,6 +571,24 @@ const PF_2026: Array<{ data: string; nome: string; parcial?: boolean }> = [
   { data: '2026-10-30', nome: 'Ponto facultativo (transferência do Dia do Servidor, 28/10)' },
   { data: '2026-12-07', nome: 'Ponto facultativo' }
 ];
+
+/** Pontos facultativos de 2027 do ato do TST; os do STF são os mesmos até setembro, último mês que o ato do STF alcança. */
+const PF_2027: typeof PF_2026 = [
+  { data: '2027-02-10', nome: 'Quarta-feira de Cinzas (ponto facultativo até as 14h)', parcial: true },
+  { data: '2027-05-27', nome: 'Corpus Christi (ponto facultativo)' },
+  { data: '2027-05-28', nome: 'Ponto facultativo' },
+  { data: '2027-09-06', nome: 'Ponto facultativo' },
+  { data: '2027-10-11', nome: 'Ponto facultativo' },
+  { data: '2027-10-29', nome: 'Ponto facultativo (transferência do Dia do Servidor, 28/10)' }
+];
+
+/** Dias sem expediente (ou de prazo suspenso) de um tribunal num mesmo ato: [dia ou "início/fim", nome, dispositivo]. */
+function semExpediente(tribunal: string, fonte: keyof typeof FONTES_CALENDARIO, ato: string, dias: Array<[string, string, string]>): EventoCalendario[] {
+  return dias.map(([quando, nome, dispositivo]) => {
+    const [inicio, fim = inicio] = quando.split('/');
+    return { tribunais: [tribunal], inicio, fim, nome, efeito: 'nao_util', verificacao: 'ato_do_tribunal', fundamento: `${ato}, ${dispositivo}`, fonte };
+  });
+}
 
 const EVENTOS_BASE: EventoCalendario[] = [
   ...EVENTOS_TRTS,
@@ -762,7 +883,7 @@ const EVENTOS_BASE: EventoCalendario[] = [
   })),
 
   // ---------- TJCE, 2026: Portaria 2924/2025 (Anexo Único) e Portarias 1169, 1401, 1440 e 727/2026 ----------
-  // Fora: os feriados federais do anexo (21/4, 1/5, 7/9, 12/10, 2/11, 20/11); 01 a 06/01/2027 fica fora (fora de 2026).
+  // Fora: os feriados federais do anexo (21/4, 1/5, 7/9, 12/10, 2/11, 20/11); 01 a 06/01/2027 está na seção de 2027.
   { tribunais: ['TJCE'], inicio: '2026-12-20', fim: '2026-12-24', nome: 'Recesso forense (sem expediente forense)', efeito: 'nao_util', verificacao: 'ato_do_tribunal', fundamento: 'Portaria TJCE 2924/2025, art. 1º e Anexo Único (recesso 20/12/2026 a 06/01/2027)', fonte: 'tjce-portaria-2924-2025' },
   { tribunais: ['TJCE'], inicio: '2026-12-26', fim: '2026-12-31', nome: 'Recesso forense (sem expediente forense)', efeito: 'nao_util', verificacao: 'ato_do_tribunal', fundamento: 'Portaria TJCE 2924/2025, art. 1º e Anexo Único (recesso 20/12/2026 a 06/01/2027)', fonte: 'tjce-portaria-2924-2025' },
   ...[
@@ -1410,7 +1531,216 @@ const EVENTOS_BASE: EventoCalendario[] = [
     verificacao: 'ato_do_tribunal' as const,
     fundamento,
     fonte: (fonte ?? 'tjse-calendario-2026') as 'tjse-calendario-2026' | 'tjse-portarias-normativas-2026'
-  }))
+  })),
+
+  // ==================== 2027 (carga em lotes: cada tribunal entra quando o seu ato é lido) ====================
+  // Os feriados nacionais e, na Justiça Federal, os da Lei 5.010/1966, art. 62, já estão no motor e não se repetem aqui.
+
+  // ---------- STF, 2027: Portaria GDG 189/2025, art. 1º, § 1º (só até setembro) ----------
+  ...PF_2027.filter(pf => pf.data <= '2027-09-30').map(pf => ({
+    tribunais: ['STF'],
+    inicio: pf.data,
+    fim: pf.data,
+    nome: pf.nome,
+    efeito: (pf.parcial ? 'expediente_parcial' : 'ponto_facultativo') as EfeitoEvento,
+    verificacao: 'ato_do_tribunal' as const,
+    fundamento: 'Portaria GDG/STF 189/2025, art. 1º, § 1º',
+    fonte: 'stf-gdg-189-2025' as const
+  })),
+
+  // ---------- TST, 2027: Ato Conjunto TST.CSJT.GP 63/2026 (Anexo) e 82/2026 (prazos suspensos em 21 e 22/01, como nos TRTs) ----------
+  ...PF_2027.map(pf => ({
+    tribunais: ['TST'],
+    inicio: pf.data,
+    fim: pf.data,
+    nome: pf.nome,
+    efeito: (pf.parcial ? 'expediente_parcial' : 'ponto_facultativo') as EfeitoEvento,
+    verificacao: 'ato_do_tribunal' as const,
+    fundamento: 'Ato Conjunto TST.CSJT.GP 63/2026, Anexo',
+    fonte: 'tst-ato-conjunto-63-2026' as const
+  })),
+  { tribunais: ['TST'], inicio: '2027-01-21', fim: '2027-01-22', nome: 'Suspensão dos prazos em toda a Justiça do Trabalho', efeito: 'prazo_suspenso', verificacao: 'ato_do_tribunal', fundamento: 'Ato Conjunto TST.CSJT.GP 82/2026, arts. 1º e 3º', fonte: 'tst-ato-conjunto-82-2026' },
+
+  // ---------- TJSP, 2027: Provimento CSM 2.850/2026 ----------
+  ...semExpediente('TJSP', 'tjsp-csm-2850', 'Provimento CSM 2.850/2026', [
+    ['2027-01-01/2027-01-06', 'Recesso forense (sem expediente)', 'art. 1º, § 1º; RITJSP, art. 116, § 2º'],
+    ['2027-02-08', 'Carnaval (segunda-feira)', 'art. 1º'],
+    ['2027-02-09', 'Carnaval (terça-feira)', 'art. 1º'],
+    ['2027-03-25', 'Endoenças', 'art. 1º'],
+    ['2027-03-26', 'Sexta-feira da Paixão', 'art. 1º'],
+    ['2027-05-27', 'Corpus Christi', 'art. 1º'],
+    ['2027-05-28', 'Suspensão do expediente', 'art. 1º'],
+    ['2027-07-09', 'Data Magna do Estado de São Paulo (Lei Estadual 9.497/1997)', 'art. 1º'],
+    ['2027-09-06', 'Suspensão do expediente', 'art. 1º'],
+    ['2027-10-11', 'Suspensão do expediente', 'art. 1º'],
+    ['2027-10-28', 'Dia do Servidor Público', 'art. 1º'],
+    ['2027-11-01', 'Suspensão do expediente', 'art. 1º'],
+    ['2027-12-08', 'Dia da Justiça', 'art. 1º'],
+    ['2027-12-20/2027-12-31', 'Recesso forense (sem expediente)', 'art. 1º, § 1º; RITJSP, art. 116, § 2º']
+  ]),
+  { tribunais: ['TJSP'], inicio: '2027-02-10', fim: '2027-02-10', nome: 'Quarta-feira de Cinzas (jornada começa 3 horas depois; atendimento a partir das 13h)', efeito: 'expediente_parcial', verificacao: 'ato_do_tribunal', fundamento: 'Provimento CSM 2.850/2026, art. 2º', fonte: 'tjsp-csm-2850' },
+
+  // ---------- TJPR, 2027: Decreto Judiciário 693/2026 (08/12 é dia normal: o Dia da Justiça vai para 17/12) ----------
+  { tribunais: ['TJPR'], inicio: '2027-01-02', fim: '2027-01-06', nome: 'Recesso forense (Resolução 575/2026, lida só no comunicado oficial): só alerta', efeito: 'nao_util', verificacao: 'pendente', fundamento: 'Resolução TJPR nº 575/2026 (comunicado oficial; resolução não lida)', fonte: 'tjpr-recesso-2026-2027' },
+  ...semExpediente('TJPR', 'tjpr-dj-693-2026', 'Decreto Judiciário TJPR 693/2026', [
+    ['2027-02-08', 'Véspera de Carnaval (suspensão do expediente, com compensação de 1 hora por dia)', 'art. 2º'],
+    ['2027-02-09', 'Carnaval', 'art. 1º'],
+    ['2027-03-25', 'Quinta-feira Santa (suspensão do expediente, com compensação de 1 hora por dia)', 'art. 2º'],
+    ['2027-03-26', 'Paixão de Cristo', 'art. 1º'],
+    ['2027-05-27', 'Corpus Christi', 'art. 1º'],
+    ['2027-05-28', 'Suspensão do expediente, com compensação de 1 hora por dia (emenda de Corpus Christi)', 'art. 2º'],
+    ['2027-09-06', 'Suspensão do expediente, com compensação de 1 hora por dia', 'art. 2º'],
+    ['2027-10-11', 'Suspensão do expediente, com compensação de 1 hora por dia', 'art. 2º'],
+    ['2027-10-29', 'Dia do Funcionário Público (transferido de 28/10)', 'art. 1º'],
+    ['2027-11-01', 'Suspensão do expediente, com compensação de 1 hora por dia', 'art. 2º'],
+    ['2027-12-17', 'Dia da Justiça (transferido de 08/12)', 'art. 1º'],
+    ['2027-12-24', 'Véspera de Natal (suspensão do expediente)', 'art. 3º'],
+    ['2027-12-31', 'Véspera de Ano Novo (suspensão do expediente)', 'art. 3º']
+  ]),
+
+  // ---------- TJBA, 2027: Decreto Judiciário 1.846/2026, arts. 2º e 5º ("não haverá expediente"; art. 8º, III, prorroga os prazos) ----------
+  ...semExpediente('TJBA', 'tjba-dj-1846-2026', 'Decreto Judiciário TJBA 1.846/2026', [
+    ['2027-01-02/2027-01-06', 'Recesso judiciário 2026/2027 (sem expediente forense)', 'art. 2º, I'],
+    ['2027-02-04/2027-02-05', 'Carnaval (quinta e sexta-feira anteriores)', 'art. 5º, II'],
+    ['2027-02-08/2027-02-09', 'Carnaval', 'art. 5º, II'],
+    ['2027-02-10', 'Quarta-feira de Cinzas (sem expediente por inteiro)', 'art. 5º, II'],
+    ['2027-03-25', 'Endoenças (Quinta-feira Santa)', 'art. 5º, III'],
+    ['2027-03-26', 'Sexta-feira da Paixão', 'art. 5º, III'],
+    ['2027-05-27/2027-05-28', 'Corpus Christi', 'art. 5º, V'],
+    ['2027-06-24/2027-06-25', 'São João', 'art. 5º, VI'],
+    ['2027-07-02', 'Independência da Bahia', 'art. 5º, VII'],
+    ['2027-08-11', 'Criação dos Cursos Jurídicos, Dia do Magistrado e do Advogado', 'art. 5º, VIII'],
+    ['2027-09-06', 'Véspera da Independência do Brasil', 'art. 5º, IX'],
+    ['2027-10-11', 'Véspera de Nossa Senhora Aparecida', 'art. 5º, X'],
+    ['2027-10-29', 'Dia do Servidor Público (comemoração em 29/10)', 'art. 5º, XI'],
+    ['2027-11-01', 'Véspera de Finados', 'art. 5º, XII'],
+    ['2027-12-08', 'Dia da Justiça', 'art. 5º, XIV'],
+    ['2027-12-23/2027-12-24', 'Festejos natalinos', 'art. 5º, XV'],
+    ['2027-12-30/2027-12-31', 'Festejos de Confraternização Universal', 'art. 5º, XVI']
+  ]),
+
+  // ---------- TJDFT, 2027: Portaria Conjunta 85/2026, art. 2º (os quatro pontos facultativos do parágrafo único só alertam, ver PONTOS_FACULTATIVOS) ----------
+  ...semExpediente('TJDF', 'tjdft-pc-85-2026', 'Portaria Conjunta TJDFT 85/2026', [
+    ['2027-02-08/2027-02-09', 'Carnaval (segunda e terça-feira)', 'art. 2º, II (Lei 11.697/2008, art. 60)'],
+    ['2027-02-10', 'Quarta-feira de Cinzas (feriado forense por inteiro)', 'art. 2º, II (Lei 11.697/2008, art. 60)'],
+    ['2027-03-24/2027-03-28', 'Semana Santa (quarta-feira a domingo)', 'art. 2º, III (Lei 11.697/2008, art. 60)'],
+    ['2027-05-27', 'Corpus Christi (Lei Distrital 72/1989)', 'art. 2º, VI'],
+    ['2027-05-28', 'Ponto facultativo', 'art. 2º, parágrafo único, I'],
+    ['2027-08-11', 'Feriado forense (Dia do Advogado)', 'art. 2º, VII (Lei 11.697/2008, art. 60)'],
+    ['2027-09-06', 'Ponto facultativo', 'art. 2º, parágrafo único, II'],
+    ['2027-10-11', 'Ponto facultativo', 'art. 2º, parágrafo único, III'],
+    ['2027-10-29', 'Dia do Servidor Público (ponto facultativo transferido de 28/10)', 'art. 2º, parágrafo único, IV'],
+    ['2027-11-01', 'Feriado forense (Todos os Santos)', 'art. 2º, X (Lei 11.697/2008, art. 60)'],
+    ['2027-12-08', 'Feriado forense (Dia da Justiça)', 'art. 2º, XIII (Lei 11.697/2008, art. 60)'],
+    ['2027-12-24', 'Véspera de Natal', 'art. 2º, XIV'],
+    ['2027-12-31', 'Véspera de Ano-Novo', 'art. 2º, XVI']
+  ]),
+
+  // ---------- TJPE, 2027: Ato 1502/2026 (27/05, 11/08 e 28/10 são dias normais: os feriados foram transferidos) ----------
+  ...semExpediente('TJPE', 'tjpe-ato-1502-2026', 'Ato TJPE 1502/2026', [
+    ['2027-01-02/2027-01-06', 'Recesso forense', 'art. 1º, parágrafo único (COJE, art. 94, e Res. TJPE 520/2024)'],
+    ['2027-02-08/2027-02-09', 'Carnaval', 'art. 1º, II e III'],
+    ['2027-02-10', 'Quarta-feira de Cinzas (sem expediente por inteiro)', 'art. 1º, IV'],
+    ['2027-03-25/2027-03-26', 'Semana Santa (Quinta-feira e Sexta-feira Santa)', 'art. 1º, VI e VII'],
+    ['2027-05-28', 'Corpus Christi (transferido de 27/05)', 'art. 1º, XI'],
+    ['2027-06-23/2027-06-30', 'São João e feriados forenses de junho (23, 24 e 25 a 30)', 'art. 1º, XII, e parágrafo único (COJE, art. 94)'],
+    ['2027-08-09', 'Dia dos Cursos Jurídicos (antecipado de 11/08)', 'art. 1º, XIII (COJE, art. 94)'],
+    ['2027-10-29', 'Dia do Servidor Público (transferido de 28/10)', 'art. 1º, XVI'],
+    ['2027-11-01', 'Sem expediente (jornada compensada)', 'art. 4º'],
+    ['2027-12-08', 'Nossa Senhora da Conceição e Dia da Justiça', 'art. 1º, XX'],
+    ['2027-12-20/2027-12-31', 'Recesso forense', 'art. 1º, parágrafo único (COJE, art. 94, e Res. TJPE 520/2024)']
+  ]),
+
+  // ---------- TJCE, janeiro de 2027: a Portaria 2924/2025 vai de janeiro de 2026 a janeiro de 2027 (selo só até 31/01/2027) ----------
+  ...semExpediente('TJCE', 'tjce-portaria-2924-2025', 'Portaria TJCE 2924/2025', [['2027-01-02/2027-01-06', 'Recesso forense (sem expediente forense)', 'art. 1º e Anexo Único (recesso de 20/12/2026 a 06/01/2027)']]),
+
+  // ---------- TRF2, 2027 (sem selo): Portarias PRES 603 e 604/2026, que só valem para as Seções do RJ e do ES; o ato do Tribunal não foi localizado ----------
+  ...(
+    [
+      ['2027-02-10', 'Quarta-feira de Cinzas (sem expediente nas Seções do RJ e do ES; ato do Tribunal não localizado)', 'trf2-pres-603-2026', 'Portarias PRES/TRF2 603 e 604/2026, art. 1º, III'],
+      ['2027-04-05', 'Nossa Senhora da Penha (sem expediente só na Seção do ES)', 'trf2-pres-604-2026', 'Portaria PRES/TRF2 604/2026, art. 1º, V (Lei estadual ES 11.010/2019)'],
+      ['2027-04-23', 'Dia de São Jorge (sem expediente na Seção do RJ; ato do Tribunal não localizado)', 'trf2-pres-603-2026', 'Portaria PRES/TRF2 603/2026, art. 1º, VI (Lei estadual RJ 5.198/2008)'],
+      ['2027-05-27', 'Corpus Christi (sem expediente nas Seções do RJ e do ES; ato do Tribunal não localizado)', 'trf2-pres-603-2026', 'Portarias PRES/TRF2 603 e 604/2026, art. 1º, VII'],
+      ['2027-10-28', 'Dia do Servidor Público (sem expediente nas Seções do RJ e do ES; ato do Tribunal não localizado)', 'trf2-pres-603-2026', 'Portarias PRES/TRF2 603 e 604/2026, art. 1º, XI']
+    ] as const
+  ).map(([data, nome, fonte, fundamento]) => ({ tribunais: ['TRF2'], inicio: data, fim: data, nome, efeito: 'nao_util' as const, verificacao: 'pendente' as const, fundamento, fonte })),
+
+  // ---------- TRF4, 2027: calendário oficial do órgão "TRF4" (o que vai além da Lei 5.010, art. 62) ----------
+  ...semExpediente('TRF4', 'trf4-calendario-2027', 'Calendário de Feriados 2027 do TRF4', [
+    ['2027-09-20', 'Data Magna do Rio Grande do Sul (feriado estadual na sede do Tribunal; não alcança SC e PR)', 'setembro (Decreto estadual RS 36.180/1995)'],
+    ['2027-10-28', 'Dia do Servidor Público', 'outubro (Lei 8.112/1990, art. 236)']
+  ]),
+
+  // ---------- TJMA, 2027: Resolução-GP 113/2026, art. 1º ("não haverá expediente", inclusive nos pontos facultativos da lista) ----------
+  ...semExpediente('TJMA', 'tjma-res-gp-113-2026', 'Resolução-GP TJMA 113/2026', [
+    ['2027-02-08/2027-02-09', 'Carnaval (feriado forense)', 'art. 1º, II e III'],
+    ['2027-02-10', 'Quarta-feira de Cinzas (ponto facultativo sem expediente)', 'art. 1º, IV'],
+    ['2027-03-24', 'Quarta-feira da Semana Santa (ponto facultativo sem expediente)', 'art. 1º, V'],
+    ['2027-03-25', 'Quinta-feira Santa (feriado forense)', 'art. 1º, VI'],
+    ['2027-03-26', 'Sexta-feira da Paixão (feriado forense)', 'art. 1º, VII'],
+    ['2027-05-27', 'Corpus Christi', 'art. 1º, IX'],
+    ['2027-05-28', 'Ponto facultativo sem expediente', 'art. 1º, X'],
+    ['2027-07-28', 'Adesão do Maranhão à Independência do Brasil', 'art. 1º, XI'],
+    ['2027-08-11', 'Dia do Advogado (feriado forense)', 'art. 1º, XII'],
+    ['2027-09-06', 'Ponto facultativo sem expediente', 'art. 1º, XIII'],
+    ['2027-10-28', 'Dia do Servidor Público', 'art. 1º, XVI'],
+    ['2027-10-29', 'Ponto facultativo sem expediente', 'art. 1º, XVII'],
+    ['2027-12-08', 'Dia da Justiça (feriado forense)', 'art. 1º, XX']
+  ]),
+
+  // ---------- TJMS, 2027: Portaria 3512/2026, art. 1º (não há expediente nos feriados e nos pontos facultativos da portaria) ----------
+  ...semExpediente('TJMS', 'tjms-portaria-3512-2026', 'Portaria TJMS 3512/2026', [
+    ['2027-01-02/2027-01-06', 'Feriado forense', 'art. 1º, I (Lei 3.056/2005)'],
+    ['2027-02-08/2027-02-09', 'Carnaval', 'art. 1º, II e III'],
+    ['2027-02-10', 'Quarta-feira de Cinzas', 'art. 1º, IV'],
+    ['2027-03-25/2027-03-26', 'Semana Santa (quinta e sexta-feira)', 'art. 1º, V e VI'],
+    ['2027-05-27', 'Corpus Christi', 'art. 1º, VIII'],
+    ['2027-05-28', 'Ponto facultativo sem expediente', 'art. 1º e parágrafo único'],
+    ['2027-08-11', 'Instituição dos Cursos Jurídicos', 'art. 1º, IX'],
+    ['2027-09-06', 'Ponto facultativo sem expediente', 'art. 1º e parágrafo único'],
+    ['2027-10-11', 'Divisão do Estado', 'art. 1º, XI'],
+    ['2027-10-29', 'Dia do Servidor Público', 'art. 1º, XIII'],
+    ['2027-11-01', 'Ponto facultativo sem expediente', 'art. 1º e parágrafo único'],
+    ['2027-12-08', 'Dia da Justiça', 'art. 1º, XVI'],
+    ['2027-12-20/2027-12-31', 'Feriado forense', 'art. 1º, XVII (Lei 3.056/2005)']
+  ]),
+
+  // ---------- TJTO, 2027: Portaria 3474/2026 (28/05 e 11/10 só alertam, ver PONTOS_FACULTATIVOS; 11/08, 28/10 e 08/12 são dias normais) ----------
+  ...semExpediente('TJTO', 'tjto-portaria-3474-2026', 'Portaria TJTO 3474/2026', [
+    ['2027-02-08/2027-02-09', 'Carnaval (LC estadual 10/1996, art. 110, parágrafo único)', 'art. 1º'],
+    ['2027-03-24/2027-03-26', 'Semana Santa (LC estadual 10/1996, art. 110)', 'art. 1º'],
+    ['2027-05-27', 'Corpus Christi', 'art. 1º'],
+    ['2027-05-28', 'Ponto facultativo', 'arts. 1º e 3º'],
+    ['2027-09-06', 'Instituição dos Cursos Jurídicos no Brasil (transferido de 11/08)', 'arts. 1º e 2º'],
+    ['2027-09-08', 'Nossa Senhora da Natividade, Padroeira do Tocantins', 'art. 1º'],
+    ['2027-10-05', 'Criação do Estado do Tocantins', 'art. 1º'],
+    ['2027-10-11', 'Ponto facultativo', 'arts. 1º e 3º'],
+    ['2027-11-01', 'Dia do Servidor Público (transferido de 28/10)', 'arts. 1º e 2º'],
+    ['2027-12-17', 'Dia da Justiça (transferido de 08/12)', 'arts. 1º e 2º'],
+    ['2027-12-20/2027-12-31', 'Recesso forense', 'art. 6º (Regimento Interno, art. 356, b)']
+  ]),
+
+  // ---------- TJAP, 2027: Portaria 80821/2026-GP (art. 3º suspende expediente e prazos nos feriados e nos pontos facultativos) e Portaria 80846/2026-GP ----------
+  ...semExpediente('TJAP', 'tjap-portaria-80821-2026', 'Portaria TJAP 80821/2026-GP', [
+    ['2027-02-08/2027-02-10', 'Carnaval (feriado regimental, segunda a quarta-feira)', 'arts. 1º e 3º'],
+    ['2027-03-19', 'Padroeiro do Estado do Amapá', 'arts. 1º e 3º'],
+    ['2027-03-24/2027-03-25', 'Semana Santa (feriado regimental)', 'arts. 1º e 3º'],
+    ['2027-03-26', 'Paixão de Cristo (feriado regimental)', 'arts. 1º e 3º'],
+    ['2027-05-27', 'Corpus Christi (ponto facultativo com prazos suspensos)', 'arts. 1º e 3º'],
+    ['2027-08-11', 'Dia do Advogado (feriado regimental)', 'arts. 1º e 3º'],
+    ['2027-09-13', 'Aniversário do ex-Território Federal do Amapá', 'arts. 1º e 3º'],
+    ['2027-11-01', 'Feriado regimental', 'arts. 1º e 3º'],
+    ['2027-11-30', 'Dia do Evangélico (ponto facultativo com prazos suspensos)', 'arts. 1º e 3º'],
+    ['2027-12-08', 'Dia da Justiça (feriado regimental)', 'arts. 1º e 3º'],
+    ['2027-12-24', 'Feriado regimental', 'arts. 1º e 3º'],
+    ['2027-12-31', 'Feriado regimental', 'arts. 1º e 3º']
+  ]),
+  ...semExpediente('TJAP', 'tjap-portaria-80846-2026', 'Portaria TJAP 80846/2026-GP', [
+    ['2027-05-28', 'Expediente suspenso, com prazos prorrogados', 'art. 1º'],
+    ['2027-09-06', 'Expediente suspenso, com prazos prorrogados', 'art. 1º'],
+    ['2027-10-11', 'Expediente suspenso, com prazos prorrogados', 'art. 1º'],
+    ['2027-10-29', 'Dia do Servidor Público (ponto facultativo transferido de 28/10, com prazos suspensos)', 'art. 4º; Portaria TJAP 80821/2026-GP, art. 3º']
+  ])
 ];
 
 /**
@@ -1418,8 +1748,8 @@ const EVENTOS_BASE: EventoCalendario[] = [
  * concedido. Nunca conta como dia sem expediente: vira alerta (dia pendente), que o modo conservador ignora e o modo completo mostra.
  * Exceção (esclarecida pelo revisor em 10/10/2026): quando o calendário ou o ato PREVÊ EXPRESSAMENTE que não haverá expediente no ponto facultativo,
  * o dia conta como sem expediente. É o caso de TJBA (art. 5º do Decreto 1050/2025, com prorrogação no art. 8º), TJCE (art. 1º da Portaria 2924/2025)
- * e TJDFT (arts. 4º e 5º da Portaria Conjunta 105/2025) e TJGO (art. 91, II, da Lei estadual 21.268/2022: não há expediente nos dias declarados
- * ponto facultativo pelo Chefe do Poder Judiciário): esses ficam fora desta lista. Fica como alerta só o TJES (o ato só manda compensar as horas). TJRJ também conta (art. 83, II,
+ * e TJDFT (arts. 4º e 5º da Portaria Conjunta 105/2025; só em 2026) e TJGO (art. 91, II, da Lei estadual 21.268/2022: não há expediente nos dias
+ * declarados ponto facultativo pelo Chefe do Poder Judiciário): esses ficam fora desta lista, salvo o TJDFT em 2027. Fica como alerta só o TJES (o ato só manda compensar as horas). TJRJ também conta (art. 83, II,
  * da Lei estadual 10.633/2024: não há expediente nos dias declarados ponto facultativo nas repartições estaduais; Atos Executivos 20, 79 e 91/2026). Também conta o dia que o ato trata como feriado ou suspensão decretada (Copa com prazos prorrogados).
  */
 const PONTOS_FACULTATIVOS: Record<string, string[]> = {
@@ -1441,7 +1771,10 @@ const PONTOS_FACULTATIVOS: Record<string, string[]> = {
   // TJAP: a legenda do calendário do tribunal chama esses dias de "Ponto Facultativo" (os de "Expediente Suspenso" contam)
   TJAP: ['2026-06-04', '2026-10-30', '2026-11-30'],
   // TJTO: a notícia oficial sobre a Portaria 3741/2025 chama esses dias de ponto facultativo e não diz que não há expediente
-  TJTO: ['2026-04-20', '2026-06-04', '2026-06-05', '2026-08-10'],
+  // (em 2027 a Portaria 3474/2026, art. 3º, também só diz que 28/05 e 11/10 são pontos facultativos)
+  TJTO: ['2026-04-20', '2026-06-04', '2026-06-05', '2026-08-10', '2027-05-28', '2027-10-11'],
+  // TJDFT: em 2026 os pontos facultativos estavam na lista de feriados e contavam; na Portaria Conjunta 85/2026 estão num parágrafo à parte e os arts. 4º e 5º só suspendem o expediente e os prazos "no feriado"
+  TJDF: ['2027-05-28', '2027-09-06', '2027-10-11', '2027-10-29'],
   // TJSE: o calendário do tribunal lista 07/12 em "previsão de pontos facultativos" sem portaria (e 14/12 como data própria do Ministério Público); os demais pontos facultativos de 2026 já têm portaria normativa e comunicado oficial dizendo que não há expediente e que os prazos são prorrogados, então contam
   TJSE: ['2026-12-07', '2026-12-14']
 };
@@ -1490,42 +1823,44 @@ export const REGRAS_ANUAIS: RegraAnual[] = [
 /**
  * Tribunais cujo calendário de um ano foi conferido por inteiro. Só estes recebem o selo
  * "calendário conferido". Feriados municipais nunca entram (CPC, art. 1.003, § 6º).
+ * `ate`: último dia que os atos lidos alcançam, quando o do ano mais recente cobre só parte dele; depois desse dia não há selo e os dias
+ * provisórios voltam a alertar.
  */
-export const COBERTURA_CALENDARIO: Record<string, { anos: number[]; fontes: Array<keyof typeof FONTES_CALENDARIO> }> = {
+export const COBERTURA_CALENDARIO: Record<string, { anos: number[]; ate?: string; fontes: Array<keyof typeof FONTES_CALENDARIO> }> = {
   ...COBERTURA_TRTS,
   STJ: { anos: [2026], fontes: ['stj-gdg-1010', 'stj-horarios'] },
-  STF: { anos: [2026], fontes: ['stf-cal-2026'] },
-  TST: { anos: [2026], fontes: ['tst-ato-conjunto-5-2026'] },
-  TJSP: { anos: [2026], fontes: ['tjsp-csm-2813'] },
+  STF: { anos: [2026, 2027], ate: '2027-09-30', fontes: ['stf-cal-2026', 'stf-gdg-189-2025'] },
+  TST: { anos: [2026, 2027], fontes: ['tst-ato-conjunto-5-2026', 'tst-ato-conjunto-63-2026', 'tst-ato-conjunto-82-2026'] },
+  TJSP: { anos: [2026, 2027], fontes: ['tjsp-csm-2813', 'tjsp-csm-2850'] },
   TJMG: { anos: [2026], fontes: ['tjmg-pc-1764', 'tjmg-res-458'] },
   TJAL: { anos: [2026], fontes: ['tjal-an-03-2026', 'tjal-lei-6564'] },
-  TJPR: { anos: [2026], fontes: ['tjpr-dj-621-2025', 'tjpr-recesso-2025-2026'] },
+  TJPR: { anos: [2026, 2027], fontes: ['tjpr-dj-621-2025', 'tjpr-recesso-2025-2026', 'tjpr-dj-693-2026'] },
   TJRS: { anos: [2026, 2027], fontes: ['tjrs-ato-05-2025', 'tjrs-ato-06-2026', 'tjrs-ato-conjunto-004-2026'] },
-  TJBA: { anos: [2026], fontes: ['tjba-dj-1050-2025', 'tjba-dj-944-2026'] },
-  TJDF: { anos: [2026], fontes: ['tjdft-pc-105-2025', 'tjdft-pc-48-2026'] },
+  TJBA: { anos: [2026, 2027], fontes: ['tjba-dj-1050-2025', 'tjba-dj-944-2026', 'tjba-dj-1846-2026'] },
+  TJDF: { anos: [2026, 2027], fontes: ['tjdft-pc-105-2025', 'tjdft-pc-48-2026', 'tjdft-pc-85-2026'] },
   TJSC: { anos: [2026], fontes: ['tjsc-res-gp-1-2026', 'tjsc-res-gp-31-2026', 'tjsc-noticia-carnaval-2026'] },
-  TJPE: { anos: [2026], fontes: ['tjpe-ato-conjunto-43-2025', 'tjpe-ato-966-2026', 'tjpe-ato-977-2026'] },
-  TJCE: { anos: [2026], fontes: ['tjce-portaria-2924-2025', 'tjce-portaria-1169-2026', 'tjce-portaria-1401-2026', 'tjce-portaria-1440-2026', 'tjce-portaria-727-2026'] },
+  TJPE: { anos: [2026, 2027], fontes: ['tjpe-ato-conjunto-43-2025', 'tjpe-ato-966-2026', 'tjpe-ato-977-2026', 'tjpe-ato-1502-2026'] },
+  TJCE: { anos: [2026, 2027], ate: '2027-01-31', fontes: ['tjce-portaria-2924-2025', 'tjce-portaria-1169-2026', 'tjce-portaria-1401-2026', 'tjce-portaria-1440-2026', 'tjce-portaria-727-2026'] },
   TJES: { anos: [2026], fontes: ['tjes-an-176-2026', 'tjes-an-124-2026', 'tjes-an-130-2026'] },
   TJGO: { anos: [2026], fontes: ['tjgo-feriados-2026', 'tjgo-dj-1130-2026', 'tjgo-dj-1738-2026', 'tjgo-lei-21268-art-91', 'tjgo-dj-3079-2026'] },
   TRF1: { anos: [2026], fontes: ['trf1-presi-5-2026'] },
   TRF2: { anos: [2026], fontes: ['trf2-pres-843-2026'] },
   TRF3: { anos: [2026], fontes: ['trf3-catrf3r-48-2025'] },
-  TRF4: { anos: [2026], fontes: ['trf4-calendario-2026'] },
+  TRF4: { anos: [2026, 2027], fontes: ['trf4-calendario-2026', 'trf4-calendario-2027'] },
   TRF5: { anos: [2026], fontes: ['trf5-ato-219-2026'] },
   TRF6: { anos: [2026], fontes: ['trf6-presi-1-2026'] },
   TJPA: { anos: [2026], fontes: ['tjpa-gp-4765-2025'] },
-  TJMA: { anos: [2026], fontes: ['tjma-res-gp-131-2025'] },
+  TJMA: { anos: [2026, 2027], fontes: ['tjma-res-gp-131-2025', 'tjma-res-gp-113-2026'] },
   TJMT: { anos: [2026], fontes: ['tjmt-pres-1915-2025'] },
   TJAM: { anos: [2026], fontes: ['tjam-portaria-4704-2025'] },
-  TJMS: { anos: [2026], fontes: ['tjms-feriados-2026'] },
+  TJMS: { anos: [2026, 2027], fontes: ['tjms-feriados-2026', 'tjms-portaria-3512-2026'] },
   TJRO: { anos: [2026], fontes: ['tjro-ato-2579-2025'] },
   TJPB: { anos: [2026], fontes: ['tjpb-calendario-2026', 'tjpb-ato-conjunto-9-2026'] },
   TJRN: { anos: [2026], fontes: ['tjrn-pc-02-2026'] },
   TJAC: { anos: [2026], fontes: ['tjac-presi-6569-2025'] },
   TJRR: { anos: [2026], fontes: ['tjrr-pr-1558-2025'] },
-  TJAP: { anos: [2026], fontes: ['tjap-calendario-2026'] },
-  TJTO: { anos: [2026], fontes: ['tjto-portaria-3741-2025'] },
+  TJAP: { anos: [2026, 2027], fontes: ['tjap-calendario-2026', 'tjap-portaria-80821-2026', 'tjap-portaria-80846-2026'] },
+  TJTO: { anos: [2026, 2027], fontes: ['tjto-portaria-3741-2025', 'tjto-portaria-3474-2026'] },
   TJPI: { anos: [2026], fontes: ['tjpi-provimento-59-2025', 'tjpi-portaria-169-2026'] },
   TJSE: { anos: [2026], fontes: ['tjse-calendario-2026', 'tjse-portarias-normativas-2026'] }
 };

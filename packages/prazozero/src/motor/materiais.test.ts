@@ -82,11 +82,31 @@ describe('Prazos materiais: UF do tribunal', () => {
   it('mandado de segurança no recesso de 2026 em TJ com ato lido (TJPE) mantém data-limite e sugere alternativa pós-recesso, sem inventar 2025', () => {
     const em2026 = calcularPrazoMaterial({ tipo: 'mandado_seguranca', dataInicio: '2026-08-24', tribunalId: 'TJPE' });
     assert.strictEqual(em2026.dataLimite, '2026-12-22');
-    assert.strictEqual(em2026.dataAlternativa, '2027-01-04');
+    assert.strictEqual(em2026.dataAlternativa, '2027-01-07');
 
     const em2025 = calcularPrazoMaterial({ tipo: 'mandado_seguranca', dataInicio: '2025-08-24', tribunalId: 'TJPE' });
     assert.strictEqual(em2025.dataLimite, '2025-12-22');
     assert.strictEqual(em2025.dataAlternativa, undefined);
+  });
+
+  it('Justiça do Trabalho: a suspensão dos prazos em 21 e 22/01/2027 não prorroga a decadência, porque há expediente nesses dias', () => {
+    for (const tribunalId of ['TST', 'TRT2', 'TRT14']) {
+      const limite = (dataInicio: string) => {
+        const r = calcularPrazoMaterial({ tipo: 'acao_rescisoria', dataInicio, tribunalId });
+        return [r.dataLimite, r.prorrogado, r.dataAlternativa];
+      };
+      assert.deepStrictEqual(limite('2025-01-10'), ['2027-01-21', true, undefined], tribunalId); // vence no recesso
+      assert.deepStrictEqual(limite('2025-01-21'), ['2027-01-21', false, undefined], tribunalId);
+      assert.deepStrictEqual(limite('2025-01-22'), ['2027-01-22', false, undefined], tribunalId);
+      const ms = calcularPrazoMaterial({ tipo: 'mandado_seguranca', dataInicio: '2026-09-23', tribunalId });
+      assert.deepStrictEqual([ms.dataLimite, ms.dataAlternativa], ['2027-01-21', undefined], tribunalId);
+    }
+  });
+
+  it('TJCE depois do último dia lido (31/01/2027): o Carnaval de 2027 volta a ser só alternativa', () => {
+    const r = calcularPrazoMaterial({ tipo: 'acao_rescisoria', dataInicio: '2025-02-08', tribunalId: 'TJCE' });
+    assert.strictEqual(r.dataLimite, '2027-02-08');
+    assert.strictEqual(r.dataAlternativa, '2027-02-11');
   });
 
   it('tribunalId minúsculo ("tjal") resolve UF normalmente nos prazos materiais', () => {

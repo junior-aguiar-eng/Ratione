@@ -50,7 +50,7 @@ jobs:
       - name: Gabarito e documento de revisão em sincronia com o oráculo
         run: |
           python packages/prazozero/cenarios/oraculo.py
-          git diff --exit-code -- packages/prazozero/cenarios/cenarios.json packages/prazozero/cenarios/cenarios_aleatorios.json docs/produto/REVISAO_CENARIOS.md docs/produto/VALIDACAO_PENDENTES.md
+          git diff --exit-code -- packages/prazozero/cenarios/cenarios.json packages/prazozero/cenarios/cenarios_aleatorios.json packages/prazozero/cenarios/dias-2027.json packages/prazozero/src/calendario/trts-dados.ts docs/produto/REVISAO_CENARIOS.md docs/produto/VALIDACAO_PENDENTES.md
 
       - name: Higiene de diff
         run: git diff --check

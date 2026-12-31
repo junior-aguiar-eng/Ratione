@@ -74,10 +74,10 @@ describe('Relatório "o que pode alterar este prazo" (F2-12)', () => {
     assert.strictEqual(item(rel(base), 'dias-pendentes'), undefined);
   });
 
-  it('calendário conferido (TJSP 2026) não gera o item de calendário não conferido; outro tribunal gera', () => {
+  it('calendário conferido (TJSP 2026) não gera o item de calendário não conferido; outro tribunal e ano sem ato geram', () => {
     assert.strictEqual(item(rel(base), 'calendario-nao-conferido'), undefined);
     assert.ok(item(rel({ ...base, tribunalId: 'TJRJ' }), 'calendario-nao-conferido'));
-    assert.ok(item(rel({ ...base, dataEvento: '2027-03-10' }), 'calendario-nao-conferido'));
+    assert.ok(item(rel({ ...base, dataEvento: '2028-03-10' }), 'calendario-nao-conferido'));
   });
 
   it('CPP atravessando 20/12 a 20/01: mostra a exceção e a data que ela produziria', () => {
@@ -124,12 +124,12 @@ describe('Relatório "o que pode alterar este prazo" (F2-12)', () => {
   });
 
   it('indisponibilidade.dataSeAplicar respeita modo: "completo" (pula dia pendente no dia seguinte)', () => {
-    const base2027: ParametrosCalculoPrazo = { dataEvento: '2027-07-05', tipoEvento: 'publicacao', diasPrazo: 3, tribunalId: 'TJSP' };
-    // 06 (1º), 07 (2º), 08 (3º) -> vence quinta 08/07/2027; sexta 09/07/2027 é feriado estadual pendente.
-    const conservador = rel({ ...base2027, modo: 'conservador' });
-    assert.strictEqual(item(conservador, 'indisponibilidade')!.dataSeAplicar, '2027-07-09');
+    const base2029: ParametrosCalculoPrazo = { dataEvento: '2029-07-03', tipoEvento: 'publicacao', diasPrazo: 3, tribunalId: 'TJSP' };
+    // 04 (1º), 05 (2º), 06 (3º) -> vence sexta 06/07/2029; segunda 09/07/2029 é feriado estadual pendente (ano sem provimento).
+    const conservador = rel({ ...base2029, modo: 'conservador' });
+    assert.strictEqual(item(conservador, 'indisponibilidade')!.dataSeAplicar, '2029-07-09');
 
-    const completo = rel({ ...base2027, modo: 'completo' });
-    assert.strictEqual(item(completo, 'indisponibilidade')!.dataSeAplicar, '2027-07-12');
+    const completo = rel({ ...base2029, modo: 'completo' });
+    assert.strictEqual(item(completo, 'indisponibilidade')!.dataSeAplicar, '2029-07-10');
   });
 });
