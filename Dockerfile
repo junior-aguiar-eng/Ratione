@@ -5,7 +5,7 @@
 # (SUPABASE_SERVICE_ROLE_KEY) NUNCA entra na imagem: o Cloud Run a injeta do Secret Manager ao rodar.
 
 # A imagem-base é fixada pelo digest (node:26-slim em 05/11/2026): a mesma imagem em todo build. O Dependabot propõe a troca (docker, mensal).
-FROM node:26-slim@sha256:abe7e5a82b61a8ef67b315b85497c9e65173387ccf2f4a029248184b8e020be5 AS build
+FROM node:26-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e AS build
 WORKDIR /repo
 # Mesma versão do pnpm fixada em package.json ("packageManager")
 RUN npm install -g pnpm@11.19.0
@@ -35,7 +35,7 @@ ARG NEXT_PUBLIC_IA_PRECEDENTE
 ENV NEXT_TELEMETRY_DISABLED=1
 RUN pnpm --filter web build
 
-FROM node:26-slim@sha256:abe7e5a82b61a8ef67b315b85497c9e65173387ccf2f4a029248184b8e020be5
+FROM node:26-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e
 WORKDIR /app
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 HOSTNAME=0.0.0.0 PORT=8080
 COPY --from=build --chown=node:node /repo/apps/web/.next/standalone ./
